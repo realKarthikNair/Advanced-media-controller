@@ -82,7 +82,7 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
     buildLyricsPage(lyricsPage, settings);
 
     // About page
-    window.add(createAboutPage(this.dir.get_path()));
+    window.add(createAboutPage(this.dir.get_path(), settings));
   }
 
   //  Vinyl App Helpers

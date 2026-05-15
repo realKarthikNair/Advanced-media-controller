@@ -6,9 +6,10 @@ import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensio
 
 /**
  * @param {string} extensionDirPath
+ * @param {Gio.Settings} settings 
  * @returns {Adw.PreferencesPage}
  */
-export function createAboutPage(extensionDirPath) {
+export function createAboutPage(extensionDirPath, settings) {
   const page = new Adw.PreferencesPage({
     title: _("About"),
     icon_name: "help-about-symbolic",
@@ -18,6 +19,51 @@ export function createAboutPage(extensionDirPath) {
   const _trackConnect = (obj, signal, fn) => {
     _signalIds.push({ obj, id: obj.connect(signal, fn) });
   };
+
+  // Reset Settings (Danger Zone)
+    const resetGroup = new Adw.PreferencesGroup({
+      title: _("Danger Zone"),
+      description: _("Reset extension settings to their default values"),
+    });
+  
+    const resetRow = new Adw.ActionRow({
+      title: _("Reset All Settings"),
+      subtitle: _("This action cannot be undone"),
+      activatable: false,
+    });
+  
+    const resetBtn = new Gtk.Button({
+      icon_name: "edit-clear-all-symbolic",
+      valign: Gtk.Align.CENTER,
+      css_classes: ["destructive-action"],
+      label: _("Reset"),
+    });
+  
+    _trackConnect(resetBtn, "clicked", () => {
+      const dialog = new Adw.AlertDialog({
+        heading: _("Reset Settings?"),
+        body: _("Are you sure you want to restore all settings to their default values?"),
+        default_response: "cancel",
+        close_response: "cancel",
+      });
+  
+      dialog.add_response("cancel", _("Cancel"));
+      dialog.add_response("reset", _("Reset"));
+      dialog.set_response_appearance("reset", Adw.ResponseAppearance.DESTRUCTIVE);
+  
+      dialog.connect("response", (_, responseId) => {
+        if (responseId === "reset" && settings) {
+          const keys = settings.settings_schema.list_keys();
+          keys.forEach((k) => settings.reset(k));
+        }
+      });
+  
+      let parent = resetBtn.get_root();
+      if (parent instanceof Gtk.Window) dialog.present(parent);
+    });
+  
+    resetRow.add_suffix(resetBtn);
+    resetGroup.add(resetRow);
 
   //  Header
   const infoGroup = new Adw.PreferencesGroup({
@@ -338,18 +384,19 @@ export function createAboutPage(extensionDirPath) {
   page.add(qrGroup);
   page.add(addressGroup);
   page.add(licenseGroup);
+  page.add(resetGroup);
 
   page.connect("destroy", () => {
-    for (const { obj, id } of _signalIds) {
-      try {
-        obj.disconnect(id);
-      } catch (_) {}
-    }
-    _signalIds.length = 0;
-  });
-
-  return page;
-}
+      for (const { obj, id } of _signalIds) {
+        try {
+          obj.disconnect(id);
+        } catch (_) {}
+      }
+      _signalIds.length = 0;
+    });
+  
+    return page;
+  }
 
 /**
  * @param {string} extensionDirPath

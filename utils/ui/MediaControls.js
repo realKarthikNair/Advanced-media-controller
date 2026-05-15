@@ -31,6 +31,16 @@ function _artistW(s) {
   return Math.round(_popupWidth(s) * 0.82);
 }
 
+/** Returns Clutter.ActorAlign based on info-align-center setting */
+function _infoAlign(s) {
+  try {
+    const center = s.get_boolean("info-align-center");
+    return center ? Clutter.ActorAlign.CENTER : Clutter.ActorAlign.START;
+  } catch (_e) {
+    return Clutter.ActorAlign.CENTER;
+  }
+}
+
 /** Read popup-button-order, returning an array of button ids in order.
  *  Valid ids: "shuffle","previous","play","next","repeat"
  *  Falls back to the standard order if the setting is missing/invalid.
@@ -41,7 +51,6 @@ function _buttonOrder(s) {
     const raw = s.get_string("popup-button-order");
     if (!raw) return DEFAULT;
     const parsed = raw.split(",").map((t) => t.trim()).filter(Boolean);
-    // Accept only known ids; fill in any missing ones at the end
     const VALID = new Set(DEFAULT);
     const seen = new Set();
     const out = [];
@@ -65,8 +74,6 @@ export const MediaControls = GObject.registerClass(
       repeat: {},
       seek: { param_types: [GObject.TYPE_DOUBLE] },
       "player-changed": { param_types: [GObject.TYPE_STRING] },
-      // Fired when the user toggles the pin button so the indicator can
-      // update _manuallySelected accordingly.
       "pin-toggled": {
         param_types: [GObject.TYPE_BOOLEAN, GObject.TYPE_STRING],
       },
@@ -112,6 +119,13 @@ export const MediaControls = GObject.registerClass(
       );
       this._signalIds.push({ source: this._settings, id: orderChangedId });
 
+      // Live-update info box alignment when the setting changes
+      const alignChangedId = this._settings.connect(
+        "changed::info-align-center",
+        () => { if (!this._isDestroyed) this._applyInfoAlignment(); },
+      );
+      this._signalIds.push({ source: this._settings, id: alignChangedId });
+
       this._buildUI();
     }
 
@@ -121,8 +135,6 @@ export const MediaControls = GObject.registerClass(
 
       const tw = _titleW(this._settings);
       const aw = _artistW(this._settings);
-      // Use max-width so text never overflows; slots shrink naturally on
-      // narrow popups instead of busting the container.
       this._titleSlot.style = `min-height: 28px; max-width: ${tw}px;`;
       this._artistSlot.style = `min-height: 22px; max-width: ${aw}px;`;
 
@@ -137,9 +149,19 @@ export const MediaControls = GObject.registerClass(
         this._lyricsView.setSize(w, w);
     }
 
+    /** Apply x_align to both the infoBox and its slot children based on setting */
+    _applyInfoAlignment() {
+      if (!this._infoBox) return;
+      const align = _infoAlign(this._settings);
+      this._infoBox.x_align = align;
+      if (this._titleSlot) this._titleSlot.x_align = align;
+      if (this._artistSlot) this._artistSlot.x_align = align;
+    }
+
     _buildUI() {
       const tw = _titleW(this._settings);
       const aw = _artistW(this._settings);
+      const align = _infoAlign(this._settings);
 
       const headerBox = new St.BoxLayout({
         style: "margin-bottom: 20px; spacing: 8px;",
@@ -153,7 +175,6 @@ export const MediaControls = GObject.registerClass(
       );
       this._signalIds.push({ source: this._playerTabs, id: tabsId });
 
-      // Forward pin-toggled so the indicator can manage manuallySelected
       const pinId = this._playerTabs.connect(
         "pin-toggled",
         (_, pinned, playerName) => this.emit("pin-toggled", pinned, playerName),
@@ -187,16 +208,16 @@ export const MediaControls = GObject.registerClass(
       this._artSlot.set_child(this._albumArt);
       this.add_child(this._artSlot);
 
-      // Info box: centred, expands horizontally, uses max-width to avoid overflow
+      // Info box: alignment controlled by info-align-center setting
       this._infoBox = new St.BoxLayout({
         vertical: true,
         style: "spacing: 4px; margin-top: 16px; margin-bottom: 16px;",
-        x_align: Clutter.ActorAlign.CENTER,
+        x_align: align,
         x_expand: true,
       });
 
       this._titleSlot = new St.BoxLayout({
-        x_align: Clutter.ActorAlign.CENTER,
+        x_align: align,
         y_align: Clutter.ActorAlign.CENTER,
         x_expand: true,
         style: `min-height: 28px; max-width: ${tw}px;`,
@@ -204,7 +225,7 @@ export const MediaControls = GObject.registerClass(
       this._infoBox.add_child(this._titleSlot);
 
       this._artistSlot = new St.BoxLayout({
-        x_align: Clutter.ActorAlign.CENTER,
+        x_align: align,
         y_align: Clutter.ActorAlign.CENTER,
         x_expand: true,
         style: `min-height: 22px; max-width: ${aw}px;`,
@@ -250,8 +271,7 @@ export const MediaControls = GObject.registerClass(
       this.add_child(this._controlButtons);
     }
 
-    /** Disconnect old control-button signals and connect fresh ones.
-     *  Called on first build and whenever popup-button-order changes. */
+    /** Disconnect old control-button signals and connect fresh ones. */
     _wireControlButtons() {
       const ppId = this._controlButtons.connect("play-pause", () =>
         this.emit("play-pause"),
@@ -277,13 +297,10 @@ export const MediaControls = GObject.registerClass(
       );
     }
 
-    /** Tear down the old ControlButtons widget and create a fresh one
-     *  with the updated button order.  Called live when the order setting
-     *  changes so no shell restart is needed. */
+    /** Rebuild ControlButtons widget live when order setting changes. */
     _rebuildControlButtons() {
       if (!this._controlButtons) return;
 
-      // Disconnect old signal ids that point at the old widget
       this._signalIds = this._signalIds.filter(({ source }) => {
         if (source === this._controlButtons) {
           try { source.disconnect(source); } catch (_) {}
@@ -299,7 +316,6 @@ export const MediaControls = GObject.registerClass(
       this._wireControlButtons();
       this.add_child(this._controlButtons);
 
-      // Re-apply current playback state if available
       if (this._currentTrackInfo)
         this._controlButtons.updateButtons(this._currentTrackInfo);
     }

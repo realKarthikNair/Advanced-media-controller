@@ -14,38 +14,33 @@
       </choices>
       <default>"right"</default>
       <summary>Panel position</summary>
-      <description
-            >Position of the media controls indicator in the panel (left, center, right)</description>
+      <description>Position of the media controls indicator in the panel (left, center, right)</description>
     </key>
 
     <key name="panel-index" type="i">
       <default>0</default>
       <range min="-1" max="20" />
       <summary>Panel index</summary>
-      <description
-            >Index within the chosen panel area (-1 = automatic)</description>
+      <description>Index within the chosen panel area (-1 = automatic)</description>
     </key>
 
     <!-- Panel label display -->
     <key name="show-track-name" type="b">
       <default>true</default>
       <summary>Show track name in panel</summary>
-      <description
-            >Display track title next to the panel icon while media is playing</description>
+      <description>Display track title next to the panel icon while media is playing</description>
     </key>
 
     <key name="show-artist" type="b">
       <default>false</default>
       <summary>Show artist name in panel</summary>
-      <description
-            >Append the artist name to the track title shown in the panel</description>
+      <description>Append the artist name to the track title shown in the panel</description>
     </key>
 
     <key name="separator-text" type="s">
       <default>" • "</default>
       <summary>Title/artist separator</summary>
-      <description
-            >Text inserted between the track title and artist name in the panel label</description>
+      <description>Text inserted between the track title and artist name in the panel label</description>
     </key>
 
     <!-- Panel label width -->
@@ -53,32 +48,35 @@
       <default>160</default>
       <range min="60" max="400" />
       <summary>Panel label width</summary>
-      <description
-            >Visible pixel width of the scrolling track label in the top panel</description>
+      <description>Visible pixel width of the scrolling track label in the top panel. Changes apply immediately without a restart.</description>
     </key>
 
     <!-- Panel scrolling -->
     <key name="enable-panel-scroll" type="b">
       <default>true</default>
       <summary>Enable panel label scrolling</summary>
-      <description
-            >Scroll the track/artist label in the top panel. When off, text is truncated with an ellipsis.</description>
+      <description>Scroll the track/artist label in the top panel. When off, text is truncated with an ellipsis.</description>
     </key>
 
     <key name="scroll-speed" type="i">
       <default>3</default>
       <range min="1" max="10" />
       <summary>Panel scroll speed</summary>
-      <description
-            >Speed of panel text scrolling: 1 = slowest, 10 = fastest</description>
+      <description>Speed of panel text scrolling: 1 = slowest, 10 = fastest</description>
     </key>
 
     <key name="max-title-length" type="i">
       <default>30</default>
       <range min="10" max="100" />
       <summary>Panel label max length</summary>
-      <description
-            >Maximum characters shown in the panel label when scrolling is disabled</description>
+      <description>Maximum characters shown in the panel label when scrolling is disabled</description>
+    </key>
+
+    <!-- Panel element order -->
+    <key name="panel-element-order" type="s">
+      <default>"icon,label,controls"</default>
+      <summary>Panel element order</summary>
+      <description>Comma-separated order of panel elements. Valid values: icon, label, controls. Example: "label,icon,controls". Changes apply immediately.</description>
     </key>
 
     <!-- Popup size -->
@@ -86,78 +84,82 @@
       <default>340</default>
       <range min="280" max="600" />
       <summary>Popup player width</summary>
-      <description
-            >Width of the popup media-player panel in pixels. Height scales proportionally with the album-art size.</description>
+      <description>Width of the popup media-player panel in pixels. Height scales proportionally with the album-art size.</description>
     </key>
 
     <!-- Popup title scrolling -->
     <key name="enable-title-scroll" type="b">
       <default>true</default>
       <summary>Enable popup title scrolling</summary>
-      <description
-            >Scroll long track titles inside the popup media player</description>
+      <description>Scroll long track titles inside the popup media player</description>
     </key>
 
     <key name="title-scroll-speed" type="i">
       <default>5</default>
       <range min="1" max="10" />
       <summary>Popup title scroll speed</summary>
-      <description
-            >Speed of title scrolling in the popup: 1 = slowest, 10 = fastest</description>
+      <description>Speed of title scrolling in the popup: 1 = slowest, 10 = fastest</description>
     </key>
 
     <!-- Popup artist scrolling -->
     <key name="enable-artist-scroll" type="b">
       <default>true</default>
       <summary>Enable popup artist scrolling</summary>
-      <description
-            >Scroll long artist names inside the popup media player</description>
+      <description>Scroll long artist names inside the popup media player</description>
     </key>
 
     <key name="artist-scroll-speed" type="i">
       <default>5</default>
       <range min="1" max="10" />
       <summary>Popup artist scroll speed</summary>
-      <description
-            >Speed of artist scrolling in the popup: 1 = slowest, 10 = fastest</description>
+      <description>Speed of artist scrolling in the popup: 1 = slowest, 10 = fastest</description>
+    </key>
+
+    <!-- Popup info area alignment -->
+    <key name="info-align-center" type="b">
+      <default>true</default>
+      <summary>Centre-align track info in popup</summary>
+      <description>When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately.</description>
+    </key>
+
+    <!-- Popup button order -->
+    <key name="popup-button-order" type="s">
+      <default>"shuffle,previous,play,next,repeat"</default>
+      <summary>Popup button order</summary>
+      <description>Comma-separated order of popup control buttons. Valid ids: shuffle, previous, play, next, repeat. Changes apply immediately.</description>
     </key>
 
     <!-- Per-app vinyl effect -->
     <key name="vinyl-app-ids" type="as">
       <default>[]</default>
       <summary>Apps with vinyl effect enabled</summary>
-      <description
-            >List of desktop-entry IDs for which the rotating vinyl record effect is active.</description>
+      <description>List of desktop-entry IDs for which the rotating vinyl record effect is active.</description>
     </key>
 
     <key name="vinyl-app-disabled-ids" type="as">
       <default>[]</default>
       <summary>Apps with vinyl effect explicitly disabled</summary>
-      <description
-            >List of desktop-entry IDs that have been seen and explicitly disabled by the user.</description>
+      <description>List of desktop-entry IDs that have been seen and explicitly disabled by the user.</description>
     </key>
 
     <key name="vinyl-app-instances" type="as">
       <default>[]</default>
       <summary>Stored vinyl app instances</summary>
-      <description
-            >JSON-encoded list of {id, name, desktopId, busName} objects representing stored player instances.</description>
+      <description>JSON-encoded list of {id, name, desktopId, busName, enabled} objects representing stored player instances.</description>
     </key>
 
     <!-- Album art -->
     <key name="enable-album-art-rotation" type="b">
       <default>true</default>
       <summary>Enable album art rotation</summary>
-      <description
-            >Spin the album art as a vinyl record while music plays; pauses when paused, stops when stopped</description>
+      <description>Spin the album art as a vinyl record while music plays; pauses when paused, stops when stopped</description>
     </key>
 
     <key name="album-art-rotation-speed" type="i">
       <default>20</default>
       <range min="5" max="60" />
       <summary>Album art rotation speed</summary>
-      <description
-            >Seconds per full rotation: 5 = fastest, 60 = slowest</description>
+      <description>Seconds per full rotation: 5 = fastest, 60 = slowest</description>
     </key>
 
     <!-- Tonearm angles -->
@@ -165,16 +167,14 @@
       <default>25</default>
       <range min="10" max="60" />
       <summary>Tonearm parked (resting) angle</summary>
-      <description
-            >Angle in degrees of the tonearm when music is paused or stopped (resting position). Higher = further from disc.</description>
+      <description>Angle in degrees of the tonearm when music is paused or stopped (resting position). Higher = further from disc.</description>
     </key>
 
     <key name="tonearm-playing-angle" type="i">
       <default>8</default>
       <range min="0" max="30" />
       <summary>Tonearm playing angle</summary>
-      <description
-            >Angle in degrees of the tonearm when music is actively playing (tip resting on groove). Lower = closer to centre.</description>
+      <description>Angle in degrees of the tonearm when music is actively playing (tip resting on groove). Lower = closer to centre.</description>
     </key>
 
     <!-- Album art click thresholds -->
@@ -182,53 +182,28 @@
       <default>2</default>
       <range min="1" max="5" />
       <summary>Clicks to toggle vinyl effect</summary>
-      <description
-            >Number of rapid clicks on the album art required to toggle the vinyl record effect for the current app</description>
+      <description>Number of rapid clicks on the album art required to toggle the vinyl record effect for the current app</description>
     </key>
 
     <key name="lyrics-click-count" type="i">
       <default>3</default>
       <range min="1" max="5" />
       <summary>Clicks to toggle lyrics view</summary>
-      <description
-            >Number of rapid clicks on the album art required to open or close the synced lyrics panel</description>
+      <description>Number of rapid clicks on the album art required to open or close the synced lyrics panel</description>
     </key>
 
     <!-- Synced Lyrics -->
     <key name="enable-lyrics" type="b">
       <default>true</default>
       <summary>Enable synced lyrics</summary>
-      <description
-            >Fetch and display time-synced lyrics from lrclib.net.</description>
+      <description>Fetch and display time-synced lyrics from lrclib.net.</description>
     </key>
 
     <!-- System Integration -->
     <key name="hide-default-player" type="b">
       <default>true</default>
       <summary>Hide default GNOME media player</summary>
-      <description
-            >Hide the built-in GNOME Shell media player controls from the date/time menu. Fully restored when the extension is disabled.</description>
-    </key>
-
-    <!-- Panel element order -->
-    <key name="panel-element-order" type="s">
-      <default>"icon,label,controls"</default>
-      <summary>Panel element order</summary>
-      <description>Comma-separated order of panel elements: icon, label, controls</description>
-    </key>
-
-    <!-- Popup button order -->
-    <key name="popup-button-order" type="s">
-      <default>"shuffle,previous,play,next,repeat"</default>
-      <summary>Popup button order</summary>
-      <description>Comma-separated order of popup control buttons: shuffle, previous, play, next, repeat</description>
-    </key>
-
-    <!-- Popup info area layout -->
-    <key name="info-align-center" type="b">
-      <default>true</default>
-      <summary>Centre-align track info in popup</summary>
-      <description>When true the track title and artist are centred under the album art. When false they are left-aligned.</description>
+      <description>Hide the built-in GNOME Shell media player controls from the date/time menu. Fully restored when the extension is disabled.</description>
     </key>
 
     <!-- Player Filter -->
@@ -236,15 +211,13 @@
       <default>0</default>
       <range min="0" max="2" />
       <summary>Player filter mode</summary>
-      <description
-            >0 = off (allow all), 1 = blacklist (exclude listed), 2 = whitelist (only allow listed)</description>
+      <description>0 = off (allow all), 1 = blacklist (exclude listed), 2 = whitelist (only allow listed)</description>
     </key>
 
     <key name="player-filter-list" type="s">
       <default>""</default>
       <summary>Player filter list</summary>
-      <description
-            >Comma-separated list of MPRIS short names to include or exclude depending on the filter mode</description>
+      <description>Comma-separated list of MPRIS short names to include or exclude depending on the filter mode</description>
     </key>
 
   </schema>

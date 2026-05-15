@@ -5,30 +5,14 @@ const decode = (data) => new TextDecoder().decode(data);
 
 // LRU cache cap
 const CACHE_MAX = 60;
-// Millisecond timeout for fast-failing network requests
-const FAST_FETCH_MS = 2800;
 
 export class LyricsClient {
   constructor() {
     this._session = new Soup.Session();
-    this._session.timeout = 3; // Reduced baseline from 8 to 3 seconds for speed
+    this._session.timeout = 8; // 8 s hard timeout per request
 
     // In-memory LRU cache
     this._cache = new Map();
-  }
-
-  // Wrapper for millisecond timeout racing
-  _withTimeoutMs(promise, ms) {
-    let timerId;
-    const timeoutPromise = new Promise((_, reject) => {
-      timerId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, ms, () => {
-        reject(new Error("Timeout"));
-        return GLib.SOURCE_REMOVE;
-      });
-    });
-    return Promise.race([promise, timeoutPromise]).finally(() => {
-      if (timerId) GLib.source_remove(timerId);
-    });
   }
 
   /**
@@ -52,8 +36,10 @@ export class LyricsClient {
     }
 
     try {
-      const exactP = this._withTimeoutMs(this._getExact(title, artist, album, durationSec), FAST_FETCH_MS);
-      const searchP = this._withTimeoutMs(this._search(title, artist, durationSec), FAST_FETCH_MS);
+      const [exactP, searchP] = [
+        this._getExact(title, artist, album, durationSec),
+        this._search(title, artist, durationSec),
+      ];
 
       const firstOf = (p) =>
         new Promise((res) =>
@@ -70,7 +56,7 @@ export class LyricsClient {
       } catch (_) {}
 
       if (!result) {
-        result = (await exactP.catch(() => null)) ?? (await searchP.catch(() => null)) ?? null;
+        result = (await exactP) ?? (await searchP) ?? null;
       }
 
       this._setCache(cacheKey, result);

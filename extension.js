@@ -5,7 +5,6 @@ import {
 } from "resource:///org/gnome/shell/extensions/extension.js";
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import GLib from "gi://GLib";
-import Gio from "gi://Gio"; // Added Gio for Subprocess
 import { MediaIndicator } from "./utils/indicator.js";
 import * as Mpris from "resource:///org/gnome/shell/ui/mpris.js";
 
@@ -16,7 +15,6 @@ export default class MediaExtension extends Extension {
     this._settingsChangedId = 0;
     this._hideDefaultChangedId = null;
     this._injectionManager = null;
-    this._artFixProcess = null; // Track the bash process
 
     this._indicator = new MediaIndicator(this._settings, this);
     this._addToPanel();
@@ -50,15 +48,9 @@ export default class MediaExtension extends Extension {
         },
       );
     });
-
-    // Start the art fix script when the extension is enabled
-    this._startArtFixer();
   }
 
   disable() {
-    // Stop the art fix script when the extension is disabled
-    this._stopArtFixer();
-
     if (this._repositionDebounceId) {
       GLib.source_remove(this._repositionDebounceId);
       this._repositionDebounceId = null;
@@ -249,45 +241,6 @@ export default class MediaExtension extends Extension {
           }
         }
       });
-    }
-  }
-
-  // --- Subprocess Management for the Script ---
-
-  _startArtFixer() {
-    try {
-      // Resolve the script path relative to the extension directory
-      const scriptPath = this.dir.get_child("mpris-art-fix.sh").get_path();
-
-      const launcher = new Gio.SubprocessLauncher({
-        flags: Gio.SubprocessFlags.NONE,
-      });
-
-      // Spawn the process via bash
-      this._artFixProcess = launcher.spawnv(["bash", scriptPath]);
-
-      console.info("[advanced-media-controller] Art fix script started.");
-    } catch (e) {
-      console.error(
-        "[advanced-media-controller] Failed to start art fixer:",
-        e,
-      );
-    }
-  }
-
-  _stopArtFixer() {
-    if (this._artFixProcess) {
-      try {
-        // Kill the process when the extension disables
-        this._artFixProcess.force_exit();
-        console.info("[advanced-media-controller] Art fix script stopped.");
-      } catch (e) {
-        console.error(
-          "[advanced-media-controller] Failed to stop art fixer:",
-          e,
-        );
-      }
-      this._artFixProcess = null;
     }
   }
 }

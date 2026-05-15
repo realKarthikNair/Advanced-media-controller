@@ -374,5 +374,105 @@ export function buildPopupPage(settings) {
   );
   clickGroup.add(thresholdNote);
 
+  //  Popup Button Order
+  const btnOrderGroup = new Adw.PreferencesGroup({
+    title: _("Control Button Order"),
+    description: _(
+      "Reorder the playback control buttons shown in the popup player. " +
+      "Use the up/down arrows to move each button. Changes take effect immediately.",
+    ),
+  });
+  popupPage.add(btnOrderGroup);
+
+  const POPUP_BUTTONS = [
+    { id: "shuffle",  label: _("Shuffle"),   icon: "media-playlist-shuffle-symbolic" },
+    { id: "previous", label: _("Previous"),  icon: "media-skip-backward-symbolic" },
+    { id: "play",     label: _("Play / Pause"), icon: "media-playback-start-symbolic" },
+    { id: "next",     label: _("Next"),       icon: "media-skip-forward-symbolic" },
+    { id: "repeat",   label: _("Repeat"),     icon: "media-playlist-repeat-symbolic" },
+  ];
+
+  const _readBtnOrder = () => {
+    try {
+      const raw = settings.get_string("popup-button-order");
+      if (!raw) throw new Error("empty");
+      return raw.split(",").map(s => s.trim()).filter(Boolean);
+    } catch (_e) {
+      return ["shuffle", "previous", "play", "next", "repeat"];
+    }
+  };
+
+  const _writeBtnOrder = (arr) =>
+    settings.set_string("popup-button-order", arr.join(","));
+
+  let btnOrderRows = [];
+
+  const _rebuildBtnOrderRows = () => {
+    for (const r of btnOrderRows) {
+      try { btnOrderGroup.remove(r); } catch (_) {}
+    }
+    btnOrderRows = [];
+
+    const currentOrder = _readBtnOrder();
+    const total = currentOrder.length;
+
+    currentOrder.forEach((id, idx) => {
+      const meta = POPUP_BUTTONS.find(b => b.id === id) ||
+        { id, label: id, icon: "application-x-executable-symbolic" };
+
+      const row = new Adw.ActionRow({ title: meta.label, activatable: false });
+      row.add_prefix(new Gtk.Image({
+        icon_name: meta.icon,
+        pixel_size: 20,
+        valign: Gtk.Align.CENTER,
+      }));
+
+      const upBtn = new Gtk.Button({
+        icon_name: "go-up-symbolic",
+        valign: Gtk.Align.CENTER,
+        css_classes: ["flat"],
+        sensitive: idx > 0,
+        tooltip_text: _("Move up"),
+      });
+      upBtn.connect("clicked", () => {
+        const order = _readBtnOrder();
+        if (idx === 0) return;
+        [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]];
+        _writeBtnOrder(order);
+        _rebuildBtnOrderRows();
+      });
+
+      const downBtn = new Gtk.Button({
+        icon_name: "go-down-symbolic",
+        valign: Gtk.Align.CENTER,
+        css_classes: ["flat"],
+        sensitive: idx < total - 1,
+        tooltip_text: _("Move down"),
+      });
+      downBtn.connect("clicked", () => {
+        const order = _readBtnOrder();
+        if (idx >= total - 1) return;
+        [order[idx], order[idx + 1]] = [order[idx + 1], order[idx]];
+        _writeBtnOrder(order);
+        _rebuildBtnOrderRows();
+      });
+
+      row.add_suffix(upBtn);
+      row.add_suffix(downBtn);
+      btnOrderGroup.add(row);
+      btnOrderRows.push(row);
+    });
+  };
+
+  _rebuildBtnOrderRows();
+
+  const _btnOrderChangedId = settings.connect(
+    "changed::popup-button-order",
+    _rebuildBtnOrderRows,
+  );
+  popupPage.connect("destroy", () => {
+    settings.disconnect(_btnOrderChangedId);
+  });
+
   return popupPage;
 }

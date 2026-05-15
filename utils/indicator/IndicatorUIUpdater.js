@@ -82,10 +82,15 @@ export class IndicatorUIUpdater {
         }
       }
 
-      // No Playing/Paused player found, but players ARE registered
-
-      // that briefly reports Stopped while paused doesn't vanish from the panel
-      if (players.length > 0 && (currentIsStopped || currentPlayer)) {
+      // No Playing/Paused player found, but players ARE registered.
+      // Only stay visible if the current player is Stopped (between tracks /
+      // stream briefly dropped) — NOT when the player has fully vanished.
+      // This prevents the panel lingering after a browser tab is closed.
+      if (currentIsStopped && currentPlayer) {
+        // Give a short grace window: the player stays registered for a beat
+        // after the tab closes.  We stay visible here; the "removed" callback
+        // in IndicatorPlayerHandlers will clear _currentPlayer and trigger
+        // another updateVisibility which will then hit the hide() below.
         this._indicator.show();
         return;
       }

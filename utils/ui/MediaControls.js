@@ -31,6 +31,30 @@ function _artistW(s) {
   return Math.round(_popupWidth(s) * 0.82);
 }
 
+/** Read popup-button-order, returning an array of button ids in order.
+ *  Valid ids: "shuffle","previous","play","next","repeat"
+ *  Falls back to the standard order if the setting is missing/invalid.
+ */
+function _buttonOrder(s) {
+  const DEFAULT = ["shuffle", "previous", "play", "next", "repeat"];
+  try {
+    const raw = s.get_string("popup-button-order");
+    if (!raw) return DEFAULT;
+    const parsed = raw.split(",").map((t) => t.trim()).filter(Boolean);
+    // Accept only known ids; fill in any missing ones at the end
+    const VALID = new Set(DEFAULT);
+    const seen = new Set();
+    const out = [];
+    for (const id of parsed) {
+      if (VALID.has(id) && !seen.has(id)) { out.push(id); seen.add(id); }
+    }
+    for (const id of DEFAULT) { if (!seen.has(id)) out.push(id); }
+    return out;
+  } catch (_e) {
+    return DEFAULT;
+  }
+}
+
 export const MediaControls = GObject.registerClass(
   {
     Signals: {
@@ -82,6 +106,12 @@ export const MediaControls = GObject.registerClass(
       });
       this._signalIds.push({ source: this._settings, id: widthId });
 
+      const orderChangedId = this._settings.connect(
+        "changed::popup-button-order",
+        () => { if (!this._isDestroyed) this._rebuildControlButtons(); },
+      );
+      this._signalIds.push({ source: this._settings, id: orderChangedId });
+
       this._buildUI();
     }
 
@@ -91,8 +121,10 @@ export const MediaControls = GObject.registerClass(
 
       const tw = _titleW(this._settings);
       const aw = _artistW(this._settings);
-      this._titleSlot.style = `min-height: 28px; width: ${tw}px;`;
-      this._artistSlot.style = `min-height: 22px; width: ${aw}px;`;
+      // Use max-width so text never overflows; slots shrink naturally on
+      // narrow popups instead of busting the container.
+      this._titleSlot.style = `min-height: 28px; max-width: ${tw}px;`;
+      this._artistSlot.style = `min-height: 22px; max-width: ${aw}px;`;
 
       if (this._currentTrackInfo) {
         const info = this._currentTrackInfo;
@@ -112,6 +144,7 @@ export const MediaControls = GObject.registerClass(
       const headerBox = new St.BoxLayout({
         style: "margin-bottom: 20px; spacing: 8px;",
         x_align: Clutter.ActorAlign.CENTER,
+        x_expand: true,
       });
       this._playerTabs = new PlayerTabs();
 
@@ -132,7 +165,8 @@ export const MediaControls = GObject.registerClass(
 
       this._artSlot = new St.Bin({
         x_align: Clutter.ActorAlign.CENTER,
-        style: "margin-bottom: 24px;",
+        x_expand: true,
+        style: "margin-bottom: 0;",
       });
 
       this._albumArt = new AlbumArt(this._settings, null, null);
@@ -153,23 +187,27 @@ export const MediaControls = GObject.registerClass(
       this._artSlot.set_child(this._albumArt);
       this.add_child(this._artSlot);
 
+      // Info box: centred, expands horizontally, uses max-width to avoid overflow
       this._infoBox = new St.BoxLayout({
         vertical: true,
-        style: "spacing: 6px; margin-bottom: 24px;",
+        style: "spacing: 4px; margin-top: 16px; margin-bottom: 16px;",
         x_align: Clutter.ActorAlign.CENTER,
+        x_expand: true,
       });
 
       this._titleSlot = new St.BoxLayout({
         x_align: Clutter.ActorAlign.CENTER,
         y_align: Clutter.ActorAlign.CENTER,
-        style: `min-height: 28px; width: ${tw}px;`,
+        x_expand: true,
+        style: `min-height: 28px; max-width: ${tw}px;`,
       });
       this._infoBox.add_child(this._titleSlot);
 
       this._artistSlot = new St.BoxLayout({
         x_align: Clutter.ActorAlign.CENTER,
         y_align: Clutter.ActorAlign.CENTER,
-        style: `min-height: 22px; width: ${aw}px;`,
+        x_expand: true,
+        style: `min-height: 22px; max-width: ${aw}px;`,
       });
       this._infoBox.add_child(this._artistSlot);
 
@@ -208,6 +246,13 @@ export const MediaControls = GObject.registerClass(
       this.add_child(this._progressSlider);
 
       this._controlButtons = new ControlButtons(this._settings);
+      this._wireControlButtons();
+      this.add_child(this._controlButtons);
+    }
+
+    /** Disconnect old control-button signals and connect fresh ones.
+     *  Called on first build and whenever popup-button-order changes. */
+    _wireControlButtons() {
       const ppId = this._controlButtons.connect("play-pause", () =>
         this.emit("play-pause"),
       );
@@ -230,7 +275,33 @@ export const MediaControls = GObject.registerClass(
         { source: this._controlButtons, id: shId },
         { source: this._controlButtons, id: rpId },
       );
+    }
+
+    /** Tear down the old ControlButtons widget and create a fresh one
+     *  with the updated button order.  Called live when the order setting
+     *  changes so no shell restart is needed. */
+    _rebuildControlButtons() {
+      if (!this._controlButtons) return;
+
+      // Disconnect old signal ids that point at the old widget
+      this._signalIds = this._signalIds.filter(({ source }) => {
+        if (source === this._controlButtons) {
+          try { source.disconnect(source); } catch (_) {}
+          return false;
+        }
+        return true;
+      });
+
+      this.remove_child(this._controlButtons);
+      this._controlButtons.destroy();
+
+      this._controlButtons = new ControlButtons(this._settings);
+      this._wireControlButtons();
       this.add_child(this._controlButtons);
+
+      // Re-apply current playback state if available
+      if (this._currentTrackInfo)
+        this._controlButtons.updateButtons(this._currentTrackInfo);
     }
 
     _calcSpeed(speedPref, status) {

@@ -235,6 +235,99 @@ export function buildGeneralPage(settings) {
   );
   panelScrollGroup.add(panelLabelWidthRow);
 
+  // Panel Element Order
+  const panelOrderGroup = new Adw.PreferencesGroup({
+    title: _("Panel Element Order"),
+    description: _(
+      "Drag the rows to reorder the icon, label, and controls in the top bar. " +
+      "Changes take effect immediately.",
+    ),
+  });
+  generalPage.add(panelOrderGroup);
+
+  const PANEL_ELEMENTS = [
+    { id: "icon",     label: _("App Icon"),        icon: "image-x-generic-symbolic" },
+    { id: "label",    label: _("Track Label"),      icon: "text-x-generic-symbolic" },
+    { id: "controls", label: _("Playback Controls"),icon: "media-playback-start-symbolic" },
+  ];
+
+  const _readPanelOrder = () => {
+    try {
+      const raw = settings.get_string("panel-element-order");
+      if (!raw) throw new Error("empty");
+      return raw.split(",").map(s => s.trim()).filter(Boolean);
+    } catch (_e) {
+      return ["icon", "label", "controls"];
+    }
+  };
+
+  const _writePanelOrder = (arr) =>
+    settings.set_string("panel-element-order", arr.join(","));
+
+  // Build one ActionRow per element with up/down buttons
+  let panelOrderRows = [];
+
+  const _rebuildPanelOrderRows = () => {
+    for (const r of panelOrderRows) {
+      try { panelOrderGroup.remove(r); } catch (_) {}
+    }
+    panelOrderRows = [];
+
+    const currentOrder = _readPanelOrder();
+    const total = currentOrder.length;
+
+    currentOrder.forEach((id, idx) => {
+      const meta = PANEL_ELEMENTS.find(e => e.id === id) || { id, label: id, icon: "application-x-executable-symbolic" };
+      const row = new Adw.ActionRow({ title: meta.label, activatable: false });
+      row.add_prefix(new Gtk.Image({ icon_name: meta.icon, pixel_size: 20, valign: Gtk.Align.CENTER }));
+
+      const upBtn = new Gtk.Button({
+        icon_name: "go-up-symbolic",
+        valign: Gtk.Align.CENTER,
+        css_classes: ["flat"],
+        sensitive: idx > 0,
+        tooltip_text: _("Move up"),
+      });
+      upBtn.connect("clicked", () => {
+        const order = _readPanelOrder();
+        if (idx === 0) return;
+        [order[idx - 1], order[idx]] = [order[idx], order[idx - 1]];
+        _writePanelOrder(order);
+        _rebuildPanelOrderRows();
+      });
+
+      const downBtn = new Gtk.Button({
+        icon_name: "go-down-symbolic",
+        valign: Gtk.Align.CENTER,
+        css_classes: ["flat"],
+        sensitive: idx < total - 1,
+        tooltip_text: _("Move down"),
+      });
+      downBtn.connect("clicked", () => {
+        const order = _readPanelOrder();
+        if (idx >= total - 1) return;
+        [order[idx], order[idx + 1]] = [order[idx + 1], order[idx]];
+        _writePanelOrder(order);
+        _rebuildPanelOrderRows();
+      });
+
+      row.add_suffix(upBtn);
+      row.add_suffix(downBtn);
+      panelOrderGroup.add(row);
+      panelOrderRows.push(row);
+    });
+  };
+
+  _rebuildPanelOrderRows();
+
+  const _panelOrderChangedId = settings.connect(
+    "changed::panel-element-order",
+    _rebuildPanelOrderRows,
+  );
+  generalPage.connect("destroy", () => {
+    settings.disconnect(_panelOrderChangedId);
+  });
+
   // System Integration
   const systemGroup = new Adw.PreferencesGroup({
     title: _("System Integration"),

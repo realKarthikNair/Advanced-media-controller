@@ -47,6 +47,28 @@ function _metrics(s) {
   };
 }
 
+/** Read popup-button-order from settings, returning ordered button id array.
+ *  Valid ids: "shuffle","previous","play","next","repeat"
+ */
+function _btnOrder(s) {
+  const DEFAULT = ["shuffle", "previous", "play", "next", "repeat"];
+  if (!s) return DEFAULT;
+  try {
+    const raw = s.get_string("popup-button-order");
+    if (!raw) return DEFAULT;
+    const VALID = new Set(DEFAULT);
+    const seen = new Set();
+    const out = [];
+    for (const id of raw.split(",").map(t => t.trim()).filter(Boolean)) {
+      if (VALID.has(id) && !seen.has(id)) { out.push(id); seen.add(id); }
+    }
+    for (const id of DEFAULT) { if (!seen.has(id)) out.push(id); }
+    return out;
+  } catch (_e) {
+    return DEFAULT;
+  }
+}
+
 export const ControlButtons = GObject.registerClass(
   {
     Signals: {
@@ -71,6 +93,7 @@ export const ControlButtons = GObject.registerClass(
 
       this._settings = settings;
       this._widthChangedId = 0;
+      this._orderChangedId = 0;
 
       this._buildUI();
 
@@ -78,6 +101,10 @@ export const ControlButtons = GObject.registerClass(
         this._widthChangedId = this._settings.connect(
           "changed::popup-width",
           () => this._applyMetrics(),
+        );
+        this._orderChangedId = this._settings.connect(
+          "changed::popup-button-order",
+          () => this._reorderChildren(),
         );
       }
     }
@@ -123,11 +150,34 @@ export const ControlButtons = GObject.registerClass(
       );
       this._repeatBtn.connect("clicked", () => this.emit("repeat"));
 
-      this.add_child(this._shuffleBtn);
-      this.add_child(this._prevBtn);
-      this.add_child(this._playBtn);
-      this.add_child(this._nextBtn);
-      this.add_child(this._repeatBtn);
+      this._addChildrenInOrder();
+    }
+
+    /** Map a button id string to the corresponding St.Button widget. */
+    _btnForId(id) {
+      switch (id) {
+        case "shuffle":  return this._shuffleBtn;
+        case "previous": return this._prevBtn;
+        case "play":     return this._playBtn;
+        case "next":     return this._nextBtn;
+        case "repeat":   return this._repeatBtn;
+        default:         return null;
+      }
+    }
+
+    /** Add (or re-order) children according to the current order setting. */
+    _addChildrenInOrder() {
+      // Remove all existing children first (safe no-op on first build)
+      this.remove_all_children();
+      for (const id of _btnOrder(this._settings)) {
+        const btn = this._btnForId(id);
+        if (btn) this.add_child(btn);
+      }
+    }
+
+    /** Called live when popup-button-order changes. */
+    _reorderChildren() {
+      this._addChildrenInOrder();
     }
 
     // Live resize
@@ -258,6 +308,10 @@ export const ControlButtons = GObject.registerClass(
       if (this._widthChangedId && this._settings) {
         this._settings.disconnect(this._widthChangedId);
         this._widthChangedId = 0;
+      }
+      if (this._orderChangedId && this._settings) {
+        this._settings.disconnect(this._orderChangedId);
+        this._orderChangedId = 0;
       }
       super.destroy();
     }

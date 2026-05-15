@@ -34,6 +34,30 @@ function _labelWidth(settings) {
   }
 }
 
+/**
+ * Read panel-element-order setting.
+ * Valid ids: "icon", "label", "controls"
+ * Returns ordered array, filling in any missing ids at the end.
+ */
+function _panelElementOrder(settings) {
+  const DEFAULT = ["icon", "label", "controls"];
+  if (!settings) return DEFAULT;
+  try {
+    const raw = settings.get_string("panel-element-order");
+    if (!raw) return DEFAULT;
+    const VALID = new Set(DEFAULT);
+    const seen = new Set();
+    const out = [];
+    for (const id of raw.split(",").map(t => t.trim()).filter(Boolean)) {
+      if (VALID.has(id) && !seen.has(id)) { out.push(id); seen.add(id); }
+    }
+    for (const id of DEFAULT) { if (!seen.has(id)) out.push(id); }
+    return out;
+  } catch (_e) {
+    return DEFAULT;
+  }
+}
+
 export class PanelUI {
   constructor(indicator) {
     this._indicator = indicator;
@@ -44,6 +68,8 @@ export class PanelUI {
     this._dark = _isDarkTheme();
     this._themeSettings = null;
     this._themeSettingsId = 0;
+    this._extSettings = indicator._settings || null;
+    this._orderChangedId = 0;
 
     this._playingPlayer = null;
     this._currentPlayer = null;
@@ -54,6 +80,14 @@ export class PanelUI {
 
     this._buildUI();
     this._watchTheme();
+
+    // Live-reorder panel elements when the setting changes
+    if (this._extSettings) {
+      this._orderChangedId = this._extSettings.connect(
+        "changed::panel-element-order",
+        () => this._reorderPanelElements(),
+      );
+    }
   }
 
   _watchTheme() {
@@ -95,6 +129,7 @@ export class PanelUI {
     });
     this._indicator.add_child(this._box);
 
+    // Build all three panel elements unconditionally; ordering happens below.
     this._icon = new St.Icon({
       gicon: Gio.ThemedIcon.new("audio-x-generic-symbolic"),
       icon_size: 18,
@@ -102,13 +137,11 @@ export class PanelUI {
       style: "icon-style: requested;",
     });
     this._icon.set_pivot_point(0.5, 0.5);
-    this._box.add_child(this._icon);
 
     this._panelControlsBox = new St.BoxLayout({
       style_class: "panel-controls-box",
       style: "spacing: 2px;",
     });
-    this._box.add_child(this._panelControlsBox);
 
     this._panelPrevBtn = this._makeButton("media-skip-backward-symbolic");
     this._panelControlsBox.add_child(this._panelPrevBtn);
@@ -121,10 +154,33 @@ export class PanelUI {
 
     this._labelContainer = new St.BoxLayout({
       y_align: Clutter.ActorAlign.CENTER,
-      style: "margin-left: 6px;",
+      style: "margin-left: 0;",
     });
     this._labelContainer.hide();
-    this._box.add_child(this._labelContainer);
+
+    // Insert children in the configured order
+    this._reorderPanelElements();
+  }
+
+  /** Map an element id to its top-level widget in the panel box. */
+  _elementForId(id) {
+    switch (id) {
+      case "icon":     return this._icon;
+      case "label":    return this._labelContainer;
+      case "controls": return this._panelControlsBox;
+      default:         return null;
+    }
+  }
+
+  /** Re-add panel box children in the order specified by the setting. */
+  _reorderPanelElements() {
+    // Remove all children; they are re-parented below so nothing is destroyed.
+    this._box.remove_all_children();
+    const order = _panelElementOrder(this._extSettings);
+    for (const id of order) {
+      const child = this._elementForId(id);
+      if (child) this._box.add_child(child);
+    }
   }
 
   _makeButton(iconName) {
@@ -327,6 +383,11 @@ export class PanelUI {
   }
 
   destroy() {
+    if (this._orderChangedId && this._extSettings) {
+      try { this._extSettings.disconnect(this._orderChangedId); } catch (_) {}
+      this._orderChangedId = 0;
+    }
+
     if (this._themeSettings && this._themeSettingsId) {
       try {
         this._themeSettings.disconnect(this._themeSettingsId);
@@ -346,6 +407,7 @@ export class PanelUI {
     this._lastIconSource = null;
     this._manager = null;
     this._labelShim = null;
+    this._extSettings = null;
     this._indicator = null;
   }
 }

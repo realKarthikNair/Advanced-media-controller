@@ -9,6 +9,7 @@ import {
 import { parseBrowserSourceId, labelForId } from "./lib/utils.js";
 import { buildGeneralPage } from "./ui/generalPage.js";
 import { buildPopupPage } from "./ui/popupPage.js";
+import { buildAppearancePage } from "./ui/appearancePage.js";
 import { buildPlayerFilterPage } from "./ui/playerFilterPage.js";
 import { buildLyricsPage } from "./ui/lyricsPage.js";
 import { buildVinylAppsPage } from "./ui/vinylAppsPage.js";
@@ -27,6 +28,9 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
 
     //  Popup Player page
     window.add(buildPopupPage(settings));
+
+    //  Appearance page (fonts, colours, icon sizes)
+    window.add(buildAppearancePage(settings));
 
     //  Vinyl Apps page
     const vinylPage = new Adw.PreferencesPage({

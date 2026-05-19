@@ -79,6 +79,114 @@
       <description>Comma-separated order of panel elements. Valid values: icon, label, controls. Example: "label,icon,controls". Changes apply immediately.</description>
     </key>
 
+    <!-- ═══════════════════════════════════════════════════════
+         APPEARANCE — Panel label font
+         ═══════════════════════════════════════════════════════ -->
+
+    <key name="panel-font-family" type="s">
+      <default>""</default>
+      <summary>Panel label font family</summary>
+      <description>Font family for the panel track/artist label. Empty string = inherit from shell theme.</description>
+    </key>
+
+    <key name="panel-font-size" type="i">
+      <default>13</default>
+      <range min="8" max="24" />
+      <summary>Panel label font size (px)</summary>
+      <description>Font size in pixels for the panel track/artist label.</description>
+    </key>
+
+    <key name="panel-font-bold" type="b">
+      <default>false</default>
+      <summary>Panel label bold</summary>
+      <description>Render the panel label text in bold weight.</description>
+    </key>
+
+    <key name="panel-font-color" type="s">
+      <default>""</default>
+      <summary>Panel label text colour</summary>
+      <description>CSS colour for the panel label text (e.g. "#ffffff" or "rgba(255,255,255,0.9)"). Empty = inherit from shell theme.</description>
+    </key>
+
+    <key name="panel-icon-size" type="i">
+      <default>18</default>
+      <range min="12" max="32" />
+      <summary>Panel app-icon size (px)</summary>
+      <description>Pixel size of the application icon shown in the top panel.</description>
+    </key>
+
+    <!-- ═══════════════════════════════════════════════════════
+         APPEARANCE — Popup title font
+         ═══════════════════════════════════════════════════════ -->
+
+    <key name="popup-title-font-family" type="s">
+      <default>""</default>
+      <summary>Popup title font family</summary>
+      <description>Font family for the track-title label in the popup player. Empty = inherit.</description>
+    </key>
+
+    <key name="popup-title-font-size" type="i">
+      <default>16</default>
+      <range min="8" max="32" />
+      <summary>Popup title font size (px)</summary>
+      <description>Font size in pixels for the popup track-title.</description>
+    </key>
+
+    <key name="popup-title-font-bold" type="b">
+      <default>true</default>
+      <summary>Popup title bold</summary>
+      <description>Render the popup title in bold weight.</description>
+    </key>
+
+    <key name="popup-title-font-color" type="s">
+      <default>""</default>
+      <summary>Popup title text colour</summary>
+      <description>CSS colour for the popup title. Empty = inherit from theme.</description>
+    </key>
+
+    <!-- APPEARANCE — Popup artist font -->
+
+    <key name="popup-artist-font-family" type="s">
+      <default>""</default>
+      <summary>Popup artist font family</summary>
+      <description>Font family for the artist-name label in the popup player. Empty = inherit.</description>
+    </key>
+
+    <key name="popup-artist-font-size" type="i">
+      <default>13</default>
+      <range min="8" max="28" />
+      <summary>Popup artist font size (px)</summary>
+      <description>Font size in pixels for the popup artist label.</description>
+    </key>
+
+    <key name="popup-artist-font-bold" type="b">
+      <default>false</default>
+      <summary>Popup artist bold</summary>
+      <description>Render the popup artist label in bold weight.</description>
+    </key>
+
+    <key name="popup-artist-font-color" type="s">
+      <default>""</default>
+      <summary>Popup artist text colour</summary>
+      <description>CSS colour for the popup artist label. Empty = inherit from theme.</description>
+    </key>
+
+    <!--  APPEARANCE — Player-tab (switcher) icon size -->
+
+    <key name="tab-icon-size" type="i">
+      <default>0</default>
+      <range min="0" max="32" />
+      <summary>Player-tab icon size (px, 0 = system default)</summary>
+      <description>Icon size used in the multi-player switcher tabs. 0 means follow the system / shell-theme default (currently 18 px).</description>
+    </key>
+
+    <key name="single-icon-size" type="i">
+      <default>0</default>
+      <range min="0" max="48" />
+      <summary>Single-player icon size (px, 0 = system default)</summary>
+      <description>Icon size used when only one player is active (the large centred icon). 0 means follow the system default (currently 28 px).</description>
+    </key>
+
     <!-- Popup size -->
     <key name="popup-width" type="i">
       <default>340</default>

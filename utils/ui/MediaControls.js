@@ -64,6 +64,38 @@ function _buttonOrder(s) {
   }
 }
 
+/** Build CSS style string for popup title from appearance settings. */
+function _popupTitleStyle(s) {
+  try {
+    const size   = s.get_int("popup-title-font-size") || 16;
+    const bold   = s.get_boolean("popup-title-font-bold");
+    const family = (s.get_string("popup-title-font-family") || "").trim();
+    const color  = (s.get_string("popup-title-font-color") || "").trim();
+    let style = `font-size: ${size}px; font-weight: ${bold ? "700" : "normal"};`;
+    if (family) style += ` font-family: ${family};`;
+    if (color)  style += ` color: ${color};`;
+    return style;
+  } catch (_) {
+    return "font-weight: 700; font-size: 16px;";
+  }
+}
+
+/** Build CSS style string for popup artist from appearance settings. */
+function _popupArtistStyle(s) {
+  try {
+    const size   = s.get_int("popup-artist-font-size") || 13;
+    const bold   = s.get_boolean("popup-artist-font-bold");
+    const family = (s.get_string("popup-artist-font-family") || "").trim();
+    const color  = (s.get_string("popup-artist-font-color") || "").trim();
+    let style = `font-size: ${size}px; font-weight: ${bold ? "700" : "500"};`;
+    if (family) style += ` font-family: ${family};`;
+    if (color)  style += ` color: ${color};`;
+    return style;
+  } catch (_) {
+    return "font-size: 13px; font-weight: 500;";
+  }
+}
+
 export const MediaControls = GObject.registerClass(
   {
     Signals: {
@@ -126,6 +158,26 @@ export const MediaControls = GObject.registerClass(
       );
       this._signalIds.push({ source: this._settings, id: alignChangedId });
 
+      // Live-update fonts when any appearance key changes
+      const POPUP_APPEARANCE_KEYS = [
+        "popup-title-font-family", "popup-title-font-size",
+        "popup-title-font-bold",  "popup-title-font-color",
+        "popup-artist-font-family", "popup-artist-font-size",
+        "popup-artist-font-bold", "popup-artist-font-color",
+      ];
+      for (const key of POPUP_APPEARANCE_KEYS) {
+        const aid = this._settings.connect(`changed::${key}`, () => {
+          if (this._isDestroyed || !this._currentTrackInfo) return;
+          this._stopTitleLabel();
+          this._stopArtistLabel();
+          const info = this._currentTrackInfo;
+          this._updateTitleLabel(info.title || "Unknown", info.status);
+          if (info.artists && info.artists.length > 0)
+            this._updateArtistLabel(info.artists.join(", "), info.status);
+        });
+        this._signalIds.push({ source: this._settings, id: aid });
+      }
+
       this._buildUI();
     }
 
@@ -169,6 +221,7 @@ export const MediaControls = GObject.registerClass(
         x_expand: true,
       });
       this._playerTabs = new PlayerTabs();
+      this._playerTabs.setSettings(this._settings);
 
       const tabsId = this._playerTabs.connect("player-changed", (_, name) =>
         this.emit("player-changed", name),
@@ -301,9 +354,9 @@ export const MediaControls = GObject.registerClass(
     _rebuildControlButtons() {
       if (!this._controlButtons) return;
 
-      this._signalIds = this._signalIds.filter(({ source }) => {
+      this._signalIds = this._signalIds.filter(({ source, id }) => {
         if (source === this._controlButtons) {
-          try { source.disconnect(source); } catch (_) {}
+          try { source.disconnect(id); } catch (_) {}
           return false;
         }
         return true;
@@ -355,6 +408,7 @@ export const MediaControls = GObject.registerClass(
       const speed = this._calcSpeed(speedPref, status);
       if (existing) {
         existing.setScrollSpeed(speed);
+        existing.setTextStyle(textStyle);
         existing.setText(fullText);
         return existing;
       }
@@ -384,7 +438,7 @@ export const MediaControls = GObject.registerClass(
         _titleW(this._settings),
         speed,
         status,
-        "font-weight: 700; font-size: 16px;",
+        _popupTitleStyle(this._settings),
       );
     }
 
@@ -399,7 +453,7 @@ export const MediaControls = GObject.registerClass(
         _artistW(this._settings),
         speed,
         status,
-        "font-size: 13px; font-weight: 500;",
+        _popupArtistStyle(this._settings),
       );
     }
 

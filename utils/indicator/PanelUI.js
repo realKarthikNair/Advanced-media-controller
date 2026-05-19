@@ -33,6 +33,34 @@ function _labelWidth(settings) {
     return 160;
   }
 }
+/** Build a CSS style string for the panel label from appearance settings. */
+function _panelLabelStyle(settings) {
+  try {
+    const size   = settings.get_int("panel-font-size") || 13;
+    const bold   = settings.get_boolean("panel-font-bold");
+    const family = (settings.get_string("panel-font-family") || "").trim();
+    const color  = (settings.get_string("panel-font-color") || "").trim();
+    const w      = _labelWidth(settings);
+
+    let style = `font-size: ${size}px; font-weight: ${bold ? "bold" : "normal"};`;
+    if (family) style += ` font-family: ${family};`;
+    if (color)  style += ` color: ${color};`;
+    style += ` max-width: ${w}px;`;
+    return style;
+  } catch (_) {
+    return `font-size: 13px; max-width: ${_labelWidth(settings)}px;`;
+  }
+}
+
+/** Panel app-icon size from settings, defaulting to 18. */
+function _panelIconSize(settings) {
+  try {
+    const v = settings.get_int("panel-icon-size");
+    return v >= 12 ? v : 18;
+  } catch (_) {
+    return 18;
+  }
+}
 
 /**
  * Read panel-element-order setting.
@@ -98,23 +126,46 @@ export class PanelUI {
         "changed::panel-label-width",
         () => this._onLabelWidthChanged(),
       );
+
+      // Live-update when any appearance setting changes
+      const APPEARANCE_KEYS = [
+        "panel-font-family", "panel-font-size", "panel-font-bold",
+        "panel-font-color", "panel-icon-size",
+      ];
+      this._appearanceChangedIds = APPEARANCE_KEYS.map((key) =>
+        this._extSettings.connect(`changed::${key}`, () => {
+          this._applyPanelIconSize();
+          if (this._lastScrollText && this._lastScrollStatus) {
+            this.startScrolling(
+              this._lastScrollText,
+              this._settings || this._extSettings,
+              this._lastScrollStatus,
+            );
+          }
+        }),
+      );
     }
   }
 
   _onLabelWidthChanged() {
-    // Re-apply the current scroll state with the new width
     if (
       this._lastScrollText &&
-      this._settings &&
       (this._lastScrollStatus === "Playing" ||
         this._lastScrollStatus === "Paused")
     ) {
       this.startScrolling(
         this._lastScrollText,
-        this._settings,
+        this._settings || this._extSettings,
         this._lastScrollStatus,
       );
     }
+  }
+
+  _applyPanelIconSize() {
+    if (!this._icon || !this._extSettings) return;
+    try {
+      this._icon.icon_size = _panelIconSize(this._extSettings);
+    } catch (_) {}
   }
 
   _watchTheme() {
@@ -159,7 +210,7 @@ export class PanelUI {
     // Build all three panel elements unconditionally; ordering happens below.
     this._icon = new St.Icon({
       gicon: Gio.ThemedIcon.new("audio-x-generic-symbolic"),
-      icon_size: 18,
+      icon_size: _panelIconSize(this._extSettings || {}),
       y_align: Clutter.ActorAlign.CENTER,
       style: "icon-style: requested;",
     });
@@ -260,66 +311,62 @@ export class PanelUI {
         this.stopScrolling();
         return;
       }
-  
+
       this._settings = settings;
       this._status = status;
-      // Cache for live width-change reapplication
       this._lastScrollText = fullText;
       this._lastScrollStatus = status;
-  
-      // Read label width dynamically so changes take effect immediately
+
       const labelW = _labelWidth(settings);
       const isPlaying = status === "Playing";
       const isActiveMedia = status === "Playing" || status === "Paused";
       const enabled = settings.get_boolean("enable-panel-scroll");
-  
+      const textStyle = _panelLabelStyle(this._settings || this._extSettings || {});
+
       if (!isActiveMedia) {
         this.stopScrolling();
         return;
       }
-  
-      // Measure the natural width of the text
-      const testLbl = new St.Label({ text: fullText, style: "font-size: 13px;" });
+
+      const testLbl = new St.Label({ text: fullText, style: textStyle });
       const [, natW] = testLbl.clutter_text.get_preferred_width(-1);
       testLbl.destroy();
-  
-      // If it's shorter than max width, or not playing, just show a static label that auto-sizes
+
       if (!isPlaying || !enabled || natW <= labelW) {
         if (this._scrollLabel) {
           this._scrollLabel.destroy();
           this._scrollLabel = null;
         }
         this._labelContainer.destroy_all_children();
-  
+
         const lbl = new St.Label({
           text: fullText,
           y_align: Clutter.ActorAlign.CENTER,
-          style: `font-size: 13px; max-width: ${labelW}px;`,
+          style: textStyle,
         });
-        lbl.clutter_text.ellipsize = 3; // Pango.EllipsizeMode.END
+        lbl.clutter_text.ellipsize = 3;
         lbl.clutter_text.single_line_mode = true;
         this._labelContainer.add_child(lbl);
         this._labelContainer.show();
         return;
       }
-  
+
       const speed = this._calcSpeed(settings);
-  
+
       if (this._scrollLabel) {
-        this._scrollLabel.setScrollSpeed(speed);
-        this._scrollLabel.setText(fullText);
-  
-        // If the viewport width has changed, rebuild the scroll widget
         if (this._scrollLabel._viewW !== labelW) {
           this._scrollLabel.destroy();
           this._scrollLabel = null;
           this._labelContainer.destroy_all_children();
         } else {
+          this._scrollLabel.setScrollSpeed(speed);
+          this._scrollLabel.setTextStyle(textStyle);
+          this._scrollLabel.setText(fullText);
           this._labelContainer.show();
           return;
         }
       }
-  
+
       this._labelContainer.destroy_all_children();
       this._scrollLabel = new ScrollingLabel({
         text: fullText,
@@ -328,7 +375,7 @@ export class PanelUI {
         initPaused: false,
         scrollSpeed: speed,
         scrollPauseTime: LOOP_PAUSE_MS,
-        textStyle: "font-size: 13px;",
+        textStyle,
       });
       this._labelContainer.add_child(this._scrollLabel);
       this._labelContainer.show();
@@ -431,6 +478,13 @@ export class PanelUI {
     if (this._labelWidthChangedId && this._extSettings) {
       try { this._extSettings.disconnect(this._labelWidthChangedId); } catch (_) {}
       this._labelWidthChangedId = 0;
+    }
+
+    if (this._appearanceChangedIds && this._extSettings) {
+      for (const id of this._appearanceChangedIds) {
+        try { this._extSettings.disconnect(id); } catch (_) {}
+      }
+      this._appearanceChangedIds = [];
     }
 
     if (this._themeSettings && this._themeSettingsId) {

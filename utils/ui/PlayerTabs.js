@@ -10,6 +10,26 @@ import {
 } from "../icon/IconResolver.js";
 import { playerConstant } from "./playerConstant.js";
 
+// Default icon sizes — used when settings keys are absent or set to 0
+const _DEFAULT_TAB_ICON_SIZE    = 18;
+const _DEFAULT_SINGLE_ICON_SIZE = 28;
+
+/** Read tab-icon-size from settings; returns the effective px value. */
+function _tabIconSize(settings) {
+  try {
+    const v = settings && settings.get_int("tab-icon-size");
+    return v && v >= 12 ? v : _DEFAULT_TAB_ICON_SIZE;
+  } catch (_) { return _DEFAULT_TAB_ICON_SIZE; }
+}
+
+/** Read single-icon-size from settings; returns the effective px value. */
+function _singleIconSize(settings) {
+  try {
+    const v = settings && settings.get_int("single-icon-size");
+    return v && v >= 16 ? v : _DEFAULT_SINGLE_ICON_SIZE;
+  } catch (_) { return _DEFAULT_SINGLE_ICON_SIZE; }
+}
+
 function _isDarkTheme() {
   try {
     const s = new Gio.Settings({ schema_id: playerConstant.INTERFACE_SCHEMA });
@@ -47,6 +67,8 @@ export const PlayerTabs = GObject.registerClass(
       this._currentActivePlayer = null;
       this._pinned = false;
       this._dark = _isDarkTheme();
+      this._settings = null;
+      this._settingsSignalIds = [];
       this._buttonEntries = [];
       this._pinClickId = 0;
       this._pinEnterId = 0;
@@ -216,7 +238,7 @@ export const PlayerTabs = GObject.registerClass(
       this._singleIconButton.set_pivot_point(0.5, 0.5);
 
       this._singleIcon = new St.Icon({
-        icon_size: playerConstant.SINGLE_ICON_SIZE,
+        icon_size: _singleIconSize(this._settings),
         gicon: Gio.ThemedIcon.new("audio-x-generic-symbolic"),
         y_align: Clutter.ActorAlign.CENTER,
         x_align: Clutter.ActorAlign.CENTER,
@@ -432,7 +454,7 @@ export const PlayerTabs = GObject.registerClass(
 
       const icon = new St.Icon({
         gicon,
-        icon_size: playerConstant.TAB_ICON_SIZE,
+        icon_size: _tabIconSize(this._settings),
         y_align: Clutter.ActorAlign.CENTER,
         x_align: Clutter.ActorAlign.CENTER,
       });
@@ -563,11 +585,61 @@ export const PlayerTabs = GObject.registerClass(
       this._buttonEntries = [];
     }
 
+    /**
+     * Attach a Gio.Settings instance so the tab can read icon-size prefs.
+     * Call this immediately after constructing PlayerTabs (or after the
+     * settings object is available).  Disconnects any previous listener.
+     *
+     * @param {Gio.Settings|null} settings
+     */
+    setSettings(settings) {
+      // Disconnect old listeners
+      for (const id of this._settingsSignalIds) {
+        try { this._settings.disconnect(id); } catch (_) {}
+      }
+      this._settingsSignalIds = [];
+
+      this._settings = settings || null;
+
+      if (!settings) return;
+
+      const ICON_KEYS = ["tab-icon-size", "single-icon-size"];
+      for (const key of ICON_KEYS) {
+        try {
+          const sid = settings.connect(`changed::${key}`, () => {
+            this._applyIconSizes();
+          });
+          this._settingsSignalIds.push(sid);
+        } catch (_) {}
+      }
+    }
+
+    /** Re-apply icon sizes to all live tab buttons and the single icon. */
+    _applyIconSizes() {
+      const singleSz = _singleIconSize(this._settings);
+      const tabSz    = _tabIconSize(this._settings);
+
+      if (this._singleIcon) {
+        try { this._singleIcon.icon_size = singleSz; } catch (_) {}
+      }
+      for (const { icon } of this._buttonEntries) {
+        try { icon.icon_size = tabSz; } catch (_) {}
+      }
+    }
+
     static clearIconCache() {
       clearIconCache();
     }
 
     destroy() {
+      if (this._settingsSignalIds && this._settings) {
+        for (const id of this._settingsSignalIds) {
+          try { this._settings.disconnect(id); } catch (_) {}
+        }
+        this._settingsSignalIds = [];
+      }
+      this._settings = null;
+
       if (this._themeSettings && this._themeSettingsId) {
         try {
           this._themeSettings.disconnect(this._themeSettingsId);

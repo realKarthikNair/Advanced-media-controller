@@ -181,6 +181,12 @@ export const ScrollingLabel = GObject.registerClass(
       this._pxPerFrame = (this._speed / 1000) * FRAME_MS;
     }
 
+    setTextStyle(style) {
+      if (style === this._textStyle) return;
+      this._textStyle = style;
+      if (this._label) this._label.style = style;
+    }
+
     _stopTickAndPause() {
       if (this._tickId !== null) {
         GLib.source_remove(this._tickId);

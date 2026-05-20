@@ -3,7 +3,7 @@ import Gio from "gi://Gio";
 import GLib from "gi://GLib";
 import Clutter from "gi://Clutter";
 import { ScrollingLabel } from "../ui/ScrollingLabel.js";
-import { resolveGicon } from "../icon/IconResolver.js";
+import { resolveGicon, applyMonochromeToIcon } from "../icon/IconResolver.js";
 import { playerConstant } from "../ui/playerConstant.js";
 
 const BASE_SCROLL_PX_PER_SEC = 50;
@@ -130,11 +130,12 @@ export class PanelUI {
       // Live-update when any appearance setting changes
       const APPEARANCE_KEYS = [
         "panel-font-family", "panel-font-size", "panel-font-bold",
-        "panel-font-color", "panel-icon-size",
+        "panel-font-color", "panel-icon-size", "monochrome-icons",
       ];
       this._appearanceChangedIds = APPEARANCE_KEYS.map((key) =>
         this._extSettings.connect(`changed::${key}`, () => {
           this._applyPanelIconSize();
+          this._applyMonochrome();
           if (this._lastScrollText && this._lastScrollStatus) {
             this.startScrolling(
               this._lastScrollText,
@@ -446,8 +447,24 @@ export class PanelUI {
     this._crossfadeIcon(newGicon);
   }
 
+  _applyMonochrome() {
+    if (!this._icon || !this._extSettings) return;
+    try {
+      const mono = this._extSettings.get_boolean("monochrome-icons");
+      applyMonochromeToIcon(
+        this._icon,
+        this._lastColourGicon || this._icon.gicon,
+        this._lastIconSource,
+        this._manager,
+        mono,
+      );
+    } catch (_) {}
+  }
+
   _crossfadeIcon(newGicon) {
     if (!this._icon) return;
+
+    this._lastColourGicon = newGicon;
 
     if (this._iconFadeTid) {
       GLib.source_remove(this._iconFadeTid);
@@ -462,7 +479,19 @@ export class PanelUI {
       () => {
         this._iconFadeTid = 0;
         if (!this._icon) return GLib.SOURCE_REMOVE;
-        this._icon.gicon = newGicon;
+        const mono = this._extSettings &&
+          this._extSettings.get_boolean("monochrome-icons");
+        if (mono) {
+          applyMonochromeToIcon(
+            this._icon,
+            newGicon,
+            this._lastIconSource,
+            this._manager,
+            true,
+          );
+        } else {
+          this._icon.gicon = newGicon;
+        }
         _easeOpacity(this._icon, 255, ICON_FADE_MS);
         return GLib.SOURCE_REMOVE;
       },
@@ -504,6 +533,7 @@ export class PanelUI {
     this._playingPlayer = null;
     this._currentPlayer = null;
     this._lastIconSource = null;
+    this._lastColourGicon = null;
     this._manager = null;
     this._labelShim = null;
     this._extSettings = null;

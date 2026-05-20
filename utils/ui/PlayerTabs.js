@@ -7,6 +7,7 @@ import {
   resolveGicon,
   resolveDisplayName,
   clearIconCache,
+  applyMonochromeToIcon,
 } from "../icon/IconResolver.js";
 import { playerConstant } from "./playerConstant.js";
 
@@ -84,6 +85,9 @@ export const PlayerTabs = GObject.registerClass(
       this._singleHoverLeaveId = 0;
 
       this._playingPlayer = null;
+      this._singleColourGicon = null;
+      this._singlePlayerName = null;
+      this._singleManager = null;
 
       this._watchTheme();
       this._buildPinButton();
@@ -411,9 +415,22 @@ export const PlayerTabs = GObject.registerClass(
       this._dark = _isDarkTheme();
 
       if (players.length <= 1) {
-        this._singleIcon.gicon = currentPlayer
+        const gicon = currentPlayer
           ? resolveGicon(currentPlayer, manager)
           : Gio.ThemedIcon.new("audio-x-generic-symbolic");
+
+        this._singleColourGicon = gicon;
+        this._singlePlayerName = currentPlayer || null;
+        this._singleManager = manager || null;
+
+        this._singleIcon.gicon = gicon;
+        applyMonochromeToIcon(
+          this._singleIcon,
+          gicon,
+          currentPlayer || null,
+          manager,
+          this._isMonochrome(),
+        );
 
         this._activateSingleMode();
         this._cancelAllClickTimers();
@@ -431,6 +448,8 @@ export const PlayerTabs = GObject.registerClass(
           this._buttonEntries.push(entry);
           this._tabRow.add_child(entry.button);
         }
+
+        this._applyMonochrome();
       }
     }
 
@@ -553,7 +572,7 @@ export const PlayerTabs = GObject.registerClass(
         }),
       );
 
-      return { button, icon, playerName, handlers };
+      return { button, icon, colourGicon: gicon, playerName, manager, handlers };
     }
 
     _cancelAllClickTimers() {
@@ -603,11 +622,12 @@ export const PlayerTabs = GObject.registerClass(
 
       if (!settings) return;
 
-      const ICON_KEYS = ["tab-icon-size", "single-icon-size"];
+      const ICON_KEYS = ["tab-icon-size", "single-icon-size", "monochrome-icons"];
       for (const key of ICON_KEYS) {
         try {
           const sid = settings.connect(`changed::${key}`, () => {
             this._applyIconSizes();
+            this._applyMonochrome();
           });
           this._settingsSignalIds.push(sid);
         } catch (_) {}
@@ -624,6 +644,36 @@ export const PlayerTabs = GObject.registerClass(
       }
       for (const { icon } of this._buttonEntries) {
         try { icon.icon_size = tabSz; } catch (_) {}
+      }
+    }
+
+    _isMonochrome() {
+      try {
+        return this._settings
+          ? this._settings.get_boolean("monochrome-icons")
+          : false;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    _applyMonochrome() {
+      const mono = this._isMonochrome();
+
+      if (this._singleIcon && this._singleColourGicon) {
+        applyMonochromeToIcon(
+          this._singleIcon,
+          this._singleColourGicon,
+          this._singlePlayerName || null,
+          this._singleManager || null,
+          mono,
+        );
+      }
+
+      for (const { icon, colourGicon, playerName, manager } of this._buttonEntries) {
+        if (colourGicon) {
+          applyMonochromeToIcon(icon, colourGicon, playerName, manager, mono);
+        }
       }
     }
 
@@ -701,6 +751,9 @@ export const PlayerTabs = GObject.registerClass(
       this._currentPlayers = [];
       this._currentActivePlayer = null;
       this._playingPlayer = null;
+      this._singleColourGicon = null;
+      this._singlePlayerName = null;
+      this._singleManager = null;
       this._singleRow = null;
       this._singleIcon = null;
       this._singleIconButton = null;

@@ -1,9 +1,8 @@
 import Gio from "gi://Gio";
+import Clutter from "gi://Clutter";
 
-//  Module-level icon cache
 export const _iconCache = new Map();
-
-//  Well-known MPRIS identity => desktop-id overrides
+const _monoCache = new Map();
 
 const _IDENTITY_DESKTOP_MAP = new Map([
   ["firefox", "firefox.desktop"],
@@ -31,44 +30,13 @@ const _IDENTITY_DESKTOP_MAP = new Map([
   ["totem", "org.gnome.Totem.desktop"],
 ]);
 
-//  Token sets that carry no identity information
 const _SKIP = new Set([
-  "org",
-  "com",
-  "net",
-  "io",
-  "app",
-  "application",
-  "browser",
-  "client",
-  "player",
-  "media",
-  "desktop",
-  "instance",
-  "snap",
-  "flatpak",
-  "gnome",
-  "kde",
-  "stable",
-  "beta",
-  "nightly",
-  "dev",
-  "bin",
-  "linux",
-  "project",
-  "free",
-  "open",
+  "org", "com", "net", "io", "app", "application", "browser", "client",
+  "player", "media", "desktop", "instance", "snap", "flatpak", "gnome",
+  "kde", "stable", "beta", "nightly", "dev", "bin", "linux", "project",
+  "free", "open",
 ]);
 
-// Internal helpers
-
-/**
- * Retrieve the MPRIS Identity string for a player (lower-cased, trimmed)
- * Returns "" if unavailable.
- * @param {string|null} playerName
- * @param {object|null} manager
- * @returns {string}
- */
 function _getIdentity(playerName, manager) {
   if (!manager || !playerName) return "";
   try {
@@ -79,87 +47,53 @@ function _getIdentity(playerName, manager) {
   }
 }
 
-/**
-
- * @param {string} identity  lower-case MPRIS Identity
- * @returns {string|null}
- */
 function _identityToDesktopId(identity) {
   if (!identity) return null;
-  // Direct look-up
   if (_IDENTITY_DESKTOP_MAP.has(identity))
     return _IDENTITY_DESKTOP_MAP.get(identity);
-
   const first = identity.split(/\s+/)[0];
   if (first && _IDENTITY_DESKTOP_MAP.has(first))
     return _IDENTITY_DESKTOP_MAP.get(first);
   return null;
 }
 
-/**
-
- * @param {Gio.AppInfo} app
- * @param {Set<string>} segments
- * @param {Set<string>} exact
- * @param {string}      identity  lower-case MPRIS Identity
- * @returns {number}
- */
 function _scoreApp(app, segments, exact, identity) {
   let score = 0;
-
   try {
     const rawId = (app.get_id() || "").toLowerCase();
     const noSuffix = rawId.endsWith(".desktop") ? rawId.slice(0, -8) : rawId;
     const dn = (app.get_display_name() || "").toLowerCase();
     const exec = (app.get_executable() || "").toLowerCase().trim();
 
-    // Exact id match — strongest signal
     if (exact.has(rawId) || exact.has(noSuffix)) score += 100;
 
-    // Dot-segments of id
     for (const seg of noSuffix.split(".")) {
       if (seg.length > 2 && segments.has(seg)) score += 40;
     }
 
-    // Display-name match
     const dnFirst = dn.split(/\s+/)[0];
     const dnNoSpace = dn.replace(/\s+/g, "");
     if (dnFirst.length > 2 && segments.has(dnFirst)) score += 35;
     if (dnNoSpace.length > 2 && segments.has(dnNoSpace)) score += 30;
 
-    // Executable match
     if (exec.length > 2 && segments.has(exec)) score += 25;
     for (const part of exec.split(/[-_]/)) {
       if (part.length > 2 && segments.has(part)) score += 15;
     }
 
-    // Snap pattern  appname_appname.desktop
     const snapParts = noSuffix.split("_");
-    if (
-      snapParts.length >= 2 &&
-      snapParts[0].length > 2 &&
-      segments.has(snapParts[0])
-    )
+    if (snapParts.length >= 2 && snapParts[0].length > 2 && segments.has(snapParts[0]))
       score += 20;
 
     if (identity) {
       const idFirst = identity.split(/\s+/)[0];
-      if (dn.includes(idFirst) || noSuffix.includes(idFirst)) {
-        score += 50;
-      } else {
-        score -= 80;
-      }
+      if (dn.includes(idFirst) || noSuffix.includes(idFirst)) score += 50;
+      else score -= 80;
     }
   } catch (_) {}
-
   return score;
 }
 
-/**
- * @param {string|null}  playerName   MPRIS bus name
- * @param {object|null}  manager      MprisManager
- * @returns {{ exact: Set<string>, segments: Set<string> }}
- */
 export function _buildCandidateTokens(playerName, manager) {
   const exact = new Set();
   const segments = new Set();
@@ -177,7 +111,6 @@ export function _buildCandidateTokens(playerName, manager) {
     }
 
     const base = lower.replace(/\.desktop$/, "");
-
     for (const seg of base.split(".")) {
       if (seg.length > 2 && !_SKIP.has(seg)) segments.add(seg);
     }
@@ -193,17 +126,13 @@ export function _buildCandidateTokens(playerName, manager) {
   };
 
   if (manager) {
-    const de =
-      manager._desktopEntries && manager._desktopEntries.get(playerName);
+    const de = manager._desktopEntries && manager._desktopEntries.get(playerName);
     if (de) _add(de);
   }
 
   if (!playerName) return { exact, segments };
 
-  // Strip standard MPRIS prefix
   const raw = playerName.replace(/^org\.mpris\.MediaPlayer2\./, "");
-
-  // Normalise suffixes
   const clean = raw
     .replace(/\.instance[_-]?\d+(_\d+)?$/i, "")
     .replace(/\.\d+$/, "")
@@ -227,7 +156,6 @@ export function _buildCandidateTokens(playerName, manager) {
     if (last2.length > 3 && !_SKIP.has(last2)) segments.add(last2);
   }
 
-  // MPRIS Identity string
   const identity = _getIdentity(playerName, manager);
   if (identity) {
     const norm = identity.replace(/\s+/g, "");
@@ -239,13 +167,6 @@ export function _buildCandidateTokens(playerName, manager) {
   return { exact, segments };
 }
 
-// resolveGicon
-
-/**
- * @param {string|null}  playerName   MPRIS bus name
- * @param {object|null}  manager      MprisManager instance
- * @returns {Gio.Icon}
- */
 export function resolveGicon(playerName, manager) {
   const identity = _getIdentity(playerName, manager);
 
@@ -262,7 +183,6 @@ export function resolveGicon(playerName, manager) {
     } catch (_) {}
   }
 
-  //  Identity => known desktop-id override
   if (!_iconCache.has(playerName)) {
     const knownId = _identityToDesktopId(identity);
     if (knownId) {
@@ -270,10 +190,7 @@ export function resolveGicon(playerName, manager) {
         const allApps = Gio.AppInfo.get_all();
         for (const app of allApps) {
           const rawId = (app.get_id() || "").toLowerCase();
-          if (
-            rawId === knownId ||
-            rawId === knownId.replace(/\.desktop$/, "")
-          ) {
+          if (rawId === knownId || rawId === knownId.replace(/\.desktop$/, "")) {
             const gi = app.get_icon();
             if (gi) {
               _iconCache.set(playerName, gi);
@@ -286,13 +203,10 @@ export function resolveGicon(playerName, manager) {
   }
 
   if (!_iconCache.has(playerName)) {
-    _iconCache.set(playerName, null); // placeholder — prevents re-scan
-
+    _iconCache.set(playerName, null);
     try {
       const cand = _buildCandidateTokens(playerName, manager);
       const allApps = Gio.AppInfo.get_all();
-
-      // Collect all candidates with their score, then pick the best
       let bestApp = null;
       let bestScore = 0;
 
@@ -314,7 +228,6 @@ export function resolveGicon(playerName, manager) {
   const cached = _iconCache.get(playerName);
   if (cached) return cached;
 
-  // Gio.ThemedIcon from bus-name tail
   if (playerName) {
     const tail = playerName
       .replace(/^org\.mpris\.MediaPlayer2\./, "")
@@ -327,78 +240,107 @@ export function resolveGicon(playerName, manager) {
     if (tail && tail.length > 1) return Gio.ThemedIcon.new(tail);
   }
 
-  // guaranteed fallback
   return Gio.ThemedIcon.new("audio-x-generic-symbolic");
 }
 
 /**
- * @param {string|null}  playerName   MPRIS bus name
- * @param {object|null}  manager      MprisManager instance
- * @param {number}       size         Desired icon size in logical pixels
- * @param {number}       [scale=1]    Device scale factor (2 for HiDPI)
- * @returns {GdkPixbuf.Pixbuf|null}
+ * Returns a monochrome-friendly Gio.Icon for the given player.
+ *
+ * Strategy (in priority order):
+ *   1. If the colour icon is a Gio.ThemedIcon, try appending "-symbolic" to
+ *      each of its names. Shell's icon theme will return the symbolic variant
+ *      if one exists, or fall back automatically to the colour icon.
+ *      We therefore always return the symbolic-names ThemedIcon — the icon
+ *      theme handles the graceful fallback.
+ *   2. For Gio.FileIcon (e.g. Spotify's bundled PNG), there is no symbolic
+ *      variant available; return the colour icon and let the caller apply
+ *      a Clutter.DesaturateEffect instead.
+ *
+ * Results are cached in _monoCache keyed by playerName.
  */
-export function resolvePixbuf(playerName, manager, size, scale) {
-  scale = scale && scale >= 1 ? Math.round(scale) : 1;
-  const physicalSize = size * scale;
+export function resolveMonochromeGicon(playerName, manager) {
+  if (_monoCache.has(playerName)) return _monoCache.get(playerName);
 
-  const gicon = resolveGicon(playerName, manager);
-  if (!gicon) return null;
+  const colour = resolveGicon(playerName, manager);
 
-  try {
-    const GdkPixbuf = imports.gi.GdkPixbuf;
-    const Gtk = imports.gi.Gtk;
+  let mono = colour;
 
-    if (gicon instanceof Gio.ThemedIcon) {
-      const theme = Gtk.IconTheme.get_default();
-
-      let info = null;
-      try {
-        info = theme.lookup_icon(
-          gicon.get_names()[0],
-          physicalSize,
-          Gtk.IconLookupFlags.USE_BUILTIN | Gtk.IconLookupFlags.FORCE_SVG,
-        );
-      } catch (_) {
-        try {
-          info = theme.lookup_icon(gicon.get_names()[0], physicalSize, 0);
-        } catch (__) {}
-      }
-      if (info) {
-        try {
-          return info.load_icon();
-        } catch (_) {}
-      }
+  if (colour instanceof Gio.ThemedIcon) {
+    const names = colour.get_names();
+    const symbolicNames = [];
+    for (const name of names) {
+      if (!name.endsWith("-symbolic")) symbolicNames.push(`${name}-symbolic`);
+      symbolicNames.push(name);
     }
+    mono = Gio.ThemedIcon.new_from_names(symbolicNames);
+  }
 
-    if (gicon instanceof Gio.FileIcon) {
-      const file = gicon.get_file();
-      const path = file && file.get_path();
-      if (path) {
-        return GdkPixbuf.Pixbuf.new_from_file_at_size(
-          path,
-          physicalSize,
-          physicalSize,
-        );
-      }
-    }
-  } catch (_) {}
-
-  return null;
+  _monoCache.set(playerName, mono);
+  return mono;
 }
 
 /**
- * @param {Gio.AppInfo} app
- * @param {string}
- * @returns {boolean}
+ * Apply or remove monochrome rendering on an St.Icon actor.
+ *
+ * For Gio.ThemedIcon: switches between the colour gicon and the symbolic
+ * variant (which the Shell theme desaturates automatically).
+ * For Gio.FileIcon (bundled PNGs): adds/removes a Clutter.DesaturateEffect
+ * so the rendered pixbuf is desaturated in-place without reloading.
+ *
+ * @param {import("gi://St").Icon} stIcon      The St.Icon actor to modify
+ * @param {Gio.Icon}               colourGicon The original colour Gio.Icon
+ * @param {string|null}            playerName  MPRIS bus name (for cache key)
+ * @param {object|null}            manager     MprisManager instance
+ * @param {boolean}                monochrome  true = monochrome, false = colour
  */
+export function applyMonochromeToIcon(stIcon, colourGicon, playerName, manager, monochrome) {
+  if (!stIcon) return;
+
+  try {
+    if (colourGicon instanceof Gio.ThemedIcon) {
+      if (monochrome) {
+        stIcon.gicon = resolveMonochromeGicon(playerName, manager);
+      } else {
+        stIcon.gicon = colourGicon;
+      }
+      _removeDesaturateEffect(stIcon);
+      return;
+    }
+
+    if (colourGicon instanceof Gio.FileIcon) {
+      stIcon.gicon = colourGicon;
+      if (monochrome) {
+        _ensureDesaturateEffect(stIcon);
+      } else {
+        _removeDesaturateEffect(stIcon);
+      }
+    }
+  } catch (_) {}
+}
+
+function _ensureDesaturateEffect(actor) {
+  try {
+    const existing = actor.get_effect("amc-desaturate");
+    if (!existing) {
+      const fx = new Clutter.DesaturateEffect({ factor: 1.0 });
+      actor.add_effect_with_name("amc-desaturate", fx);
+    }
+  } catch (_) {}
+}
+
+function _removeDesaturateEffect(actor) {
+  try {
+    if (actor.get_effect("amc-desaturate"))
+      actor.remove_effect_by_name("amc-desaturate");
+  } catch (_) {}
+}
+
 function _appMatchesIdentity(app, identity) {
-  if (!identity) return true; // no identity => accept anything
+  if (!identity) return true;
   try {
     const dn = (app.get_display_name() || "").toLowerCase();
     const id = (app.get_id() || "").toLowerCase();
     const exc = (app.get_executable() || "").toLowerCase();
-
     const first = identity.split(/\s+/)[0];
     return dn.includes(first) || id.includes(first) || exc.includes(first);
   } catch (_) {
@@ -406,18 +348,10 @@ function _appMatchesIdentity(app, identity) {
   }
 }
 
-// resolveDisplayName
-
-/**
- * @param {string|null}  playerName
- * @param {object|null}  manager
- * @returns {string}
- */
 export function resolveDisplayName(playerName, manager) {
   if (manager) {
     try {
-      const identity =
-        manager._identities && manager._identities.get(playerName);
+      const identity = manager._identities && manager._identities.get(playerName);
       if (identity && identity.trim()) return identity.trim();
     } catch (_) {}
   }
@@ -445,7 +379,6 @@ export function resolveDisplayName(playerName, manager) {
     }
   } catch (_) {}
 
-  //  Sanitised tail of bus name, title-cased
   if (playerName) {
     const tail = playerName
       .replace(/^org\.mpris\.MediaPlayer2\./, "")
@@ -460,8 +393,7 @@ export function resolveDisplayName(playerName, manager) {
   return "Unknown";
 }
 
-// Cache management
-
 export function clearIconCache() {
   _iconCache.clear();
+  _monoCache.clear();
 }

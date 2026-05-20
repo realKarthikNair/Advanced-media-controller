@@ -395,12 +395,23 @@ export function buildAppearancePage(settings) {
   const tabIconGroup = new Adw.PreferencesGroup({
     title: _("Player-Tab Icons"),
     description: _(
-      "Icon sizes used in the player-switcher tabs at the top of the popup. " +
-      "Set to 0 to follow the system / Shell-theme default. " +
+      "Icon sizes and style used in the player-switcher tabs at the top of the popup. " +
+      "Set sizes to 0 to follow the system / Shell-theme default. " +
       "Changes apply immediately.",
     ),
   });
   page.add(tabIconGroup);
+
+  const monoRow = _makeSwitchRow({
+    title: _("Monochrome Icons"),
+    subtitle: _(
+      "Show app icons in monochrome (symbolic style) instead of colour. " +
+      "Symbolic icons match the panel text colour and adapt to light / dark themes. " +
+      "Apps without a symbolic variant are desaturated automatically.",
+    ),
+  });
+  settings.bind("monochrome-icons", monoRow, "active", Gio.SettingsBindFlags.DEFAULT);
+  tabIconGroup.add(monoRow);
 
   const tabIconNote = new Adw.ActionRow({
     title: _("System default sizes"),
@@ -469,7 +480,7 @@ export function buildAppearancePage(settings) {
       "popup-title-font-color",
       "popup-artist-font-family", "popup-artist-font-size", "popup-artist-font-bold",
       "popup-artist-font-color",
-      "tab-icon-size", "single-icon-size",
+      "tab-icon-size", "single-icon-size", "monochrome-icons",
     ];
 
     const dialog = new Adw.AlertDialog({

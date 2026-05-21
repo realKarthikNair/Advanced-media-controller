@@ -142,7 +142,7 @@ export function createAboutPage(extensionDirPath, settings) {
   );
   infoBox.append(
     new Gtk.Label({
-      label: _("Version 6.0"),
+      label: _("Version 6.5"),
       halign: Gtk.Align.START,
       css_classes: ["caption"],
     }),

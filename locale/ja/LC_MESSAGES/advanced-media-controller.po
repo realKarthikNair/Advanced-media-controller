@@ -614,23 +614,16 @@ msgid "Add an App Manually"
 msgstr "アプリを手動で追加"
 
 #: prefs.js:1210
-msgid ""
-"Search installed apps — including browsers — to manually add a vinyl entry. "
-"Useful for browser web apps whose instance hasn’t been captured yet via "
-"double-click."
-msgstr ""
+msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
+msgstr "インストール済みアプリ（ブラウザーを含む）を検索して、Vinyl エントリーを手動で追加します。ダブルクリックでまだ検出されていないブラウザー Web アプリに便利です。"
 
-#: prefs.js:1218
-msgid ""
-"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr ""
 
-#: prefs.js:1221
-msgid ""
-"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
-"double-click the album art when that browser is playing music — the "
-"extension will capture the exact instance automatically."
-msgstr ""
+msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+msgstr "ブラウザーソースを個別に追跡（YouTube、YouTube Music、Spotify Web）"
+
+msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
+msgstr "Web アプリの場合は、ブラウザー自体（例: Google Chrome、Firefox）を追加してください。その後、そのブラウザーで音楽を再生中にアルバムアートをダブルクリックすると、拡張機能が正確なインスタンスを自動的に検出します。"
+
 
 #: prefs.js:1237
 msgid "Search apps"
@@ -1013,3 +1006,196 @@ msgstr "アルバムアートをこの回数だけ素早くクリックして、
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "両方の閾値が同じ場合、歌詞アクションが優先されます。独立して動作させるには異なる値（例：ビニール2回、歌詞3回）を使用してください。"
+
+
+msgid "Panel Element Order"
+msgstr "パネル要素の順序"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "行をドラッグ＆ドロップして、トップバーに表示されるアイコン、ラベル、コントロールの順序を変更します。変更はすぐに反映されます。"
+
+msgid "App Icon"
+msgstr "アプリアイコン"
+
+msgid "Track Label"
+msgstr "トラックラベル"
+
+msgid "Playback Controls"
+msgstr "再生コントロール"
+
+msgid "Popup Player Layout"
+msgstr "ポップアッププレーヤーのレイアウト"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "ポップアップ内でのトラック名とアーティスト名の配置方法"
+
+msgid "Centre-align Track Info"
+msgstr "トラック情報を中央揃え"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "オンにすると、トラックタイトルとアーティスト名がアルバムアートの下で中央揃えになります。オフにすると、左揃えになります。変更はすぐに反映されます。"
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "有効にすると、トラック名とアーティスト名がアルバムアートの下で中央揃えになります。無効の場合は左揃えになります。変更は即座に反映されます。"
+
+msgid "Control Button Order"
+msgstr "コントロールボタンの順序"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "行をドラッグ＆ドロップして、ポップアッププレーヤーに表示される再生コントロールボタンの順序を変更します。変更は即座に反映されます。"
+
+msgid "Shuffle"
+msgstr "シャッフル"
+
+msgid "Previous"
+msgstr "前へ"
+
+msgid "Play / Pause"
+msgstr "再生 / 一時停止"
+
+msgid "Next"
+msgstr "次へ"
+
+msgid "Repeat"
+msgstr "リピート"
+
+# Appearance section
+
+msgid "Appearance"
+msgstr "外観"
+
+msgid "Panel Label – Font Family"
+msgstr "パネルラベル – フォントファミリー"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "上部パネルバーに表示されるトラック / アーティストのテキストに使用するフォント。変更は即座に反映されます。"
+
+msgid "Font Family"
+msgstr "フォントファミリー"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "デフォルトでは Shell / GTK テーマのフォントを使用します"
+
+msgid "Panel App Icon"
+msgstr "パネルアプリアイコン"
+
+msgid "Icon Size (px)"
+msgstr "アイコンサイズ (px)"
+
+msgid "Player-Tab Icons"
+msgstr "プレーヤータブのアイコン"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "上部パネルに表示されるアプリアイコンのサイズ。"
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12～32 px。変更は即座に反映されます。"
+
+msgid "Popup – Track Title Font Family"
+msgstr "ポップアップ – トラック名のフォントファミリー"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "ポップアッププレーヤー内の大きなトラック名ラベルに使用するフォント。"
+
+msgid "Popup – Artist Name Font Family"
+msgstr "ポップアップ – アーティスト名のフォントファミリー"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "ポップアップ上部のプレーヤー切り替えタブで使用されるアイコンのサイズとスタイル。サイズを 0 に設定すると、システム / Shell テーマのデフォルトに従います。変更は即座に反映されます。"
+
+msgid "Monochrome Icons"
+msgstr "モノクロアイコン"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "アプリアイコンをカラーではなくモノクロ（シンボリックスタイル）で表示します。シンボリックアイコンはパネルのテキスト色に合わせられ、ライト / ダークテーマに適応します。シンボリック版がないアプリは自動的に彩度が下げられます。"
+
+msgid "System default sizes"
+msgstr "システムのデフォルトサイズ"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "マルチタブアイコンのデフォルトは 18 px、単一の大きなアイコンのデフォルトは 28 px です。0 に設定すると、その枠のシステムデフォルトに戻ります。"
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "マルチプレーヤータブのアイコンサイズ (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = システムのデフォルト (18 px)、範囲は 12～32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "シングルプレーヤーのアイコンサイズ (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = システムのデフォルト (28 px)、範囲は 16～48 px"
+
+msgid "Reset Appearance"
+msgstr "外観をリセット"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "外観をすべてデフォルトに戻すには、「概要」ページの「すべての設定をリセット」ボタンを使用してください。"
+
+msgid "Reset appearance defaults"
+msgstr "外観をデフォルトにリセット"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "フォント、カラー、アイコンサイズの上書き設定をすべてクリアします"
+
+msgid "Text Colour"
+msgstr "テキストカラー"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "「継承」にすると Shell テーマのカラーを使用します"
+
+msgid "Bold"
+msgstr "太字"
+
+msgid "Use bold font weight"
+msgstr "太字フォントを使用"
+
+
+
+msgid "Font Size (px)"
+msgstr "フォントサイズ (px)"
+
+msgid "%d–%d px"
+msgstr "%d～%d px"
+
+# About page 
+
+msgid "Danger Zone"
+msgstr "危険な操作"
+
+msgid "Reset extension settings to their default values"
+msgstr "拡張機能の設定をデフォルト値にリセットします"
+
+msgid "Reset All Settings"
+msgstr "すべての設定をリセット"
+
+msgid "This action cannot be undone"
+msgstr "この操作は元に戻せません"
+
+msgid "Reset Settings?"
+msgstr "設定をリセットしますか？"
+
+msgid "Are you sure you want to restore all settings to their default values?"
+msgstr "本当にすべての設定をデフォルト値に戻しますか？"
+
+msgid "Reset"
+msgstr "リセット"
+
+msgid "Support development with Ko-fi"
+msgstr "Ko-fi で開発を支援"
+
+msgid "☕ Support via Ko-fi – scan the QR code!"
+msgstr "☕ Ko-fi で支援する – QR コードをスキャン！"
+
+msgid "Scan QR code to open Ko-fi"
+msgstr "QR コードをスキャンして Ko-fi を開く"
+
+msgid "Support via Liberapay — recurring donations"
+msgstr "Liberapay で支援する — 継続的な寄付"
+
+msgid "☕ Support via Liberapay – scan the QR code!"
+msgstr "☕ Liberapay で支援する – QR コードをスキャン！"
+
+msgid "Scan QR code to open Liberapay"
+msgstr "QR コードをスキャンして Liberapay を開く"

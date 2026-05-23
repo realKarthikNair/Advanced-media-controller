@@ -613,24 +613,16 @@ msgstr ""
 msgid "Add an App Manually"
 msgstr "Aggiungi un'app manualmente"
 
-#: prefs.js:1210
-msgid ""
-"Search installed apps — including browsers — to manually add a vinyl entry. "
-"Useful for browser web apps whose instance hasn’t been captured yet via "
-"double-click."
-msgstr ""
+msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
+msgstr "Cerca le applicazioni installate — inclusi i browser — per aggiungere manualmente una voce vinyl. Utile per le web app del browser la cui istanza non è ancora stata rilevata tramite doppio clic."
 
-#: prefs.js:1218
-msgid ""
-"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr ""
 
-#: prefs.js:1221
-msgid ""
-"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
-"double-click the album art when that browser is playing music — the "
-"extension will capture the exact instance automatically."
-msgstr ""
+msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+msgstr "Sorgenti del browser monitorate separatamente (YouTube, YouTube Music, Spotify Web)"
+
+msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
+msgstr "Per le web app, aggiungi il browser stesso (ad es. Google Chrome o Firefox). Quindi fai doppio clic sulla copertina dell’album quando il browser sta riproducendo musica — l’estensione catturerà automaticamente l’istanza esatta."
+
 
 #: prefs.js:1237
 msgid "Search apps"

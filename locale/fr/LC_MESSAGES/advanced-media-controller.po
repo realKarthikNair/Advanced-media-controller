@@ -614,23 +614,16 @@ msgid "Add an App Manually"
 msgstr "Ajouter une application manuellement"
 
 #: prefs.js:1210
-msgid ""
-"Search installed apps — including browsers — to manually add a vinyl entry. "
-"Useful for browser web apps whose instance hasn’t been captured yet via "
-"double-click."
-msgstr ""
+msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
+msgstr "Recherchez les applications installées — y compris les navigateurs — pour ajouter manuellement une entrée vinyle. Utile pour les applications web de navigateur dont l’instance n’a pas encore été détectée via un double-clic."
 
-#: prefs.js:1218
-msgid ""
-"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr ""
 
-#: prefs.js:1221
-msgid ""
-"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
-"double-click the album art when that browser is playing music — the "
-"extension will capture the exact instance automatically."
-msgstr ""
+msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+msgstr "Sources du navigateur suivies séparément (YouTube, YouTube Music, Spotify Web)"
+
+msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
+msgstr "Pour les applications web, ajoutez le navigateur lui-même (par ex. Google Chrome ou Firefox). Ensuite, double-cliquez sur la pochette de l’album lorsque ce navigateur lit de la musique — l’extension capturera automatiquement l’instance exacte."
+
 
 #: prefs.js:1237
 msgid "Search apps"
@@ -891,7 +884,7 @@ msgstr "Fermer"
 msgid "Media Controls"
 msgstr "Contrôles multimédia"
 
-#. ── New strings added in v5.3+ ─────────────────────────────────────────────
+#.New strings added in v5.3+
 
 #: ui/generalPage.js
 msgid "Panel Label Width"
@@ -961,7 +954,7 @@ msgstr "Demander une fonctionnalité"
 msgid "Star on GitHub"
 msgstr "Étoiler sur GitHub"
 
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
+#.  New strings added in v5.4 
 
 msgid "%d clicks"
 msgstr "%d clics"
@@ -1013,3 +1006,201 @@ msgstr "Cliquer rapidement sur la pochette ce nombre de fois pour ouvrir ou ferm
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "Si les deux seuils sont identiques, l'action paroles a la priorité. Utiliser des valeurs distinctes (ex. 2 pour vinyle, 3 pour paroles) pour les déclencher indépendamment."
+
+msgid "Panel Element Order"
+msgstr "Ordre des éléments du panneau"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "Faites glisser et déposez les lignes pour réorganiser l’icône, le libellé et les contrôles affichés dans la barre supérieure. Les modifications prennent effet immédiatement."
+
+msgid "App Icon"
+msgstr "Icône de l'application"
+
+msgid "Track Label"
+msgstr "Libellé de la piste"
+
+msgid "Playback Controls"
+msgstr "Commandes de lecture"
+
+
+msgid "Popup Player Layout"
+msgstr "Mise en page du lecteur pop-up"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "Comment le titre de la piste et l'artiste sont alignés dans la fenêtre contextuelle"
+
+msgid "Centre-align Track Info"
+msgstr "Centrer les informations sur la piste"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "Lorsque l'option est activée, le titre de la piste et le nom de l'artiste sont centrés sous la pochette de l'album. Lorsqu'elle est désactivée, ils sont alignés à gauche. La modification prend effet immédiatement."
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "Lorsque cette option est activée, le titre de la piste et l'artiste sont centrés sous la pochette de l'album. Lorsqu'elle est désactivée, ils sont alignés à gauche. Les modifications s'appliquent immédiatement."
+
+msgid "Control Button Order"
+msgstr "Ordre des boutons de commande"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "Faites glisser et déposez les lignes pour réorganiser les boutons de contrôle de lecture affichés dans le lecteur contextuel. Les modifications prennent effet immédiatement."
+
+msgid "Shuffle"
+msgstr "Mélanger"
+
+msgid "Previous"
+msgstr "Précédente"
+
+msgid "Play / Pause"
+msgstr "Lecture / Pause"
+
+msgid "Next"
+msgstr "Suivante"
+
+msgid "Repeat"
+msgstr "Répéter"
+
+# Appearance section
+
+msgid "Appearance"
+msgstr "Apparence"
+
+msgid "Panel Label – Font Family"
+msgstr "Étiquette de panneau – Famille de polices"
+
+
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "Police utilisée pour le texte de la piste / de l'artiste affiché dans la barre du panneau supérieur. Les modifications s'appliquent immédiatement."
+
+msgid "Font Family"
+msgstr "Famille de polices"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "Par défaut, utilise la police du thème Shell / GTK"
+
+msgid "Panel App Icon"
+msgstr "Icône de l'application du panneau"
+
+msgid "Icon Size (px)"
+msgstr "Taille de l'icône (px)"
+
+msgid "Player-Tab Icons"
+msgstr "Icônes de l'onglet Joueur"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "Taille de l'icône de l'application affichée dans le panneau supérieur."
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px. Effet immédiat."
+
+msgid "Popup – Track Title Font Family"
+msgstr "Popup – Famille de police du titre de la piste"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "Police pour le grand libellé du titre de la piste, à l'intérieur du lecteur contextuel."
+
+msgid "Popup – Artist Name Font Family"
+msgstr "Fenêtre contextuelle – Famille de polices du nom de l'artiste"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "Tailles et style des icônes utilisées dans les onglets de sélection du lecteur situés en haut de la fenêtre contextuelle. Définissez les tailles sur 0 pour utiliser les valeurs par défaut du système ou du thème de l'interface. Les modifications sont appliquées immédiatement."
+
+msgid "Monochrome Icons"
+msgstr "Icônes monochromes"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "Afficher les icônes d'application en monochrome (style symbolique) au lieu de la couleur. Les icônes symboliques s'harmonisent avec la couleur du texte du tableau de bord et s'adaptent aux thèmes clairs ou sombres. Les applications ne disposant pas de variante symbolique sont automatiquement désaturées."
+
+msgid "System default sizes"
+msgstr "Tailles par défaut du système"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "Les icônes des onglets multiples ont une taille par défaut de 18 px ; l'icône unique de grande taille a une taille par défaut de 28 px. La valeur 0 rétablit la valeur par défaut du système pour cet emplacement."
+
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "Taille de l'icône de l'onglet Multijoueur (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = valeur par défaut du système (18 px), plage : 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "Taille de l'icône du joueur solo (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = valeur par défaut du système (28 px), plage : 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "Rétablir l'apparence"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "Pour rétablir tous les paramètres d'apparence par défaut, utilisez le bouton « Rétablir tous les paramètres » sur la page « À propos »."
+
+msgid  "Reset appearance defaults"
+msgstr "Rétablir les paramètres d'apparence par défaut"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "Efface toutes les surcharges de police, de couleur et de taille d'icône"
+
+msgid "Text Colour"
+msgstr "Couleur du texte"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "\"Hériter\" utilise la couleur du thème du Shell"
+
+msgid "Bold"
+msgstr "Audacieuse"
+
+msgid "Use bold font weight"
+msgstr "Utiliser la graisse de police en gras"
+
+
+msgid "Font Size (px)"
+msgstr "Taille de police (px)"
+
+msgid "%d–%d px"
+msgstr "%d–%d px"
+
+# About page 
+
+msgid "Danger Zone"
+msgstr "Zone de danger"
+
+msgid "Reset extension settings to their default values"
+msgstr "Rétablir les paramètres de l'extension à leurs valeurs par défaut"
+
+msgid "Reset All Settings"
+msgstr "Réinitialiser tous les paramètres"
+
+msgid "This action cannot be undone"
+msgstr "Cette action ne peut pas être annulée"
+
+msgid "Reset Settings?"
+msgstr "Réinitialiser les paramètres ?"
+
+msgid "Are you sure you want to restore all settings to their default values?"
+msgstr "Êtes-vous sûr de vouloir rétablir tous les paramètres à leurs valeurs par défaut ?"
+
+
+
+msgid "Reset"
+msgstr "Réinitialiser"
+
+msgid "Support development with Ko-fi"
+msgstr "Soutenez le développement avec Ko-fi"
+
+
+msgid "☕ Support via Ko-fi – scan the QR code!"
+msgstr "☕ Soutenez-nous sur Ko-fi – scannez le code QR !"
+
+msgid "Scan QR code to open Ko-fi"
+msgstr "Scannez le code QR pour ouvrir Ko-fi"
+
+msgid "Support via Liberapay — recurring donations"
+msgstr "Soutien via Liberapay — dons récurrents"
+
+msgid "☕ Support via Liberapay – scan the QR code!"
+msgstr "☕ Soutenez-nous sur Liberapay – scannez le code QR !"
+
+msgid "Scan QR code to open Liberapay"
+msgstr "Scannez le code QR pour ouvrir Liberapay"

@@ -614,23 +614,14 @@ msgid "Add an App Manually"
 msgstr "앱 수동으로 추가"
 
 #: prefs.js:1210
-msgid ""
-"Search installed apps — including browsers — to manually add a vinyl entry. "
-"Useful for browser web apps whose instance hasn’t been captured yet via "
-"double-click."
-msgstr ""
+msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
+msgstr "설치된 앱(브라우저 포함)을 검색하여 Vinyl 항목을 수동으로 추가합니다. 아직 더블 클릭으로 감지되지 않은 브라우저 웹 앱에 유용합니다."
 
-#: prefs.js:1218
-msgid ""
-"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr ""
+msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+msgstr "브라우저 소스를 개별적으로 추적 (YouTube, YouTube Music, Spotify Web)"
 
-#: prefs.js:1221
-msgid ""
-"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
-"double-click the album art when that browser is playing music — the "
-"extension will capture the exact instance automatically."
-msgstr ""
+msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
+msgstr "웹 앱의 경우 브라우저 자체(예: Google Chrome, Firefox)를 추가하세요. 그런 다음 해당 브라우저에서 음악이 재생 중일 때 앨범 아트를 더블 클릭하면 확장 프로그램이 정확한 인스턴스를 자동으로 감지합니다."
 
 #: prefs.js:1237
 msgid "Search apps"

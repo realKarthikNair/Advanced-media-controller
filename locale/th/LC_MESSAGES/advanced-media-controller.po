@@ -455,13 +455,14 @@ msgid "Add an App Manually"
 msgstr "เพิ่มแอปด้วยตนเอง"
 
 msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
-msgstr "ค้นหาแอปที่ติดตั้ง รวมถึงเบราว์เซอร์ เพื่อเพิ่มรายการไวนิลด้วยตนเอง มีประโยชน์สำหรับเว็บแอปเบราว์เซอร์ที่ยังไม่ถูกจับภาพผ่านการดับเบิลคลิก"
+msgstr "ค้นหาแอปที่ติดตั้งไว้ — รวมถึงเบราว์เซอร์ — เพื่อเพิ่มรายการ Vinyl ด้วยตนเอง เหมาะสำหรับเว็บแอปบนเบราว์เซอร์ที่ยังไม่ถูกตรวจจับผ่านการดับเบิลคลิก"
+
 
 msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr "แหล่งเบราว์เซอร์ถูกติดตามแยกกัน (YouTube, YouTube Music, Spotify Web)"
+msgstr "ติดตามแหล่งที่มาของเบราว์เซอร์แยกกัน (YouTube, YouTube Music, Spotify Web)"
 
 msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
-msgstr "สำหรับเว็บแอป ให้เพิ่มเบราว์เซอร์เอง (เช่น Google Chrome, Firefox) จากนั้นดับเบิลคลิกอาร์ตเวิร์กอัลบั้มเมื่อเบราว์เซอร์นั้นเล่นดนตรี ส่วนขยายจะจับภาพอินสแตนซ์ที่แน่นอนโดยอัตโนมัติ"
+msgstr "สำหรับเว็บแอป ให้เพิ่มตัวเบราว์เซอร์เอง (เช่น Google Chrome, Firefox) จากนั้นดับเบิลคลิกที่ปกอัลบั้มเมื่อเบราว์เซอร์นั้นกำลังเล่นเพลง — ส่วนขยายจะจับอินสแตนซ์ที่ถูกต้องโดยอัตโนมัติ"
 
 msgid "Search apps"
 msgstr "ค้นหาแอป"

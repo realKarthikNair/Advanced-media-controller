@@ -614,23 +614,15 @@ msgid "Add an App Manually"
 msgstr "ஒரு பயன்பாட்டை கையால் சேர்"
 
 #: prefs.js:1210
-msgid ""
-"Search installed apps — including browsers — to manually add a vinyl entry. "
-"Useful for browser web apps whose instance hasn’t been captured yet via "
-"double-click."
-msgstr ""
+msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
+msgstr "Vinyl பதிவை கைமுறையாக சேர்க்க நிறுவப்பட்ட செயலிகளை — உலாவிகள் உட்பட — தேடுங்கள். இன்னும் இரட்டை சொடுக்கின் மூலம் கண்டறியப்படாத உலாவி வலை செயலிகளுக்கு இது பயனுள்ளதாகும்."
 
-#: prefs.js:1218
-msgid ""
-"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr ""
 
-#: prefs.js:1221
-msgid ""
-"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
-"double-click the album art when that browser is playing music — the "
-"extension will capture the exact instance automatically."
-msgstr ""
+msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+msgstr "உலாவி மூலங்கள் தனியாக கண்காணிக்கப்படுகின்றன (YouTube, YouTube Music, Spotify Web)"
+
+msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
+msgstr "இணைய செயலிகளுக்கு, உலாவியைத் தானே (எ.கா. Google Chrome, Firefox) சேர்க்கவும். பின்னர் அந்த உலாவி இசையை இயக்கும் போது ஆல்பம் படத்தை இருமுறை சொடுக்குங்கள் — நீட்டிப்பு சரியான instance-ஐ தானாகப் பதிவு செய்யும்."
 
 #: prefs.js:1237
 msgid "Search apps"

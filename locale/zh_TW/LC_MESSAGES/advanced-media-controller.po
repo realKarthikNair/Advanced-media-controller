@@ -678,27 +678,14 @@ msgid "Add an App Manually"
 msgstr "手動新增應用程式"
 
 #: prefs.js:1210
-msgid ""
-"Search installed apps — including browsers — to manually add a vinyl entry. "
-"Useful for browser web apps whose instance hasn’t been captured yet via "
-"double-click."
-msgstr ""
-"搜尋已安裝的應用程式（包括瀏覽器）以手動新增黑膠條目。適用於尚未透過雙擊捕获"
-"實例的瀏覽器網頁應用程式。"
+msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
+msgstr "搜尋已安裝的應用程式（包括瀏覽器）以手動新增 Vinyl 項目。適用於尚未透過雙擊偵測到實例的瀏覽器 Web 應用程式。"
 
-#: prefs.js:1218
-msgid ""
-"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr "瀏覽器來源單獨追蹤（YouTube、YouTube Music、Spotify Web)"
+msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+msgstr "瀏覽器來源分別追蹤（YouTube、YouTube Music、Spotify Web）"
 
-#: prefs.js:1221
-msgid ""
-"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
-"double-click the album art when that browser is playing music — the "
-"extension will capture the exact instance automatically."
-msgstr ""
-"對於網頁應用程式，請新增瀏覽器本身（例如Google Chrome、Firefox）。然後在該瀏"
-"覽器播放音樂時雙擊專輯封面，擴充功能將自動捕獲確切的實例。"
+msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
+msgstr "對於 Web 應用程式，請新增瀏覽器本身（例如 Google Chrome、Firefox）。然後在該瀏覽器播放音樂時雙擊專輯封面——擴充功能將自動擷取正確的實例。"
 
 #: prefs.js:1237
 msgid "Search apps"

@@ -79,9 +79,7 @@
       <description>Comma-separated order of panel elements. Valid values: icon, label, controls. Example: "label,icon,controls". Changes apply immediately.</description>
     </key>
 
-    <!-- ═══════════════════════════════════════════════════════
-         APPEARANCE — Panel label font
-         ═══════════════════════════════════════════════════════ -->
+    <!-- APPEARANCE — Panel label font -->
 
     <key name="panel-font-family" type="s">
       <default>""</default>

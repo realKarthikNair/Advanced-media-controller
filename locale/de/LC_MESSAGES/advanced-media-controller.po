@@ -639,10 +639,8 @@ msgid "Running Players (Live Detection)"
 msgstr "Laufende Player (Live-Erkennung)"
 
 #: prefs.js:1312
-msgid ""
-"MPRIS players active right now. Click “Use This” to immediately add the "
-"player as a vinyl-enabled instance without waiting for a double-click."
-msgstr ""
+msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
+msgstr "Derzeit aktive MPRIS-Player. Klicken Sie auf „Dies verwenden“, um den Player sofort als Vinyl-fähige Instanz hinzuzufügen, ohne auf einen Doppelklick zu warten."
 
 #: prefs.js:1319
 msgid "Scan for active players"

@@ -343,10 +343,8 @@ msgid "Detected Players"
 msgstr "偵測到的播放器"
 
 #: prefs.js:711
-msgid ""
-"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
-"save a player to the list above."
-msgstr "在工作階段 D-Bus 上發現的活躍 MPRIS 播放器。點擊「添加到篩選器」將播放器儲存到上方清單。"
+msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
+msgstr "目前正在使用中的 MPRIS 播放器。點擊「使用此項」即可立即將播放器新增為支援 Vinyl 的實例，而無需等待雙擊。"
 
 #: prefs.js:718
 msgid "Scan for running players"

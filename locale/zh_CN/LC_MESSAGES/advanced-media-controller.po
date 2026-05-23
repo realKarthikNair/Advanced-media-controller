@@ -636,10 +636,8 @@ msgid "Running Players (Live Detection)"
 msgstr "正在运行的播放器（实时检测）"
 
 #: prefs.js:1312
-msgid ""
-"MPRIS players active right now. Click “Use This” to immediately add the "
-"player as a vinyl-enabled instance without waiting for a double-click."
-msgstr ""
+msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
+msgstr "当前活动的 MPRIS 播放器。点击“使用此项”即可立即将播放器添加为支持 Vinyl 的实例，无需等待双击。"
 
 #: prefs.js:1319
 msgid "Scan for active players"

@@ -474,7 +474,7 @@ msgid "Running Players (Live Detection)"
 msgstr "เครื่องเล่นที่ทำงานอยู่ (ตรวจจับแบบสด)"
 
 msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
-msgstr "เครื่องเล่น MPRIS ที่ใช้งานอยู่ตอนนี้ คลิก “Use This” เพื่อเพิ่มเครื่องเล่นเป็นอินสแตนซ์ที่เปิดใช้ไวนิลทันทีโดยไม่ต้องรอการดับเบิลคลิก"
+msgstr "เครื่องเล่น MPRIS ที่กำลังใช้งานอยู่ตอนนี้ คลิก “Use This” เพื่อเพิ่มเครื่องเล่นเป็นอินสแตนซ์ที่รองรับ Vinyl ได้ทันทีโดยไม่ต้องรอการดับเบิลคลิก"
 
 msgid "Scan for active players"
 msgstr "สแกนหาเครื่องเล่นที่ใช้งานอยู่"

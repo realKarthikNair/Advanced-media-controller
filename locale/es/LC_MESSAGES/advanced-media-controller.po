@@ -431,10 +431,8 @@ msgid "Triple-click again to re-open"
 msgstr "Triple clic de nuevo para reabrir"
 
 #: prefs.js:966
-msgid ""
-"You can toggle the lyrics panel as many times as you like. Each player tab "
-"remembers independently whether lyrics are open."
-msgstr ""
+msgid "You can toggle the lyrics panel as many times as you like. Each player tab remembers independently whether lyrics are open."
+msgstr "Puedes alternar el panel de letras tantas veces como quieras. Cada pestaña del reproductor recuerda de forma independiente si las letras están abiertas."
 
 #: prefs.js:986
 msgid "Lyrics Behaviour"

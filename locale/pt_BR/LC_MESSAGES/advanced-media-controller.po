@@ -562,10 +562,8 @@ msgid "Start playing music"
 msgstr "Começar a reproduzir música"
 
 #: prefs.js:1149
-msgid ""
-"Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, "
-"etc.) and play a track so it appears as a media source."
-msgstr ""
+msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
+msgstr "Abra qualquer reprodutor de mídia ou aplicativo web do navegador (YouTube, Spotify Web, SoundCloud etc.) e reproduza uma faixa para que ela apareça como uma fonte de mídia."
 
 #: prefs.js:1154
 msgid "Open the extension popup"

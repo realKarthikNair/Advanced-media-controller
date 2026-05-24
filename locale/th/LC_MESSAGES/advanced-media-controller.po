@@ -425,7 +425,7 @@ msgid "Start playing music"
 msgstr "เริ่มเล่นดนตรี"
 
 msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
-msgstr "เปิดเครื่องเล่นสื่อหรือเว็บแอปเบราว์เซอร์ใดก็ได้ (YouTube, Spotify Web, SoundCloud ฯลฯ) แล้วเล่นเพลงเพื่อให้แสดงเป็นแหล่งสื่อ"
+msgstr "เปิดเครื่องเล่นสื่อหรือเว็บแอปบนเบราว์เซอร์ใดก็ได้ (YouTube, Spotify Web, SoundCloud เป็นต้น) แล้วเล่นเพลงเพื่อให้ปรากฏเป็นแหล่งสื่อ"
 
 msgid "Open the extension popup"
 msgstr "เปิดป๊อปอัปส่วนขยาย"

@@ -498,8 +498,7 @@ msgstr "輸入應用程式或瀏覽器名稱…"
 msgid "Running Players (Live Detection)"
 msgstr "執行中的播放器（即時偵測）"
 
-msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
-msgstr "目前活躍的 MPRIS 播放器。點擊「使用此」即可立即將播放器新增為已啟用黑膠的實例，無須等待雙擊。"
+
 
 msgid "Scan for active players"
 msgstr "掃描活躍播放器"

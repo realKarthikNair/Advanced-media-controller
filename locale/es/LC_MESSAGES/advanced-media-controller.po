@@ -531,6 +531,8 @@ msgid ""
 "Double-click the album art in the popup while music is playing to save an "
 "instance here."
 msgstr ""
+"Doppelklicken Sie auf das Albumcover im Popup während Musik abgespielt "
+"wird, um eine Instanz hier zu speichern."
 
 msgid "%s via %s"
 msgstr "%s mediante %s"

@@ -441,10 +441,8 @@ msgid "Single-click the lyrics panel to go back"
 msgstr "單擊歌詞面板以返回"
 
 #: prefs.js:959
-msgid ""
-"Tap anywhere on the lyrics panel once to dismiss it and return to the album "
-"art — vinyl or normal cover, whichever that app uses."
-msgstr ""
+msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art — vinyl or normal cover, whichever that app uses."
+msgstr "在歌詞面板任意位置點擊一次即可關閉，並返回專輯封面 —— 無論該應用程式使用的是 Vinyl 或一般封面。"
 "在歌詞面板上任意位置單擊一次即可關閉並返回專輯封面 — 黑膠唱片或一般封面，取決"
 "於該應用程式使用哪種。"
 

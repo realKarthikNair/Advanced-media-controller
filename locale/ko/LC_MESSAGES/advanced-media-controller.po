@@ -422,10 +422,8 @@ msgid "Single-click the lyrics panel to go back"
 msgstr "가사 패널을 한 번 클릭하여 돌아가기"
 
 #: prefs.js:959
-msgid ""
-"Tap anywhere on the lyrics panel once to dismiss it and return to the album "
-"art — vinyl or normal cover, whichever that app uses."
-msgstr ""
+msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art — vinyl or normal cover, whichever that app uses."
+msgstr "가사 패널의 아무 곳이나 한 번 탭하여 닫고 앨범 아트로 돌아가세요 — 해당 앱에서 사용하는 Vinyl 또는 일반 커버가 표시됩니다."
 
 #: prefs.js:964
 msgid "Triple-click again to re-open"

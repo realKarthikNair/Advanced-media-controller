@@ -424,10 +424,8 @@ msgid "Single-click the lyrics panel to go back"
 msgstr "திரும்பச் செல்ல பாடல் வரி பேனலை ஒரு முறை கிளிக் செய்யவும்"
 
 #: prefs.js:959
-msgid ""
-"Tap anywhere on the lyrics panel once to dismiss it and return to the album "
-"art — vinyl or normal cover, whichever that app uses."
-msgstr ""
+msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art — vinyl or normal cover, whichever that app uses."
+msgstr "Lyrics panel-இல் எங்காவது ஒருமுறை தொட்டு அதை மூடி, album art-க்கு திரும்பவும் — அந்த செயலி பயன்படுத்தும் Vinyl அல்லது சாதாரண cover எதுவாக இருந்தாலும் அது காணப்படும்."
 
 #: prefs.js:964
 msgid "Triple-click again to re-open"

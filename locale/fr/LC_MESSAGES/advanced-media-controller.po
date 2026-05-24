@@ -423,10 +423,9 @@ msgid "Single-click the lyrics panel to go back"
 msgstr "Cliquer une fois sur le panneau de paroles pour revenir"
 
 #: prefs.js:959
-msgid ""
-"Tap anywhere on the lyrics panel once to dismiss it and return to the album "
-"art — vinyl or normal cover, whichever that app uses."
-msgstr ""
+msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art — vinyle ou pochette normale, selon ce qu’utilise l’application."
+msgstr "Touchez une fois n’importe où sur le panneau des paroles pour le fermer et revenir à la pochette de l’album — version vinyle ou normale, selon ce que l’application utilise."
+
 
 #: prefs.js:964
 msgid "Triple-click again to re-open"

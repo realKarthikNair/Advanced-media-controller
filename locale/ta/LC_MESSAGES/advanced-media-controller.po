@@ -578,23 +578,18 @@ msgid "Double-click the album art"
 msgstr "ஆல்பம் கலையை இரட்டை கிளிக் செய்"
 
 #: prefs.js:1163
-msgid ""
-"Double-click the album art image in the popup to toggle the vinyl record "
-"style for that specific app or browser source. For browsers (Chrome, "
-"Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as "
-"its own separate entry."
-msgstr ""
+msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
+msgstr "குறிப்பிட்ட செயலி அல்லது உலாவி மூலத்திற்கான Vinyl பதிவு தோற்றத்தை மாற்ற, பாப்அப்பில் உள்ள ஆல்பம் படத்தை இருமுறை சொடுக்குங்கள். உலாவிகளில் (Chrome, Firefox போன்றவை) ஒவ்வொரு தளமும் (YouTube, YouTube Music, Spotify Web) தனித்தனி பதிவாக சேமிக்கப்படும்."
+
 
 #: prefs.js:1169
 msgid "Manage saved instances below"
 msgstr "சேமித்த நிகழ்வுகளை கீழே நிர்வகி"
 
 #: prefs.js:1171
-msgid ""
-"All stored instances appear in the section below. Browser web-app sources "
-"appear as e.g. “YouTube Music (Chrome)” and are tracked independently. "
-"Toggle them on/off or remove them at any time."
-msgstr ""
+msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. “YouTube Music (Chrome)” and are tracked independently. Toggle them on/off or remove them at any time."
+msgstr "சேமிக்கப்பட்ட அனைத்து instance-களும் கீழே உள்ள பகுதியில் தோன்றும். உலாவி இணைய செயலி மூலங்கள் “YouTube Music (Chrome)” போன்ற வடிவில் காட்டப்பட்டு தனித்தனியாக கண்காணிக்கப்படும். அவற்றை எப்போது வேண்டுமானாலும் இயக்கவும், நிறுத்தவும் அல்லது அகற்றவும் முடியும்."
+
 
 #: prefs.js:1192
 msgid "Saved App Instances"

@@ -634,27 +634,17 @@ msgid "Double-click the album art"
 msgstr "雙擊專輯封面"
 
 #: prefs.js:1163
-msgid ""
-"Double-click the album art image in the popup to toggle the vinyl record "
-"style for that specific app or browser source. For browsers (Chrome, "
-"Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as "
-"its own separate entry."
-msgstr ""
-"雙擊彈出視窗中的專輯封面圖像，以切換該特定應用程式實例的黑膠樣式。實例將自動"
-"保存。"
+msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
+msgstr "在彈出視窗中雙擊專輯封面圖片，即可切換該特定應用程式或瀏覽器來源的 Vinyl 唱片樣式。對於瀏覽器（Chrome、Firefox 等），每個網站（YouTube、YouTube Music、Spotify Web）都會作為獨立項目單獨儲存。"
+
 
 #: prefs.js:1169
 msgid "Manage saved instances below"
 msgstr "在下方管理已儲存的實例"
 
 #: prefs.js:1171
-msgid ""
-"All stored instances appear in the section below. Browser web-app sources "
-"appear as e.g. “YouTube Music (Chrome)” and are tracked independently. "
-"Toggle them on/off or remove them at any time."
-msgstr ""
-"所有已儲存的實例在下方部分顯示，帶有應用程式圖示和名稱。隨時切換開啟/關閉或移"
-"除。"
+msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. “YouTube Music (Chrome)” and are tracked independently. Toggle them on/off or remove them at any time."
+msgstr "所有已儲存的實例都會顯示在下方區域。瀏覽器 Web 應用程式來源會顯示為例如「YouTube Music (Chrome)」，並獨立追蹤。您可以隨時啟用、停用或移除它們。"
 
 #: prefs.js:1192
 msgid "Saved App Instances"

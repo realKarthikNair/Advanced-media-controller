@@ -578,23 +578,16 @@ msgid "Double-click the album art"
 msgstr "앨범 아트를 두 번 클릭"
 
 #: prefs.js:1163
-msgid ""
-"Double-click the album art image in the popup to toggle the vinyl record "
-"style for that specific app or browser source. For browsers (Chrome, "
-"Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as "
-"its own separate entry."
-msgstr ""
+msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
+msgstr "팝업의 앨범 아트 이미지를 더블 클릭하여 해당 앱 또는 브라우저 소스의 Vinyl 레코드 스타일을 전환할 수 있습니다. 브라우저(Chrome, Firefox 등)의 경우 각 사이트(YouTube, YouTube Music, Spotify Web)는 별도의 항목으로 저장됩니다."
 
 #: prefs.js:1169
 msgid "Manage saved instances below"
 msgstr "아래에서 저장된 인스턴스 관리"
 
 #: prefs.js:1171
-msgid ""
-"All stored instances appear in the section below. Browser web-app sources "
-"appear as e.g. “YouTube Music (Chrome)” and are tracked independently. "
-"Toggle them on/off or remove them at any time."
-msgstr ""
+msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. “YouTube Music (Chrome)” and are tracked independently. Toggle them on/off or remove them at any time."
+msgstr "저장된 모든 인스턴스는 아래 섹션에 표시됩니다. 브라우저 웹 앱 소스는 예를 들어 “YouTube Music (Chrome)”처럼 표시되며 독립적으로 추적됩니다. 언제든지 켜기/끄기 또는 제거할 수 있습니다."
 
 #: prefs.js:1192
 msgid "Saved App Instances"

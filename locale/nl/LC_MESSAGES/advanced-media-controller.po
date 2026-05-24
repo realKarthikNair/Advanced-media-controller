@@ -578,23 +578,18 @@ msgid "Double-click the album art"
 msgstr "Dubbelklik op de albumhoes"
 
 #: prefs.js:1163
-msgid ""
-"Double-click the album art image in the popup to toggle the vinyl record "
-"style for that specific app or browser source. For browsers (Chrome, "
-"Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as "
-"its own separate entry."
-msgstr ""
+msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
+msgstr "Dubbelklik op de albumhoes in de pop-up om de vinylplaatstijl voor die specifieke app of browserbron in of uit te schakelen. Voor browsers (Chrome, Firefox enz.) wordt elke site (YouTube, YouTube Music, Spotify Web) als een afzonderlijk item opgeslagen."
+
 
 #: prefs.js:1169
 msgid "Manage saved instances below"
 msgstr "Opgeslagen exemplaren hieronder beheren"
 
 #: prefs.js:1171
-msgid ""
-"All stored instances appear in the section below. Browser web-app sources "
-"appear as e.g. “YouTube Music (Chrome)” and are tracked independently. "
-"Toggle them on/off or remove them at any time."
-msgstr ""
+msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. “YouTube Music (Chrome)” and are tracked independently. Toggle them on/off or remove them at any time."
+msgstr "Alle opgeslagen instanties verschijnen in de onderstaande sectie. Browser-webappbronnen verschijnen bijvoorbeeld als “YouTube Music (Chrome)” en worden onafhankelijk gevolgd. Je kunt ze op elk moment in- of uitschakelen of verwijderen."
+
 
 #: prefs.js:1192
 msgid "Saved App Instances"

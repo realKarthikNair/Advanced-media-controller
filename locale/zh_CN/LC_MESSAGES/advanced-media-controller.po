@@ -291,11 +291,8 @@ msgid "Saved Players"
 msgstr "已保存的播放器"
 
 #: prefs.js:571
-msgid ""
-"Each saved player can be individually enabled or disabled in the filter "
-"without removing it. The toggle controls whether the filter rule is active "
-"for that app. Use the trash button to remove it from the list entirely."
-msgstr ""
+msgid "Each saved player can be individually enabled or disabled in the filter without removing it. The toggle controls whether the filter rule is active for that app. Use the trash button to remove it from the list entirely."
+msgstr "每个已保存的播放器都可以在过滤器中单独启用或禁用，而无需将其删除。开关用于控制该应用的过滤规则是否处于启用状态。使用垃圾桶按钮可将其从列表中完全移除。"
 
 #: prefs.js:597
 msgid "No players saved yet"

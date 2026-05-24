@@ -289,11 +289,8 @@ msgid "Saved Players"
 msgstr "Сохранённые плееры"
 
 #: prefs.js:571
-msgid ""
-"Each saved player can be individually enabled or disabled in the filter "
-"without removing it. The toggle controls whether the filter rule is active "
-"for that app. Use the trash button to remove it from the list entirely."
-msgstr ""
+msgid "Each saved player can be individually enabled or disabled in the filter without removing it. The toggle controls whether the filter rule is active for that app. Use the trash button to remove it from the list entirely."
+msgstr "Каждый сохранённый проигрыватель можно отдельно включать или отключать в фильтре без удаления. Переключатель определяет, активировано ли правило фильтра для этого приложения. Используйте кнопку корзины, чтобы полностью удалить его из списка."
 
 #: prefs.js:597
 msgid "No players saved yet"

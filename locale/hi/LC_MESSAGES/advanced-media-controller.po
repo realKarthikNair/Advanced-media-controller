@@ -290,11 +290,8 @@ msgid "Saved Players"
 msgstr "सहेजे गए प्लेयर"
 
 #: prefs.js:571
-msgid ""
-"Each saved player can be individually enabled or disabled in the filter "
-"without removing it. The toggle controls whether the filter rule is active "
-"for that app. Use the trash button to remove it from the list entirely."
-msgstr ""
+msgid "Each saved player can be individually enabled or disabled in the filter without removing it. The toggle controls whether the filter rule is active for that app. Use the trash button to remove it from the list entirely."
+msgstr "प्रत्येक सहेजा गया प्लेयर फ़िल्टर में बिना हटाए अलग-अलग सक्षम या अक्षम किया जा सकता है। टॉगल यह नियंत्रित करता है कि उस ऐप के लिए फ़िल्टर नियम सक्रिय है या नहीं। इसे सूची से पूरी तरह हटाने के लिए ट्रैश बटन का उपयोग करें।"
 
 #: prefs.js:597
 msgid "No players saved yet"
@@ -882,7 +879,7 @@ msgstr "बंद करें"
 msgid "Media Controls"
 msgstr "मीडिया नियंत्रण"
 
-#. ── New strings added in v5.3+ ─────────────────────────────────────────────
+
 
 #: ui/generalPage.js
 msgid "Panel Label Width"

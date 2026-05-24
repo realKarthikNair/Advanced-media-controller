@@ -521,10 +521,8 @@ msgid "Double click"
 msgstr "두 번 클릭"
 
 #: prefs.js:1058
-msgid ""
-"Toggles the spinning vinyl record effect for that specific app (remembered "
-"independently per app)"
-msgstr ""
+msgid "Toggles the spinning vinyl record effect for that specific app (remembered independently per app)"
+msgstr "해당 앱에 대한 회전하는 Vinyl 레코드 효과를 전환합니다 (앱별로 독립적으로 기억됨)"
 
 #: prefs.js:1063
 msgid "Triple click"

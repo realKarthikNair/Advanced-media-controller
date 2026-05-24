@@ -387,10 +387,8 @@ msgid "How to Use Lyrics"
 msgstr "가사 사용 방법"
 
 #: prefs.js:928
-msgid ""
-"Lyrics are tied to each player tab independently — Spotify and Firefox each "
-"remember their own setting"
-msgstr ""
+msgid "Lyrics are tied to each player tab independently — Spotify and Firefox each remember their own setting"
+msgstr "가사는 각 플레이어 탭에 독립적으로 연결됩니다 — Spotify와 Firefox는 각각 자체 설정을 기억합니다"
 
 #: prefs.js:936
 msgid "Start playing a song"

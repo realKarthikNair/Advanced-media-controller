@@ -382,15 +382,14 @@ msgid ""
 "Fetch and display scrolling lyrics that follow the current playback position"
 msgstr "Получать и отображать прокручивающийся текст по позиции воспроизведения"
 
+
 #: prefs.js:926
 msgid "How to Use Lyrics"
 msgstr "Как использовать текст песни"
 
 #: prefs.js:928
-msgid ""
-"Lyrics are tied to each player tab independently — Spotify and Firefox each "
-"remember their own setting"
-msgstr ""
+msgid "Lyrics are tied to each player tab independently — Spotify and Firefox each remember their own setting"
+msgstr "Тексты песен привязаны отдельно к каждой вкладке проигрывателя — Spotify и Firefox запоминают свои собственные настройки"
 
 #: prefs.js:936
 msgid "Start playing a song"

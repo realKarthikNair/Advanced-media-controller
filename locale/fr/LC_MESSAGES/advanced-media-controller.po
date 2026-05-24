@@ -388,10 +388,8 @@ msgid "How to Use Lyrics"
 msgstr "Comment utiliser les paroles"
 
 #: prefs.js:928
-msgid ""
-"Lyrics are tied to each player tab independently — Spotify and Firefox each "
-"remember their own setting"
-msgstr ""
+msgid "Lyrics are tied to each player tab independently — Spotify and Firefox each remember their own setting"
+msgstr "Les paroles sont associées indépendamment à chaque onglet du lecteur — Spotify et Firefox mémorisent chacun leur propre réglage"
 
 #: prefs.js:936
 msgid "Start playing a song"

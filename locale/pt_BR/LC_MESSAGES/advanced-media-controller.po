@@ -929,7 +929,7 @@ msgid "Inherit"
 msgstr "Herdar"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""Herdar" usa a cor do tema do Shell"
+msgstr "«Herdar» usa a cor do tema Shell"
 
 msgid "Bold"
 msgstr "Negrito"

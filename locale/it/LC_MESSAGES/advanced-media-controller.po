@@ -930,7 +930,7 @@ msgid "Inherit"
 msgstr "Eredita"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""Eredita" usa il colore del tema Shell"
+msgstr "«Eredita» usa il colore del tema Shell"
 
 msgid "Bold"
 msgstr "Grassetto"

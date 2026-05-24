@@ -929,7 +929,7 @@ msgid "Inherit"
 msgstr "இனெரிட்"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""இனெரிட்" Shell தீம் நிறத்தை பயன்படுத்துகிறது"
+msgstr "«மரபுரிமை» Shell தீம் நிறத்தை பயன்படுத்தும்"
 
 msgid "Bold"
 msgstr "தடித்த"

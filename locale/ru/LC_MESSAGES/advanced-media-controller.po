@@ -929,7 +929,8 @@ msgid "Inherit"
 msgstr "Наследовать"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""Наследовать" использует цвет темы Shell"
+msgstr "«Наследовать» использует цвет темы Shell"
+
 
 msgid "Bold"
 msgstr "Жирный"

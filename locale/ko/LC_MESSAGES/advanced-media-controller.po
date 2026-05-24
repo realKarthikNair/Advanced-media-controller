@@ -928,8 +928,9 @@ msgstr "텍스트 색상"
 msgid "Inherit"
 msgstr "상속"
 
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""상속"은 Shell 테마 색상을 사용합니다"
+msgstr "«상속»은 Shell 테마 색상을 사용합니다"
 
 msgid "Bold"
 msgstr "굵게"

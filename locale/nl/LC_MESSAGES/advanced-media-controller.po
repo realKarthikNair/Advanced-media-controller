@@ -929,7 +929,7 @@ msgid "Inherit"
 msgstr "Overnemen"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""Overnemen" gebruikt de kleur van het Shell-thema"
+msgstr "«Overnemen» gebruikt de kleur van het Shell-thema"
 
 msgid "Bold"
 msgstr "Vet"

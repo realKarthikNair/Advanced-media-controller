@@ -1041,7 +1041,7 @@ msgid "Inherit"
 msgstr "Vererben"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""Vererben" verwendet die Farbe des Shell-Themas"
+msgstr "Vererben verwendet die Farbe des Shell-Themas"
 
 msgid "Bold"
 msgstr "Fett"

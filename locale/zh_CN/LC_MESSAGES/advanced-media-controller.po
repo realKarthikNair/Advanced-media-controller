@@ -928,7 +928,8 @@ msgid "Inherit"
 msgstr "继承"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""继承" 使用 Shell 主题颜色"
+msgstr "“继承”使用 Shell 主题颜色"
+
 msgid "Bold"
 msgstr "粗体"
 

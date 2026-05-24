@@ -148,7 +148,8 @@ msgid "Inherit"
 msgstr "इनहेरिट"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""इनहेरिट" Shell थीम के रंग का उपयोग करता है"
+msgstr "\"इनहेरिट\" Shell थीम का रंग उपयोग करता है"
+
 
 msgid "Bold"
 msgstr "गाढ़ा"

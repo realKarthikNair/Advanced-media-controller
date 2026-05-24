@@ -886,7 +886,7 @@ msgid "Inherit"
 msgstr "สืบทอด"
 
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr ""สืบทอด" ใช้สีจากธีม Shell"
+msgstr "«สืบทอด» จะใช้สีของธีม Shell"
 
 msgid "Bold"
 msgstr "ตัวหนา"

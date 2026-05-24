@@ -396,10 +396,8 @@ msgid "Start playing a song"
 msgstr "Begin een nummer af te spelen"
 
 #: prefs.js:938
-msgid ""
-"Open any media player or browser tab (Spotify, YouTube Music, VLC, "
-"Rhythmbox…) and play a track so it appears in the panel."
-msgstr ""
+msgid "Open any media player or browser tab (Spotify, YouTube Music, VLC, Rhythmbox…) and play a track so it appears in the panel."
+msgstr "Open een mediaspeler of browsertabblad (Spotify, YouTube Music, VLC, Rhythmbox…) en speel een nummer af zodat het in het paneel verschijnt."
 
 #: prefs.js:943
 msgid "Open the popup player"

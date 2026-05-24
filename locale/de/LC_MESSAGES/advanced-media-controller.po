@@ -397,6 +397,8 @@ msgstr "Songtexte sind unabhängig an jede Player-Registerkarte gebunden — Spo
 msgid "Start playing a song"
 msgstr "Einen Song abspielen"
 
+
+
 #: prefs.js:938
 msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
 msgstr "Öffnen Sie einen beliebigen Mediaplayer oder eine Browser-Web-App (YouTube, Spotify Web, SoundCloud usw.) und spielen Sie einen Titel ab, damit er als Medienquelle erscheint."

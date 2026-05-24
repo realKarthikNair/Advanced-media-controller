@@ -854,7 +854,6 @@ msgid "Key Features"
 msgstr "主要功能"
 
 #: prefs.js:2646
-msgid ""
 "• Multi-instance browser support\n"
 "• Per-app rotating vinyl record album art\n"
 "• Animated tonearm\n"
@@ -866,6 +865,17 @@ msgid ""
 "• Per-player lyrics toggle (each tab independent)\n"
 "• All seen apps remembered — re-enable any time"
 msgstr ""
+"• 支持多浏览器实例\n"
+"• 每个应用独立的旋转 Vinyl 唱片专辑封面\n"
+"• 动画唱臂效果\n"
+"• 流畅动画\n"
+"• 双击切换每个应用的 Vinyl 效果\n"
+"• 三击专辑封面显示同步歌词\n"
+"• 单击歌词面板返回专辑封面\n"
+"• 通过 lrclib.net 与播放同步的歌词\n"
+"• 每个播放器独立的歌词切换（每个标签页独立）\n"
+"• 记住所有已检测到的应用 —— 可随时重新启用"
+
 
 #: prefs.js:2710
 msgid "Copy to Clipboard"

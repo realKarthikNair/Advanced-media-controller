@@ -856,7 +856,6 @@ msgstr "MPRIS D-Bus இடைமுகம் - நிலையான மீட�
 msgid "Key Features"
 msgstr "முக்கிய அம்சங்கள்"
 
-#: prefs.js:2646
 msgid ""
 "• Multi-instance browser support\n"
 "• Per-app rotating vinyl record album art\n"
@@ -869,6 +868,16 @@ msgid ""
 "• Per-player lyrics toggle (each tab independent)\n"
 "• All seen apps remembered — re-enable any time"
 msgstr ""
+"• பல browser instance-களுக்கான ஆதரவு\n"
+"• ஒவ்வொரு செயலிக்கும் தனித்தனி சுழலும் Vinyl record album art\n"
+"• Animated tonearm\n"
+"• மென்மையான animation-கள்\n"
+"• ஒவ்வொரு செயலிக்கும் Vinyl-ஐ மாற்ற double-click\n"
+"• Synced lyrics காண album art மீது triple-click\n"
+"• Album art-க்கு திரும்ப lyrics panel மீது single-click\n"
+"• lrclib.net மூலம் playback-க்கு ஒத்திசைக்கப்பட்ட பாடல்வரிகள்\n"
+"• ஒவ்வொரு player-க்கும் தனித்தனி lyrics toggle (ஒவ்வொரு tab-மும் சுயாதீனம்)\n"
+"• காணப்பட்ட அனைத்து செயலிகளும் நினைவில் வைக்கப்படும் — எப்போது வேண்டுமானாலும் மீண்டும் இயக்கலாம்"
 
 #: prefs.js:2710
 msgid "Copy to Clipboard"

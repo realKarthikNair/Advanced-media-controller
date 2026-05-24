@@ -165,10 +165,8 @@ msgstr "Schallplatten-Rotationsanimation"
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "Schallplatten-Rotation aktivieren (globaler Standard)"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"'Vinyl Apps' section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "Globale Standardeinstellung, wenn keine app-spezifische Einstellung existiert. App-spezifische Überschreibungen im Abschnitt „Vinyl Apps“ haben Vorrang."
 "Globaler Standard, wenn keine App-spezifische Einstellung vorhanden ist. "
 "App-spezifische Ueberschreibungen im Abschnitt Vinyl-Apps haben Vorrang."
 
@@ -1039,11 +1037,17 @@ msgstr "Entfernt alle Schrift-, Farb- und Symbolgroessen-Anpassungen"
 msgid "Text Colour"
 msgstr "Textfarbe"
 
+msgid "Inherit"
+msgstr "Vererben"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "Vererben verwendet die Farbe des Shell-Themas"
+msgstr ""Vererben" verwendet die Farbe des Shell-Themas"
 
 msgid "Bold"
 msgstr "Fett"
 
 msgid "Use bold font weight"
 msgstr "Fette Schriftstaerke verwenden"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "Schriftart für die Künstlernamen-Beschriftung im Popup-Player"

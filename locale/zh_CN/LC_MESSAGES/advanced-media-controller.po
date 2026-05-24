@@ -151,10 +151,8 @@ msgstr "黑胶唱片旋转动画"
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "启用黑胶唱片旋转（全局默认）"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"‘Vinyl Apps’ section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "当不存在按应用设置时的全局默认值。‘Vinyl Apps’ 部分中的应用级覆盖设置优先。"
 
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "旋转速度（每圈秒数）"
@@ -926,11 +924,16 @@ msgstr "清除所有字体、颜色和图标大小覆盖设置"
 msgid "Text Colour"
 msgstr "文本颜色"
 
-msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "“继承”使用 Shell 主题颜色"
+msgid "Inherit"
+msgstr "继承"
 
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr ""继承" 使用 Shell 主题颜色"
 msgid "Bold"
 msgstr "粗体"
 
 msgid "Use bold font weight"
 msgstr "使用粗体字重"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "弹出播放器中艺术家名称标签的字体"

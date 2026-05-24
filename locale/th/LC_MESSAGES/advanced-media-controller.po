@@ -882,11 +882,17 @@ msgstr "ล้างการปรับแต่งแบบอักษร �
 msgid "Text Colour"
 msgstr "สีข้อความ"
 
+msgid "Inherit"
+msgstr "สืบทอด"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "«สืบทอด» จะใช้สีของธีม Shell"
+msgstr ""สืบทอด" ใช้สีจากธีม Shell"
 
 msgid "Bold"
 msgstr "ตัวหนา"
 
 msgid "Use bold font weight"
 msgstr "ใช้ความหนาของแบบอักษรตัวหนา"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "แบบอักษรสำหรับป้ายชื่อศิลปินในเครื่องเล่นป๊อปอัป"

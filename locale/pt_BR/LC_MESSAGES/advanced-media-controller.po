@@ -151,10 +151,8 @@ msgstr "Animação de rotação do disco de vinil"
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "Ativar rotação de vinil (padrão global)"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"‘Vinyl Apps’ section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "Padrão global quando não existe configuração por aplicativo. As configurações por aplicativo na seção «Vinyl Apps» têm prioridade."
 
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "Velocidade de rotação (segundos por revolução)"
@@ -927,11 +925,17 @@ msgstr "Remove todas as personalizações de fonte, cor e tamanho de ícone"
 msgid "Text Colour"
 msgstr "Cor do texto"
 
+msgid "Inherit"
+msgstr "Herdar"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "«Herdar» usa a cor do tema Shell"
+msgstr ""Herdar" usa a cor do tema do Shell"
 
 msgid "Bold"
 msgstr "Negrito"
 
 msgid "Use bold font weight"
 msgstr "Usar espessura de fonte em negrito"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "Fonte para o rótulo do nome do artista no reprodutor pop-up"

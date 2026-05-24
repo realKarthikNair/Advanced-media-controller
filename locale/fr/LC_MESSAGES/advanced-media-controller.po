@@ -151,10 +151,8 @@ msgstr "Animation de rotation du disque vinyle"
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "Activer la rotation du vinyle (valeur globale par défaut)"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"‘Vinyl Apps’ section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "Valeur par défaut globale lorsqu’aucun paramètre par application n’existe. Les paramètres par application dans la section « Vinyl Apps » sont prioritaires."
 
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "Vitesse de rotation (secondes par tour)"
@@ -928,8 +926,11 @@ msgstr "Efface toutes les surcharges de police, de couleur et de taille d'icône
 msgid "Text Colour"
 msgstr "Couleur du texte"
 
+msgid "Inherit"
+msgstr "Hériter"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "\"Hériter\" utilise la couleur du thème du Shell"
+msgstr ""Hériter" utilise la couleur du thème Shell"
 
 msgid "Bold"
 msgstr "Audacieuse"
@@ -981,3 +982,7 @@ msgstr "☕ Soutenez-nous sur Liberapay – scannez le code QR !"
 
 msgid "Scan QR code to open Liberapay"
 msgstr "Scannez le code QR pour ouvrir Liberapay"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "Police pour l'étiquette du nom de l'artiste dans le lecteur contextuel"
+

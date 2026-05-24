@@ -151,10 +151,8 @@ msgstr "வினைல் வட்டு சுழற்சி அனிமே
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "வினைல் வட்டு சுழற்சியை இயக்கு (உலகளாவிய இயல்பு)"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"‘Vinyl Apps’ section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "ஒவ்வொரு பயன்பாட்டிற்கும் அமைப்பு இல்லாதபோது இது உலகளாவிய இயல்புநிலை ஆகும். ‘Vinyl Apps’ பிரிவில் உள்ள பயன்பாட்டுக்கான அமைப்புகள் முன்னுரிமை பெறும்."
 
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "சுழற்சி வேகம் (ஒரு சுற்றுக்கு செகண்டுகள்)"
@@ -927,11 +925,17 @@ msgstr "அனைத்து எழுத்துரு, நிறம் ம�
 msgid "Text Colour"
 msgstr "உரை நிறம்"
 
+msgid "Inherit"
+msgstr "இனெரிட்"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "«மரபுரிமை» Shell தீம் நிறத்தை பயன்படுத்தும்"
+msgstr ""இனெரிட்" Shell தீம் நிறத்தை பயன்படுத்துகிறது"
 
 msgid "Bold"
 msgstr "தடித்த"
 
 msgid "Use bold font weight"
 msgstr "தடித்த எழுத்துருவைப் பயன்படுத்து"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "பாப்அப் பிளேயரில் கலைஞர் பெயர் லேபலுக்கான எழுத்துரு"

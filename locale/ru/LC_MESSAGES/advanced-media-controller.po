@@ -151,10 +151,8 @@ msgstr "Анимация вращения виниловой пластинки"
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "Включить вращение виниловой пластинки (глобально)"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"‘Vinyl Apps’ section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "Глобальное значение по умолчанию, если нет настроек для отдельных приложений. Настройки приложений в разделе «Vinyl Apps» имеют приоритет."
 
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "Скорость вращения (секунд на оборот)"
@@ -927,11 +925,17 @@ msgstr "Удаляет все пользовательские настройк�
 msgid "Text Colour"
 msgstr "Цвет текста"
 
+msgid "Inherit"
+msgstr "Наследовать"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "«Наследовать» использует цвет темы Shell"
+msgstr ""Наследовать" использует цвет темы Shell"
 
 msgid "Bold"
 msgstr "Жирный"
 
 msgid "Use bold font weight"
 msgstr "Использовать жирное начертание шрифта"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "Шрифт для метки имени исполнителя во всплывающем проигрывателе"

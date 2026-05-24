@@ -151,10 +151,8 @@ msgstr "바이닐 레코드 회전 애니메이션"
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "바이닐 레코드 회전 활성화 (전역 기본값)"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"'Vinyl Apps' section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "앱별 설정이 없는 경우의 전역 기본값입니다. ‘Vinyl Apps’ 섹션의 앱별 설정이 우선 적용됩니다."
 
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "회전 속도 (회전당 초)"
@@ -927,11 +925,17 @@ msgstr "모든 글꼴, 색상 및 아이콘 크기 재정의를 제거합니다"
 msgid "Text Colour"
 msgstr "텍스트 색상"
 
+msgid "Inherit"
+msgstr "상속"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "«상속»은 Shell 테마 색상을 사용합니다"
+msgstr ""상속"은 Shell 테마 색상을 사용합니다"
 
 msgid "Bold"
 msgstr "굵게"
 
 msgid "Use bold font weight"
 msgstr "굵은 글꼴 두께 사용"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "팝업 플레이어의 아티스트 이름 레이블에 사용할 글꼴"

@@ -144,11 +144,17 @@ msgstr "सभी फ़ॉन्ट, रंग और आइकन-आकार
 msgid "Text Colour"
 msgstr "पाठ रंग"
 
+msgid "Inherit"
+msgstr "इनहेरिट"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "\"इनहेरिट\" Shell थीम का रंग उपयोग करता है"
+msgstr ""इनहेरिट" Shell थीम के रंग का उपयोग करता है"
 
 msgid "Bold"
 msgstr "गाढ़ा"
+
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "जब प्रति-ऐप सेटिंग मौजूद नहीं होती, तब यह वैश्विक डिफ़ॉल्ट होता है। ‘Vinyl Apps’ सेक्शन में प्रति-ऐप सेटिंग्स को प्राथमिकता दी जाती है।"
 
 msgid "Use bold font weight"
 msgstr "गाढ़े फ़ॉन्ट का उपयोग करें"
@@ -198,3 +204,6 @@ msgid ""
 msgstr ""
 "\"%s\" के लिए एक कस्टम प्रदर्शन नाम दर्ज करें।\n"
 "डिफ़ॉल्ट पर रीसेट करने के लिए खाली छोड़ दें।"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "पॉपअप प्लेयर में कलाकार के नाम की लेबल के लिए फ़ॉन्ट"

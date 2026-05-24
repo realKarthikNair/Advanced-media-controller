@@ -151,10 +151,8 @@ msgstr "Rotatie-animatie vinylplaat"
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "Vinylplaatrotatie inschakelen (globaal standaard)"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"‘Vinyl Apps’ section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "Globale standaard wanneer er geen app-specifieke instelling bestaat. App-specifieke instellingen in de sectie ‘Vinyl Apps’ hebben prioriteit."
 
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "Rotatiesnelheid (seconden per omwenteling)"
@@ -927,11 +925,17 @@ msgstr "Verwijdert alle aangepaste lettertypen, kleuren en pictogramgroottes"
 msgid "Text Colour"
 msgstr "Tekstkleur"
 
+msgid "Inherit"
+msgstr "Overnemen"
+
 msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "«Overnemen» gebruikt de kleur van het Shell-thema"
+msgstr ""Overnemen" gebruikt de kleur van het Shell-thema"
 
 msgid "Bold"
 msgstr "Vet"
 
 msgid "Use bold font weight"
 msgstr "Gebruik een vet lettertype"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "Lettertype voor het artiestnaametiket in de pop-upspeler"

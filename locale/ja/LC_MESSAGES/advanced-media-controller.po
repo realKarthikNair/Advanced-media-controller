@@ -151,10 +151,8 @@ msgstr "レコード盤回転アニメーション"
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "レコード盤回転を有効にする（グローバルデフォルト）"
 
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"‘Vinyl Apps’ section take priority."
-msgstr ""
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "アプリごとの設定がない場合のグローバル既定値です。「Vinyl Apps」セクションのアプリごとの設定が優先されます。"
 
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "回転速度（1回転あたりの秒数）"
@@ -928,6 +926,9 @@ msgstr "フォント、カラー、アイコンサイズの上書き設定をす
 msgid "Text Colour"
 msgstr "テキストカラー"
 
+msgid "Inherit"
+msgstr "継承"
+
 msgid "\"Inherit\" uses the Shell theme colour"
 msgstr "「継承」にすると Shell テーマのカラーを使用します"
 
@@ -981,3 +982,7 @@ msgstr "☕ Liberapay で支援する – QR コードをスキャン！"
 
 msgid "Scan QR code to open Liberapay"
 msgstr "QR コードをスキャンして Liberapay を開く"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "ポップアッププレーヤー内のアーティスト名ラベルのフォント"
+

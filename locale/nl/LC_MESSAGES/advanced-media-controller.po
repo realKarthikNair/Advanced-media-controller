@@ -969,7 +969,7 @@ msgstr "Een functie aanvragen"
 msgid "Star on GitHub"
 msgstr "Markeren op GitHub"
 
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
+
 
 msgid "%d clicks"
 msgstr "%d klikken"

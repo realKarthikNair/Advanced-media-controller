@@ -896,7 +896,7 @@ msgstr "மூடு"
 msgid "Media Controls"
 msgstr "மீடியா கட்டுப்பாடுகள்"
 
-#. ── New strings added in v5.3+ ─────────────────────────────────────────────
+
 
 #: ui/generalPage.js
 msgid "Panel Label Width"
@@ -966,7 +966,7 @@ msgstr "அம்சம் கோரு"
 msgid "Star on GitHub"
 msgstr "GitHub இல் நட்சத்திரம் வழங்கு"
 
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
+
 
 msgid "%d clicks"
 msgstr "%d கிளிக்குகள்"

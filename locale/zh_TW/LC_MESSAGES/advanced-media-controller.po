@@ -978,7 +978,7 @@ msgstr "提示：停駐角度必須大於播放角度"
 msgid "E.g. parked = 25°, playing = 8°. If they are equal or reversed the arm will animate incorrectly."
 msgstr "例如：停駐 = 25°，播放 = 8°。若相等或顛倒，唱臂動畫將不正確。"
 
-#. ── About page — GitHub section ──────────────────────────────────────────────
+
 
 #: ui/aboutPage.js
 msgid "Report a Bug"
@@ -992,9 +992,7 @@ msgstr "請求新功能"
 msgid "Star on GitHub"
 msgstr "在 GitHub 上標星"
 
-#. ── About page — Donation section ────────────────────────────────────────────
 
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
 
 msgid "%d clicks"
 msgstr "%d 次點擊"

@@ -896,7 +896,7 @@ msgstr "Fechar"
 msgid "Media Controls"
 msgstr "Controles de mídia"
 
-#. ── New strings added in v5.3+ ─────────────────────────────────────────────
+
 
 #: ui/generalPage.js
 msgid "Panel Label Width"
@@ -966,7 +966,7 @@ msgstr "Solicitar um recurso"
 msgid "Star on GitHub"
 msgstr "Favoritar no GitHub"
 
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
+
 
 msgid "%d clicks"
 msgstr "%d cliques"

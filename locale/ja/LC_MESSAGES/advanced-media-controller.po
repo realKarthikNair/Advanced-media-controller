@@ -898,7 +898,7 @@ msgstr "閉じる"
 msgid "Media Controls"
 msgstr "メディアコントロール"
 
-#. ── New strings added in v5.3+ ─────────────────────────────────────────────
+
 
 #: ui/generalPage.js
 msgid "Panel Label Width"

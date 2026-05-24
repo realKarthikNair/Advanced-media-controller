@@ -966,7 +966,7 @@ msgstr "Richiedi una funzionalità"
 msgid "Star on GitHub"
 msgstr "Aggiungi stella su GitHub"
 
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
+
 
 msgid "%d clicks"
 msgstr "%d clic"

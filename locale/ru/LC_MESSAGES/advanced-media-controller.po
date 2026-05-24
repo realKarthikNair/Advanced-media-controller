@@ -220,7 +220,6 @@ msgid "How the animated vinyl record works"
 msgstr "Как работает анимированная виниловая пластинка"
 
 #: prefs.js:420
-msgid ""
 "- Album cover appears on a spinning vinyl disc\n"
 "- Black vinyl grooves are visible around the edges\n"
 "- Animated tonearm moves in and out with playback state\n"
@@ -231,6 +230,15 @@ msgid ""
 "- Per-app settings override the global default above\n"
 "- All seen apps are stored; re-enable any time from Vinyl Apps page"
 msgstr ""
+"- Обложка альбома отображается на вращающейся виниловой пластинке\n"
+"- Чёрные виниловые дорожки видны по краям\n"
+"- Анимированный тонарм движется в зависимости от состояния воспроизведения\n"
+"- Вращение плавно приостанавливается при паузе музыки\n"
+"  (угол пластинки сохраняется и продолжается с того же положения)\n"
+"- Пластинка сбрасывается на 0° только при настоящей остановке\n"
+"- Дважды щёлкните по обложке альбома, чтобы включить или выключить винил только для ЭТОГО приложения проигрывателя\n"
+"- Настройки для отдельных приложений переопределяют глобальные настройки выше\n"
+"- Все обнаруженные приложения сохраняются; их можно снова включить в любое время на странице Vinyl Apps"
 
 #: prefs.js:445
 msgid "Vinyl Apps"

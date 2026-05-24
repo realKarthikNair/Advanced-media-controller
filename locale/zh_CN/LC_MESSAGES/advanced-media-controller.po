@@ -231,6 +231,16 @@ msgid ""
 "- Per-app settings override the global default above\n"
 "- All seen apps are stored; re-enable any time from Vinyl Apps page"
 msgstr ""
+"- 专辑封面会显示在旋转的 Vinyl 唱片上\n"
+"- 边缘周围可见黑色 Vinyl 纹路\n"
+"- 动画唱臂会根据播放状态移动\n"
+"- 音乐暂停时，旋转会平滑暂停\n"
+"  （唱片角度会被保留，并从相同位置继续）\n"
+"- 唱片仅在真正停止时才会重置为 0°\n"
+"- 双击专辑封面，仅切换该播放器应用的 Vinyl 效果\n"
+"- 每个应用的设置会覆盖上方的全局默认设置\n"
+"- 所有检测到的应用都会被保存；可随时在 Vinyl Apps 页面重新启用"
+
 
 #: prefs.js:445
 msgid "Vinyl Apps"

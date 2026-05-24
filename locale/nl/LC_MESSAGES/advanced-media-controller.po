@@ -1,11 +1,7 @@
-# Dutch translation for advanced-media-controller.
-# Copyright (C) 2026 Sanjai Shaarugesh
-# GPL-2.0-or-later
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issuesn"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -16,117 +12,89 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: prefs.js:91 prefs.js:2354 prefs.js:2387
 msgid "Advanced Media Controller"
 msgstr "Geavanceerde mediaregelaar"
 
-#: prefs.js:97
 msgid "General"
 msgstr "Algemeen"
 
-#: prefs.js:103
 msgid "Panel Placement"
 msgstr "Paneelplaatsing"
 
-#: prefs.js:104
 msgid "Where the indicator sits in the top bar"
 msgstr "Waar de indicator zich in de bovenbalk bevindt"
 
-#: prefs.js:108
 msgid "Panel Position"
 msgstr "Paneelpositie"
 
-#: prefs.js:110
 msgid "Left"
 msgstr "Links"
 
-#: prefs.js:110
 msgid "Center"
 msgstr "Midden"
 
-#: prefs.js:110
 msgid "Right"
 msgstr "Rechts"
 
-#: prefs.js:125
 msgid "Panel Index"
 msgstr "Paneelindex"
 
-#: prefs.js:126
 msgid "Position within the panel area (-1 = automatic)"
 msgstr "Positie binnen het paneelgebied (-1 = automatisch)"
 
-#: prefs.js:144
 msgid "Panel Label"
 msgstr "Paneellabel"
 
-#: prefs.js:145
 msgid "Track name shown in the top bar"
 msgstr "Tracknaam in de bovenbalk"
 
-#: prefs.js:150
 msgid "Show Track Name"
 msgstr "Tracknaam tonen"
 
-#: prefs.js:151
 msgid "Display the current track title in the panel"
 msgstr "Huidige tracktitel in het paneel tonen"
 
-#: prefs.js:162
 msgid "Show Artist Name"
 msgstr "Artiestnaam tonen"
 
-#: prefs.js:163
 msgid "Append the artist name to the track title"
 msgstr "Artiestnaam toevoegen aan de tracktitel"
 
-#: prefs.js:174
 msgid "Title / Artist Separator"
 msgstr "Scheidingsteken titel/artiest"
 
-#: prefs.js:184
 msgid "Panel Scrolling"
 msgstr "Paneelscrolling"
 
-#: prefs.js:185
 msgid "Marquee scroll of the track label in the top bar"
 msgstr "Marquee-scroll van het tracklabel in de bovenbalk"
 
-#: prefs.js:190
 msgid "Enable Panel Label Scrolling"
 msgstr "Paneellabelscrolling inschakelen"
 
-#: prefs.js:192
 msgid ""
 "Scroll the track/artist text one full loop then pause before repeating. When "
 "off, the text is truncated with an ellipsis."
 msgstr "Tekst één volledige lus scrollen dan pauzeren. Uitgeschakeld: tekst afgekort met ellips."
 
-#: prefs.js:205
 msgid "Panel Scroll Speed"
 msgstr "Scrollsnelheid paneel"
 
-#: prefs.js:206 prefs.js:314 prefs.js:354
 msgid "1 = slowest, 10 = fastest"
 msgstr "1 = langzaamst, 10 = snelst"
 
-#: prefs.js:224
 msgid "System Integration"
 msgstr "Systeemintegratie"
 
-#: prefs.js:226
 msgid "Controls how this extension interacts with other parts of GNOME Shell."
 msgstr "Bepaalt hoe deze extensie samenwerkt met andere delen van GNOME Shell."
 
-#: prefs.js:237
 msgid "Hide Default GNOME Media Player"
 msgstr "Standaard GNOME-mediaspeler verbergen"
 
-#: prefs.js:239
 msgid "Remove the built-in media controls from the system date/time menu"
 msgstr "Ingebouwde mediabediening verwijderen uit het datum/tijd-menu"
 
-#: prefs.js:260
 msgid ""
 "When ON, the extension hides the stock GNOME media controls that\n"
 "normally appear in the calendar / notification panel (the date-time\n"
@@ -137,89 +105,69 @@ msgid ""
 "  • Disable or uninstall this extension."
 msgstr ""
 
-#: prefs.js:286
 msgid "Popup Player"
 msgstr "Pop-upspeler"
 
-#: prefs.js:292
 msgid "Title Scrolling"
 msgstr "Titelscrolling"
 
-#: prefs.js:293
 msgid "Marquee behaviour for the track title inside the popup"
 msgstr "Marqueegedrag voor de tracktitel in de pop-up"
 
-#: prefs.js:298
 msgid "Enable Title Scrolling"
 msgstr "Titelscrolling inschakelen"
 
-#: prefs.js:300
 msgid ""
 "Scroll long track titles from start to end, pause, then repeat. When off, "
 "the text is truncated with an ellipsis."
 msgstr "Lange tracktitels scrollen van begin tot einde, pauzeren dan herhalen. Uitgeschakeld: tekst afgekort."
 
-#: prefs.js:313
 msgid "Title Scroll Speed"
 msgstr "Scrollsnelheid titel"
 
-#: prefs.js:332
 msgid "Artist Scrolling"
 msgstr "Artiestscrolling"
 
-#: prefs.js:333
 msgid "Marquee behaviour for the artist name inside the popup"
 msgstr "Marqueegedrag voor de artiestnaam in de pop-up"
 
-#: prefs.js:338
 msgid "Enable Artist Scrolling"
 msgstr "Artiestscrolling inschakelen"
 
-#: prefs.js:340
 msgid ""
 "Scroll long artist names from start to end, pause, then repeat. When off, "
 "the text is truncated with an ellipsis."
 msgstr "Lange artiestnamen scrollen, pauzeren dan herhalen. Uitgeschakeld: tekst afgekort."
 
-#: prefs.js:353
 msgid "Artist Scroll Speed"
 msgstr "Scrollsnelheid artiest"
 
-#: prefs.js:373
 msgid "Album Art"
 msgstr "Albumhoes"
 
-#: prefs.js:374
 msgid "Vinyl-record rotation animation"
 msgstr "Rotatie-animatie vinylplaat"
 
-#: prefs.js:379
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "Vinylplaatrotatie inschakelen (globaal standaard)"
 
-#: prefs.js:381
 msgid ""
 "Global default when no per-app setting exists. Per-app overrides in the "
 "‘Vinyl Apps’ section take priority."
 msgstr ""
 
-#: prefs.js:395
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "Rotatiesnelheid (seconden per omwenteling)"
 
-#: prefs.js:396
 msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
 msgstr "5 = snelst, 60 = langzaamst. Aanbevolen: 20–30"
 
-#: prefs.js:414
 msgid "Vinyl Effect Details"
 msgstr "Details vinyleffect"
 
-#: prefs.js:415
 msgid "How the animated vinyl record works"
 msgstr "Hoe de geanimeerde vinylplaat werkt"
 
-#: prefs.js:420
 msgid ""
 "- Album cover appears on a spinning vinyl disc\n"
 "- Black vinyl grooves are visible around the edges\n"
@@ -241,216 +189,160 @@ msgstr ""
 "- Instellingen per app overschrijven de globale standaard hierboven\n"
 "- Alle gedetecteerde apps worden opgeslagen; schakel ze op elk moment opnieuw in via de Vinyl Apps-pagina"
 
-#: prefs.js:445
 msgid "Vinyl Apps"
 msgstr "Vinyl-apps"
 
-#: prefs.js:453
 msgid "Player Filter"
 msgstr "Spelerfilter"
 
-#: prefs.js:461
 msgid "Lyrics"
 msgstr "Songteksten"
 
-#: prefs.js:519 prefs.js:546
 msgid "Filter Mode"
 msgstr "Filtermodus"
 
-#: prefs.js:521
 msgid "Choose whether the list below acts as a blacklist (block listed apps) or a whitelist (allow only listed apps). Set to Off to disable filtering entirely."
 msgstr "Kies of de onderstaande lijst werkt als een zwarte lijst (vermelde apps blokkeren) of een witte lijst (alleen vermelde apps toestaan). Stel in op ‘Uit’ om filtering volledig uit te schakelen."
 
-#: prefs.js:532
 msgid "Off"
 msgstr "Uit"
 
-#: prefs.js:533
 msgid "Blacklist"
 msgstr "Zwarte lijst"
 
-#: prefs.js:534
 msgid "Whitelist"
 msgstr "Witte lijst"
 
-#: prefs.js:540
 msgid "Show all media players — filtering is disabled"
 msgstr "Alle mediaspelers tonen — filteren uitgeschakeld"
 
-#: prefs.js:541
 msgid "Hide only the players you add to the list below"
 msgstr "Alleen spelers in de onderstaande lijst verbergen"
 
-#: prefs.js:542
 msgid "Show only the players you add to the list below"
 msgstr "Alleen spelers in de onderstaande lijst tonen"
 
-#: prefs.js:569
 msgid "Saved Players"
 msgstr "Opgeslagen spelers"
 
-#: prefs.js:571
 msgid "Each saved player can be individually enabled or disabled in the filter without removing it. The toggle controls whether the filter rule is active for that app. Use the trash button to remove it from the list entirely."
 msgstr "Elke opgeslagen speler kan afzonderlijk in het filter worden in- of uitgeschakeld zonder deze te verwijderen. De schakelaar bepaalt of de filterregel actief is voor die app. Gebruik de prullenbakknop om deze volledig uit de lijst te verwijderen."
 
-#: prefs.js:597
 msgid "No players saved yet"
 msgstr "Nog geen spelers opgeslagen"
 
-#: prefs.js:599
 msgid "Detect running players below and click “Add to Filter” to add them here."
 msgstr "Detecteer hieronder actieve spelers en klik op ‘Toevoegen aan filter’ om ze hier toe te voegen."
 
-#: prefs.js:653
-#, javascript-format
 msgid "Filter rule active for “%s” — click to disable"
 msgstr "Filterregel actief voor ‘%s’ — klikken om te deactiveren"
 
-#: prefs.js:654
-#, javascript-format
 msgid "Filter rule disabled for “%s” — click to enable"
 msgstr "Filterregel uitgeschakeld voor ‘%s’ — klikken om te activeren"
 
-#: prefs.js:676
-#, javascript-format
 msgid "Remove “%s” from the filter list"
 msgstr "‘%s’ uit de filterlijst verwijderen"
 
-#: prefs.js:709
 msgid "Detected Players"
 msgstr "Gedetecteerde spelers"
 
-#: prefs.js:711
 msgid "Active MPRIS players found on the session D-Bus. Click “Add to Filter” to save a player to the list above."
 msgstr "Actieve MPRIS-spelers gevonden op de sessie-D-Bus. Klik op ‘Toevoegen aan filter’ om een speler op te slaan in de bovenstaande lijst."
 
-#: prefs.js:718
 msgid "Scan for running players"
 msgstr "Zoeken naar actieve spelers"
 
-#: prefs.js:719
 msgid "Detects players currently broadcasting on MPRIS"
 msgstr "Detecteert spelers die momenteel via MPRIS uitzenden"
 
-#: prefs.js:725
 msgid "Refresh the detected player list"
 msgstr "Lijst met gedetecteerde spelers vernieuwen"
 
-#: prefs.js:753
 msgid "Could not connect to the session bus"
 msgstr "Kon geen verbinding maken met de sessiebus"
 
-#: prefs.js:783 prefs.js:1375
 msgid "No active players detected"
 msgstr "Geen actieve spelers gedetecteerd"
 
-#: prefs.js:784 prefs.js:1376
 msgid "Open a music app and click Refresh"
 msgstr "Open een muziekapp en klik op Vernieuwen"
 
-#: prefs.js:842 prefs.js:861 prefs.js:871
 msgid "Saved ✓"
 msgstr "Opgeslagen ✓"
 
-#: prefs.js:843 prefs.js:871
 msgid "Add to Filter"
 msgstr "Toevoegen aan filter"
 
-#: prefs.js:849 prefs.js:864
-#, javascript-format
 msgid "“%s” is already in the filter list"
 msgstr "‘%s’ staat al in de filterlijst"
 
-#: prefs.js:850
-#, javascript-format
 msgid "Add “%s” to the filter list (enabled by default)"
 msgstr "‘%s’ toevoegen aan de filterlijst (standaard ingeschakeld)"
 
-#: prefs.js:899
 msgid "Synced Lyrics"
 msgstr "Gesynchroniseerde songteksten"
 
-#: prefs.js:901
 msgid "Time-synced lyrics fetched from lrclib.net — free, no account needed"
 msgstr "Tijdgesynchroniseerde songteksten van lrclib.net — gratis, geen account vereist"
 
-#: prefs.js:907
 msgid "Enable Synced Lyrics"
 msgstr "Gesynchroniseerde songteksten inschakelen"
 
-#: prefs.js:909
 msgid ""
 "Fetch and display scrolling lyrics that follow the current playback position"
 msgstr "Scrollende songteksten ophalen en weergeven die de afspeelpositie volgen"
 
-#: prefs.js:926
 msgid "How to Use Lyrics"
 msgstr "Songteksten gebruiken"
 
-#: prefs.js:928
 msgid "Lyrics are tied to each player tab independently — Spotify and Firefox each remember their own setting"
 msgstr "Songteksten zijn onafhankelijk gekoppeld aan elk speler-tabblad — Spotify en Firefox onthouden elk hun eigen instelling"
 
-#: prefs.js:936
 msgid "Start playing a song"
 msgstr "Begin een nummer af te spelen"
 
-#: prefs.js:938
 msgid "Open any media player or browser tab (Spotify, YouTube Music, VLC, Rhythmbox…) and play a track so it appears in the panel."
 msgstr "Open een mediaspeler of browsertabblad (Spotify, YouTube Music, VLC, Rhythmbox…) en speel een nummer af zodat het in het paneel verschijnt."
 
-#: prefs.js:943
 msgid "Open the popup player"
 msgstr "Pop-upspeler openen"
 
-#: prefs.js:945
 msgid "Click the media controller icon in the top panel to open the popup. You’ll see the album art, track title, and playback controls."
 msgstr "Klik op het mediabedieningspictogram in het bovenpaneel om de pop-up te openen. Je ziet de albumhoes, tracktitel en afspeelbediening."
 
-#: prefs.js:950
 msgid "Triple-click the album art to show lyrics"
 msgstr "Drievoudig klikken op de albumhoes om songteksten te tonen"
 
-#: prefs.js:952
 msgid ""
 "Click the album art three times in quick succession. The cover image will be "
 "replaced by the lyrics panel, which scrolls automatically in time with the "
 "music."
 msgstr ""
 
-#: prefs.js:957
 msgid "Single-click the lyrics panel to go back"
 msgstr "Eén keer klikken op het songtekstenpaneel om terug te gaan"
 
-#: prefs.js:959
 msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art — vinyl or normal cover, whichever that app uses."
 msgstr "Tik één keer ergens op het songtekstpaneel om het te sluiten en terug te keren naar de albumhoes — vinyl of normale hoes, afhankelijk van wat de app gebruikt."
 
-#: prefs.js:964
 msgid "Triple-click again to re-open"
 msgstr "Drievoudig klikken om opnieuw te openen"
 
-#: prefs.js:966
 msgid "You can toggle the lyrics panel as many times as you like. Each player tab remembers independently whether lyrics are open."
 msgstr "Je kunt het songtekstpaneel zo vaak als je wilt in- of uitschakelen. Elk speler-tabblad onthoudt onafhankelijk of de songteksten geopend zijn."
 
-#: prefs.js:986
 msgid "Lyrics Behaviour"
 msgstr "Gedrag songteksten"
 
-#: prefs.js:987
 msgid "What happens behind the scenes"
 msgstr "Wat er op de achtergrond gebeurt"
 
-#: prefs.js:992
 msgid "Lyrics details & edge cases"
 msgstr "Details songteksten en randgevallen"
 
-#: prefs.js:993
 msgid "What to expect when the lyrics panel is open"
 msgstr "Wat te verwachten wanneer het songtekstenpaneel open is"
 
-#: prefs.js:999
 msgid ""
 "Source\n"
 "  • Lyrics are fetched from lrclib.net — a free, open public database\n"
@@ -500,112 +392,84 @@ msgstr ""
 "  • Wanneer je vooruit of achteruit zoekt, springt de gemarkeerde regel\n"
 "    direct naar de juiste positie"
 
-
-#: prefs.js:1039
 msgid "Album Art Click Actions"
 msgstr "Klikacties albumhoes"
 
-#: prefs.js:1041
 msgid "Summary of what each click pattern does on the album art cover"
 msgstr "Overzicht van de acties van elk klikpatroon op de albumhoes"
 
-#: prefs.js:1049
 msgid "Single click"
 msgstr "Enkele klik"
 
-#: prefs.js:1051
 msgid ""
 "When lyrics are showing: closes the lyrics panel and returns to the album art"
 msgstr "Bij weergegeven songteksten: paneel sluiten en terugkeren naar albumhoes"
 
-#: prefs.js:1056
 msgid "Double click"
 msgstr "Dubbelklik"
 
-#: prefs.js:1058
 msgid "Toggles the spinning vinyl record effect for that specific app (remembered independently per app)"
 msgstr "Schakelt het draaiende vinylplaateffect voor die specifieke app in of uit (afzonderlijk per app onthouden)"
 
-#: prefs.js:1063
 msgid "Triple click"
 msgstr "Drievoudige klik"
 
-#: prefs.js:1065
 msgid "Toggles the synced lyrics panel for the current player tab (remembered independently per player)"
 msgstr "Schakelt het gesynchroniseerde songtekstpaneel voor het huidige speler-tabblad in of uit (afzonderlijk per speler onthouden)"
 
-#: prefs.js:1084
 msgid "Data Source"
 msgstr "Gegevensbron"
 
-#: prefs.js:1085
 msgid "Where lyrics come from"
 msgstr "Waar songteksten vandaan komen"
 
-#: prefs.js:1090
 msgid "lrclib.net"
 msgstr "lrclib.net"
 
-#: prefs.js:1092
 msgid ""
 "Free, open-source time-synced lyrics database — no sign-up, no tracking, no "
 "ads"
 msgstr "Gratis open-source tijdgesynchroniseerde songtekstendatabase — geen registratie, tracking of advertenties"
 
-#: prefs.js:1120
 msgid "Privacy note"
 msgstr "Privacyopmerking"
 
-#: prefs.js:1122
 msgid ""
 "A request containing the track title, artist, album and duration is sent to "
 "lrclib.net when you open the lyrics panel. No personal data or user "
 "identifiers are included."
 msgstr ""
 
-#: prefs.js:1140
 msgid "How to Enable Vinyl Style for an App"
 msgstr "Vinylstijl inschakelen voor een app"
 
-#: prefs.js:1147
 msgid "Start playing music"
 msgstr "Begin muziek af te spelen"
 
-#: prefs.js:1149
 msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
 msgstr "Open een mediaspeler of browser-webapp (YouTube, Spotify Web, SoundCloud enz.) en speel een nummer af zodat deze als mediabron verschijnt."
 
-#: prefs.js:1154
 msgid "Open the extension popup"
 msgstr "Extensiepop-up openen"
 
-#: prefs.js:1156
 msgid "Click the media controller in the top panel to open the popup player."
 msgstr "Klik op de mediaregelaar in het bovenste paneel om de pop-upspeler te openen."
 
-#: prefs.js:1161
 msgid "Double-click the album art"
 msgstr "Dubbelklik op de albumhoes"
 
-#: prefs.js:1163
 msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
 msgstr "Dubbelklik op de albumhoes in de pop-up om de vinylplaatstijl voor die specifieke app of browserbron in of uit te schakelen. Voor browsers (Chrome, Firefox enz.) wordt elke site (YouTube, YouTube Music, Spotify Web) als een afzonderlijk item opgeslagen."
 
-
-#: prefs.js:1169
 msgid "Manage saved instances below"
 msgstr "Opgeslagen exemplaren hieronder beheren"
 
-#: prefs.js:1171
 msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. “YouTube Music (Chrome)” and are tracked independently. Toggle them on/off or remove them at any time."
 msgstr "Alle opgeslagen instanties verschijnen in de onderstaande sectie. Browser-webappbronnen verschijnen bijvoorbeeld als “YouTube Music (Chrome)” en worden onafhankelijk gevolgd. Je kunt ze op elk moment in- of uitschakelen of verwijderen."
 
-
-#: prefs.js:1192
 msgid "Saved App Instances"
 msgstr "Opgeslagen app-exemplaren"
 
-#: prefs.js:1194
 msgid ""
 "Instances stored by double-clicking the album art in the popup. Icons are "
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
@@ -615,14 +479,11 @@ msgstr ""
 "Pictogrammen worden geladen vanuit de systeem-.desktop-database. Schakel "
 "het vinyl-effect in of uit of verwijder een item."
 
-#: prefs.js:1208
 msgid "Add an App Manually"
 msgstr "App handmatig toevoegen"
 
-#: prefs.js:1210
 msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
 msgstr "Zoek geïnstalleerde apps — inclusief browsers — om handmatig een vinyl-item toe te voegen. Handig voor browser-webapps waarvan de instantie nog niet via dubbelklik is gedetecteerd."
-
 
 msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
 msgstr "Browserbronnen afzonderlijk gevolgd (YouTube, YouTube Music, Spotify Web)"
@@ -630,235 +491,172 @@ msgstr "Browserbronnen afzonderlijk gevolgd (YouTube, YouTube Music, Spotify Web
 msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
 msgstr "Voeg voor webapps de browser zelf toe (bijv. Google Chrome of Firefox). Dubbelklik vervolgens op de albumhoes wanneer die browser muziek afspeelt — de extensie detecteert automatisch de exacte instantie."
 
-
-
-#: prefs.js:1237
 msgid "Search apps"
 msgstr "Apps zoeken"
 
-#: prefs.js:1241
 msgid "Type an app or browser name…"
 msgstr "Typ een app- of browsernaam…"
 
-#: prefs.js:1310
 msgid "Running Players (Live Detection)"
 msgstr "Actieve spelers (live detectie)"
 
-#: prefs.js:1312
 msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
 msgstr "Momenteel actieve MPRIS-spelers. Klik op ‘Gebruik dit’ om de speler onmiddellijk toe te voegen als een vinyl-ondersteunde instantie zonder op een dubbelklik te wachten."
 
-#: prefs.js:1319
 msgid "Scan for active players"
 msgstr "Zoeken naar actieve spelers"
 
-#: prefs.js:1320
 msgid "Detects players currently broadcasting on the MPRIS D-Bus"
 msgstr "Detecteert spelers die momenteel via MPRIS D-Bus uitzenden"
 
-#: prefs.js:1326
 msgid "Refresh"
 msgstr "Vernieuwen"
 
-#: prefs.js:1453
 msgid "Use This"
 msgstr "Dit gebruiken"
 
-#: prefs.js:1457
-#, javascript-format
 msgid "Add “%s” as a vinyl-enabled instance"
 msgstr "‘%s’ toevoegen als vinyl-exemplaar"
 
-#: prefs.js:1501
 msgid "All running players are already saved"
 msgstr "Alle actieve spelers zijn al opgeslagen"
 
-#: prefs.js:1502
 msgid "Manage them in the Saved App Instances section above"
 msgstr "Beheer ze in het gedeelte Opgeslagen app-exemplaren hierboven"
 
-#: prefs.js:1559
 msgid "No instances saved yet"
 msgstr "Nog geen exemplaren opgeslagen"
 
-#: prefs.js:1561
 msgid ""
 "Double-click the album art in the popup while music is playing to save an "
 "instance here."
 msgstr ""
 
-#: prefs.js:1660
-#, javascript-format
 msgid "%s via %s"
 msgstr "%s via %s"
 
-#: prefs.js:1669 prefs.js:2134
 msgid "renamed from"
 msgstr "hernoemd van"
 
-#: prefs.js:1692
-#, javascript-format
 msgid "Rename “%s”"
 msgstr "‘%s’ hernoemen"
 
-#: prefs.js:1716
-#, javascript-format
 msgid "Remove %s from saved instances"
 msgstr "%s verwijderen uit opgeslagen exemplaren"
 
-#: prefs.js:1733
 msgid "Rename Instance"
 msgstr "Exemplaar hernoemen"
 
-#: prefs.js:1735
-#, javascript-format
 msgid ""
 "Enter a custom display name for \"%s\".\n"
 "Leave blank to reset to the default."
 msgstr ""
 
-#: prefs.js:1741
 msgid "Cancel"
 msgstr "Annuleren"
 
-#: prefs.js:1742
 msgid "Rename"
 msgstr "Hernoemen"
 
-#: prefs.js:1760
 msgid "Display name"
 msgstr "Weergavenaam"
 
-#: prefs.js:2105
 msgid "Saved Instances"
 msgstr "Opgeslagen exemplaren"
 
-#: prefs.js:2126
-#, javascript-format
 msgid "Browser: %s · Source: %s"
 msgstr "Browser: %s · Bron: %s"
 
-#: prefs.js:2177
 msgid "Other Apps"
 msgstr "Andere apps"
 
-#: prefs.js:2250
 msgid "No matching apps found"
 msgstr "Geen overeenkomende apps gevonden"
 
-#: prefs.js:2349
 msgid "About"
 msgstr "Over"
 
-#: prefs.js:2356
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Mooie moderne mediabediening met ondersteuning voor meerdere exemplaren"
 
-#: prefs.js:2394
 msgid "Version 6.0"
 msgstr "Versie 6.0"
 
-#: prefs.js:2401
 msgid "Modern media controls with native GNOME design"
 msgstr "Moderne mediabediening met native GNOME-ontwerp"
 
-#: prefs.js:2415
 msgid "Extension Links"
 msgstr "Extensielinks"
 
-#: prefs.js:2416 prefs.js:2421
 msgid "Source code, issues, and contributions"
 msgstr "Broncode, problemen en bijdragen"
 
-#: prefs.js:2420
 msgid "View on GitHub"
 msgstr "Bekijk op GitHub"
 
-#: prefs.js:2447
 msgid "☕ Buy Me a Coffee"
 msgstr "☕ Trakteer me op een koffie"
 
-#: prefs.js:2448
 msgid "Support development with a small donation"
 msgstr "Ondersteun de ontwikkeling met een kleine donatie"
 
-#: prefs.js:2452
 msgid "☕ Support by buying me a coffee – just scan the QR code!"
 msgstr "☕ Ondersteun door me op een koffie te trakteren – scan de QR-code!"
 
-#: prefs.js:2453
 msgid "Scan QR code to open Buy Me a Coffee"
 msgstr "QR-code scannen om Buy Me a Coffee te openen"
 
-#: prefs.js:2456
 msgid "❤ GitHub Sponsors"
 msgstr "❤ GitHub Sponsors"
 
-#: prefs.js:2457
 msgid "Sponsor via GitHub — one-time or monthly"
 msgstr "Sponsor via GitHub — eenmalig of maandelijks"
 
-#: prefs.js:2461
 msgid "❤ Support via GitHub Sponsors – just scan the QR code!"
 msgstr "❤ Ondersteun via GitHub Sponsors – scan de QR-code!"
 
-#: prefs.js:2462
 msgid "Scan QR code to open GitHub Sponsors"
 msgstr "QR-code scannen om GitHub Sponsors te openen"
 
-#: prefs.js:2484
 msgid "Donation Platform"
 msgstr "Donatieplatform"
 
-#: prefs.js:2485
 msgid "Switch to see the QR code for each platform"
 msgstr "Schakel om de QR-code van elk platform te zien"
 
-#: prefs.js:2523
 msgid "Donation Address"
 msgstr "Donatieadres"
 
-#: prefs.js:2537
 msgid "Donation address"
 msgstr "Donatieadres"
 
-#: prefs.js:2579
 msgid "Support Development"
 msgstr "Ontwikkeling ondersteunen"
 
-#: prefs.js:2580
 msgid "Choose your preferred donation platform"
 msgstr "Kies uw favoriete donatieplatform"
 
-#: prefs.js:2622
 msgid "License & Credits"
 msgstr "Licentie en credits"
 
-#: prefs.js:2623
 msgid "Open source software information"
 msgstr "Open source software-informatie"
 
-#: prefs.js:2626
 msgid "Open Source License"
 msgstr "Open source licentie"
 
-#: prefs.js:2627
 msgid "GPL-3.0 License - Free and open source software"
 msgstr "GPL-3.0-licentie - Vrije open source software"
 
-#: prefs.js:2634
 msgid "Media Data Sources"
 msgstr "Mediagegevensbronnen"
 
-#: prefs.js:2636
 msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
 msgstr "MPRIS D-Bus-interface - Standaard afstandsbediening mediaspeler"
 
-#: prefs.js:2644
 msgid "Key Features"
 msgstr "Hoofdfuncties"
 
-#: prefs.js:2646
 msgid ""
 "• Multi-instance browser support\n"
 "• Per-app rotating vinyl record album art\n"
@@ -882,94 +680,69 @@ msgstr ""
 "• Songtekstschakelaar per speler (elk tabblad onafhankelijk)\n"
 "• Alle gedetecteerde apps worden onthouden — op elk moment opnieuw in te schakelen"
 
-#: prefs.js:2710
 msgid "Copy to Clipboard"
 msgstr "Kopiëren naar klembord"
 
-#: prefs.js:2712
 msgid ""
 "Unable to copy automatically. Select the address below and press Ctrl+C:"
 msgstr "Kan niet automatisch kopiëren. Selecteer het onderstaande adres en druk op Ctrl+C:"
 
-#: prefs.js:2715
 msgid "Close"
 msgstr "Sluiten"
 
-#: utils/indicator.js:19
 msgid "Media Controls"
 msgstr "Mediabediening"
 
-#. ── New strings added in v5.3+ ─────────────────────────────────────────────
-
-#: ui/generalPage.js
 msgid "Panel Label Width"
 msgstr "Breedte paneellabel"
 
-#: ui/generalPage.js
 msgid "Visible pixel width of the track label in the top bar (60 – 400 px)"
 msgstr "Zichtbare pixelbreedte van het tracklabel in de bovenbalk (60 – 400 px)"
 
-#: ui/popupPage.js
 msgid "Popup Size"
 msgstr "Pop-upgrootte"
 
-#: ui/popupPage.js
 msgid "Width of the popup media player panel (height scales with album art)"
 msgstr "Breedte van het pop-uppaneel (hoogte schaalt met albumhoes)"
 
-#: ui/popupPage.js
 msgid "Popup Width"
 msgstr "Pop-upbreedte"
 
-#: ui/popupPage.js
 msgid "Width in pixels — album art, labels and lyrics panel all scale with this value (280 – 600 px)"
 msgstr "Breedte in pixels — albumhoes, labels en songtekstenpaneel schalen met deze waarde (280 – 600 px)"
 
-#: ui/popupPage.js
 msgid "Tonearm Angles"
 msgstr "Toonarmhoeken"
 
-#: ui/popupPage.js
 msgid "Control how far the animated tonearm swings when playing or at rest"
 msgstr "Bepaalt hoe ver de geanimeerde toonarm swingt bij afspelen of in rust"
 
-#: ui/popupPage.js
 msgid "Parked (resting) angle"
 msgstr "Rusthoek"
 
-#: ui/popupPage.js
 msgid "Degrees from vertical when music is paused or stopped. Higher moves the arm further from the disc (10 – 60°)"
 msgstr "Graden van verticaal wanneer muziek gepauzeerd of gestopt is. Hoger beweegt de arm verder van de plaat (10 – 60°)"
 
-#: ui/popupPage.js
 msgid "Playing angle"
 msgstr "Afspeelhoek"
 
-#: ui/popupPage.js
 msgid "Degrees from vertical when the stylus rests on the groove. Lower brings the arm closer to the disc centre (0 – 30°)"
 msgstr "Graden van verticaal wanneer de naald in de groef rust. Lager brengt de arm dichter bij het midden (0 – 30°)"
 
-#: ui/popupPage.js
 msgid "Tip: parked angle must be greater than playing angle"
 msgstr "Tip: rusthoek moet groter zijn dan afspeelhoek"
 
-#: ui/popupPage.js
 msgid "E.g. parked = 25°, playing = 8°. If they are equal or reversed the arm will animate incorrectly."
 msgstr "Bijv.: rust = 25°, afspelen = 8°. Bij gelijkheid of omgekeerde volgorde animeert de arm onjuist."
 
-#: ui/aboutPage.js
 msgid "Report a Bug"
 msgstr "Een bug melden"
 
-#: ui/aboutPage.js
 msgid "Request a Feature"
 msgstr "Een functie aanvragen"
 
-#: ui/aboutPage.js
 msgid "Star on GitHub"
 msgstr "Markeren op GitHub"
-
-
 
 msgid "%d clicks"
 msgstr "%d klikken"
@@ -1021,7 +794,6 @@ msgstr "Albumhoes dit aantal keer snel klikken om het songtekstenpaneel te opene
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "Als beide drempels gelijk zijn, heeft de songtekstactie voorrang. Gebruik verschillende waarden (bijv. 2 voor vinyl, 3 voor songteksten) om beide onafhankelijk te activeren."
-
 
 msgid "Panel Element Order"
 msgstr "Volgorde van paneelelementen"

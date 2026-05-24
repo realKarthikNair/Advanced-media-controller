@@ -1,11 +1,7 @@
-# Thai translation for advanced-media-controller.
-# Copyright (C) 2026 Sanjai Shaarugesh
-# GPL-2.0-or-later
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.4\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issuesn"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -500,7 +496,6 @@ msgstr ""
 "  • เมื่อคุณเลื่อนไปข้างหน้าหรือย้อนกลับ บรรทัดที่ไฮไลต์จะกระโดด\n"
 "    ไปยังตำแหน่งที่ถูกต้องทันที"
 
-
 msgid "Click the media controller in the top panel to open the popup player."
 msgstr "คลิกตัวควบคุมสื่อในแผงด้านบนเพื่อเปิดเครื่องเล่นป๊อปอัป"
 
@@ -528,7 +523,6 @@ msgstr "เพิ่มแอปด้วยตนเอง"
 msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
 msgstr "ค้นหาแอปที่ติดตั้งไว้ — รวมถึงเบราว์เซอร์ — เพื่อเพิ่มรายการ Vinyl ด้วยตนเอง เหมาะสำหรับเว็บแอปบนเบราว์เซอร์ที่ยังไม่ถูกตรวจจับผ่านการดับเบิลคลิก"
 
-
 msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
 msgstr "ติดตามแหล่งที่มาของเบราว์เซอร์แยกกัน (YouTube, YouTube Music, Spotify Web)"
 
@@ -545,7 +539,7 @@ msgid "Running Players (Live Detection)"
 msgstr "เครื่องเล่นที่ทำงานอยู่ (ตรวจจับแบบสด)"
 
 msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
-msgstr "เครื่องเล่น MPRIS ที่กำลังใช้งานอยู่ตอนนี้ คลิก “Use This” เพื่อเพิ่มเครื่องเล่นเป็นอินสแตนซ์ที่รองรับ Vinyl ได้ทันทีโดยไม่ต้องรอการดับเบิลคลิก"
+msgstr "เครื่องเล่น MPRISที่กำลังใช้งานอยู่ตอนนี้ คลิก “Use This” เพื่อเพิ่มเครื่องเล่นเป็นอินสแตนซ์ที่รองรับ Vinyl ได้ทันทีโดยไม่ต้องรอการดับเบิลคลิก"
 
 msgid "Scan for active players"
 msgstr "สแกนหาเครื่องเล่นที่ใช้งานอยู่"
@@ -733,7 +727,6 @@ msgstr "ขอฟีเจอร์"
 msgid "Star on GitHub"
 msgstr "ให้ดาวบน GitHub"
 
-
 msgid ""
 "• Multi-instance browser support\n"
 "• Per-app rotating vinyl record album art\n"
@@ -756,8 +749,6 @@ msgstr ""
 "• เนื้อเพลงซิงก์กับการเล่นผ่าน lrclib.net\n"
 "• สลับเนื้อเพลงแยกตามเครื่องเล่น (แต่ละแท็บอิสระ)\n"
 "• จดจำแอปทั้งหมดที่เคยพบ — เปิดใช้งานใหม่ได้ทุกเมื่อ"
-
-
 
 msgid "Panel Element Order"
 msgstr "ลำดับองค์ประกอบของแผง"

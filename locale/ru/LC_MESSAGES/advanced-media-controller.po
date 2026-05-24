@@ -1,11 +1,7 @@
-# Russian translation for advanced-media-controller.
-# Copyright (C) 2026 Sanjai Shaarugesh
-# GPL-2.0-or-later
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues\n"
+"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issuesn"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -16,117 +12,89 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
-#: prefs.js:91 prefs.js:2354 prefs.js:2387
 msgid "Advanced Media Controller"
 msgstr "Расширенный медиаконтроллер"
 
-#: prefs.js:97
 msgid "General"
 msgstr "Общие"
 
-#: prefs.js:103
 msgid "Panel Placement"
 msgstr "Расположение на панели"
 
-#: prefs.js:104
 msgid "Where the indicator sits in the top bar"
 msgstr "Где находится индикатор на верхней панели"
 
-#: prefs.js:108
 msgid "Panel Position"
 msgstr "Позиция на панели"
 
-#: prefs.js:110
 msgid "Left"
 msgstr "Слева"
 
-#: prefs.js:110
 msgid "Center"
 msgstr "По центру"
 
-#: prefs.js:110
 msgid "Right"
 msgstr "Справа"
 
-#: prefs.js:125
 msgid "Panel Index"
 msgstr "Индекс панели"
 
-#: prefs.js:126
 msgid "Position within the panel area (-1 = automatic)"
 msgstr "Позиция в области панели (-1 = автоматически)"
 
-#: prefs.js:144
 msgid "Panel Label"
 msgstr "Метка панели"
 
-#: prefs.js:145
 msgid "Track name shown in the top bar"
 msgstr "Название трека на верхней панели"
 
-#: prefs.js:150
 msgid "Show Track Name"
 msgstr "Показывать название трека"
 
-#: prefs.js:151
 msgid "Display the current track title in the panel"
 msgstr "Отображать текущее название трека на панели"
 
-#: prefs.js:162
 msgid "Show Artist Name"
 msgstr "Показывать имя исполнителя"
 
-#: prefs.js:163
 msgid "Append the artist name to the track title"
 msgstr "Добавлять имя исполнителя к названию трека"
 
-#: prefs.js:174
 msgid "Title / Artist Separator"
 msgstr "Разделитель названия / исполнителя"
 
-#: prefs.js:184
 msgid "Panel Scrolling"
 msgstr "Прокрутка панели"
 
-#: prefs.js:185
 msgid "Marquee scroll of the track label in the top bar"
 msgstr "Бегущая строка метки трека на верхней панели"
 
-#: prefs.js:190
 msgid "Enable Panel Label Scrolling"
 msgstr "Включить прокрутку метки панели"
 
-#: prefs.js:192
 msgid ""
 "Scroll the track/artist text one full loop then pause before repeating. When "
 "off, the text is truncated with an ellipsis."
 msgstr "Прокручивать текст один полный цикл, затем пауза. При выключении текст обрезается многоточием."
 
-#: prefs.js:205
 msgid "Panel Scroll Speed"
 msgstr "Скорость прокрутки панели"
 
-#: prefs.js:206 prefs.js:314 prefs.js:354
 msgid "1 = slowest, 10 = fastest"
 msgstr "1 = медленнее, 10 = быстрее"
 
-#: prefs.js:224
 msgid "System Integration"
 msgstr "Интеграция с системой"
 
-#: prefs.js:226
 msgid "Controls how this extension interacts with other parts of GNOME Shell."
 msgstr "Управляет взаимодействием расширения с другими частями GNOME Shell."
 
-#: prefs.js:237
 msgid "Hide Default GNOME Media Player"
 msgstr "Скрыть стандартный медиаплеер GNOME"
 
-#: prefs.js:239
 msgid "Remove the built-in media controls from the system date/time menu"
 msgstr "Убрать встроенные медиаэлементы из меню даты/времени"
 
-#: prefs.js:260
 msgid ""
 "When ON, the extension hides the stock GNOME media controls that\n"
 "normally appear in the calendar / notification panel (the date-time\n"
@@ -137,89 +105,70 @@ msgid ""
 "  • Disable or uninstall this extension."
 msgstr ""
 
-#: prefs.js:286
 msgid "Popup Player"
 msgstr "Всплывающий плеер"
 
-#: prefs.js:292
 msgid "Title Scrolling"
 msgstr "Прокрутка названия"
 
-#: prefs.js:293
 msgid "Marquee behaviour for the track title inside the popup"
 msgstr "Поведение бегущей строки для названия трека во всплывающем окне"
 
-#: prefs.js:298
 msgid "Enable Title Scrolling"
 msgstr "Включить прокрутку названия"
 
-#: prefs.js:300
 msgid ""
 "Scroll long track titles from start to end, pause, then repeat. When off, "
 "the text is truncated with an ellipsis."
 msgstr "Прокручивать длинные названия от начала до конца, пауза, повтор. При выключении текст обрезается."
 
-#: prefs.js:313
 msgid "Title Scroll Speed"
 msgstr "Скорость прокрутки названия"
 
-#: prefs.js:332
 msgid "Artist Scrolling"
 msgstr "Прокрутка исполнителя"
 
-#: prefs.js:333
 msgid "Marquee behaviour for the artist name inside the popup"
 msgstr "Поведение бегущей строки для имени исполнителя во всплывающем окне"
 
-#: prefs.js:338
 msgid "Enable Artist Scrolling"
 msgstr "Включить прокрутку исполнителя"
 
-#: prefs.js:340
 msgid ""
 "Scroll long artist names from start to end, pause, then repeat. When off, "
 "the text is truncated with an ellipsis."
 msgstr "Прокручивать длинные имена исполнителей, пауза, повтор. При выключении текст обрезается."
 
-#: prefs.js:353
 msgid "Artist Scroll Speed"
 msgstr "Скорость прокрутки исполнителя"
 
-#: prefs.js:373
 msgid "Album Art"
 msgstr "Обложка альбома"
 
-#: prefs.js:374
 msgid "Vinyl-record rotation animation"
 msgstr "Анимация вращения виниловой пластинки"
 
-#: prefs.js:379
 msgid "Enable Vinyl Record Rotation (Global Default)"
 msgstr "Включить вращение виниловой пластинки (глобально)"
 
-#: prefs.js:381
 msgid ""
 "Global default when no per-app setting exists. Per-app overrides in the "
 "‘Vinyl Apps’ section take priority."
 msgstr ""
 
-#: prefs.js:395
 msgid "Rotation Speed (seconds per revolution)"
 msgstr "Скорость вращения (секунд на оборот)"
 
-#: prefs.js:396
 msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
 msgstr "5 = быстрее, 60 = медленнее. Рекомендуется: 20–30"
 
-#: prefs.js:414
 msgid "Vinyl Effect Details"
 msgstr "Детали эффекта винила"
 
-#: prefs.js:415
 msgid "How the animated vinyl record works"
 msgstr "Как работает анимированная виниловая пластинка"
 
-#: prefs.js:420
+msgid ""
 "- Album cover appears on a spinning vinyl disc\n"
 "- Black vinyl grooves are visible around the edges\n"
 "- Animated tonearm moves in and out with playback state\n"
@@ -240,217 +189,160 @@ msgstr ""
 "- Настройки для отдельных приложений переопределяют глобальные настройки выше\n"
 "- Все обнаруженные приложения сохраняются; их можно снова включить в любое время на странице Vinyl Apps"
 
-#: prefs.js:445
 msgid "Vinyl Apps"
 msgstr "Приложения с винилом"
 
-#: prefs.js:453
 msgid "Player Filter"
 msgstr "Фильтр плееров"
 
-#: prefs.js:461
 msgid "Lyrics"
 msgstr "Текст песни"
 
-#: prefs.js:519 prefs.js:546
 msgid "Filter Mode"
 msgstr "Режим фильтра"
 
-#: prefs.js:521
 msgid "Choose whether the list below acts as a blacklist (block listed apps) or a whitelist (allow only listed apps). Set to Off to disable filtering entirely."
 msgstr "Выберите, будет ли список ниже работать как чёрный список (блокировать перечисленные приложения) или как белый список (разрешать только перечисленные приложения). Установите значение «Выключено», чтобы полностью отключить фильтрацию."
 
-#: prefs.js:532
 msgid "Off"
 msgstr "Выключено"
 
-#: prefs.js:533
 msgid "Blacklist"
 msgstr "Чёрный список"
 
-#: prefs.js:534
 msgid "Whitelist"
 msgstr "Белый список"
 
-#: prefs.js:540
 msgid "Show all media players — filtering is disabled"
 msgstr "Показывать все медиаплееры — фильтрация отключена"
 
-#: prefs.js:541
 msgid "Hide only the players you add to the list below"
 msgstr "Скрывать только плееры из списка ниже"
 
-#: prefs.js:542
 msgid "Show only the players you add to the list below"
 msgstr "Показывать только плееры из списка ниже"
 
-#: prefs.js:569
 msgid "Saved Players"
 msgstr "Сохранённые плееры"
 
-#: prefs.js:571
 msgid "Each saved player can be individually enabled or disabled in the filter without removing it. The toggle controls whether the filter rule is active for that app. Use the trash button to remove it from the list entirely."
 msgstr "Каждый сохранённый проигрыватель можно отдельно включать или отключать в фильтре без удаления. Переключатель определяет, активировано ли правило фильтра для этого приложения. Используйте кнопку корзины, чтобы полностью удалить его из списка."
 
-#: prefs.js:597
 msgid "No players saved yet"
 msgstr "Плееры ещё не сохранены"
 
-#: prefs.js:599
 msgid "Detect running players below and click “Add to Filter” to add them here."
 msgstr "Обнаружьте работающие ниже проигрыватели и нажмите «Добавить в фильтр», чтобы добавить их сюда."
 
-#: prefs.js:653
-#, javascript-format
 msgid "Filter rule active for “%s” — click to disable"
 msgstr "Правило фильтра активно для «%s» — нажмите для отключения"
 
-#: prefs.js:654
-#, javascript-format
 msgid "Filter rule disabled for “%s” — click to enable"
 msgstr "Правило фильтра отключено для «%s» — нажмите для включения"
 
-#: prefs.js:676
-#, javascript-format
 msgid "Remove “%s” from the filter list"
 msgstr "Удалить «%s» из списка фильтра"
 
-#: prefs.js:709
 msgid "Detected Players"
 msgstr "Обнаруженные плееры"
 
-#: prefs.js:711
 msgid "Active MPRIS players found on the session D-Bus. Click “Add to Filter” to save a player to the list above."
 msgstr "На сеансовом D-Bus найдены активные проигрыватели MPRIS. Нажмите «Добавить в фильтр», чтобы сохранить проигрыватель в списке выше."
 
-#: prefs.js:718
 msgid "Scan for running players"
 msgstr "Найти запущенные плееры"
 
-#: prefs.js:719
 msgid "Detects players currently broadcasting on MPRIS"
 msgstr "Обнаруживает плееры, вещающие через MPRIS"
 
-#: prefs.js:725
 msgid "Refresh the detected player list"
 msgstr "Обновить список обнаруженных плееров"
 
-#: prefs.js:753
 msgid "Could not connect to the session bus"
 msgstr "Не удалось подключиться к шине сеанса"
 
-#: prefs.js:783 prefs.js:1375
 msgid "No active players detected"
 msgstr "Активных плееров не обнаружено"
 
-#: prefs.js:784 prefs.js:1376
 msgid "Open a music app and click Refresh"
 msgstr "Откройте музыкальное приложение и нажмите Обновить"
 
-#: prefs.js:842 prefs.js:861 prefs.js:871
 msgid "Saved ✓"
 msgstr "Сохранено ✓"
 
-#: prefs.js:843 prefs.js:871
 msgid "Add to Filter"
 msgstr "Добавить в фильтр"
 
-#: prefs.js:849 prefs.js:864
-#, javascript-format
 msgid "“%s” is already in the filter list"
 msgstr "«%s» уже в списке фильтра"
 
-#: prefs.js:850
-#, javascript-format
 msgid "Add “%s” to the filter list (enabled by default)"
 msgstr "Добавить «%s» в список фильтра (включено по умолчанию)"
 
-#: prefs.js:899
 msgid "Synced Lyrics"
 msgstr "Синхронизированный текст"
 
-#: prefs.js:901
 msgid "Time-synced lyrics fetched from lrclib.net — free, no account needed"
 msgstr "Синхронизированный текст с lrclib.net — бесплатно, без аккаунта"
 
-#: prefs.js:907
 msgid "Enable Synced Lyrics"
 msgstr "Включить синхронизированный текст"
 
-#: prefs.js:909
 msgid ""
 "Fetch and display scrolling lyrics that follow the current playback position"
 msgstr "Получать и отображать прокручивающийся текст по позиции воспроизведения"
 
-
-#: prefs.js:926
 msgid "How to Use Lyrics"
 msgstr "Как использовать текст песни"
 
-#: prefs.js:928
 msgid "Lyrics are tied to each player tab independently — Spotify and Firefox each remember their own setting"
 msgstr "Тексты песен привязаны отдельно к каждой вкладке проигрывателя — Spotify и Firefox запоминают свои собственные настройки"
 
-#: prefs.js:936
 msgid "Start playing a song"
 msgstr "Начните воспроизведение песни"
 
-#: prefs.js:938
 msgid "Open any media player or browser tab (Spotify, YouTube Music, VLC, Rhythmbox…) and play a track so it appears in the panel."
 msgstr "Откройте любой медиаплеер или вкладку браузера (Spotify, YouTube Music, VLC, Rhythmbox…) и воспроизведите трек, чтобы он появился на панели."
 
-#: prefs.js:943
 msgid "Open the popup player"
 msgstr "Открыть всплывающий плеер"
 
-#: prefs.js:945
 msgid "Click the media controller icon in the top panel to open the popup. You’ll see the album art, track title, and playback controls."
 msgstr "Нажмите на значок медиаконтроллера на верхней панели, чтобы открыть всплывающее окно. Вы увидите обложку альбома, название трека и элементы управления воспроизведением."
 
-#: prefs.js:950
 msgid "Triple-click the album art to show lyrics"
 msgstr "Трижды щёлкните обложку для отображения текста"
 
-#: prefs.js:952
 msgid ""
 "Click the album art three times in quick succession. The cover image will be "
 "replaced by the lyrics panel, which scrolls automatically in time with the "
 "music."
 msgstr ""
 
-#: prefs.js:957
 msgid "Single-click the lyrics panel to go back"
 msgstr "Один клик по панели текста для возврата"
 
-#: prefs.js:959
 msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art — vinyl or normal cover, whichever that app uses."
 msgstr "Нажмите один раз в любом месте панели текста песни, чтобы закрыть её и вернуться к обложке альбома — виниловой или обычной, в зависимости от того, что использует приложение."
 
-#: prefs.js:964
 msgid "Triple-click again to re-open"
 msgstr "Трижды щёлкните ещё раз для повторного открытия"
 
-#: prefs.js:966
 msgid "You can toggle the lyrics panel as many times as you like. Each player tab remembers independently whether lyrics are open."
 msgstr "Вы можете переключать панель текста песни сколько угодно раз. Каждая вкладка проигрывателя отдельно запоминает, открыты ли тексты песен."
 
-#: prefs.js:986
 msgid "Lyrics Behaviour"
 msgstr "Поведение текста"
 
-#: prefs.js:987
 msgid "What happens behind the scenes"
 msgstr "Что происходит за кулисами"
 
-#: prefs.js:992
 msgid "Lyrics details & edge cases"
 msgstr "Детали текста и пограничные случаи"
 
-#: prefs.js:993
 msgid "What to expect when the lyrics panel is open"
 msgstr "Что ожидать когда панель текста открыта"
 
-#: prefs.js:999
 msgid ""
 "Source\n"
 "  • Lyrics are fetched from lrclib.net — a free, open public database\n"
@@ -500,111 +392,84 @@ msgstr ""
 "  • При перемотке вперёд или назад выделенная строка\n"
 "    мгновенно переходит в правильную позицию"
 
-#: prefs.js:1039
 msgid "Album Art Click Actions"
 msgstr "Действия при клике на обложку"
 
-#: prefs.js:1041
 msgid "Summary of what each click pattern does on the album art cover"
 msgstr "Описание действий каждого шаблона клика по обложке"
 
-#: prefs.js:1049
 msgid "Single click"
 msgstr "Одиночный клик"
 
-#: prefs.js:1051
 msgid ""
 "When lyrics are showing: closes the lyrics panel and returns to the album art"
 msgstr "При показе текста: закрывает панель и возвращается к обложке"
 
-#: prefs.js:1056
 msgid "Double click"
 msgstr "Двойной клик"
 
-#: prefs.js:1058
 msgid "Toggles the spinning vinyl record effect for that specific app (remembered independently per app)"
 msgstr "Включает или отключает эффект вращающейся виниловой пластинки для этого конкретного приложения (запоминается отдельно для каждого приложения)"
 
-#: prefs.js:1063
 msgid "Triple click"
 msgstr "Тройной клик"
 
-#: prefs.js:1065
 msgid "Toggles the synced lyrics panel for the current player tab (remembered independently per player)"
 msgstr "Включает или отключает панель синхронизированных текстов для текущей вкладки проигрывателя (запоминается отдельно для каждого проигрывателя)"
 
-#: prefs.js:1084
 msgid "Data Source"
 msgstr "Источник данных"
 
-#: prefs.js:1085
 msgid "Where lyrics come from"
 msgstr "Откуда берётся текст"
 
-#: prefs.js:1090
 msgid "lrclib.net"
 msgstr "lrclib.net"
 
-#: prefs.js:1092
 msgid ""
 "Free, open-source time-synced lyrics database — no sign-up, no tracking, no "
 "ads"
 msgstr "Бесплатная база данных синхронизированного текста с открытым кодом — без регистрации, слежки и рекламы"
 
-#: prefs.js:1120
 msgid "Privacy note"
 msgstr "Примечание о конфиденциальности"
 
-#: prefs.js:1122
 msgid ""
 "A request containing the track title, artist, album and duration is sent to "
 "lrclib.net when you open the lyrics panel. No personal data or user "
 "identifiers are included."
 msgstr ""
 
-#: prefs.js:1140
 msgid "How to Enable Vinyl Style for an App"
 msgstr "Как включить виниловый стиль для приложения"
 
-#: prefs.js:1147
 msgid "Start playing music"
 msgstr "Начните воспроизведение музыки"
 
-#: prefs.js:1149
 msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
 msgstr "Откройте любой медиаплеер или веб-приложение в браузере (YouTube, Spotify Web, SoundCloud и т. д.) и воспроизведите трек, чтобы он появился как источник мультимедиа."
 
-#: prefs.js:1154
 msgid "Open the extension popup"
 msgstr "Открыть всплывающее окно расширения"
 
-#: prefs.js:1156
 msgid "Click the media controller in the top panel to open the popup player."
 msgstr "Нажмите на медиаконтроллер в верхней панели для открытия всплывающего плеера."
 
-#: prefs.js:1161
 msgid "Double-click the album art"
 msgstr "Дважды щёлкните обложку"
 
-#: prefs.js:1163
 msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
 msgstr "Дважды щёлкните по изображению обложки альбома во всплывающем окне, чтобы включить или отключить стиль виниловой пластинки для этого конкретного приложения или источника браузера. Для браузеров (Chrome, Firefox и т. д.) каждый сайт (YouTube, YouTube Music, Spotify Web) сохраняется как отдельная запись."
 
-
-#: prefs.js:1169
 msgid "Manage saved instances below"
 msgstr "Управляйте сохранёнными экземплярами ниже"
 
-#: prefs.js:1171
 msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. “YouTube Music (Chrome)” and are tracked independently. Toggle them on/off or remove them at any time."
 msgstr "Все сохранённые экземпляры отображаются в разделе ниже. Источники веб-приложений браузера отображаются, например, как «YouTube Music (Chrome)» и отслеживаются независимо. Вы можете включать, отключать или удалять их в любое время."
 
-
-#: prefs.js:1192
 msgid "Saved App Instances"
 msgstr "Сохранённые экземпляры приложений"
 
-#: prefs.js:1194
 msgid ""
 "Instances stored by double-clicking the album art in the popup. Icons are "
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
@@ -614,14 +479,11 @@ msgstr ""
 "окне. Значки загружаются из системной базы данных .desktop. Включайте или "
 "выключайте эффект винила либо удаляйте любые записи."
 
-#: prefs.js:1208
 msgid "Add an App Manually"
 msgstr "Добавить приложение вручную"
 
-#: prefs.js:1210
 msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
 msgstr "Ищите установленные приложения — включая браузеры — чтобы вручную добавить запись vinyl. Полезно для веб-приложений браузера, экземпляр которых ещё не был обнаружен двойным щелчком."
-
 
 msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
 msgstr "Источники браузера отслеживаются отдельно (YouTube, YouTube Music, Spotify Web)"
@@ -629,234 +491,172 @@ msgstr "Источники браузера отслеживаются отде�
 msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
 msgstr "Для веб-приложений добавьте сам браузер (например, Google Chrome или Firefox). Затем дважды щёлкните по обложке альбома, когда браузер воспроизводит музыку — расширение автоматически определит точный экземпляр."
 
-
-#: prefs.js:1237
 msgid "Search apps"
 msgstr "Поиск приложений"
 
-#: prefs.js:1241
 msgid "Type an app or browser name…"
 msgstr "Введите имя приложения или браузера…"
 
-#: prefs.js:1310
 msgid "Running Players (Live Detection)"
 msgstr "Запущенные плееры (живое обнаружение)"
 
-#: prefs.js:1312
 msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
 msgstr "Активные в данный момент проигрыватели MPRIS. Нажмите «Использовать это», чтобы сразу добавить проигрыватель как экземпляр с поддержкой vinyl без ожидания двойного щелчка."
 
-#: prefs.js:1319
 msgid "Scan for active players"
 msgstr "Найти активные плееры"
 
-#: prefs.js:1320
 msgid "Detects players currently broadcasting on the MPRIS D-Bus"
 msgstr "Обнаруживает плееры, вещающие через MPRIS D-Bus"
 
-#: prefs.js:1326
 msgid "Refresh"
 msgstr "Обновить"
 
-#: prefs.js:1453
 msgid "Use This"
 msgstr "Использовать"
 
-#: prefs.js:1457
-#, javascript-format
 msgid "Add “%s” as a vinyl-enabled instance"
 msgstr "Добавить «%s» как экземпляр с винилом"
 
-#: prefs.js:1501
 msgid "All running players are already saved"
 msgstr "Все запущенные плееры уже сохранены"
 
-#: prefs.js:1502
 msgid "Manage them in the Saved App Instances section above"
 msgstr "Управляйте ими в разделе Сохранённые экземпляры выше"
 
-#: prefs.js:1559
 msgid "No instances saved yet"
 msgstr "Экземпляры ещё не сохранены"
 
-#: prefs.js:1561
 msgid ""
 "Double-click the album art in the popup while music is playing to save an "
 "instance here."
 msgstr ""
 
-#: prefs.js:1660
-#, javascript-format
 msgid "%s via %s"
 msgstr "%s через %s"
 
-#: prefs.js:1669 prefs.js:2134
 msgid "renamed from"
 msgstr "переименовано из"
 
-#: prefs.js:1692
-#, javascript-format
 msgid "Rename “%s”"
 msgstr "Переименовать «%s»"
 
-#: prefs.js:1716
-#, javascript-format
 msgid "Remove %s from saved instances"
 msgstr "Удалить %s из сохранённых экземпляров"
 
-#: prefs.js:1733
 msgid "Rename Instance"
 msgstr "Переименовать экземпляр"
 
-#: prefs.js:1735
-#, javascript-format
 msgid ""
 "Enter a custom display name for \"%s\".\n"
 "Leave blank to reset to the default."
 msgstr ""
 
-#: prefs.js:1741
 msgid "Cancel"
 msgstr "Отмена"
 
-#: prefs.js:1742
 msgid "Rename"
 msgstr "Переименовать"
 
-#: prefs.js:1760
 msgid "Display name"
 msgstr "Отображаемое имя"
 
-#: prefs.js:2105
 msgid "Saved Instances"
 msgstr "Сохранённые экземпляры"
 
-#: prefs.js:2126
-#, javascript-format
 msgid "Browser: %s · Source: %s"
 msgstr "Браузер: %s · Источник: %s"
 
-#: prefs.js:2177
 msgid "Other Apps"
 msgstr "Другие приложения"
 
-#: prefs.js:2250
 msgid "No matching apps found"
 msgstr "Совпадающих приложений не найдено"
 
-#: prefs.js:2349
 msgid "About"
 msgstr "О программе"
 
-#: prefs.js:2356
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Красивое современное управление медиа с поддержкой нескольких экземпляров"
 
-#: prefs.js:2394
 msgid "Version 6.0"
 msgstr "Версия 6.0"
 
-#: prefs.js:2401
 msgid "Modern media controls with native GNOME design"
 msgstr "Современное управление медиа в стиле GNOME"
 
-#: prefs.js:2415
 msgid "Extension Links"
 msgstr "Ссылки расширения"
 
-#: prefs.js:2416 prefs.js:2421
 msgid "Source code, issues, and contributions"
 msgstr "Исходный код, проблемы и вклад"
 
-#: prefs.js:2420
 msgid "View on GitHub"
 msgstr "Открыть на GitHub"
 
-#: prefs.js:2447
 msgid "☕ Buy Me a Coffee"
 msgstr "☕ Угостите меня кофе"
 
-#: prefs.js:2448
 msgid "Support development with a small donation"
 msgstr "Поддержите разработку небольшим пожертвованием"
 
-#: prefs.js:2452
 msgid "☕ Support by buying me a coffee – just scan the QR code!"
 msgstr "☕ Поддержите, угостив кофе – отсканируйте QR-код!"
 
-#: prefs.js:2453
 msgid "Scan QR code to open Buy Me a Coffee"
 msgstr "Сканировать QR-код для открытия Buy Me a Coffee"
 
-#: prefs.js:2456
 msgid "❤ GitHub Sponsors"
 msgstr "❤ Спонсоры GitHub"
 
-#: prefs.js:2457
 msgid "Sponsor via GitHub — one-time or monthly"
 msgstr "Спонсировать через GitHub — разово или ежемесячно"
 
-#: prefs.js:2461
 msgid "❤ Support via GitHub Sponsors – just scan the QR code!"
 msgstr "❤ Поддержите через GitHub Sponsors – отсканируйте QR-код!"
 
-#: prefs.js:2462
 msgid "Scan QR code to open GitHub Sponsors"
 msgstr "Сканировать QR-код для открытия GitHub Sponsors"
 
-#: prefs.js:2484
 msgid "Donation Platform"
 msgstr "Платформа для пожертвований"
 
-#: prefs.js:2485
 msgid "Switch to see the QR code for each platform"
 msgstr "Переключитесь, чтобы увидеть QR-код каждой платформы"
 
-#: prefs.js:2523
 msgid "Donation Address"
 msgstr "Адрес для пожертвования"
 
-#: prefs.js:2537
 msgid "Donation address"
 msgstr "Адрес для пожертвования"
 
-#: prefs.js:2579
 msgid "Support Development"
 msgstr "Поддержать разработку"
 
-#: prefs.js:2580
 msgid "Choose your preferred donation platform"
 msgstr "Выберите предпочтительную платформу для пожертвования"
 
-#: prefs.js:2622
 msgid "License & Credits"
 msgstr "Лицензия и благодарности"
 
-#: prefs.js:2623
 msgid "Open source software information"
 msgstr "Информация об открытом программном обеспечении"
 
-#: prefs.js:2626
 msgid "Open Source License"
 msgstr "Лицензия открытого ПО"
 
-#: prefs.js:2627
 msgid "GPL-3.0 License - Free and open source software"
 msgstr "Лицензия GPL-3.0 - Свободное программное обеспечение с открытым кодом"
 
-#: prefs.js:2634
 msgid "Media Data Sources"
 msgstr "Источники медиаданных"
 
-#: prefs.js:2636
 msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
 msgstr "Интерфейс MPRIS D-Bus - стандартный интерфейс дистанционного управления медиаплеером"
 
-#: prefs.js:2644
 msgid "Key Features"
 msgstr "Ключевые функции"
 
-#: prefs.js:2646
 msgid ""
 "• Multi-instance browser support\n"
 "• Per-app rotating vinyl record album art\n"
@@ -880,94 +680,69 @@ msgstr ""
 "• Переключение текстов для каждого проигрывателя (каждая вкладка независима)\n"
 "• Все обнаруженные приложения запоминаются — можно снова включить в любое время"
 
-#: prefs.js:2710
 msgid "Copy to Clipboard"
 msgstr "Скопировать в буфер обмена"
 
-#: prefs.js:2712
 msgid ""
 "Unable to copy automatically. Select the address below and press Ctrl+C:"
 msgstr "Не удалось скопировать автоматически. Выделите адрес ниже и нажмите Ctrl+C:"
 
-#: prefs.js:2715
 msgid "Close"
 msgstr "Закрыть"
 
-#: utils/indicator.js:19
 msgid "Media Controls"
 msgstr "Управление медиа"
 
-
-
-#: ui/generalPage.js
 msgid "Panel Label Width"
 msgstr "Ширина метки панели"
 
-#: ui/generalPage.js
 msgid "Visible pixel width of the track label in the top bar (60 – 400 px)"
 msgstr "Видимая ширина в пикселях метки трека на верхней панели (60 – 400 пкс)"
 
-#: ui/popupPage.js
 msgid "Popup Size"
 msgstr "Размер всплывающего окна"
 
-#: ui/popupPage.js
 msgid "Width of the popup media player panel (height scales with album art)"
 msgstr "Ширина всплывающего плеера (высота масштабируется с обложкой)"
 
-#: ui/popupPage.js
 msgid "Popup Width"
 msgstr "Ширина всплывающего окна"
 
-#: ui/popupPage.js
 msgid "Width in pixels — album art, labels and lyrics panel all scale with this value (280 – 600 px)"
 msgstr "Ширина в пикселях — обложка, метки и панель текста масштабируются с этим значением (280 – 600 пкс)"
 
-#: ui/popupPage.js
 msgid "Tonearm Angles"
 msgstr "Углы тонарма"
 
-#: ui/popupPage.js
 msgid "Control how far the animated tonearm swings when playing or at rest"
 msgstr "Управляет амплитудой колебания анимированного тонарма при воспроизведении или в покое"
 
-#: ui/popupPage.js
 msgid "Parked (resting) angle"
 msgstr "Угол покоя"
 
-#: ui/popupPage.js
 msgid "Degrees from vertical when music is paused or stopped. Higher moves the arm further from the disc (10 – 60°)"
 msgstr "Градусов от вертикали когда музыка на паузе или остановлена. Больше — дальше от диска (10 – 60°)"
 
-#: ui/popupPage.js
 msgid "Playing angle"
 msgstr "Угол воспроизведения"
 
-#: ui/popupPage.js
 msgid "Degrees from vertical when the stylus rests on the groove. Lower brings the arm closer to the disc centre (0 – 30°)"
 msgstr "Градусов от вертикали когда игла лежит в канавке. Меньше — ближе к центру диска (0 – 30°)"
 
-#: ui/popupPage.js
 msgid "Tip: parked angle must be greater than playing angle"
 msgstr "Совет: угол покоя должен быть больше угла воспроизведения"
 
-#: ui/popupPage.js
 msgid "E.g. parked = 25°, playing = 8°. If they are equal or reversed the arm will animate incorrectly."
 msgstr "Например: покой = 25°, воспроизведение = 8°. При равенстве или обратном порядке анимация будет некорректной."
 
-#: ui/aboutPage.js
 msgid "Report a Bug"
 msgstr "Сообщить об ошибке"
 
-#: ui/aboutPage.js
 msgid "Request a Feature"
 msgstr "Запросить функцию"
 
-#: ui/aboutPage.js
 msgid "Star on GitHub"
 msgstr "Отметить на GitHub"
-
-
 
 msgid "%d clicks"
 msgstr "%d клика(-ов)"
@@ -1019,8 +794,6 @@ msgstr "Быстро кликнуть по обложке указанное к�
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "Если оба порога одинаковы, приоритет у действия текста. Используйте разные значения (напр. 2 для винила, 3 для текста) для независимого срабатывания."
-
-
 
 msgid "Panel Element Order"
 msgstr "Порядок элементов панели"

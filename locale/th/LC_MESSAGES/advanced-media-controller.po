@@ -281,7 +281,7 @@ msgid "No players saved yet"
 msgstr "ยังไม่มีเครื่องเล่นที่บันทึกไว้"
 
 msgid "Detect running players below and click “Add to Filter” to add them here."
-msgstr "ตรวจจับเครื่องเล่นที่ทำงานอยู่ด้านล่างและคลิก “Add to Filter” เพื่อเพิ่มที่นี่"
+msgstr "ตรวจจับเครื่องเล่นที่กำลังทำงานด้านล่าง แล้วคลิก “Add to Filter” เพื่อเพิ่มเข้าที่นี่"
 
 msgid "Filter rule active for “%s” — click to disable"
 msgstr "กฎตัวกรองเปิดใช้งานสำหรับ “%s” — คลิกเพื่อปิด"

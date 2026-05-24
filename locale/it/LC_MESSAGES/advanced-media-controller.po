@@ -298,9 +298,8 @@ msgid "No players saved yet"
 msgstr "Nessun lettore salvato"
 
 #: prefs.js:599
-msgid ""
-"Detect running players below and click “Add to Filter” to add them here."
-msgstr ""
+msgid "Detect running players below and click “Add to Filter” to add them here."
+msgstr "Rileva i player in esecuzione qui sotto e fai clic su «Aggiungi al filtro» per aggiungerli qui."
 
 #: prefs.js:653
 #, javascript-format
@@ -322,10 +321,8 @@ msgid "Detected Players"
 msgstr "Lettori rilevati"
 
 #: prefs.js:711
-msgid ""
-"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
-"save a player to the list above."
-msgstr ""
+msgid "Active MPRIS players found on the session D-Bus. Click “Add to Filter” to save a player to the list above."
+msgstr "Sono stati trovati player MPRIS attivi sul D-Bus della sessione. Fai clic su «Aggiungi al filtro» per salvare un player nell’elenco sopra."
 
 #: prefs.js:718
 msgid "Scan for running players"

@@ -298,10 +298,8 @@ msgid "No players saved yet"
 msgstr "아직 저장된 플레이어 없음"
 
 #: prefs.js:599
-msgid ""
-"Detect running players below and click “Add to Filter” to add them here."
-msgstr ""
-
+msgid "Detect running players below and click “Add to Filter” to add them here."
+msgstr "아래에서 실행 중인 플레이어를 감지하고 “Add to Filter”를 클릭하여 여기에 추가하세요."
 #: prefs.js:653
 #, javascript-format
 msgid "Filter rule active for “%s” — click to disable"
@@ -322,10 +320,8 @@ msgid "Detected Players"
 msgstr "감지된 플레이어"
 
 #: prefs.js:711
-msgid ""
-"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
-"save a player to the list above."
-msgstr ""
+msgid "Active MPRIS players found on the session D-Bus. Click “Add to Filter” to save a player to the list above."
+msgstr "세션 D-Bus에서 활성 MPRIS 플레이어가 발견되었습니다. “Add to Filter”를 클릭하여 플레이어를 위 목록에 저장하세요."
 
 #: prefs.js:718
 msgid "Scan for running players"

@@ -310,9 +310,8 @@ msgid "No players saved yet"
 msgstr "尚未儲存任何播放器"
 
 #: prefs.js:599
-msgid ""
-"Detect running players below and click “Add to Filter” to add them here."
-msgstr "在下方偵測執行中的播放器，然後點擊「添加到篩選器」將其添加到此處。"
+msgid "Detect running players below and click “Add to Filter” to add them here."
+msgstr "偵測下方正在執行的播放器，並點擊「新增到過濾器」將其新增到這裡。"
 
 #: prefs.js:653
 #, javascript-format

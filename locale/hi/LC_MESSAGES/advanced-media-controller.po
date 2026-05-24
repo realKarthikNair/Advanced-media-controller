@@ -298,9 +298,8 @@ msgid "No players saved yet"
 msgstr "अभी तक कोई प्लेयर सहेजा नहीं गया"
 
 #: prefs.js:599
-msgid ""
-"Detect running players below and click “Add to Filter” to add them here."
-msgstr ""
+msgid "Detect running players below and click “Add to Filter” to add them here."
+msgstr "नीचे चल रहे प्लेयर्स का पता लगाएँ और उन्हें यहाँ जोड़ने के लिए “Add to Filter” पर क्लिक करें।"
 
 #: prefs.js:653
 #, javascript-format
@@ -322,10 +321,8 @@ msgid "Detected Players"
 msgstr "पहचाने गए प्लेयर"
 
 #: prefs.js:711
-msgid ""
-"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
-"save a player to the list above."
-msgstr ""
+msgid "Active MPRIS players found on the session D-Bus. Click “Add to Filter” to save a player to the list above."
+msgstr "सत्र D-Bus पर सक्रिय MPRIS प्लेयर्स पाए गए। किसी प्लेयर को ऊपर की सूची में सहेजने के लिए “Add to Filter” पर क्लिक करें।"
 
 #: prefs.js:718
 msgid "Scan for running players"

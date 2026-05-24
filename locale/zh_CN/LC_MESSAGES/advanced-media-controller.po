@@ -299,10 +299,8 @@ msgid "No players saved yet"
 msgstr "尚未保存任何播放器"
 
 #: prefs.js:599
-msgid ""
-"Detect running players below and click “Add to Filter” to add them here."
-msgstr ""
-
+msgid "Detect running players below and click “Add to Filter” to add them here."
+msgstr "检测下方正在运行的播放器，并点击“添加到过滤器”将其添加到这里。"
 #: prefs.js:653
 #, javascript-format
 msgid "Filter rule active for “%s” — click to disable"
@@ -323,10 +321,8 @@ msgid "Detected Players"
 msgstr "检测到的播放器"
 
 #: prefs.js:711
-msgid ""
-"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
-"save a player to the list above."
-msgstr ""
+msgid "Active MPRIS players found on the session D-Bus. Click “Add to Filter” to save a player to the list above."
+msgstr "在工作階段 D-Bus 上偵測到作用中的 MPRIS 播放器。點擊「新增到過濾器」即可將播放器儲存到上方清單。"
 
 #: prefs.js:718
 msgid "Scan for running players"

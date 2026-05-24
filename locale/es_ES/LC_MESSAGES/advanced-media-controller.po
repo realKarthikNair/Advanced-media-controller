@@ -438,7 +438,7 @@ msgid ""
 "A request containing the track title, artist, album and duration is sent to "
 "lrclib.net when you open the lyrics panel. No personal data or user "
 "identifiers are included."
-msgstr ""
+msgstr "Al abrir el panel de letras, se envía a lrclib.net una solicitud con el título, el artista, el álbum y la duración. No se incluyen datos personales ni identificadores de usuario."
 
 msgid "How to Enable Vinyl Style for an App"
 msgstr "Cómo activar el estilo vinilo para una aplicación"

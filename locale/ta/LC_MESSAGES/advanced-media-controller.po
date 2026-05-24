@@ -438,7 +438,7 @@ msgid ""
 "A request containing the track title, artist, album and duration is sent to "
 "lrclib.net when you open the lyrics panel. No personal data or user "
 "identifiers are included."
-msgstr ""
+msgstr "பாடல் வரிகள் பலகத்தைத் திறக்கும்போது, தடத்தின் தலைப்பு, கலைஞர், ஆல்பம் மற்றும் கால அளவு ஆகியவற்றை உள்ளடக்கிய கோரிக்கை lrclib.net-க்கு அனுப்பப்படும். எந்த தனிப்பட்ட தரவோ பயனர் அடையாளங்களோ சேர்க்கப்படுவதில்லை."
 
 msgid "How to Enable Vinyl Style for an App"
 msgstr "ஒரு பயன்பாட்டிற்கு வினைல் பாணியை எவ்வாறு இயக்குவது"

@@ -438,7 +438,7 @@ msgid ""
 "A request containing the track title, artist, album and duration is sent to "
 "lrclib.net when you open the lyrics panel. No personal data or user "
 "identifiers are included."
-msgstr ""
+msgstr "가사 패널을 열면 트랙 제목, 아티스트, 앨범, 재생 시간을 포함한 요청이 lrclib.net으로 전송됩니다. 개인 데이터나 사용자 식별자는 포함되지 않습니다."
 
 msgid "How to Enable Vinyl Style for an App"
 msgstr "앱에서 바이닐 스타일 활성화 방법"

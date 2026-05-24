@@ -438,7 +438,7 @@ msgid ""
 "A request containing the track title, artist, album and duration is sent to "
 "lrclib.net when you open the lyrics panel. No personal data or user "
 "identifiers are included."
-msgstr ""
+msgstr "打开歌词面板时，将向 lrclib.net 发送包含曲目标题、艺术家、专辑和时长的请求。不包含任何个人数据或用户标识符。"
 
 msgid "How to Enable Vinyl Style for an App"
 msgstr "如何为应用启用黑胶样式"

@@ -270,12 +270,8 @@ msgid "Filter Mode"
 msgstr "篩選模式"
 
 #: prefs.js:521
-msgid ""
-"Choose whether the list below acts as a blacklist (block listed apps) or a "
-"whitelist (allow only listed apps). Set to Off to disable filtering entirely."
-msgstr ""
-"選擇下方清單作為黑名單（封鎖列出的應用程式）或白名單（僅允許列出的應用程式）。"
-"設定為「關閉」可完全停用篩選。"
+msgid "Choose whether the list below acts as a blacklist (block listed apps) or a whitelist (allow only listed apps). Set to Off to disable filtering entirely."
+msgstr "選擇下方清單作為黑名單（封鎖列出的應用程式）或白名單（僅允許列出的應用程式）。設定為「關閉」即可完全停用過濾功能。"
 
 #: prefs.js:532
 msgid "Off"

@@ -249,10 +249,8 @@ msgid "Filter Mode"
 msgstr "Mode de filtrage"
 
 #: prefs.js:521
-msgid ""
-"Choose whether the list below acts as a blacklist (block listed apps) or a "
-"whitelist (allow only listed apps). Set to Off to disable filtering entirely."
-msgstr ""
+msgid "Choose whether the list below acts as a blacklist (block listed apps) or a whitelist (allow only listed apps). Set to Off to disable filtering entirely."
+msgstr "Choisissez si la liste ci-dessous agit comme une liste noire (bloquer les applications listées) ou une liste blanche (autoriser uniquement les applications listées). Réglez sur « Désactivé » pour désactiver complètement le filtrage."
 
 #: prefs.js:532
 msgid "Off"

@@ -249,10 +249,8 @@ msgid "Filter Mode"
 msgstr "வடிகட்டு முறை"
 
 #: prefs.js:521
-msgid ""
-"Choose whether the list below acts as a blacklist (block listed apps) or a "
-"whitelist (allow only listed apps). Set to Off to disable filtering entirely."
-msgstr ""
+msgid "Choose whether the list below acts as a blacklist (block listed apps) or a whitelist (allow only listed apps). Set to Off to disable filtering entirely."
+msgstr "கீழே உள்ள பட்டியல் கருப்புப் பட்டியலாக (பட்டியலிடப்பட்ட செயலிகளைத் தடுக்க) அல்லது வெள்ளைப் பட்டியலாக (பட்டியலிடப்பட்ட செயலிகளை மட்டும் அனுமதிக்க) செயல்பட வேண்டுமா என்பதைத் தேர்வு செய்யவும். வடிகட்டலை முழுமையாக முடக்க “Off” ஆக அமைக்கவும்."
 
 #: prefs.js:532
 msgid "Off"

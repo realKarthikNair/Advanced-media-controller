@@ -601,6 +601,8 @@ msgid ""
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
+"通过在弹出窗口中双击专辑封面保存的实例。图标从系统 .desktop "
+"数据库加载。您可以启用/禁用 Vinyl 效果或删除任何条目。"
 
 #: prefs.js:1208
 msgid "Add an App Manually"

@@ -601,6 +601,9 @@ msgid ""
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
+"Экземпляры, сохранённые двойным щелчком по обложке альбома во всплывающем "
+"окне. Значки загружаются из системной базы данных .desktop. Включайте или "
+"выключайте эффект винила либо удаляйте любые записи."
 
 #: prefs.js:1208
 msgid "Add an App Manually"

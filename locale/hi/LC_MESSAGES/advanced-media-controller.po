@@ -600,6 +600,9 @@ msgid ""
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
+"पॉपअप में एल्बम आर्ट पर डबल-क्लिक करके संग्रहीत इंस्टेंस। आइकन सिस्टम की "
+".desktop डेटाबेस से लोड किए जाते हैं। विनाइल प्रभाव को चालू/बंद करें या "
+"किसी भी प्रविष्टि को हटाएँ।"
 
 #: prefs.js:1208
 msgid "Add an App Manually"

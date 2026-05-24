@@ -601,6 +601,10 @@ msgid ""
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
+"Instances enregistrées en double-cliquant sur la pochette de l’album dans "
+"la fenêtre contextuelle. Les icônes sont chargées depuis la base de données "
+".desktop du système. Activez ou désactivez l’effet vinyle ou supprimez "
+"n’importe quelle entrée."
 
 #: prefs.js:1208
 msgid "Add an App Manually"

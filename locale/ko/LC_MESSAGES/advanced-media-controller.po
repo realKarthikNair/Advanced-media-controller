@@ -599,6 +599,9 @@ msgid ""
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
+"팝업에서 앨범 아트를 더블 클릭하여 저장된 인스턴스입니다. 아이콘은 "
+"시스템 .desktop 데이터베이스에서 불러옵니다. Vinyl 효과를 켜거나 "
+"끄거나 항목을 제거할 수 있습니다."
 
 #: prefs.js:1208
 msgid "Add an App Manually"

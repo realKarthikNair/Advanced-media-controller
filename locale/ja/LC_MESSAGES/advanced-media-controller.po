@@ -596,11 +596,14 @@ msgid "Saved App Instances"
 msgstr "保存済みアプリインスタンス"
 
 #: prefs.js:1194
-msgid ""
 "Instances stored by double-clicking the album art in the popup. Icons are "
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
+"ポップアップ内のアルバムアートをダブルクリックして保存された "
+"インスタンスです。アイコンはシステムの .desktop データベース "
+"から読み込まれます。Vinyl エフェクトのオン/オフ切り替えや "
+"エントリーの削除ができます。"
 
 #: prefs.js:1208
 msgid "Add an App Manually"

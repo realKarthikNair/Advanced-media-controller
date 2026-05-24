@@ -655,7 +655,9 @@ msgid ""
 "Instances stored by double-clicking the album art in the popup. Icons are "
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
-msgstr "透過雙擊專輯封面儲存的實例。圖示從系統.desktop資料庫載入。"
+msgstr ""
+"透過在彈出視窗中雙擊專輯封面所儲存的實例。圖示會從系統 .desktop "
+"資料庫載入。您可以啟用/停用 Vinyl 效果或移除任何項目。"
 
 #: prefs.js:1208
 msgid "Add an App Manually"

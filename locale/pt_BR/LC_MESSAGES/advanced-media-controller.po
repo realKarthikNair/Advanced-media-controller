@@ -600,6 +600,9 @@ msgid ""
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
+"Instâncias armazenadas ao clicar duas vezes na capa do álbum no pop-up. Os "
+"ícones são carregados do banco de dados .desktop do sistema. Ative/desative "
+"o efeito de vinil ou remova qualquer entrada."
 
 #: prefs.js:1208
 msgid "Add an App Manually"

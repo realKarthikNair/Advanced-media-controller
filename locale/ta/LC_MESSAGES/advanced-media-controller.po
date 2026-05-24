@@ -601,6 +601,9 @@ msgid ""
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
+"பாப்அப்பில் உள்ள ஆல்பம் படத்தை இருமுறை சொடுக்கி சேமிக்கப்பட்ட instance-கள். "
+"சின்னங்கள் system .desktop தரவுத்தளத்திலிருந்து ஏற்றப்படுகின்றன. Vinyl "
+"விளைவை இயக்கவும்/நிறுத்தவும் அல்லது எந்த பதிவையும் அகற்றவும் முடியும்."
 
 #: prefs.js:1208
 msgid "Add an App Manually"

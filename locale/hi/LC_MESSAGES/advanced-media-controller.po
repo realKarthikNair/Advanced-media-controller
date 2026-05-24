@@ -964,7 +964,7 @@ msgstr "सुविधा अनुरोध करें"
 msgid "Star on GitHub"
 msgstr "GitHub पर स्टार दें"
 
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
+
 
 msgid "%d clicks"
 msgstr "%d क्लिक"
@@ -1016,3 +1016,146 @@ msgstr "सिंक्ड गीत बोल पैनल खोलने य�
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "यदि दोनों सीमाएं समान हैं तो गीत बोल क्रिया को प्राथमिकता मिलती है। दोनों को स्वतंत्र रूप से ट्रिगर करने के लिए अलग मान उपयोग करें (जैसे विनाइल 2, गीत बोल 3)।"
+
+
+
+msgid "Panel Element Order"
+msgstr "पैनल तत्वों का क्रम"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "ऊपरी बार में दिखाए गए आइकन, लेबल और नियंत्रणों का क्रम बदलने के लिए पंक्तियों को खींचें और छोड़ें। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "App Icon"
+msgstr "ऐप आइकन"
+
+msgid "Track Label"
+msgstr "ट्रैक लेबल"
+
+msgid "Playback Controls"
+msgstr "प्लेबैक नियंत्रण"
+
+msgid "Popup Player Layout"
+msgstr "पॉपअप प्लेयर लेआउट"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "पॉपअप में ट्रैक शीर्षक और कलाकार का संरेखण कैसे होगा"
+
+msgid "Centre-align Track Info"
+msgstr "ट्रैक जानकारी को केंद्र में संरेखित करें"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "सक्रिय होने पर, ट्रैक शीर्षक और कलाकार का नाम एल्बम आर्ट के नीचे केंद्र में दिखेगा। बंद होने पर, वे बाईं ओर संरेखित होंगे। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "सक्रिय होने पर, ट्रैक शीर्षक और कलाकार का नाम एल्बम आर्ट के नीचे केंद्र में दिखेगा। निष्क्रिय होने पर, वे बाईं ओर संरेखित होंगे। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Control Button Order"
+msgstr "नियंत्रण बटन का क्रम"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "पॉपअप प्लेयर में दिखाए गए प्लेबैक नियंत्रण बटनों का क्रम बदलने के लिए पंक्तियों को खींचें और छोड़ें। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Shuffle"
+msgstr "शफ़ल"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Play / Pause"
+msgstr "चलाएँ / रोकें"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+msgid "Appearance"
+msgstr "दिखावट"
+
+msgid "Panel Label – Font Family"
+msgstr "पैनल लेबल – फ़ॉन्ट परिवार"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "ऊपरी पैनल बार में दिखाए गए ट्रैक / कलाकार पाठ के लिए उपयोग किया जाने वाला फ़ॉन्ट। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Font Family"
+msgstr "फ़ॉन्ट परिवार"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "डिफ़ॉल्ट रूप से Shell / GTK थीम का फ़ॉन्ट उपयोग किया जाता है"
+
+msgid "Panel App Icon"
+msgstr "पैनल ऐप आइकन"
+
+msgid "Icon Size (px)"
+msgstr "आइकन आकार (px)"
+
+msgid "Player-Tab Icons"
+msgstr "प्लेयर-टैब आइकन"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "ऊपरी पैनल में दिखाए गए एप्लिकेशन आइकन का आकार।"
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Popup – Track Title Font Family"
+msgstr "पॉपअप – ट्रैक शीर्षक फ़ॉन्ट परिवार"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "पॉपअप प्लेयर के अंदर बड़े ट्रैक-शीर्षक लेबल के लिए फ़ॉन्ट।"
+
+msgid "Popup – Artist Name Font Family"
+msgstr "पॉपअप – कलाकार नाम फ़ॉन्ट परिवार"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "पॉपअप के शीर्ष पर प्लेयर-स्विचर टैब में उपयोग किए जाने वाले आइकन आकार और शैली। सिस्टम / Shell थीम डिफ़ॉल्ट का पालन करने के लिए आकार को 0 पर सेट करें। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Monochrome Icons"
+msgstr "मोनोक्रोम आइकन"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "ऐप आइकनों को रंगीन के बजाय मोनोक्रोम (प्रतीकात्मक शैली) में दिखाएँ। प्रतीकात्मक आइकन पैनल के पाठ रंग से मेल खाते हैं और हल्के / गहरे थीम के अनुसार अनुकूलित होते हैं। जिन ऐप्स में प्रतीकात्मक संस्करण नहीं है, वे स्वचालित रूप से फीके कर दिए जाते हैं।"
+
+msgid "System default sizes"
+msgstr "सिस्टम डिफ़ॉल्ट आकार"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "मल्टी-टैब आइकन का डिफ़ॉल्ट आकार 18 px है; एकल बड़े आइकन का डिफ़ॉल्ट आकार 28 px है। 0 सेट करने से उस स्थान का सिस्टम डिफ़ॉल्ट पुनर्स्थापित हो जाता है।"
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "मल्टी-प्लेयर टैब आइकन आकार (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = सिस्टम डिफ़ॉल्ट (18 px), सीमा 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "सिंगल-प्लेयर आइकन आकार (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = सिस्टम डिफ़ॉल्ट (28 px), सीमा 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "दिखावट रीसेट करें"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "सभी दिखावट डिफ़ॉल्ट पुनर्स्थापित करने के लिए, परिचय पृष्ठ पर मौजूद «सभी सेटिंग्स रीसेट करें» बटन का उपयोग करें।"
+
+msgid "Reset appearance defaults"
+msgstr "दिखावट डिफ़ॉल्ट रीसेट करें"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "सभी फ़ॉन्ट, रंग और आइकन-आकार अनुकूलनों को साफ़ करता है"
+
+msgid "Text Colour"
+msgstr "पाठ रंग"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "«इनहेरिट» Shell थीम का रंग उपयोग करता है"
+
+msgid "Bold"
+msgstr "गाढ़ा"
+
+msgid "Use bold font weight"
+msgstr "गाढ़े फ़ॉन्ट का उपयोग करें"

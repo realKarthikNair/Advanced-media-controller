@@ -1015,3 +1015,146 @@ msgstr "앨범 아트를 이 횟수만큼 빠르게 클릭하여 동기화 가�
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "두 임계값이 같으면 가사 동작이 우선합니다. 독립적으로 작동하려면 다른 값(예: 바이닐 2, 가사 3)을 사용하세요."
+
+
+
+msgid "Panel Element Order"
+msgstr "패널 요소 순서"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "상단 바에 표시되는 아이콘, 레이블 및 컨트롤의 순서를 변경하려면 행을 드래그 앤 드롭하세요. 변경 사항은 즉시 적용됩니다."
+
+msgid "App Icon"
+msgstr "앱 아이콘"
+
+msgid "Track Label"
+msgstr "트랙 레이블"
+
+msgid "Playback Controls"
+msgstr "재생 컨트롤"
+
+msgid "Popup Player Layout"
+msgstr "팝업 플레이어 레이아웃"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "팝업에서 트랙 제목과 아티스트 이름이 정렬되는 방식"
+
+msgid "Centre-align Track Info"
+msgstr "트랙 정보 가운데 정렬"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "활성화하면 트랙 제목과 아티스트 이름이 앨범 아트 아래 가운데 정렬됩니다. 비활성화하면 왼쪽 정렬됩니다. 변경 사항은 즉시 적용됩니다."
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "활성화하면 트랙 제목과 아티스트 이름이 앨범 아트 아래 가운데 정렬됩니다. 비활성화하면 왼쪽 정렬됩니다. 변경 사항은 즉시 적용됩니다."
+
+msgid "Control Button Order"
+msgstr "컨트롤 버튼 순서"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "팝업 플레이어에 표시되는 재생 컨트롤 버튼의 순서를 변경하려면 행을 드래그 앤 드롭하세요. 변경 사항은 즉시 적용됩니다."
+
+msgid "Shuffle"
+msgstr "셔플"
+
+msgid "Previous"
+msgstr "이전"
+
+msgid "Play / Pause"
+msgstr "재생 / 일시정지"
+
+msgid "Next"
+msgstr "다음"
+
+msgid "Repeat"
+msgstr "반복"
+
+msgid "Appearance"
+msgstr "모양"
+
+msgid "Panel Label – Font Family"
+msgstr "패널 레이블 – 글꼴 계열"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "상단 패널 바에 표시되는 트랙 / 아티스트 텍스트에 사용되는 글꼴입니다. 변경 사항은 즉시 적용됩니다."
+
+msgid "Font Family"
+msgstr "글꼴 계열"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "기본값은 Shell / GTK 테마 글꼴을 사용합니다"
+
+msgid "Panel App Icon"
+msgstr "패널 앱 아이콘"
+
+msgid "Icon Size (px)"
+msgstr "아이콘 크기 (px)"
+
+msgid "Player-Tab Icons"
+msgstr "플레이어 탭 아이콘"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "상단 패널에 표시되는 애플리케이션 아이콘의 크기입니다."
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px. 변경 사항은 즉시 적용됩니다."
+
+msgid "Popup – Track Title Font Family"
+msgstr "팝업 – 트랙 제목 글꼴 계열"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "팝업 플레이어 내부의 큰 트랙 제목 레이블에 사용할 글꼴입니다."
+
+msgid "Popup – Artist Name Font Family"
+msgstr "팝업 – 아티스트 이름 글꼴 계열"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "팝업 상단의 플레이어 전환 탭에 사용되는 아이콘 크기와 스타일입니다. 시스템 / Shell 테마 기본값을 따르려면 크기를 0으로 설정하세요. 변경 사항은 즉시 적용됩니다."
+
+msgid "Monochrome Icons"
+msgstr "모노크롬 아이콘"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "앱 아이콘을 컬러 대신 모노크롬(심볼릭 스타일)으로 표시합니다. 심볼릭 아이콘은 패널 텍스트 색상과 일치하며 밝은 / 어두운 테마에 맞게 조정됩니다. 심볼릭 버전이 없는 앱은 자동으로 채도가 낮아집니다."
+
+msgid "System default sizes"
+msgstr "시스템 기본 크기"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "멀티 탭 아이콘의 기본값은 18 px이며, 단일 큰 아이콘의 기본값은 28 px입니다. 0으로 설정하면 해당 슬롯의 시스템 기본값으로 복원됩니다."
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "멀티 플레이어 탭 아이콘 크기 (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = 시스템 기본값 (18 px), 범위 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "단일 플레이어 아이콘 크기 (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = 시스템 기본값 (28 px), 범위 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "모양 재설정"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "모든 모양 기본값을 복원하려면 정보 페이지의 «모든 설정 재설정» 버튼을 사용하세요."
+
+msgid "Reset appearance defaults"
+msgstr "모양 기본값 재설정"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "모든 글꼴, 색상 및 아이콘 크기 재정의를 제거합니다"
+
+msgid "Text Colour"
+msgstr "텍스트 색상"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "«상속»은 Shell 테마 색상을 사용합니다"
+
+msgid "Bold"
+msgstr "굵게"
+
+msgid "Use bold font weight"
+msgstr "굵은 글꼴 두께 사용"

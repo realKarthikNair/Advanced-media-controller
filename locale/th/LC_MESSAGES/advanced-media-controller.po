@@ -756,3 +756,146 @@ msgstr ""
 "• เนื้อเพลงซิงก์กับการเล่นผ่าน lrclib.net\n"
 "• สลับเนื้อเพลงแยกตามเครื่องเล่น (แต่ละแท็บอิสระ)\n"
 "• จดจำแอปทั้งหมดที่เคยพบ — เปิดใช้งานใหม่ได้ทุกเมื่อ"
+
+
+
+msgid "Panel Element Order"
+msgstr "ลำดับองค์ประกอบของแผง"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "ลากและวางแถวเพื่อจัดเรียงไอคอน ป้ายกำกับ และตัวควบคุมที่แสดงบนแถบด้านบนใหม่ การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "App Icon"
+msgstr "ไอคอนแอป"
+
+msgid "Track Label"
+msgstr "ป้ายชื่อแทร็ก"
+
+msgid "Playback Controls"
+msgstr "ตัวควบคุมการเล่น"
+
+msgid "Popup Player Layout"
+msgstr "เลย์เอาต์เครื่องเล่นป๊อปอัป"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "วิธีจัดแนวชื่อเพลงและชื่อศิลปินในป๊อปอัป"
+
+msgid "Centre-align Track Info"
+msgstr "จัดข้อมูลแทร็กให้อยู่กึ่งกลาง"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "เมื่อเปิดใช้งาน ชื่อเพลงและชื่อศิลปินจะถูกจัดให้อยู่กึ่งกลางใต้ภาพปกอัลบั้ม เมื่อปิดใช้งาน จะจัดชิดซ้าย การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "เมื่อเปิดใช้งาน ชื่อเพลงและชื่อศิลปินจะถูกจัดให้อยู่กึ่งกลางใต้ภาพปกอัลบั้ม เมื่อปิดใช้งาน จะจัดชิดซ้าย การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Control Button Order"
+msgstr "ลำดับปุ่มควบคุม"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "ลากและวางแถวเพื่อจัดเรียงปุ่มควบคุมการเล่นที่แสดงในเครื่องเล่นป๊อปอัปใหม่ การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Shuffle"
+msgstr "สุ่มเล่น"
+
+msgid "Previous"
+msgstr "ก่อนหน้า"
+
+msgid "Play / Pause"
+msgstr "เล่น / หยุดชั่วคราว"
+
+msgid "Next"
+msgstr "ถัดไป"
+
+msgid "Repeat"
+msgstr "เล่นซ้ำ"
+
+msgid "Appearance"
+msgstr "ลักษณะที่ปรากฏ"
+
+msgid "Panel Label – Font Family"
+msgstr "ป้ายแผง – ตระกูลแบบอักษร"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "แบบอักษรที่ใช้สำหรับข้อความชื่อเพลง / ศิลปินที่แสดงในแถบแผงด้านบน การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Font Family"
+msgstr "ตระกูลแบบอักษร"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "ค่าเริ่มต้นจะใช้แบบอักษรของธีม Shell / GTK"
+
+msgid "Panel App Icon"
+msgstr "ไอคอนแอปบนแผง"
+
+msgid "Icon Size (px)"
+msgstr "ขนาดไอคอน (px)"
+
+msgid "Player-Tab Icons"
+msgstr "ไอคอนแท็บเครื่องเล่น"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "ขนาดของไอคอนแอปพลิเคชันที่แสดงในแผงด้านบน"
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Popup – Track Title Font Family"
+msgstr "ป๊อปอัป – ตระกูลแบบอักษรชื่อเพลง"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "แบบอักษรสำหรับป้ายชื่อเพลงขนาดใหญ่ภายในเครื่องเล่นป๊อปอัป"
+
+msgid "Popup – Artist Name Font Family"
+msgstr "ป๊อปอัป – ตระกูลแบบอักษรชื่อศิลปิน"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "ขนาดและสไตล์ของไอคอนที่ใช้ในแท็บสลับเครื่องเล่นด้านบนของป๊อปอัป ตั้งค่าขนาดเป็น 0 เพื่อใช้ค่าเริ่มต้นของระบบ / ธีม Shell การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Monochrome Icons"
+msgstr "ไอคอนขาวดำ"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "แสดงไอคอนแอปเป็นแบบขาวดำ (สไตล์สัญลักษณ์) แทนสี ไอคอนสัญลักษณ์จะเข้ากับสีข้อความของแผงและปรับให้เข้ากับธีมสว่าง / มืด แอปที่ไม่มีเวอร์ชันสัญลักษณ์จะถูกลดความอิ่มสีโดยอัตโนมัติ"
+
+msgid "System default sizes"
+msgstr "ขนาดค่าเริ่มต้นของระบบ"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "ไอคอนหลายแท็บมีค่าเริ่มต้นที่ 18 px; ไอคอนเดี่ยวขนาดใหญ่มีค่าเริ่มต้นที่ 28 px การตั้งค่าเป็น 0 จะคืนค่าขนาดเริ่มต้นของระบบสำหรับตำแหน่งนั้น"
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "ขนาดไอคอนแท็บหลายเครื่องเล่น (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = ค่าเริ่มต้นของระบบ (18 px), ช่วง 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "ขนาดไอคอนเครื่องเล่นเดี่ยว (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = ค่าเริ่มต้นของระบบ (28 px), ช่วง 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "รีเซ็ตลักษณะที่ปรากฏ"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "หากต้องการคืนค่าลักษณะที่ปรากฏทั้งหมดเป็นค่าเริ่มต้น ให้ใช้ปุ่ม «รีเซ็ตการตั้งค่าทั้งหมด» ในหน้าเกี่ยวกับ"
+
+msgid "Reset appearance defaults"
+msgstr "รีเซ็ตค่าลักษณะที่ปรากฏเริ่มต้น"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "ล้างการปรับแต่งแบบอักษร สี และขนาดไอคอนทั้งหมด"
+
+msgid "Text Colour"
+msgstr "สีข้อความ"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "«สืบทอด» จะใช้สีของธีม Shell"
+
+msgid "Bold"
+msgstr "ตัวหนา"
+
+msgid "Use bold font weight"
+msgstr "ใช้ความหนาของแบบอักษรตัวหนา"

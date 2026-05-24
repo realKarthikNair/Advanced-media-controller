@@ -1019,3 +1019,146 @@ msgstr "Быстро кликнуть по обложке указанное к�
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "Если оба порога одинаковы, приоритет у действия текста. Используйте разные значения (напр. 2 для винила, 3 для текста) для независимого срабатывания."
+
+
+
+msgid "Panel Element Order"
+msgstr "Порядок элементов панели"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "Перетащите строки, чтобы изменить порядок значка, метки и элементов управления, отображаемых на верхней панели. Изменения применяются немедленно."
+
+msgid "App Icon"
+msgstr "Значок приложения"
+
+msgid "Track Label"
+msgstr "Метка трека"
+
+msgid "Playback Controls"
+msgstr "Элементы управления воспроизведением"
+
+msgid "Popup Player Layout"
+msgstr "Макет всплывающего плеера"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "Как выравниваются название трека и исполнитель во всплывающем окне"
+
+msgid "Centre-align Track Info"
+msgstr "Выравнивать информацию о треке по центру"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "Если включено, название трека и имя исполнителя выравниваются по центру под обложкой альбома. Если выключено — выравниваются по левому краю. Изменения применяются немедленно."
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "Если включено, название трека и имя исполнителя выравниваются по центру под обложкой альбома. Если выключено — выравниваются по левому краю. Изменения применяются немедленно."
+
+msgid "Control Button Order"
+msgstr "Порядок кнопок управления"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "Перетащите строки, чтобы изменить порядок кнопок управления воспроизведением во всплывающем плеере. Изменения применяются немедленно."
+
+msgid "Shuffle"
+msgstr "Перемешивание"
+
+msgid "Previous"
+msgstr "Предыдущий"
+
+msgid "Play / Pause"
+msgstr "Воспроизвести / Пауза"
+
+msgid "Next"
+msgstr "Следующий"
+
+msgid "Repeat"
+msgstr "Повтор"
+
+msgid "Appearance"
+msgstr "Внешний вид"
+
+msgid "Panel Label – Font Family"
+msgstr "Метка панели – Семейство шрифтов"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "Шрифт, используемый для текста трека / исполнителя на верхней панели. Изменения применяются немедленно."
+
+msgid "Font Family"
+msgstr "Семейство шрифтов"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "По умолчанию используется шрифт темы Shell / GTK"
+
+msgid "Panel App Icon"
+msgstr "Значок приложения на панели"
+
+msgid "Icon Size (px)"
+msgstr "Размер значка (px)"
+
+msgid "Player-Tab Icons"
+msgstr "Значки вкладок плеера"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "Размер значка приложения, отображаемого на верхней панели."
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px. Изменения применяются немедленно."
+
+msgid "Popup – Track Title Font Family"
+msgstr "Всплывающее окно – Семейство шрифтов названия трека"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "Шрифт для крупной метки названия трека во всплывающем плеере."
+
+msgid "Popup – Artist Name Font Family"
+msgstr "Всплывающее окно – Семейство шрифтов имени исполнителя"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "Размеры и стиль значков, используемых во вкладках переключения плееров в верхней части всплывающего окна. Установите размер 0, чтобы использовать системные / стандартные значения темы Shell. Изменения применяются немедленно."
+
+msgid "Monochrome Icons"
+msgstr "Монохромные значки"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "Показывать значки приложений в монохромном (символическом) стиле вместо цветного. Символические значки соответствуют цвету текста панели и адаптируются к светлым / тёмным темам. Приложения без символического варианта автоматически обесцвечиваются."
+
+msgid "System default sizes"
+msgstr "Размеры по умолчанию системы"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "Значки нескольких вкладок по умолчанию имеют размер 18 px; один большой значок — 28 px. Значение 0 восстанавливает системный размер по умолчанию для этого элемента."
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "Размер значка вкладки мультиплеера (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = системное значение по умолчанию (18 px), диапазон 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "Размер значка одиночного плеера (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = системное значение по умолчанию (28 px), диапазон 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "Сбросить внешний вид"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "Чтобы восстановить все параметры внешнего вида по умолчанию, используйте кнопку «Сбросить все настройки» на странице «О программе»."
+
+msgid "Reset appearance defaults"
+msgstr "Сбросить параметры внешнего вида"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "Удаляет все пользовательские настройки шрифтов, цветов и размеров значков"
+
+msgid "Text Colour"
+msgstr "Цвет текста"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "«Наследовать» использует цвет темы Shell"
+
+msgid "Bold"
+msgstr "Жирный"
+
+msgid "Use bold font weight"
+msgstr "Использовать жирное начертание шрифта"

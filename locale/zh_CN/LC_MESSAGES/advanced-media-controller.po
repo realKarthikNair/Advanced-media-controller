@@ -1016,3 +1016,146 @@ msgstr "快速点击专辑封面此次数以打开或关闭同步歌词面板"
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "如果两个阈值相同，歌词操作优先。使用不同值（例如黑胶 2 次，歌词 3 次）以独立触发两者。"
+
+
+
+msgid "Panel Element Order"
+msgstr "面板元素顺序"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "拖放各行以重新排列顶部栏中显示的图标、标签和控件。更改会立即生效。"
+
+msgid "App Icon"
+msgstr "应用图标"
+
+msgid "Track Label"
+msgstr "曲目标签"
+
+msgid "Playback Controls"
+msgstr "播放控制"
+
+msgid "Popup Player Layout"
+msgstr "弹出播放器布局"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "曲目标题和艺术家名称在弹出窗口中的对齐方式"
+
+msgid "Centre-align Track Info"
+msgstr "居中对齐曲目信息"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "启用时，曲目标题和艺术家名称会在专辑封面下方居中显示。禁用时，它们会左对齐。更改会立即生效。"
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "启用时，曲目标题和艺术家名称会在专辑封面下方居中显示。禁用时，它们会左对齐。更改会立即生效。"
+
+msgid "Control Button Order"
+msgstr "控制按钮顺序"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "拖放各行以重新排列弹出播放器中显示的播放控制按钮。更改会立即生效。"
+
+msgid "Shuffle"
+msgstr "随机播放"
+
+msgid "Previous"
+msgstr "上一首"
+
+msgid "Play / Pause"
+msgstr "播放 / 暂停"
+
+msgid "Next"
+msgstr "下一首"
+
+msgid "Repeat"
+msgstr "重复播放"
+
+msgid "Appearance"
+msgstr "外观"
+
+msgid "Panel Label – Font Family"
+msgstr "面板标签 – 字体族"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "用于顶部面板栏中曲目 / 艺术家文本的字体。更改会立即生效。"
+
+msgid "Font Family"
+msgstr "字体族"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "默认使用 Shell / GTK 主题字体"
+
+msgid "Panel App Icon"
+msgstr "面板应用图标"
+
+msgid "Icon Size (px)"
+msgstr "图标大小 (px)"
+
+msgid "Player-Tab Icons"
+msgstr "播放器标签图标"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "顶部面板中显示的应用图标大小。"
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px。更改会立即生效。"
+
+msgid "Popup – Track Title Font Family"
+msgstr "弹出窗口 – 曲目标题字体族"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "用于弹出播放器中大型曲目标题标签的字体。"
+
+msgid "Popup – Artist Name Font Family"
+msgstr "弹出窗口 – 艺术家名称字体族"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "用于弹出窗口顶部播放器切换标签的图标大小和样式。将大小设置为 0 以使用系统 / Shell 主题默认值。更改会立即生效。"
+
+msgid "Monochrome Icons"
+msgstr "单色图标"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "以单色（符号风格）而非彩色显示应用图标。符号图标会匹配面板文本颜色，并适配浅色 / 深色主题。没有符号版本的应用会自动降低饱和度。"
+
+msgid "System default sizes"
+msgstr "系统默认大小"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "多标签图标默认大小为 18 px；单个大图标默认大小为 28 px。设置为 0 可恢复该位置的系统默认值。"
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "多播放器标签图标大小 (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = 系统默认值 (18 px)，范围 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "单播放器图标大小 (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = 系统默认值 (28 px)，范围 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "重置外观"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "要恢复所有默认外观设置，请使用“关于”页面中的“重置所有设置”按钮。"
+
+msgid "Reset appearance defaults"
+msgstr "重置默认外观"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "清除所有字体、颜色和图标大小覆盖设置"
+
+msgid "Text Colour"
+msgstr "文本颜色"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "“继承”使用 Shell 主题颜色"
+
+msgid "Bold"
+msgstr "粗体"
+
+msgid "Use bold font weight"
+msgstr "使用粗体字重"

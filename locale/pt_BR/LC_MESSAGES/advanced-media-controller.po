@@ -1018,3 +1018,146 @@ msgstr "Clicar rapidamente na capa este número de vezes para abrir ou fechar o 
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "Se ambos os limites forem iguais, a ação de letras tem prioridade. Usar valores distintos (ex. 2 para vinil, 3 para letras) para acionar ambos independentemente."
+
+
+
+msgid "Panel Element Order"
+msgstr "Ordem dos elementos do painel"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "Arraste e solte as linhas para reorganizar o ícone, o rótulo e os controles mostrados na barra superior. As alterações são aplicadas imediatamente."
+
+msgid "App Icon"
+msgstr "Ícone do aplicativo"
+
+msgid "Track Label"
+msgstr "Rótulo da faixa"
+
+msgid "Playback Controls"
+msgstr "Controles de reprodução"
+
+msgid "Popup Player Layout"
+msgstr "Layout do player pop-up"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "Como o título da faixa e o artista são alinhados no pop-up"
+
+msgid "Centre-align Track Info"
+msgstr "Centralizar informações da faixa"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "Quando ativado, o título da faixa e o nome do artista ficam centralizados abaixo da capa do álbum. Quando desativado, ficam alinhados à esquerda. As alterações são aplicadas imediatamente."
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "Quando ativado, o título da faixa e o nome do artista ficam centralizados abaixo da capa do álbum. Quando desativado, ficam alinhados à esquerda. As alterações são aplicadas imediatamente."
+
+msgid "Control Button Order"
+msgstr "Ordem dos botões de controle"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "Arraste e solte as linhas para reorganizar os botões de controle de reprodução mostrados no player pop-up. As alterações são aplicadas imediatamente."
+
+msgid "Shuffle"
+msgstr "Aleatório"
+
+msgid "Previous"
+msgstr "Anterior"
+
+msgid "Play / Pause"
+msgstr "Reproduzir / Pausar"
+
+msgid "Next"
+msgstr "Próxima"
+
+msgid "Repeat"
+msgstr "Repetir"
+
+msgid "Appearance"
+msgstr "Aparência"
+
+msgid "Panel Label – Font Family"
+msgstr "Rótulo do painel – Família da fonte"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "Fonte usada para o texto da faixa / artista mostrado na barra superior do painel. As alterações são aplicadas imediatamente."
+
+msgid "Font Family"
+msgstr "Família da fonte"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "O padrão usa a fonte do tema Shell / GTK"
+
+msgid "Panel App Icon"
+msgstr "Ícone do aplicativo no painel"
+
+msgid "Icon Size (px)"
+msgstr "Tamanho do ícone (px)"
+
+msgid "Player-Tab Icons"
+msgstr "Ícones das abas do player"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "Tamanho do ícone do aplicativo exibido no painel superior."
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px. As alterações são aplicadas imediatamente."
+
+msgid "Popup – Track Title Font Family"
+msgstr "Pop-up – Família da fonte do título da faixa"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "Fonte para o grande rótulo do título da faixa dentro do player pop-up."
+
+msgid "Popup – Artist Name Font Family"
+msgstr "Pop-up – Família da fonte do nome do artista"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "Tamanhos e estilo dos ícones usados nas abas de troca de player no topo do pop-up. Defina os tamanhos como 0 para seguir o padrão do sistema / tema Shell. As alterações são aplicadas imediatamente."
+
+msgid "Monochrome Icons"
+msgstr "Ícones monocromáticos"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "Mostra os ícones dos aplicativos em monocromático (estilo simbólico) em vez de colorido. Os ícones simbólicos combinam com a cor do texto do painel e se adaptam aos temas claro / escuro. Aplicativos sem uma variante simbólica têm a saturação reduzida automaticamente."
+
+msgid "System default sizes"
+msgstr "Tamanhos padrão do sistema"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "Os ícones de múltiplas abas usam 18 px por padrão; o ícone único grande usa 28 px por padrão. Definir como 0 restaura o padrão do sistema para esse espaço."
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "Tamanho do ícone da aba multi-player (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = padrão do sistema (18 px), intervalo de 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "Tamanho do ícone do player único (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = padrão do sistema (28 px), intervalo de 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "Redefinir aparência"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "Para restaurar todos os padrões de aparência, use o botão «Redefinir todas as configurações» na página Sobre."
+
+msgid "Reset appearance defaults"
+msgstr "Restaurar padrões de aparência"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "Remove todas as personalizações de fonte, cor e tamanho de ícone"
+
+msgid "Text Colour"
+msgstr "Cor do texto"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "«Herdar» usa a cor do tema Shell"
+
+msgid "Bold"
+msgstr "Negrito"
+
+msgid "Use bold font weight"
+msgstr "Usar espessura de fonte em negrito"

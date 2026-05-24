@@ -1177,3 +1177,146 @@ msgstr "若兩個閾值相同，歌詞操作優先。使用不同值（例如黑
 
 #~ msgid "No lyrics found"
 #~ msgstr "找不到歌詞"
+
+
+
+msgid "Panel Element Order"
+msgstr "面板元素順序"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "拖曳各列以重新排列頂部列中顯示的圖示、標籤與控制項。變更會立即生效。"
+
+msgid "App Icon"
+msgstr "應用程式圖示"
+
+msgid "Track Label"
+msgstr "曲目標籤"
+
+msgid "Playback Controls"
+msgstr "播放控制"
+
+msgid "Popup Player Layout"
+msgstr "彈出播放器版面配置"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "曲目標題與藝人名稱在彈出視窗中的對齊方式"
+
+msgid "Centre-align Track Info"
+msgstr "將曲目資訊置中對齊"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "啟用時，曲目標題與藝人名稱會置中顯示於專輯封面下方。停用時，則會靠左對齊。變更會立即生效。"
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "啟用時，曲目標題與藝人名稱會置中顯示於專輯封面下方。停用時，則會靠左對齊。變更會立即生效。"
+
+msgid "Control Button Order"
+msgstr "控制按鈕順序"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "拖曳各列以重新排列彈出播放器中顯示的播放控制按鈕。變更會立即生效。"
+
+msgid "Shuffle"
+msgstr "隨機播放"
+
+msgid "Previous"
+msgstr "上一首"
+
+msgid "Play / Pause"
+msgstr "播放 / 暫停"
+
+msgid "Next"
+msgstr "下一首"
+
+msgid "Repeat"
+msgstr "重複播放"
+
+msgid "Appearance"
+msgstr "外觀"
+
+msgid "Panel Label – Font Family"
+msgstr "面板標籤 – 字型家族"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "用於頂部面板列中曲目 / 藝人文字的字型。變更會立即生效。"
+
+msgid "Font Family"
+msgstr "字型家族"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "預設使用 Shell / GTK 主題字型"
+
+msgid "Panel App Icon"
+msgstr "面板應用程式圖示"
+
+msgid "Icon Size (px)"
+msgstr "圖示大小 (px)"
+
+msgid "Player-Tab Icons"
+msgstr "播放器分頁圖示"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "顯示於頂部面板中的應用程式圖示大小。"
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px。變更會立即生效。"
+
+msgid "Popup – Track Title Font Family"
+msgstr "彈出視窗 – 曲目標題字型家族"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "用於彈出播放器中大型曲目標題標籤的字型。"
+
+msgid "Popup – Artist Name Font Family"
+msgstr "彈出視窗 – 藝人名稱字型家族"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "用於彈出視窗頂部播放器切換分頁的圖示大小與樣式。將大小設為 0 可使用系統 / Shell 主題預設值。變更會立即生效。"
+
+msgid "Monochrome Icons"
+msgstr "單色圖示"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "以單色（符號樣式）而非彩色顯示應用程式圖示。符號圖示會符合面板文字顏色，並適應淺色 / 深色主題。沒有符號版本的應用程式會自動降低飽和度。"
+
+msgid "System default sizes"
+msgstr "系統預設大小"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "多分頁圖示預設為 18 px；單一大型圖示預設為 28 px。設為 0 可還原該位置的系統預設值。"
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "多播放器分頁圖示大小 (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = 系統預設值 (18 px)，範圍 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "單一播放器圖示大小 (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = 系統預設值 (28 px)，範圍 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "重設外觀"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "若要還原所有外觀預設值，請使用「關於」頁面中的「重設所有設定」按鈕。"
+
+msgid "Reset appearance defaults"
+msgstr "重設外觀預設值"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "清除所有字型、顏色與圖示大小覆寫設定"
+
+msgid "Text Colour"
+msgstr "文字顏色"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "「繼承」會使用 Shell 主題顏色"
+
+msgid "Bold"
+msgstr "粗體"
+
+msgid "Use bold font weight"
+msgstr "使用粗體字重"

@@ -1018,3 +1018,146 @@ msgstr "ஒத்திசைவான பாடல் வரிகள் பே
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "இரண்டு வரம்புகளும் ஒரே எண்ணாக இருந்தால் பாடல் வரிகள் செயல் முன்னுரிமை பெறும். இரண்டையும் சுதந்திரமாக தூண்ட வேறுபட்ட மதிப்புகளை பயன்படுத்தவும் (எ.கா. வினைல் 2, பாடல் வரிகள் 3)."
+
+
+
+msgid "Panel Element Order"
+msgstr "பேனல் கூறுகளின் வரிசை"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "மேல் பட்டியில் காணப்படும் ஐகான், லேபல் மற்றும் கட்டுப்பாடுகளின் வரிசையை மாற்ற வரிகளை இழுத்து விடுங்கள். மாற்றங்கள் உடனடியாக செயல்படும்."
+
+msgid "App Icon"
+msgstr "செயலி ஐகான்"
+
+msgid "Track Label"
+msgstr "பாடல் லேபல்"
+
+msgid "Playback Controls"
+msgstr "இயக்க கட்டுப்பாடுகள்"
+
+msgid "Popup Player Layout"
+msgstr "பாப்அப் பிளேயர் அமைப்பு"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "பாப்அப்பில் பாடல் தலைப்பும் கலைஞர் பெயரும் எவ்வாறு சீரமைக்கப்படுகின்றன"
+
+msgid "Centre-align Track Info"
+msgstr "பாடல் தகவலை நடுவில் சீரமை"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "இயக்கப்பட்டால், பாடல் தலைப்பும் கலைஞர் பெயரும் ஆல்பம் படத்தின் கீழ் நடுவில் சீரமைக்கப்படும். முடக்கப்பட்டால், இடதுபுறத்தில் சீரமைக்கப்படும். மாற்றங்கள் உடனடியாக செயல்படும்."
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "இயக்கப்பட்டால், பாடல் தலைப்பும் கலைஞர் பெயரும் ஆல்பம் படத்தின் கீழ் நடுவில் சீரமைக்கப்படும். முடக்கப்பட்டால், இடதுபுறத்தில் சீரமைக்கப்படும். மாற்றங்கள் உடனடியாக செயல்படும்."
+
+msgid "Control Button Order"
+msgstr "கட்டுப்பாட்டு பொத்தான்களின் வரிசை"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "பாப்அப் பிளேயரில் காணப்படும் இயக்க கட்டுப்பாட்டு பொத்தான்களின் வரிசையை மாற்ற வரிகளை இழுத்து விடுங்கள். மாற்றங்கள் உடனடியாக செயல்படும்."
+
+msgid "Shuffle"
+msgstr "சீரற்ற இயக்கம்"
+
+msgid "Previous"
+msgstr "முந்தையது"
+
+msgid "Play / Pause"
+msgstr "இயக்கு / இடைநிறுத்து"
+
+msgid "Next"
+msgstr "அடுத்தது"
+
+msgid "Repeat"
+msgstr "மீண்டும் இயக்கு"
+
+msgid "Appearance"
+msgstr "தோற்றம்"
+
+msgid "Panel Label – Font Family"
+msgstr "பேனல் லேபல் – எழுத்துரு குடும்பம்"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "மேல் பேனல் பட்டியில் காணப்படும் பாடல் / கலைஞர் உரைக்கு பயன்படுத்தப்படும் எழுத்துரு. மாற்றங்கள் உடனடியாக செயல்படும்."
+
+msgid "Font Family"
+msgstr "எழுத்துரு குடும்பம்"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "இயல்புநிலை Shell / GTK தீம் எழுத்துருவைப் பயன்படுத்தும்"
+
+msgid "Panel App Icon"
+msgstr "பேனல் செயலி ஐகான்"
+
+msgid "Icon Size (px)"
+msgstr "ஐகான் அளவு (px)"
+
+msgid "Player-Tab Icons"
+msgstr "பிளேயர்-டாப் ஐகான்கள்"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "மேல் பேனலில் காணப்படும் செயலி ஐகானின் அளவு."
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px. மாற்றங்கள் உடனடியாக செயல்படும்."
+
+msgid "Popup – Track Title Font Family"
+msgstr "பாப்அப் – பாடல் தலைப்பு எழுத்துரு குடும்பம்"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "பாப்அப் பிளேயருக்குள் உள்ள பெரிய பாடல் தலைப்பு லேபலுக்கான எழுத்துரு."
+
+msgid "Popup – Artist Name Font Family"
+msgstr "பாப்அப் – கலைஞர் பெயர் எழுத்துரு குடும்பம்"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "பாப்அப்பின் மேல் பகுதியில் உள்ள பிளேயர் மாற்று டாப்களில் பயன்படுத்தப்படும் ஐகான் அளவுகள் மற்றும் பாணி. அமைப்பின் / Shell தீமின் இயல்புநிலையைப் பயன்படுத்த அளவை 0 ஆக அமைக்கவும். மாற்றங்கள் உடனடியாக செயல்படும்."
+
+msgid "Monochrome Icons"
+msgstr "ஒரேநிற ஐகான்கள்"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "செயலி ஐகான்களை நிறத்தில் அல்லாமல் ஒரேநிற (சின்ன வடிவ) பாணியில் காட்டு. சின்ன ஐகான்கள் பேனல் உரை நிறத்துடன் பொருந்தி ஒளி / இருள் தீம்களுக்கு ஏற்ப மாறும். சின்ன வடிவம் இல்லாத செயலிகள் தானாகவே மங்கலாக்கப்படும்."
+
+msgid "System default sizes"
+msgstr "அமைப்பின் இயல்புநிலை அளவுகள்"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "பல-டாப் ஐகான்களின் இயல்புநிலை 18 px; ஒற்றை பெரிய ஐகானின் இயல்புநிலை 28 px. 0 என அமைத்தால் அந்த இடத்தின் அமைப்பு இயல்புநிலை மீண்டும் பயன்படுத்தப்படும்."
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "பல-பிளேயர் டாப் ஐகான் அளவு (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = அமைப்பு இயல்புநிலை (18 px), வரம்பு 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "ஒற்றை-பிளேயர் ஐகான் அளவு (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = அமைப்பு இயல்புநிலை (28 px), வரம்பு 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "தோற்றத்தை மீட்டமை"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "அனைத்து தோற்ற இயல்புநிலைகளையும் மீட்டமைக்க, அறிமுகப் பக்கத்தில் உள்ள «அனைத்து அமைப்புகளையும் மீட்டமை» பொத்தானைப் பயன்படுத்தவும்."
+
+msgid "Reset appearance defaults"
+msgstr "தோற்ற இயல்புநிலைகளை மீட்டமை"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "அனைத்து எழுத்துரு, நிறம் மற்றும் ஐகான் அளவு மாற்றங்களையும் நீக்கும்"
+
+msgid "Text Colour"
+msgstr "உரை நிறம்"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "«மரபுரிமை» Shell தீம் நிறத்தை பயன்படுத்தும்"
+
+msgid "Bold"
+msgstr "தடித்த"
+
+msgid "Use bold font weight"
+msgstr "தடித்த எழுத்துருவைப் பயன்படுத்து"

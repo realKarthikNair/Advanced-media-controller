@@ -1026,3 +1026,146 @@ msgstr "Album-Artwork so oft schnell klicken um das synchronisierte Liedtext-Pan
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "Wenn beide Schwellenwerte gleich sind, hat die Liedtext-Aktion Vorrang. Unterschiedliche Werte verwenden (z.B. 2 für Vinyl, 3 für Liedtexte) um beide unabhängig auszulösen."
+
+
+
+msgid "Panel Element Order"
+msgstr "Reihenfolge der Panel-Elemente"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "Ziehen Sie die Zeilen per Drag-and-drop, um die Reihenfolge von Symbol, Beschriftung und Steuerungen in der oberen Leiste zu ändern. Änderungen werden sofort übernommen."
+
+msgid "App Icon"
+msgstr "App-Symbol"
+
+msgid "Track Label"
+msgstr "Titelleiste"
+
+msgid "Playback Controls"
+msgstr "Wiedergabesteuerung"
+
+msgid "Popup Player Layout"
+msgstr "Layout des Popup-Players"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "Wie Titel und Künstler im Popup ausgerichtet werden"
+
+msgid "Centre-align Track Info"
+msgstr "Titelinformationen zentrieren"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "Wenn aktiviert, werden Titel und Künstlername unter dem Albumcover zentriert angezeigt. Wenn deaktiviert, werden sie linksbündig ausgerichtet. Änderungen werden sofort übernommen."
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "Wenn aktiviert, werden Titel und Künstlername unter dem Albumcover zentriert angezeigt. Wenn deaktiviert, werden sie linksbündig ausgerichtet. Änderungen werden sofort angewendet."
+
+msgid "Control Button Order"
+msgstr "Reihenfolge der Steuerungsschaltflächen"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "Ziehen Sie die Zeilen per Drag-and-drop, um die Reihenfolge der Wiedergabesteuerungen im Popup-Player zu ändern. Änderungen werden sofort übernommen."
+
+msgid "Shuffle"
+msgstr "Zufallswiedergabe"
+
+msgid "Previous"
+msgstr "Zurück"
+
+msgid "Play / Pause"
+msgstr "Wiedergabe / Pause"
+
+msgid "Next"
+msgstr "Weiter"
+
+msgid "Repeat"
+msgstr "Wiederholen"
+
+msgid "Appearance"
+msgstr "Darstellung"
+
+msgid "Panel Label – Font Family"
+msgstr "Panel-Beschriftung – Schriftfamilie"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "Schriftart für den Titel-/Künstlertext in der oberen Panelleiste. Änderungen werden sofort übernommen."
+
+msgid "Font Family"
+msgstr "Schriftfamilie"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "Standardmäßig wird die Schriftart des Shell-/GTK-Themas verwendet"
+
+msgid "Panel App Icon"
+msgstr "Panel-App-Symbol"
+
+msgid "Icon Size (px)"
+msgstr "Symbolgröße (px)"
+
+msgid "Player-Tab Icons"
+msgstr "Player-Tab-Symbole"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "Größe des Anwendungssymbols im oberen Panel."
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px. Änderungen werden sofort übernommen."
+
+msgid "Popup – Track Title Font Family"
+msgstr "Popup – Schriftfamilie des Titels"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "Schriftart für die große Titelanzeige im Popup-Player."
+
+msgid "Popup – Artist Name Font Family"
+msgstr "Popup – Schriftfamilie des Künstlernamens"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "Symbolgrößen und Stil der Player-Wechsel-Tabs oben im Popup. Setzen Sie die Größe auf 0, um die System-/Shell-Standardeinstellungen zu verwenden. Änderungen werden sofort übernommen."
+
+msgid "Monochrome Icons"
+msgstr "Monochrome Symbole"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "Anwendungssymbole monochrom (symbolischer Stil) statt farbig anzeigen. Symbolische Symbole passen sich der Textfarbe des Panels sowie hellen/dunklen Themen an. Apps ohne symbolische Variante werden automatisch entsättigt."
+
+msgid "System default sizes"
+msgstr "Systemstandardgrößen"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "Mehrfach-Tab-Symbole verwenden standardmäßig 18 px; das einzelne große Symbol verwendet 28 px. Mit 0 wird die jeweilige Systemstandardgröße wiederhergestellt."
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "Symbolgröße für Multi-Player-Tabs (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = Systemstandard (18 px), Bereich 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "Symbolgröße für Einzel-Player (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = Systemstandard (28 px), Bereich 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "Darstellung zurücksetzen"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "Um alle Darstellungseinstellungen zurückzusetzen, verwenden Sie die Schaltfläche „Alle Einstellungen zurücksetzen“ auf der Info-Seite."
+
+msgid "Reset appearance defaults"
+msgstr "Darstellung auf Standard zurücksetzen"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "Entfernt alle Schrift-, Farb- und Symbolgrößen-Anpassungen"
+
+msgid "Text Colour"
+msgstr "Textfarbe"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "„Vererben“ verwendet die Farbe des Shell-Themas"
+
+msgid "Bold"
+msgstr "Fett"
+
+msgid "Use bold font weight"
+msgstr "Fette Schriftstärke verwenden"

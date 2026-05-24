@@ -1021,3 +1021,145 @@ msgstr "Albumhoes dit aantal keer snel klikken om het songtekstenpaneel te opene
 
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "Als beide drempels gelijk zijn, heeft de songtekstactie voorrang. Gebruik verschillende waarden (bijv. 2 voor vinyl, 3 voor songteksten) om beide onafhankelijk te activeren."
+
+
+msgid "Panel Element Order"
+msgstr "Volgorde van paneelelementen"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "Sleep de rijen om het pictogram, label en de bedieningselementen in de bovenbalk opnieuw te ordenen. Wijzigingen worden onmiddellijk toegepast."
+
+msgid "App Icon"
+msgstr "App-pictogram"
+
+msgid "Track Label"
+msgstr "Tracklabel"
+
+msgid "Playback Controls"
+msgstr "Afspeelbediening"
+
+msgid "Popup Player Layout"
+msgstr "Lay-out van pop-upspeler"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "Hoe de tracktitel en artiest in de pop-up worden uitgelijnd"
+
+msgid "Centre-align Track Info"
+msgstr "Trackinformatie centreren"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "Wanneer ingeschakeld, worden de tracktitel en artiestnaam gecentreerd onder de albumhoes weergegeven. Wanneer uitgeschakeld, worden ze links uitgelijnd. Wijzigingen worden onmiddellijk toegepast."
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "Wanneer ingeschakeld, worden de tracktitel en artiestnaam gecentreerd onder de albumhoes weergegeven. Wanneer uitgeschakeld, worden ze links uitgelijnd. Wijzigingen worden onmiddellijk toegepast."
+
+msgid "Control Button Order"
+msgstr "Volgorde van bedieningsknoppen"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "Sleep de rijen om de afspeelknoppen in de pop-upspeler opnieuw te ordenen. Wijzigingen worden onmiddellijk toegepast."
+
+msgid "Shuffle"
+msgstr "Shuffle"
+
+msgid "Previous"
+msgstr "Vorige"
+
+msgid "Play / Pause"
+msgstr "Afspelen / Pauzeren"
+
+msgid "Next"
+msgstr "Volgende"
+
+msgid "Repeat"
+msgstr "Herhalen"
+
+msgid "Appearance"
+msgstr "Weergave"
+
+msgid "Panel Label – Font Family"
+msgstr "Paneellabel – Lettertypefamilie"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "Lettertype dat wordt gebruikt voor de track-/artiesttekst in de bovenste paneelbalk. Wijzigingen worden onmiddellijk toegepast."
+
+msgid "Font Family"
+msgstr "Lettertypefamilie"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "Standaard wordt het lettertype van het Shell-/GTK-thema gebruikt"
+
+msgid "Panel App Icon"
+msgstr "Paneel-app-pictogram"
+
+msgid "Icon Size (px)"
+msgstr "Pictogramgrootte (px)"
+
+msgid "Player-Tab Icons"
+msgstr "Speler-tabpictogrammen"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "Grootte van het applicatiepictogram dat in het bovenste paneel wordt weergegeven."
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px. Wijzigingen worden onmiddellijk toegepast."
+
+msgid "Popup – Track Title Font Family"
+msgstr "Pop-up – Lettertypefamilie van tracktitel"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "Lettertype voor het grote tracktitellabel in de pop-upspeler."
+
+msgid "Popup – Artist Name Font Family"
+msgstr "Pop-up – Lettertypefamilie van artiestnaam"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "Pictogramgroottes en stijl gebruikt in de spelerwisselaar-tabs bovenaan de pop-up. Stel groottes in op 0 om de systeem-/Shell-thema standaard te gebruiken. Wijzigingen worden onmiddellijk toegepast."
+
+msgid "Monochrome Icons"
+msgstr "Monochrome pictogrammen"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "Toon app-pictogrammen in monochroom (symbolische stijl) in plaats van kleur. Symbolische pictogrammen passen bij de tekstkleur van het paneel en passen zich aan lichte / donkere thema’s aan. Apps zonder symbolische variant worden automatisch onverzadigd gemaakt."
+
+msgid "System default sizes"
+msgstr "Standaard systeemgroottes"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "Multi-tabpictogrammen gebruiken standaard 18 px; het enkele grote pictogram gebruikt standaard 28 px. Door 0 in te stellen wordt de systeemstandaard voor die positie hersteld."
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "Pictogramgrootte multi-speler-tab (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = systeemstandaard (18 px), bereik 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "Pictogramgrootte enkele speler (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = systeemstandaard (28 px), bereik 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "Weergave resetten"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "Gebruik de knop «Alle instellingen resetten» op de pagina Over om alle standaard weergave-instellingen te herstellen."
+
+msgid "Reset appearance defaults"
+msgstr "Standaard weergave herstellen"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "Verwijdert alle aangepaste lettertypen, kleuren en pictogramgroottes"
+
+msgid "Text Colour"
+msgstr "Tekstkleur"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "«Overnemen» gebruikt de kleur van het Shell-thema"
+
+msgid "Bold"
+msgstr "Vet"
+
+msgid "Use bold font weight"
+msgstr "Gebruik een vet lettertype"

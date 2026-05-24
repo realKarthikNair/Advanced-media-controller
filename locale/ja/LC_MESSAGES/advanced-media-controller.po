@@ -968,7 +968,7 @@ msgstr "機能をリクエストする"
 msgid "Star on GitHub"
 msgstr "GitHubでスターを付ける"
 
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
+
 
 msgid "%d clicks"
 msgstr "%d回クリック"

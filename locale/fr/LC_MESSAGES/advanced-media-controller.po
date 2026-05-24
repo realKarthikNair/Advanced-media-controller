@@ -404,10 +404,8 @@ msgid "Open the popup player"
 msgstr "Ouvrir le lecteur contextuel"
 
 #: prefs.js:945
-msgid ""
-"Click the media controller icon in the top panel to open the popup. You’ll "
-"see the album art, track title, and playback controls."
-msgstr ""
+msgid "Click the media controller icon in the top panel to open the popup. You’ll see the album art, track title, and playback controls."
+msgstr "Cliquez sur l’icône du contrôleur multimédia dans le panneau supérieur pour ouvrir la fenêtre contextuelle. Vous verrez la pochette de l’album, le titre de la piste et les commandes de lecture."
 
 #: prefs.js:950
 msgid "Triple-click the album art to show lyrics"

@@ -403,10 +403,8 @@ msgid "Open the popup player"
 msgstr "팝업 플레이어 열기"
 
 #: prefs.js:945
-msgid ""
-"Click the media controller icon in the top panel to open the popup. You’ll "
-"see the album art, track title, and playback controls."
-msgstr ""
+msgid "Click the media controller icon in the top panel to open the popup. You’ll see the album art, track title, and playback controls."
+msgstr "상단 패널의 미디어 컨트롤러 아이콘을 클릭하여 팝업을 여세요. 앨범 아트, 트랙 제목 및 재생 컨트롤이 표시됩니다."
 
 #: prefs.js:950
 msgid "Triple-click the album art to show lyrics"

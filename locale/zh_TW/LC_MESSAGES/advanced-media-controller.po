@@ -418,10 +418,8 @@ msgid "Open the popup player"
 msgstr "開啟彈出播放器"
 
 #: prefs.js:945
-msgid ""
-"Click the media controller icon in the top panel to open the popup. You’ll "
-"see the album art, track title, and playback controls."
-msgstr ""
+msgid "Click the media controller icon in the top panel to open the popup. You’ll see the album art, track title, and playback controls."
+msgstr "點擊頂部面板中的媒體控制器圖示以開啟彈出視窗。您將看到專輯封面、歌曲標題與播放控制。"
 "點擊頂部面板的媒體控制器圖示以開啟彈出視窗。您將看到專輯封面、曲目標題和播放"
 "控制項。"
 

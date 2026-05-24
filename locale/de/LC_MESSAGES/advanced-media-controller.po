@@ -409,10 +409,8 @@ msgid "Open the popup player"
 msgstr "Popup-Player öffnen"
 
 #: prefs.js:945
-msgid ""
-"Click the media controller icon in the top panel to open the popup. You’ll "
-"see the album art, track title, and playback controls."
-msgstr ""
+msgid "Click the media controller icon in the top panel to open the popup. You’ll see the album art, track title, and playback controls."
+msgstr "Klicken Sie auf das Media-Controller-Symbol im oberen Panel, um das Popup zu öffnen. Dort sehen Sie das Albumcover, den Titelnamen und die Wiedergabesteuerung."
 
 #: prefs.js:950
 msgid "Triple-click the album art to show lyrics"

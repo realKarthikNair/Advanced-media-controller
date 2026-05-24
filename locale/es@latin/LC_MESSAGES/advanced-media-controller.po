@@ -530,10 +530,8 @@ msgid "Triple click"
 msgstr "Triple clic"
 
 #: prefs.js:1065
-msgid ""
-"Toggles the synced lyrics panel for the current player tab (remembered "
-"independently per player)"
-msgstr ""
+msgid "Toggles the synced lyrics panel for the current player tab (remembered independently per player)"
+msgstr "Activa o desactiva el panel de letras sincronizadas para la pestaña actual del reproductor (recordado de forma independiente por reproductor)"
 
 #: prefs.js:1084
 msgid "Data Source"

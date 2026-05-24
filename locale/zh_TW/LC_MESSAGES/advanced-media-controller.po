@@ -551,10 +551,8 @@ msgid "Triple click"
 msgstr "三擊"
 
 #: prefs.js:1065
-msgid ""
-"Toggles the synced lyrics panel for the current player tab (remembered "
-"independently per player)"
-msgstr "切換目前播放器分頁的同步歌詞面板（每個播放器獨立記住）"
+msgid "Toggles the synced lyrics panel for the current player tab (remembered independently per player)"
+msgstr "切換目前播放器分頁的同步歌詞面板（每個播放器都會獨立記住）"
 
 #: prefs.js:1084
 msgid "Data Source"

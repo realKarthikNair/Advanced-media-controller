@@ -530,10 +530,8 @@ msgid "Triple click"
 msgstr "तिहरा क्लिक"
 
 #: prefs.js:1065
-msgid ""
-"Toggles the synced lyrics panel for the current player tab (remembered "
-"independently per player)"
-msgstr ""
+msgid "Toggles the synced lyrics panel for the current player tab (remembered independently per player)"
+msgstr "वर्तमान प्लेयर टैब के लिए सिंक किए गए गीत पैनल को चालू या बंद करता है (प्रत्येक प्लेयर के लिए अलग से याद रखा जाता है)"
 
 #: prefs.js:1084
 msgid "Data Source"

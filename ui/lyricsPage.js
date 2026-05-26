@@ -284,9 +284,7 @@ export function buildLyricsPage(page, settings) {
   lrclibRow.connect("activated", () => {
     try {
       Gio.AppInfo.launch_default_for_uri("https://lrclib.net", null);
-    } catch (e) {
-      console.error("Could not open lrclib.net:", e);
-    }
+    } catch (e) {}
   });
   sourceGroup.add(lrclibRow);
 

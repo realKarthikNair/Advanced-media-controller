@@ -96,9 +96,7 @@ export class IndicatorUIUpdater {
       }
 
       this._indicator.hide();
-    } catch (e) {
-      console.error("Error in updateVisibility:", e);
-    }
+    } catch (e) {}
   }
 
   updateUI() {
@@ -144,9 +142,7 @@ export class IndicatorUIUpdater {
 
       this.updateLabel();
       this.updateTabs();
-    } catch (e) {
-      console.error("Error in updateUI:", e);
-    }
+    } catch (e) {}
   }
 
   updateLabel() {
@@ -216,9 +212,7 @@ export class IndicatorUIUpdater {
       // Nothing to show.
       this._indicator._panelUI.stopScrolling();
       this._indicator._panelUI.label.hide();
-    } catch (e) {
-      console.error("Error in updateLabel:", e);
-    }
+    } catch (e) {}
   }
 
   updateTabs() {
@@ -236,8 +230,6 @@ export class IndicatorUIUpdater {
         this._indicator._state._currentPlayer,
         this._indicator._manager,
       );
-    } catch (e) {
-      console.error("Error in updateTabs:", e);
-    }
+    } catch (e) {}
   }
 }

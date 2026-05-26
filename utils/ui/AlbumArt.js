@@ -773,9 +773,7 @@ export const AlbumArt = GObject.registerClass(
           try {
             src.copy_finish(res);
             this._setCoverImage(`file://${cachePath}`);
-          } catch (e) {
-            console.error("AlbumArt: failed to download cover:", e);
-          }
+          } catch (e) {}
         },
       );
     }

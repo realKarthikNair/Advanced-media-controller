@@ -100,7 +100,6 @@ export class IndicatorState {
       this._lastErrorTime = now;
 
       if (this._errorCount < this._maxErrors) {
-        console.error("Safe execute error:", e);
       }
 
       if (this._errorRecoveryTimeout) {

@@ -379,9 +379,7 @@ export function buildPlayerFilterPage(page, settings, findAppInfo) {
             liveGroup.add(row);
             filterLiveRows.push(row);
           }
-        } catch (e) {
-          console.error("AMC prefs: error scanning players:", e);
-        }
+        } catch (e) {}
       },
     );
   };

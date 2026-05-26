@@ -386,9 +386,7 @@ export function buildVinylAppsPage(page, settings, helpers) {
                 });
                 deduped.push(record);
                 settings.set_strv("vinyl-app-instances", deduped);
-              } catch (_e) {
-                console.error("AMC prefs: failed to save vinyl instance:", _e);
-              }
+              } catch (_e) {}
               setAppVinylState(settings, short, short.toLowerCase(), true);
               GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
                 scanVinylPlayers();
@@ -419,9 +417,7 @@ export function buildVinylAppsPage(page, settings, helpers) {
             livePlayerGroup.add(allSavedRow);
             vinylLiveRows.push(allSavedRow);
           }
-        } catch (e) {
-          console.error("AMC prefs: error scanning vinyl players:", e);
-        }
+        } catch (e) {}
       },
     );
   };

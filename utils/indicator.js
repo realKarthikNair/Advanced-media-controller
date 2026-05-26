@@ -104,9 +104,7 @@ export const MediaIndicator = GObject.registerClass(
       const hide = this._settings.get_boolean("hide-default-player");
       try {
         this._setDefaultPlayerVisible(!hide);
-      } catch (e) {
-        console.error("AMC: error applying hide-default-player:", e);
-      }
+      } catch (e) {}
     }
 
     _setDefaultPlayerVisible(visible) {
@@ -240,7 +238,6 @@ export const MediaIndicator = GObject.registerClass(
 
         this._state._isInitializing = false;
       } catch (e) {
-        console.error("AMC: failed to initialize MPRIS:", e);
         this._state._isInitializing = false;
         this._state._managerInitialized = false;
       }

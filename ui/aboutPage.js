@@ -7,10 +7,18 @@ import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensio
 
 function _imageFromFile(path, size) {
   try {
-    const pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(path, size, size, true);
+    const pixbuf = GdkPixbuf.Pixbuf.new_from_file_at_scale(
+      path,
+      size,
+      size,
+      true,
+    );
     return Gtk.Image.new_from_pixbuf(pixbuf);
   } catch (_e) {
-    return new Gtk.Image({ icon_name: "emblem-favorite-symbolic", pixel_size: size });
+    return new Gtk.Image({
+      icon_name: "emblem-favorite-symbolic",
+      pixel_size: size,
+    });
   }
 }
 
@@ -18,7 +26,10 @@ function _createKofiIcon(extensionDirPath, size = 20) {
   const path = `${extensionDirPath}/icons/kofi_symbol.webp`;
   if (Gio.File.new_for_path(path).query_exists(null))
     return _imageFromFile(path, size);
-  return new Gtk.Image({ icon_name: "emblem-favorite-symbolic", pixel_size: size });
+  return new Gtk.Image({
+    icon_name: "emblem-favorite-symbolic",
+    pixel_size: size,
+  });
 }
 
 function _createLiberapayIcon(extensionDirPath, size = 20) {
@@ -27,23 +38,37 @@ function _createLiberapayIcon(extensionDirPath, size = 20) {
     if (Gio.File.new_for_path(path).query_exists(null))
       return _imageFromFile(path, size);
   }
-  return new Gtk.Image({ icon_name: "emblem-favorite-symbolic", pixel_size: size });
+  return new Gtk.Image({
+    icon_name: "emblem-favorite-symbolic",
+    pixel_size: size,
+  });
 }
 
 function _createBmcIcon(extensionDirPath, size = 20) {
-  for (const name of ["bmc_icon.png", "buymeacoffee.png", "bmc.png", "bmc.svg"]) {
+  for (const name of [
+    "bmc_icon.png",
+    "buymeacoffee.png",
+    "bmc.png",
+    "bmc.svg",
+  ]) {
     const path = `${extensionDirPath}/icons/${name}`;
     if (Gio.File.new_for_path(path).query_exists(null))
       return _imageFromFile(path, size);
   }
-  return new Gtk.Image({ icon_name: "emblem-favorite-symbolic", pixel_size: size });
+  return new Gtk.Image({
+    icon_name: "emblem-favorite-symbolic",
+    pixel_size: size,
+  });
 }
 
 function _createcodebergIcon(extensionDirPath, size = 20) {
   const path = `${extensionDirPath}/icons/codeberg.svg`;
   if (Gio.File.new_for_path(path).query_exists(null))
     return _imageFromFile(path, size);
-  return new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: size });
+  return new Gtk.Image({
+    icon_name: "adw-external-link-symbolic",
+    pixel_size: size,
+  });
 }
 
 /**
@@ -83,7 +108,9 @@ export function createAboutPage(extensionDirPath, settings) {
   _trackConnect(resetBtn, "clicked", () => {
     const dialog = new Adw.AlertDialog({
       heading: _("Reset Settings?"),
-      body: _("Are you sure you want to restore all settings to their default values?"),
+      body: _(
+        "Are you sure you want to restore all settings to their default values?",
+      ),
       default_response: "cancel",
       close_response: "cancel",
     });
@@ -105,7 +132,9 @@ export function createAboutPage(extensionDirPath, settings) {
 
   const infoGroup = new Adw.PreferencesGroup({
     title: _("Advanced Media Controller"),
-    description: _("Beautiful and modern media controls with multi-instance support"),
+    description: _(
+      "Beautiful and modern media controls with multi-instance support",
+    ),
   });
 
   const headerBox = new Gtk.Box({
@@ -173,15 +202,16 @@ export function createAboutPage(extensionDirPath, settings) {
     activatable: true,
   });
   codebergRow.add_prefix(_createcodebergIcon(extensionDirPath));
-  codebergRow.add_suffix(new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }));
+  codebergRow.add_suffix(
+    new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }),
+  );
   _trackConnect(codebergRow, "activated", () => {
     try {
       Gio.AppInfo.launch_default_for_uri(
-        "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller", null,
+        "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller",
+        null,
       );
-    } catch (e) {
-      console.error("Could not open codeberg link:", e);
-    }
+    } catch (e) {}
   });
 
   const DONATION_OPTIONS = [
@@ -262,21 +292,26 @@ export function createAboutPage(extensionDirPath, settings) {
     }
   };
 
-
   let qrImage = loadQr(DONATION_OPTIONS[0].qrFile);
   qrContainer.append(qrImage);
 
   const qrRow = new Adw.ActionRow({ title: "", activatable: false });
   qrRow.set_child(qrContainer);
 
-  const addressGroup = new Adw.PreferencesGroup({ title: _("Donation Address") });
+  const addressGroup = new Adw.PreferencesGroup({
+    title: _("Donation Address"),
+  });
 
   const addressRow = new Adw.ActionRow({
     title: DONATION_OPTIONS[0].url,
     activatable: true,
   });
-  addressRow.add_prefix(new Gtk.Image({ icon_name: "emote-love-symbolic", pixel_size: 16 }));
-  addressRow.add_suffix(new Gtk.Image({ icon_name: "edit-copy-symbolic", pixel_size: 16 }));
+  addressRow.add_prefix(
+    new Gtk.Image({ icon_name: "emote-love-symbolic", pixel_size: 16 }),
+  );
+  addressRow.add_suffix(
+    new Gtk.Image({ icon_name: "edit-copy-symbolic", pixel_size: 16 }),
+  );
   _trackConnect(addressRow, "activated", () =>
     _copyToClipboard(addressRow.title, _("Donation address")),
   );
@@ -321,14 +356,14 @@ export function createAboutPage(extensionDirPath, settings) {
     activatable: true,
   });
   kofiRow.add_prefix(DONATION_OPTIONS[0].createIcon(20));
-  kofiRow.add_suffix(new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }));
+  kofiRow.add_suffix(
+    new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }),
+  );
   _trackConnect(kofiRow, "activated", () => {
     switchDonation(0);
     try {
       Gio.AppInfo.launch_default_for_uri(DONATION_OPTIONS[0].url, null);
-    } catch (e) {
-      console.error("Could not open Ko-fi link:", e);
-    }
+    } catch (e) {}
   });
 
   const liberapayRow = new Adw.ActionRow({
@@ -337,14 +372,14 @@ export function createAboutPage(extensionDirPath, settings) {
     activatable: true,
   });
   liberapayRow.add_prefix(DONATION_OPTIONS[1].createIcon(20));
-  liberapayRow.add_suffix(new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }));
+  liberapayRow.add_suffix(
+    new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }),
+  );
   _trackConnect(liberapayRow, "activated", () => {
     switchDonation(1);
     try {
       Gio.AppInfo.launch_default_for_uri(DONATION_OPTIONS[1].url, null);
-    } catch (e) {
-      console.error("Could not open Liberapay link:", e);
-    }
+    } catch (e) {}
   });
 
   const buymeacoffeeRow = new Adw.ActionRow({
@@ -353,14 +388,14 @@ export function createAboutPage(extensionDirPath, settings) {
     activatable: true,
   });
   buymeacoffeeRow.add_prefix(DONATION_OPTIONS[2].createIcon(20));
-  buymeacoffeeRow.add_suffix(new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }));
+  buymeacoffeeRow.add_suffix(
+    new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }),
+  );
   _trackConnect(buymeacoffeeRow, "activated", () => {
     switchDonation(2);
     try {
       Gio.AppInfo.launch_default_for_uri(DONATION_OPTIONS[2].url, null);
-    } catch (e) {
-      console.error("Could not open Buy Me a Coffee link:", e);
-    }
+    } catch (e) {}
   });
 
   const licenseGroup = new Adw.PreferencesGroup({
@@ -372,27 +407,35 @@ export function createAboutPage(extensionDirPath, settings) {
     subtitle: _("GPL-3.0 License - Free and open source software"),
     activatable: false,
   });
-  licenseRow.add_prefix(new Gtk.Image({ icon_name: "security-high-symbolic", pixel_size: 16 }));
+  licenseRow.add_prefix(
+    new Gtk.Image({ icon_name: "security-high-symbolic", pixel_size: 16 }),
+  );
   const creditsRow = new Adw.ActionRow({
     title: _("Media Data Sources"),
-    subtitle: _("MPRIS D-Bus interface - Standard media player remote interfacing"),
+    subtitle: _(
+      "MPRIS D-Bus interface - Standard media player remote interfacing",
+    ),
     activatable: false,
   });
-  creditsRow.add_prefix(new Gtk.Image({ icon_name: "network-server-symbolic", pixel_size: 16 }));
+  creditsRow.add_prefix(
+    new Gtk.Image({ icon_name: "network-server-symbolic", pixel_size: 16 }),
+  );
   const featuresRow = new Adw.ActionRow({
     title: _("Key Features"),
     subtitle: _(
       "\u2022 Multi-instance browser support\n\u2022 Per-app rotating vinyl record album art\n" +
-      "\u2022 Animated tonearm\n\u2022 Smooth animations\n\u2022 Double-click to toggle vinyl per app\n" +
-      "\u2022 Triple-click album art to show synced lyrics\n" +
-      "\u2022 Single-click lyrics panel to return to album art\n" +
-      "\u2022 Lyrics synced to playback via lrclib.net\n" +
-      "\u2022 Per-player lyrics toggle (each tab independent)\n" +
-      "\u2022 All seen apps remembered \u2014 re-enable any time",
+        "\u2022 Animated tonearm\n\u2022 Smooth animations\n\u2022 Double-click to toggle vinyl per app\n" +
+        "\u2022 Triple-click album art to show synced lyrics\n" +
+        "\u2022 Single-click lyrics panel to return to album art\n" +
+        "\u2022 Lyrics synced to playback via lrclib.net\n" +
+        "\u2022 Per-player lyrics toggle (each tab independent)\n" +
+        "\u2022 All seen apps remembered \u2014 re-enable any time",
     ),
     activatable: false,
   });
-  featuresRow.add_prefix(new Gtk.Image({ icon_name: "starred-symbolic", pixel_size: 16 }));
+  featuresRow.add_prefix(
+    new Gtk.Image({ icon_name: "starred-symbolic", pixel_size: 16 }),
+  );
 
   infoGroup.add(headerRow);
   linksGroup.add(codebergRow);
@@ -441,7 +484,9 @@ function _showCopyDialog(text) {
   if (typeof Adw.AlertDialog !== "undefined") {
     const dialog = new Adw.AlertDialog({
       heading: _("Copy to Clipboard"),
-      body: _("Unable to copy automatically. Select the address below and press Ctrl+C:"),
+      body: _(
+        "Unable to copy automatically. Select the address below and press Ctrl+C:",
+      ),
     });
     dialog.add_response("close", _("Close"));
     dialog.set_default_response("close");
@@ -453,7 +498,14 @@ function _showCopyDialog(text) {
       margin_start: 12,
       margin_end: 12,
     });
-    box.append(new Gtk.Entry({ text, editable: false, can_focus: true, width_chars: 40 }));
+    box.append(
+      new Gtk.Entry({
+        text,
+        editable: false,
+        can_focus: true,
+        width_chars: 40,
+      }),
+    );
     dialog.set_extra_child(box);
     dialog.present(null);
   } else {
@@ -462,7 +514,9 @@ function _showCopyDialog(text) {
       message_type: Gtk.MessageType.INFO,
       buttons: Gtk.ButtonsType.CLOSE,
       text: _("Copy to Clipboard"),
-      secondary_text: _("Unable to copy automatically. Select the address below and press Ctrl+C:"),
+      secondary_text: _(
+        "Unable to copy automatically. Select the address below and press Ctrl+C:",
+      ),
     });
     const entry = new Gtk.Entry({
       text,

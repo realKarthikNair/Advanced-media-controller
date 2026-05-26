@@ -94,7 +94,6 @@ export class MprisPlayer {
         this._manager._onPlayerAdded?.(name);
       }
     } catch (e) {
-      console.error(`Failed to add player ${name}:`, e);
       this._manager._proxies.delete(name);
       this._manager._proxySignals.delete(name);
       this._manager._pendingProxies.delete(name);
@@ -106,13 +105,6 @@ export class MprisPlayer {
 
     const errorCount = (this._manager._errorCounts.get(name) || 0) + 1;
     this._manager._errorCounts.set(name, errorCount);
-
-    if (errorCount < 3) {
-      console.error(
-        `Player ${name} error in ${context} (${errorCount}/${this._manager._maxErrorsPerPlayer}):`,
-        error,
-      );
-    }
 
     if (
       errorCount >= this._manager._maxErrorsPerPlayer &&

@@ -224,7 +224,6 @@ export class MprisManager {
             }
             resolve();
           } catch (e) {
-            console.error("Failed to scan existing players:", e);
             resolve();
           }
         },

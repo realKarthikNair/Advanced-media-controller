@@ -1,6 +1,10 @@
 <div align="center">
 
-<img src="icons/media-logo.png" alt="Advanced Media Controller Icon" width="128">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/media-logo.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/media-logo.png">
+  <img src="icons/media-logo.png" alt="Advanced Media Controller Icon" width="128">
+</picture>
 
 # Advanced Media Controller
 
@@ -28,7 +32,12 @@ _A beautiful, modern media controller for GNOME Shell with MPRIS-compatible play
 - **Dark mode friendly** — Looks gorgeous in both light and dark themes
 
 <div align="center">
-<img width="580" height="703" alt="image" src="https://github.com/user-attachments/assets/bf9bd6a5-baf8-4430-8a86-e781d8bc890d" />
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/bf9bd6a5-baf8-4430-8a86-e781d8bc890d">
+  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/bf9bd6a5-baf8-4430-8a86-e781d8bc890d">
+  <img width="580" height="703" alt="Beautiful media controls integrated seamlessly into GNOME Shell" src="https://github.com/user-attachments/assets/bf9bd6a5-baf8-4430-8a86-e781d8bc890d">
+</picture>
 
 <br>
 <em>Beautiful media controls integrated seamlessly into GNOME Shell</em>
@@ -44,7 +53,13 @@ _A beautiful, modern media controller for GNOME Shell with MPRIS-compatible play
 - 🎵 **Track information** — Display artist, title, and album
 
 <div align="center">
-<img src="icons/img5.png" alt="Panel Controls" width="600">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img5.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img5.png">
+  <img src="icons/img5.png" alt="Panel Controls" width="600">
+</picture>
+
 <br>
 <em>Quick controls right in your top panel</em>
 </div>
@@ -59,24 +74,38 @@ Works flawlessly with **multiple browser tabs** playing media simultaneously!
 - 🔵 **Edge** — Seamlessly manages multiple media sources
 
 <div align="center">
-<img src="icons/img2.png" alt="Multi-Instance Support 1" width="600">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img2.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img2.png">
+  <img src="icons/img2.png" alt="Multi-Instance Support 1" width="600">
+</picture>
+
 <br>
-<img src="icons/img3.png" alt="Multi-Instance Support 2" width="600">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img3.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img3.png">
+  <img src="icons/img3.png" alt="Multi-Instance Support 2" width="600">
+</picture>
+
 <br>
 <em>Switch between multiple media sources effortlessly</em>
 </div>
 
-### Rotating album art image cover
+### 🌀 Rotating Album Art Cover
 
-![reddit](https://github.com/user-attachments/assets/2ce518d1-e1f5-435b-a07e-8c8d02e04402)
+![Rotating album art](https://github.com/user-attachments/assets/2ce518d1-e1f5-435b-a07e-8c8d02e04402)
 
-### Rotating album & artist name
+### 🔄 Rotating Album & Artist Name
 
-![rotate](https://github.com/user-attachments/assets/87015682-1818-439e-a16a-9b46a83200e5)
+![Rotating label](https://github.com/user-attachments/assets/87015682-1818-439e-a16a-9b46a83200e5)
 
-### Double-click album art cover to enable(or)disable vinyl record effect
+### 💿 Vinyl Record Effect
 
-![reddit (online-video-cutter com) (1)](https://github.com/user-attachments/assets/cdaab701-b012-466a-ae71-52133d4f785a)
+Double-click album art cover to enable or disable the vinyl record effect.
+
+![Vinyl record effect](https://github.com/user-attachments/assets/cdaab701-b012-466a-ae71-52133d4f785a)
 
 ### ⚙️ Highly Customizable
 
@@ -95,7 +124,13 @@ Works flawlessly with **multiple browser tabs** playing media simultaneously!
 - ⏸️ **Scroll pause time** — Configure pause between scrolls
 
 <div align="center">
-<img src="icons/img4.png" alt="Settings Panel" width="600">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img4.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img4.png">
+  <img src="icons/img4.png" alt="Settings Panel" width="600">
+</picture>
+
 <br>
 <em>Customize exactly how it appears in your panel</em>
 </div>
@@ -178,27 +213,53 @@ gnome-extensions enable Advanced-media-controller.github.com
 
 ### Main Interface
 
-<img src="icons/img1.png" alt="Main Interface" width="600">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img1.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img1.png">
+  <img src="icons/img1.png" alt="Main Interface" width="600">
+</picture>
+
 <br>
 <em>Clean, modern interface with album art</em>
 
 ### Panel Integration
 
-<img src="icons/img5.png" alt="Panel Integration" width="600">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img5.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img5.png">
+  <img src="icons/img5.png" alt="Panel Integration" width="600">
+</picture>
+
 <br>
 <em>Perfectly integrated into GNOME's top panel</em>
 
 ### Multiple Players
 
-<img src="icons/img2.png" alt="Multiple Players 1" width="600">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img2.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img2.png">
+  <img src="icons/img2.png" alt="Multiple Players 1" width="600">
+</picture>
+
 <br>
-<img src="icons/img3.png" alt="Multiple Players 2" width="600">
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img3.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img3.png">
+  <img src="icons/img3.png" alt="Multiple Players 2" width="600">
+</picture>
+
 <br>
 <em>Easy switching between multiple media sources</em>
 
 ### Settings Panel
 
-<img src="icons/img4.png" alt="Settings" width="600">
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="icons/img4.png">
+  <source media="(prefers-color-scheme: light)" srcset="icons/img4.png">
+  <img src="icons/img4.png" alt="Settings" width="600">
+</picture>
+
 <br>
 <em>Extensive customization options</em>
 
@@ -270,57 +331,73 @@ If you find this extension useful, consider:
 
 <div align="center">
 
-<div align="center">
-
 ### ☕ Support Development
 
 <!-- Ko-fi -->
 <a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
-  <img src="icons/kofi_symbol.webp"
-       alt="Ko-fi" height="45">
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/kofi_symbol.webp">
+    <source media="(prefers-color-scheme: light)" srcset="icons/kofi_symbol.webp">
+    <img src="icons/kofi_symbol.webp" alt="Ko-fi" height="45">
+  </picture>
 </a>
 
+<br>
+<strong>Ko-fi</strong>
 <br><br>
 
 <a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
-  <img src="icons/qr-kofi.png"
-       alt="Ko-fi QR" height="260"  style="border-radius: 12px;">
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/qr-kofi.png">
+    <source media="(prefers-color-scheme: light)" srcset="icons/qr-kofi.png">
+    <img src="icons/qr-kofi.png" alt="Ko-fi QR" height="260" style="border-radius: 12px;">
+  </picture>
 </a>
 
 <br><br><br>
-
 
 <!-- Buy Me a Coffee -->
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
-  <img src="icons/bmc.svg"
-       alt="Buy Me A Coffee" height="45">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/bmc_white.svg">
+    <source media="(prefers-color-scheme: light)" srcset="icons/bmc.svg">
+    <img src="icons/bmc.svg" alt="Buy Me A Coffee" height="45">
+  </picture>
 </a>
 
+<br>
+<strong>Buy Me a Coffee</strong>
 <br><br>
 
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
-  <img src="icons/bmc_qr.png"
-       alt="Buy Me A Coffee QR" height="260" style="border-radius: 12px;">
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/bmc_qr.png">
+    <source media="(prefers-color-scheme: light)" srcset="icons/bmc_qr.png">
+    <img src="icons/bmc_qr.png" alt="Buy Me A Coffee QR" height="260" style="border-radius: 12px;">
+  </picture>
 </a>
 
 <br><br><br>
 
-<!-- Liberpay Sponsors -->
+<!-- Liberapay -->
 <a href="https://liberapay.com/sanjai" target="_blank">
-  <img src="icons/liberapay_logo_black-on-yellow.svg"
-       alt="Liberpay" height="45">
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/liberapay_logo_white-on-yellow.svg">
+    <source media="(prefers-color-scheme: light)" srcset="icons/liberapay_logo_black-on-yellow.svg">
+    <img src="icons/liberapay_logo_black-on-yellow.svg" alt="Liberapay" height="45">
+  </picture>
 </a>
 
+<br>
+<strong>Liberapay</strong>
 <br><br>
 
 <a href="https://liberapay.com/sanjai" target="_blank">
-  <img src="icons/qr-liberapay.png"
-       alt="liberapay QR" height="260" style="border-radius: 12px;">
-
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/qr-liberapay.png">
+    <source media="(prefers-color-scheme: light)" srcset="icons/qr-liberapay.png">
+    <img src="icons/qr-liberapay.png" alt="Liberapay QR" height="260" style="border-radius: 12px;">
+  </picture>
 </a>
 
 <br><br>
@@ -349,7 +426,11 @@ If you find this extension useful, consider:
 <div align="center">
 
 <a href="https://extensions.gnome.org/extension/9184/advanced-media-controller/">
-<img src="https://github.com/Sanjai-Shaarugesh/Advanced-Weather-Companion/raw/main/images/gnome.png" alt="Get it on GNOME Extensions" height="100">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Sanjai-Shaarugesh/Advanced-Weather-Companion/raw/main/images/gnome.png">
+    <source media="(prefers-color-scheme: light)" srcset="https://github.com/Sanjai-Shaarugesh/Advanced-Weather-Companion/raw/main/images/gnome.png">
+    <img src="https://github.com/Sanjai-Shaarugesh/Advanced-Weather-Companion/raw/main/images/gnome.png" alt="Get it on GNOME Extensions" height="100">
+  </picture>
 </a>
 
 </div>
@@ -369,7 +450,7 @@ If you find this extension useful, consider:
 
 ---
 
-### Planned Features
+## 🗺️ Planned Features
 
 - [ ] 🌍 More translations
 - [ ] 🎛️ Advanced EQ controls
@@ -385,6 +466,7 @@ If you find this extension useful, consider:
 [![Translation status](https://hosted.weblate.org/widget/advanced-media-controller/advanced-media-controller/multi-green.svg)](https://hosted.weblate.org/engage/advanced-media-controller/)
 
 </div>
+
 <div align="center">
 
 ## ⭐ Star History

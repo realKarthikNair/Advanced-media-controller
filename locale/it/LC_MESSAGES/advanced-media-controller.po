@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issuesn"
+"Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -577,8 +577,8 @@ msgstr "Informazioni"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Controlli multimediali moderni con supporto multi-istanza"
 
-msgid "Version 6.0"
-msgstr "Versione 6.0"
+msgid "Version 6.5"
+msgstr "Versione 6.5"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "Controlli multimediali moderni con design GNOME nativo"
@@ -589,8 +589,8 @@ msgstr "Link estensione"
 msgid "Source code, issues, and contributions"
 msgstr "Codice sorgente, segnalazioni e contributi"
 
-msgid "View on GitHub"
-msgstr "Visualizza su GitHub"
+msgid "View on codeberg"
+msgstr "Visualizza su codeberg"
 
 msgid "☕ Buy Me a Coffee"
 msgstr "☕ Offrimi un caffè"
@@ -604,17 +604,7 @@ msgstr "☕ Supporta offrendomi un caffè – scansiona il QR code!"
 msgid "Scan QR code to open Buy Me a Coffee"
 msgstr "Scansiona il QR code per aprire Buy Me a Coffee"
 
-msgid "❤ GitHub Sponsors"
-msgstr "❤ Sponsor GitHub"
 
-msgid "Sponsor via GitHub — one-time or monthly"
-msgstr "Sponsor via GitHub — una tantum o mensile"
-
-msgid "❤ Support via GitHub Sponsors – just scan the QR code!"
-msgstr "❤ Supporta via GitHub Sponsors – scansiona il QR code!"
-
-msgid "Scan QR code to open GitHub Sponsors"
-msgstr "Scansiona il QR code per aprire GitHub Sponsors"
 
 msgid "Donation Platform"
 msgstr "Piattaforma donazione"
@@ -739,8 +729,8 @@ msgstr "Segnala un bug"
 msgid "Request a Feature"
 msgstr "Richiedi una funzionalità"
 
-msgid "Star on GitHub"
-msgstr "Aggiungi stella su GitHub"
+msgid "Star on codeberg"
+msgstr "Aggiungi stella su codeberg"
 
 msgid "%d clicks"
 msgstr "%d clic"

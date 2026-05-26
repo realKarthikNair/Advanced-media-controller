@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.2\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues\n"
+"Report-Msgid-Bugs-To: codeberghttps://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-12 20:33+0530\n"
 "PO-Revision-Date: 2026-03-19 00:00+0000\n"
 "Last-Translator: Sanjai Shaarugesh <sanjai.shaarugesh@gmail.com>\n"
@@ -527,7 +527,7 @@ msgstr ""
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr ""
 
-msgid "Version 6.0"
+msgid "Version 6.5"
 msgstr ""
 
 msgid "Modern media controls with native GNOME design"
@@ -539,7 +539,7 @@ msgstr ""
 msgid "Source code, issues, and contributions"
 msgstr ""
 
-msgid "View on GitHub"
+msgid "View on codeberg"
 msgstr ""
 
 msgid "☕ Buy Me a Coffee"
@@ -552,18 +552,6 @@ msgid "☕ Support by buying me a coffee – just scan the QR code!"
 msgstr ""
 
 msgid "Scan QR code to open Buy Me a Coffee"
-msgstr ""
-
-msgid "❤ GitHub Sponsors"
-msgstr ""
-
-msgid "Sponsor via GitHub — one-time or monthly"
-msgstr ""
-
-msgid "❤ Support via GitHub Sponsors – just scan the QR code!"
-msgstr ""
-
-msgid "Scan QR code to open GitHub Sponsors"
 msgstr ""
 
 msgid "Donation Platform"

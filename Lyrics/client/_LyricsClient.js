@@ -217,9 +217,9 @@ export class LyricsClient {
 
     msg.request_headers.append(
       "User-Agent",
-      "AdvancedMediaController/5 (https://github.com)",
+      "AdvancedMediaController/5 (https://codeberg.org)",
     );
-    // Ask for gzip compression — dramatically reduces payload on slow links
+    // ask for gzip compression — dramatically reduces payload on slow links
     msg.request_headers.append("Accept-Encoding", "gzip, deflate");
     msg.request_headers.append("Accept", "application/json");
 

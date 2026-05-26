@@ -2,7 +2,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues\n"
+"Report-Msgid-Bugs-To: codeberghttps://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -647,8 +647,8 @@ msgstr "Ueber"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Schoene und moderne Mediensteuerung mit Multi-Instanz-Unterstuetzung"
 
-msgid "Version 6.0"
-msgstr "Version 6.0"
+msgid "Version 6.5"
+msgstr "Version 6.5"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "Moderne Mediensteuerung mit nativem GNOME-Design"
@@ -659,8 +659,8 @@ msgstr "Erweiterungs-Links"
 msgid "Source code, issues, and contributions"
 msgstr "Quellcode, Probleme und Beitraege"
 
-msgid "View on GitHub"
-msgstr "Auf GitHub ansehen"
+msgid "View on codeberg"
+msgstr "Auf codeberg ansehen"
 
 msgid "\xe2\x98\x95 Buy Me a Coffee"
 msgstr "\xe2\x98\x95 Kauf mir einen Kaffee"
@@ -674,17 +674,16 @@ msgstr "\xe2\x98\x95 Unterstuetze mich mit einem Kaffee \xe2\x80\x93 scanne einf
 msgid "Scan QR code to open Buy Me a Coffee"
 msgstr "QR-Code scannen um Kauf mir einen Kaffee zu oeffnen"
 
-msgid "\xe2\x9d\xa4 GitHub Sponsors"
-msgstr "\xe2\x9d\xa4 GitHub Sponsors"
 
-msgid "Sponsor via GitHub \xe2\x80\x94 one-time or monthly"
-msgstr "Ueber GitHub sponsern \xe2\x80\x94 einmalig oder monatlich"
 
-msgid "\xe2\x9d\xa4 Support via GitHub Sponsors \xe2\x80\x93 just scan the QR code!"
-msgstr "\xe2\x9d\xa4 Ueber GitHub Sponsors unterstuetzen \xe2\x80\x93 QR-Code scannen!"
+msgid "Sponsor via codeberg \xe2\x80\x94 one-time or monthly"
+msgstr "Ueber codeberg sponsern \xe2\x80\x94 einmalig oder monatlich"
 
-msgid "Scan QR code to open GitHub Sponsors"
-msgstr "QR-Code scannen um GitHub Sponsors zu oeffnen"
+msgid "\xe2\x9d\xa4 Support via codeberg Sponsors \xe2\x80\x93 just scan the QR code!"
+msgstr "\xe2\x9d\xa4 Ueber codeberg Sponsors unterstuetzen \xe2\x80\x93 QR-Code scannen!"
+
+msgid "Scan QR code to open codeberg Sponsors"
+msgstr "QR-Code scannen um codeberg Sponsors zu oeffnen"
 
 msgid "Donation Platform"
 msgstr "Spendenplattform"
@@ -819,8 +818,8 @@ msgstr "Einen Fehler melden"
 msgid "Request a Feature"
 msgstr "Funktion anfragen"
 
-msgid "Star on GitHub"
-msgstr "Auf GitHub markieren"
+msgid "Star on codeberg"
+msgstr "Auf codeberg markieren"
 
 msgid "%d clicks"
 msgstr "%d Klicks"

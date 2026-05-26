@@ -26,7 +26,7 @@ const _IDENTITY_DESKTOP_MAP = new Map([
   ["strawberry", "strawberry.desktop"],
   ["lollypop", "org.gnome.Lollypop.desktop"],
   ["mpv", "mpv.desktop"],
-  ["celluloid", "io.github.celluloid_player.Celluloid.desktop"],
+  ["celluloid", "io.codeberg.celluloid_player.Celluloid.desktop"],
   ["totem", "org.gnome.Totem.desktop"],
 ]);
 

@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issuesn"
+"Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -577,8 +577,8 @@ msgstr "பற்றி"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "பல நிகழ்வு ஆதரவுடன் அழகான நவீன மீடியா கட்டுப்பாடுகள்"
 
-msgid "Version 6.0"
-msgstr "பதிப்பு 6.0"
+msgid "Version 6.5"
+msgstr "பதிப்பு 6.5"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "நேட்டிவ் GNOME வடிவமைப்புடன் நவீன மீடியா கட்டுப்பாடுகள்"
@@ -589,8 +589,8 @@ msgstr "நீட்டிப்பு இணைப்புகள்"
 msgid "Source code, issues, and contributions"
 msgstr "மூலக் குறியீடு, சிக்கல்கள் மற்றும் பங்களிப்புகள்"
 
-msgid "View on GitHub"
-msgstr "GitHub இல் பார்க்க"
+msgid "View on codeberg"
+msgstr "codeberg இல் பார்க்க"
 
 msgid "☕ Buy Me a Coffee"
 msgstr "☕ எனக்கு காபி வாங்கி தாருங்கள்"
@@ -604,17 +604,7 @@ msgstr "☕ காபி வாங்கி ஆதரவு தாருங்�
 msgid "Scan QR code to open Buy Me a Coffee"
 msgstr "Buy Me a Coffee ஐ திறக்க QR குறியீட்டை ஸ்கேன் செய்யவும்"
 
-msgid "❤ GitHub Sponsors"
-msgstr "❤ GitHub ஆதரவாளர்கள்"
 
-msgid "Sponsor via GitHub — one-time or monthly"
-msgstr "GitHub வழியாக ஆதரவு — ஒரு முறை அல்லது மாதாமாதம்"
-
-msgid "❤ Support via GitHub Sponsors – just scan the QR code!"
-msgstr "❤ GitHub ஆதரவாளர்கள் வழியாக ஆதரவு – QR குறியீட்டை ஸ்கேன் செய்யுங்கள்!"
-
-msgid "Scan QR code to open GitHub Sponsors"
-msgstr "GitHub ஆதரவாளர்களை திறக்க QR குறியீட்டை ஸ்கேன் செய்யவும்"
 
 msgid "Donation Platform"
 msgstr "நன்கொடை தளம்"
@@ -739,8 +729,8 @@ msgstr "பிழை தெரிவி"
 msgid "Request a Feature"
 msgstr "அம்சம் கோரு"
 
-msgid "Star on GitHub"
-msgstr "GitHub இல் நட்சத்திரம் வழங்கு"
+msgid "Star on codeberg"
+msgstr "codeberg இல் நட்சத்திரம் வழங்கு"
 
 msgid "%d clicks"
 msgstr "%d கிளிக்குகள்"

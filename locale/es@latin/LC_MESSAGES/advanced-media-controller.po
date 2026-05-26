@@ -1,7 +1,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issuesn"
+"Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -579,8 +579,8 @@ msgstr "Acerca de"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Controles multimedia modernos con soporte multi-instancia"
 
-msgid "Version 6.0"
-msgstr "Versión 6.0"
+msgid "Version 6.5"
+msgstr "Versión 6.5"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "Controles multimedia modernos con diseño GNOME nativo"
@@ -591,8 +591,8 @@ msgstr "Enlaces de la extensión"
 msgid "Source code, issues, and contributions"
 msgstr "Código fuente, problemas y contribuciones"
 
-msgid "View on GitHub"
-msgstr "Ver en GitHub"
+msgid "View on codeberg"
+msgstr "Ver en codeberg"
 
 msgid "☕ Buy Me a Coffee"
 msgstr "☕ Invítame a un café"
@@ -606,17 +606,7 @@ msgstr "☕ Apoya invitándome a un café – ¡escanea el código QR!"
 msgid "Scan QR code to open Buy Me a Coffee"
 msgstr "Escanear código QR para abrir Buy Me a Coffee"
 
-msgid "❤ GitHub Sponsors"
-msgstr "❤ Patrocinadores de GitHub"
 
-msgid "Sponsor via GitHub — one-time or monthly"
-msgstr "Patrocinar vía GitHub — una vez o mensualmente"
-
-msgid "❤ Support via GitHub Sponsors – just scan the QR code!"
-msgstr "❤ Apoya vía GitHub Sponsors – ¡escanea el código QR!"
-
-msgid "Scan QR code to open GitHub Sponsors"
-msgstr "Escanear código QR para abrir GitHub Sponsors"
 
 msgid "Donation Platform"
 msgstr "Plataforma de donación"
@@ -741,8 +731,8 @@ msgstr "Informar de un error"
 msgid "Request a Feature"
 msgstr "Solicitar una función"
 
-msgid "Star on GitHub"
-msgstr "Marcar en GitHub"
+msgid "Star on codeberg"
+msgstr "Marcar en codeberg"
 
 msgid "%d clicks"
 msgstr "%d clics"

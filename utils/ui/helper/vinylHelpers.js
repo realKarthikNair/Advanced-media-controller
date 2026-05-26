@@ -134,7 +134,7 @@ const SKIP_SEGMENTS = new Set([
   "gnome",
   "kde",
   "freedesktop",
-  "github",
+  "codeberg",
 ]);
 
 //  resolveCanonicalIds

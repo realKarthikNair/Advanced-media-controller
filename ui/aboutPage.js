@@ -39,8 +39,8 @@ function _createBmcIcon(extensionDirPath, size = 20) {
   return new Gtk.Image({ icon_name: "emblem-favorite-symbolic", pixel_size: size });
 }
 
-function _createGitHubIcon(extensionDirPath, size = 20) {
-  const path = `${extensionDirPath}/icons/github.svg`;
+function _createcodebergIcon(extensionDirPath, size = 20) {
+  const path = `${extensionDirPath}/icons/codeberg.svg`;
   if (Gio.File.new_for_path(path).query_exists(null))
     return _imageFromFile(path, size);
   return new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: size });
@@ -167,20 +167,20 @@ export function createAboutPage(extensionDirPath, settings) {
     description: _("Source code, issues, and contributions"),
   });
 
-  const githubRow = new Adw.ActionRow({
-    title: _("View on GitHub"),
+  const codebergRow = new Adw.ActionRow({
+    title: _("View on codeberg"),
     subtitle: _("Source code, issues, and contributions"),
     activatable: true,
   });
-  githubRow.add_prefix(_createGitHubIcon(extensionDirPath));
-  githubRow.add_suffix(new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }));
-  _trackConnect(githubRow, "activated", () => {
+  codebergRow.add_prefix(_createcodebergIcon(extensionDirPath));
+  codebergRow.add_suffix(new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }));
+  _trackConnect(codebergRow, "activated", () => {
     try {
       Gio.AppInfo.launch_default_for_uri(
-        "https://github.com/Sanjai-Shaarugesh/Advance-media-controller", null,
+        "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller", null,
       );
     } catch (e) {
-      console.error("Could not open GitHub link:", e);
+      console.error("Could not open codeberg link:", e);
     }
   });
 
@@ -395,7 +395,7 @@ export function createAboutPage(extensionDirPath, settings) {
   featuresRow.add_prefix(new Gtk.Image({ icon_name: "starred-symbolic", pixel_size: 16 }));
 
   infoGroup.add(headerRow);
-  linksGroup.add(githubRow);
+  linksGroup.add(codebergRow);
   donationSelectorGroup.add(kofiRow);
   donationSelectorGroup.add(liberapayRow);
   donationSelectorGroup.add(buymeacoffeeRow);

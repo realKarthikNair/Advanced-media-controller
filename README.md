@@ -6,12 +6,11 @@
 
 ### GNOME Shell Extension
 
-*A beautiful, modern media controller for GNOME Shell with MPRIS-compatible player integration*
+_A beautiful, modern media controller for GNOME Shell with MPRIS-compatible player integration_
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Made with GJS](https://img.shields.io/badge/Made%20with-GJS-orange.svg)](https://gjs.guide/)
 [![JavaScript](https://img.shields.io/badge/Language-JavaScript-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
-
 
 [Features](#-features) • [Installation](#-installation) • [Usage](#-usage) • [Screenshots](#-screenshots) • [Contributing](#-contributing)
 
@@ -67,17 +66,17 @@ Works flawlessly with **multiple browser tabs** playing media simultaneously!
 <em>Switch between multiple media sources effortlessly</em>
 </div>
 
-### Rotating album art image cover 
+### Rotating album art image cover
+
 ![reddit](https://github.com/user-attachments/assets/2ce518d1-e1f5-435b-a07e-8c8d02e04402)
 
+### Rotating album & artist name
 
-### Rotating album & artist name 
 ![rotate](https://github.com/user-attachments/assets/87015682-1818-439e-a16a-9b46a83200e5)
 
-
 ### Double-click album art cover to enable(or)disable vinyl record effect
-![reddit (online-video-cutter com) (1)](https://github.com/user-attachments/assets/cdaab701-b012-466a-ae71-52133d4f785a)
 
+![reddit (online-video-cutter com) (1)](https://github.com/user-attachments/assets/cdaab701-b012-466a-ae71-52133d4f785a)
 
 ### ⚙️ Highly Customizable
 
@@ -178,16 +177,19 @@ gnome-extensions enable Advanced-media-controller.github.com
 <div align="center">
 
 ### Main Interface
+
 <img src="icons/img1.png" alt="Main Interface" width="600">
 <br>
 <em>Clean, modern interface with album art</em>
 
 ### Panel Integration
+
 <img src="icons/img5.png" alt="Panel Integration" width="600">
 <br>
 <em>Perfectly integrated into GNOME's top panel</em>
 
 ### Multiple Players
+
 <img src="icons/img2.png" alt="Multiple Players 1" width="600">
 <br>
 <img src="icons/img3.png" alt="Multiple Players 2" width="600">
@@ -195,6 +197,7 @@ gnome-extensions enable Advanced-media-controller.github.com
 <em>Easy switching between multiple media sources</em>
 
 ### Settings Panel
+
 <img src="icons/img4.png" alt="Settings" width="600">
 <br>
 <em>Extensive customization options</em>
@@ -271,50 +274,62 @@ If you find this extension useful, consider:
 
 ### ☕ Support Development
 
+<<<<<<< HEAD
+
+<!-- Ko-fi -->
+<a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
+  <img src="icons/kofi_symbol.webp"
+       alt="Ko-fi" height="45">
+
+</a>
+
+<br><br>
+
+<a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
+  <img src="icons/qr-kofi.png"
+       alt="Ko-fi QR" height="260"
+
+       style="border-radius: 12px;">
+
+</a>
+
+<br><br><br>
+
+<<<<<<< HEAD
+
 <!-- Buy Me a Coffee -->
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
-  <img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png"
+  <img src="icons/bmc.svg"
        alt="Buy Me A Coffee" height="45">
 </a>
 
 <br><br>
 
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://buymeacoffee.com/sanjai"
+  <img src="icons/bmc_qr.png"
        alt="Buy Me A Coffee QR" height="260"
+
        style="border-radius: 12px;">
+
 </a>
 
 <br><br><br>
 
-<!-- Ko-fi -->
-<a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
-  <img src="https://ko-fi.com/img/githubbutton_sm.svg"
-       alt="Ko-fi" height="45">
+<!-- Liberpay Sponsors -->
+<a href="https://liberapay.com/sanjai" target="_blank">
+  <img src="icons/liberapay_logo_black-on-yellow.svg"
+       alt="Liberpay" height="45">
+
 </a>
 
 <br><br>
 
-<a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://ko-fi.com/sanjai_shaarugesh"
-       alt="Ko-fi QR" height="260"
+<a href="https://liberapay.com/sanjai" target="_blank">
+  <img src="icons/qr-liberapay.png"
+       alt="liberapay QR" height="260"
+
        style="border-radius: 12px;">
-</a>
 
-<br><br><br>
-
-<!-- GitHub Sponsors -->
-<a href="https://github.com/sponsors/Sanjai-Shaarugesh" target="_blank">
-  <img src="https://img.shields.io/badge/Sponsor-GitHub-%23EA4AAA?style=for-the-badge&logo=githubsponsors&logoColor=white"
-       alt="GitHub Sponsors" height="45">
-</a>
-
-<br><br>
-
-<a href="https://github.com/sponsors/Sanjai-Shaarugesh" target="_blank">
-  <img src="https://api.qrserver.com/v1/create-qr-code/?size=260x260&data=https://github.com/sponsors/Sanjai-Shaarugesh"
-       alt="GitHub Sponsors QR" height="260"
-       style="border-radius: 12px;">
 </a>
 
 <br><br>
@@ -363,8 +378,6 @@ If you find this extension useful, consider:
 
 ---
 
-
-
 ### Planned Features
 
 - [ ] 🌍 More translations
@@ -392,4 +405,3 @@ If you find this extension useful, consider:
 Made with ❤️ by [Sanjai Shaarugesh](https://github.com/Sanjai-Shaarugesh)
 
 </div>
-

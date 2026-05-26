@@ -1,11 +1,7 @@
-# Hindi translation for advanced-media-controller.
-# Copyright (C) 2026 Sanjai Shaarugesh
-# GPL-2.0-or-later
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues\n"
+"Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -16,1000 +12,199 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
-#: prefs.js:91 prefs.js:2354 prefs.js:2387
-msgid "Advanced Media Controller"
-msgstr "उन्नत मीडिया नियंत्रक"
-
-#: prefs.js:97
-msgid "General"
-msgstr "सामान्य"
-
-#: prefs.js:103
-msgid "Panel Placement"
-msgstr "पैनल स्थान"
-
-#: prefs.js:104
-msgid "Where the indicator sits in the top bar"
-msgstr "शीर्ष बार में संकेतक की स्थिति"
-
-#: prefs.js:108
-msgid "Panel Position"
-msgstr "पैनल स्थिति"
-
-#: prefs.js:110
-msgid "Left"
-msgstr "बाएं"
-
-#: prefs.js:110
-msgid "Center"
-msgstr "मध्य"
-
-#: prefs.js:110
-msgid "Right"
-msgstr "दाएं"
-
-#: prefs.js:125
-msgid "Panel Index"
-msgstr "पैनल अनुक्रमणिका"
-
-#: prefs.js:126
-msgid "Position within the panel area (-1 = automatic)"
-msgstr "पैनल क्षेत्र में स्थिति (-1 = स्वचालित)"
-
-#: prefs.js:144
-msgid "Panel Label"
-msgstr "पैनल लेबल"
-
-#: prefs.js:145
-msgid "Track name shown in the top bar"
-msgstr "शीर्ष बार में दिखाया गया ट्रैक नाम"
-
-#: prefs.js:150
-msgid "Show Track Name"
-msgstr "ट्रैक नाम दिखाएं"
-
-#: prefs.js:151
-msgid "Display the current track title in the panel"
-msgstr "पैनल में वर्तमान ट्रैक शीर्षक दिखाएं"
-
-#: prefs.js:162
-msgid "Show Artist Name"
-msgstr "कलाकार का नाम दिखाएं"
-
-#: prefs.js:163
-msgid "Append the artist name to the track title"
-msgstr "ट्रैक शीर्षक में कलाकार का नाम जोड़ें"
-
-#: prefs.js:174
-msgid "Title / Artist Separator"
-msgstr "शीर्षक / कलाकार विभाजक"
-
-#: prefs.js:184
-msgid "Panel Scrolling"
-msgstr "पैनल स्क्रॉलिंग"
-
-#: prefs.js:185
-msgid "Marquee scroll of the track label in the top bar"
-msgstr "शीर्ष बार में ट्रैक लेबल की मार्की स्क्रॉल"
-
-#: prefs.js:190
-msgid "Enable Panel Label Scrolling"
-msgstr "पैनल लेबल स्क्रॉलिंग सक्षम करें"
-
-#: prefs.js:192
-msgid ""
-"Scroll the track/artist text one full loop then pause before repeating. When "
-"off, the text is truncated with an ellipsis."
-msgstr "ट्रैक/कलाकार पाठ को एक पूरा लूप स्क्रॉल करें फिर रुकें। बंद होने पर दीर्घवृत्त से छोटा किया जाएगा।"
-
-#: prefs.js:205
-msgid "Panel Scroll Speed"
-msgstr "पैनल स्क्रॉल गति"
-
-#: prefs.js:206 prefs.js:314 prefs.js:354
-msgid "1 = slowest, 10 = fastest"
-msgstr "1 = सबसे धीमा, 10 = सबसे तेज़"
-
-#: prefs.js:224
-msgid "System Integration"
-msgstr "सिस्टम एकीकरण"
-
-#: prefs.js:226
-msgid "Controls how this extension interacts with other parts of GNOME Shell."
-msgstr "यह एक्सटेंशन GNOME Shell के अन्य भागों के साथ कैसे इंटरैक्ट करता है, इसे नियंत्रित करता है।"
-
-#: prefs.js:237
-msgid "Hide Default GNOME Media Player"
-msgstr "डिफ़ॉल्ट GNOME मीडिया प्लेयर छुपाएं"
-
-#: prefs.js:239
-msgid "Remove the built-in media controls from the system date/time menu"
-msgstr "सिस्टम दिनांक/समय मेनू से अंतर्निहित मीडिया नियंत्रण हटाएं"
-
-#: prefs.js:260
-msgid ""
-"When ON, the extension hides the stock GNOME media controls that\n"
-"normally appear in the calendar / notification panel (the date-time\n"
-"menu). This prevents a duplicate 'now playing' widget.\n"
-"\n"
-"The built-in controls are fully restored the moment you:\n"
-"  • Turn this switch off, or\n"
-"  • Disable or uninstall this extension."
-msgstr ""
-
-#: prefs.js:286
-msgid "Popup Player"
-msgstr "पॉपअप प्लेयर"
-
-#: prefs.js:292
-msgid "Title Scrolling"
-msgstr "शीर्षक स्क्रॉलिंग"
-
-#: prefs.js:293
-msgid "Marquee behaviour for the track title inside the popup"
-msgstr "पॉपअप में ट्रैक शीर्षक के लिए मार्की व्यवहार"
-
-#: prefs.js:298
-msgid "Enable Title Scrolling"
-msgstr "शीर्षक स्क्रॉलिंग सक्षम करें"
-
-#: prefs.js:300
-msgid ""
-"Scroll long track titles from start to end, pause, then repeat. When off, "
-"the text is truncated with an ellipsis."
-msgstr "लंबे ट्रैक शीर्षकों को शुरू से अंत तक स्क्रॉल करें, रुकें, फिर दोहराएं। बंद होने पर छोटा किया जाएगा।"
-
-#: prefs.js:313
-msgid "Title Scroll Speed"
-msgstr "शीर्षक स्क्रॉल गति"
-
-#: prefs.js:332
-msgid "Artist Scrolling"
-msgstr "कलाकार स्क्रॉलिंग"
-
-#: prefs.js:333
-msgid "Marquee behaviour for the artist name inside the popup"
-msgstr "पॉपअप में कलाकार के नाम के लिए मार्की व्यवहार"
-
-#: prefs.js:338
-msgid "Enable Artist Scrolling"
-msgstr "कलाकार स्क्रॉलिंग सक्षम करें"
-
-#: prefs.js:340
-msgid ""
-"Scroll long artist names from start to end, pause, then repeat. When off, "
-"the text is truncated with an ellipsis."
-msgstr "लंबे कलाकार नामों को स्क्रॉल करें, रुकें, फिर दोहराएं। बंद होने पर छोटा किया जाएगा।"
-
-#: prefs.js:353
-msgid "Artist Scroll Speed"
-msgstr "कलाकार स्क्रॉल गति"
-
-#: prefs.js:373
-msgid "Album Art"
-msgstr "एल्बम आर्ट"
-
-#: prefs.js:374
-msgid "Vinyl-record rotation animation"
-msgstr "विनाइल रिकॉर्ड रोटेशन एनिमेशन"
-
-#: prefs.js:379
-msgid "Enable Vinyl Record Rotation (Global Default)"
-msgstr "विनाइल रिकॉर्ड रोटेशन सक्षम करें (वैश्विक डिफ़ॉल्ट)"
-
-#: prefs.js:381
-msgid ""
-"Global default when no per-app setting exists. Per-app overrides in the "
-"‘Vinyl Apps’ section take priority."
-msgstr ""
-
-#: prefs.js:395
-msgid "Rotation Speed (seconds per revolution)"
-msgstr "रोटेशन गति (प्रति चक्कर सेकंड)"
-
-#: prefs.js:396
-msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
-msgstr "5 = सबसे तेज़, 60 = सबसे धीमा। अनुशंसित: 20–30"
-
-#: prefs.js:414
-msgid "Vinyl Effect Details"
-msgstr "विनाइल प्रभाव विवरण"
-
-#: prefs.js:415
-msgid "How the animated vinyl record works"
-msgstr "एनिमेटेड विनाइल रिकॉर्ड कैसे काम करता है"
-
-#: prefs.js:420
-msgid ""
-"- Album cover appears on a spinning vinyl disc\n"
-"- Black vinyl grooves are visible around the edges\n"
-"- Animated tonearm moves in and out with playback state\n"
-"- Rotation pauses smoothly when music pauses\n"
-"  (disc angle is preserved and resumes from the same position)\n"
-"- Disc resets to 0° only on a genuine Stop\n"
-"- Double-click album art to toggle vinyl for THAT player’s app only\n"
-"- Per-app settings override the global default above\n"
-"- All seen apps are stored; re-enable any time from Vinyl Apps page"
-msgstr ""
-
-#: prefs.js:445
-msgid "Vinyl Apps"
-msgstr "विनाइल ऐप्स"
-
-#: prefs.js:453
-msgid "Player Filter"
-msgstr "प्लेयर फ़िल्टर"
-
-#: prefs.js:461
-msgid "Lyrics"
-msgstr "गीत के बोल"
-
-#: prefs.js:519 prefs.js:546
-msgid "Filter Mode"
-msgstr "फ़िल्टर मोड"
-
-#: prefs.js:521
-msgid ""
-"Choose whether the list below acts as a blacklist (block listed apps) or a "
-"whitelist (allow only listed apps). Set to Off to disable filtering entirely."
-msgstr ""
-
-#: prefs.js:532
-msgid "Off"
-msgstr "बंद"
-
-#: prefs.js:533
-msgid "Blacklist"
-msgstr "ब्लैकलिस्ट"
-
-#: prefs.js:534
-msgid "Whitelist"
-msgstr "व्हाइटलिस्ट"
-
-#: prefs.js:540
-msgid "Show all media players — filtering is disabled"
-msgstr "सभी मीडिया प्लेयर दिखाएं — फ़िल्टरिंग अक्षम"
-
-#: prefs.js:541
-msgid "Hide only the players you add to the list below"
-msgstr "केवल नीचे की सूची में जोड़े गए प्लेयर छुपाएं"
-
-#: prefs.js:542
-msgid "Show only the players you add to the list below"
-msgstr "केवल नीचे की सूची में जोड़े गए प्लेयर दिखाएं"
-
-#: prefs.js:569
-msgid "Saved Players"
-msgstr "सहेजे गए प्लेयर"
-
-#: prefs.js:571
-msgid ""
-"Each saved player can be individually enabled or disabled in the filter "
-"without removing it. The toggle controls whether the filter rule is active "
-"for that app. Use the trash button to remove it from the list entirely."
-msgstr ""
-
-#: prefs.js:597
-msgid "No players saved yet"
-msgstr "अभी तक कोई प्लेयर सहेजा नहीं गया"
-
-#: prefs.js:599
-msgid ""
-"Detect running players below and click “Add to Filter” to add them here."
-msgstr ""
-
-#: prefs.js:653
-#, javascript-format
-msgid "Filter rule active for “%s” — click to disable"
-msgstr "“%s” के लिए फ़िल्टर नियम सक्रिय — अक्षम करने के लिए क्लिक करें"
-
-#: prefs.js:654
-#, javascript-format
-msgid "Filter rule disabled for “%s” — click to enable"
-msgstr "“%s” के लिए फ़िल्टर नियम अक्षम — सक्रिय करने के लिए क्लिक करें"
-
-#: prefs.js:676
-#, javascript-format
-msgid "Remove “%s” from the filter list"
-msgstr "फ़िल्टर सूची से “%s” हटाएं"
-
-#: prefs.js:709
-msgid "Detected Players"
-msgstr "पहचाने गए प्लेयर"
-
-#: prefs.js:711
-msgid ""
-"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
-"save a player to the list above."
-msgstr ""
-
-#: prefs.js:718
-msgid "Scan for running players"
-msgstr "चल रहे प्लेयर खोजें"
-
-#: prefs.js:719
-msgid "Detects players currently broadcasting on MPRIS"
-msgstr "वर्तमान में MPRIS पर प्रसारण करने वाले प्लेयर पहचानता है"
-
-#: prefs.js:725
-msgid "Refresh the detected player list"
-msgstr "पहचाने गए प्लेयर सूची ताज़ा करें"
-
-#: prefs.js:753
-msgid "Could not connect to the session bus"
-msgstr "सत्र बस से कनेक्ट नहीं हो सका"
-
-#: prefs.js:783 prefs.js:1375
-msgid "No active players detected"
-msgstr "कोई सक्रिय प्लेयर नहीं पाया गया"
-
-#: prefs.js:784 prefs.js:1376
-msgid "Open a music app and click Refresh"
-msgstr "एक संगीत ऐप खोलें और ताज़ा करें पर क्लिक करें"
-
-#: prefs.js:842 prefs.js:861 prefs.js:871
-msgid "Saved ✓"
-msgstr "सहेजा ✓"
-
-#: prefs.js:843 prefs.js:871
-msgid "Add to Filter"
-msgstr "फ़िल्टर में जोड़ें"
-
-#: prefs.js:849 prefs.js:864
-#, javascript-format
-msgid "“%s” is already in the filter list"
-msgstr "“%s” पहले से फ़िल्टर सूची में है"
-
-#: prefs.js:850
-#, javascript-format
-msgid "Add “%s” to the filter list (enabled by default)"
-msgstr "“%s” को फ़िल्टर सूची में जोड़ें (डिफ़ॉल्ट रूप से सक्षम)"
-
-#: prefs.js:899
-msgid "Synced Lyrics"
-msgstr "सिंक्ड गीत बोल"
-
-#: prefs.js:901
-msgid "Time-synced lyrics fetched from lrclib.net — free, no account needed"
-msgstr "lrclib.net से प्राप्त समय-सिंक्ड गीत बोल — मुफ़्त, खाता आवश्यक नहीं"
-
-#: prefs.js:907
-msgid "Enable Synced Lyrics"
-msgstr "सिंक्ड गीत बोल सक्षम करें"
-
-#: prefs.js:909
-msgid ""
-"Fetch and display scrolling lyrics that follow the current playback position"
-msgstr "वर्तमान प्लेबैक स्थिति के अनुसार स्क्रॉलिंग गीत बोल प्राप्त और प्रदर्शित करें"
-
-#: prefs.js:926
-msgid "How to Use Lyrics"
-msgstr "गीत बोल कैसे उपयोग करें"
-
-#: prefs.js:928
-msgid ""
-"Lyrics are tied to each player tab independently — Spotify and Firefox each "
-"remember their own setting"
-msgstr ""
-
-#: prefs.js:936
-msgid "Start playing a song"
-msgstr "एक गीत बजाना शुरू करें"
-
-#: prefs.js:938
-msgid ""
-"Open any media player or browser tab (Spotify, YouTube Music, VLC, "
-"Rhythmbox…) and play a track so it appears in the panel."
-msgstr ""
-
-#: prefs.js:943
-msgid "Open the popup player"
-msgstr "पॉपअप प्लेयर खोलें"
-
-#: prefs.js:945
-msgid ""
-"Click the media controller icon in the top panel to open the popup. You’ll "
-"see the album art, track title, and playback controls."
-msgstr ""
-
-#: prefs.js:950
-msgid "Triple-click the album art to show lyrics"
-msgstr "गीत बोल दिखाने के लिए एल्बम आर्ट पर तिन बार क्लिक करें"
-
-#: prefs.js:952
-msgid ""
-"Click the album art three times in quick succession. The cover image will be "
-"replaced by the lyrics panel, which scrolls automatically in time with the "
-"music."
-msgstr ""
-
-#: prefs.js:957
-msgid "Single-click the lyrics panel to go back"
-msgstr "वापस जाने के लिए गीत बोल पैनल पर एक बार क्लिक करें"
-
-#: prefs.js:959
-msgid ""
-"Tap anywhere on the lyrics panel once to dismiss it and return to the album "
-"art — vinyl or normal cover, whichever that app uses."
-msgstr ""
-
-#: prefs.js:964
-msgid "Triple-click again to re-open"
-msgstr "पुनः खोलने के लिए फिर से तिन बार क्लिक करें"
-
-#: prefs.js:966
-msgid ""
-"You can toggle the lyrics panel as many times as you like. Each player tab "
-"remembers independently whether lyrics are open."
-msgstr ""
-
-#: prefs.js:986
-msgid "Lyrics Behaviour"
-msgstr "गीत बोल व्यवहार"
-
-#: prefs.js:987
-msgid "What happens behind the scenes"
-msgstr "पर्दे के पीछे क्या होता है"
-
-#: prefs.js:992
-msgid "Lyrics details & edge cases"
-msgstr "गीत बोल विवरण और एज केस"
-
-#: prefs.js:993
-msgid "What to expect when the lyrics panel is open"
-msgstr "गीत बोल पैनल खुला होने पर क्या उम्मीद करें"
-
-#: prefs.js:999
-msgid ""
-"Source\n"
-"  • Lyrics are fetched from lrclib.net — a free, open public database\n"
-"  • No account or API key is required; the request is made silently in the "
-"background\n"
-"\n"
-"Display\n"
-"  • The active lyric line is shown larger and centred in the panel\n"
-"  • The line above and below are shown at medium size; all others fade out\n"
-"  • The panel scrolls smoothly so the active line is always in view\n"
-"\n"
-"Track changes\n"
-"  • When a new song starts while the lyrics panel is open, the view clears\n"
-"    and new lyrics are fetched automatically\n"
-"  • If no lyrics are found, a “No lyrics found” message is shown\n"
-"\n"
-"Multiple players\n"
-"  • Each player tab (Spotify, YouTube, VLC…) has its own independent\n"
-"    lyrics toggle — opening lyrics for one player does not affect any other\n"
-"  • Switching tabs restores the correct view (lyrics or album art) for\n"
-"    the player you switch to\n"
-"\n"
-"Seeking\n"
-"  • When you seek forward or backward, the highlighted line jumps\n"
-"    instantly to the correct position"
-msgstr ""
-
-#: prefs.js:1039
-msgid "Album Art Click Actions"
-msgstr "एल्बम आर्ट क्लिक क्रियाएं"
-
-#: prefs.js:1041
-msgid "Summary of what each click pattern does on the album art cover"
-msgstr "एल्बम आर्ट पर प्रत्येक क्लिक पैटर्न का सारांश"
-
-#: prefs.js:1049
-msgid "Single click"
-msgstr "एकल क्लिक"
-
-#: prefs.js:1051
-msgid ""
-"When lyrics are showing: closes the lyrics panel and returns to the album art"
-msgstr "गीत बोल दिखते समय: पैनल बंद करें और एल्बम आर्ट पर वापस जाएं"
-
-#: prefs.js:1056
-msgid "Double click"
-msgstr "दोहरा क्लिक"
-
-#: prefs.js:1058
-msgid ""
-"Toggles the spinning vinyl record effect for that specific app (remembered "
-"independently per app)"
-msgstr ""
-
-#: prefs.js:1063
-msgid "Triple click"
-msgstr "तिहरा क्लिक"
-
-#: prefs.js:1065
-msgid ""
-"Toggles the synced lyrics panel for the current player tab (remembered "
-"independently per player)"
-msgstr ""
-
-#: prefs.js:1084
-msgid "Data Source"
-msgstr "डेटा स्रोत"
-
-#: prefs.js:1085
-msgid "Where lyrics come from"
-msgstr "गीत बोल कहाँ से आते हैं"
-
-#: prefs.js:1090
-msgid "lrclib.net"
-msgstr "lrclib.net"
-
-#: prefs.js:1092
-msgid ""
-"Free, open-source time-synced lyrics database — no sign-up, no tracking, no "
-"ads"
-msgstr "मुफ़्त ओपन-सोर्स समय-सिंक्ड गीत बोल डेटाबेस — साइन-अप नहीं, ट्रैकिंग नहीं, विज्ञापन नहीं"
-
-#: prefs.js:1120
-msgid "Privacy note"
-msgstr "गोपनीयता नोट"
-
-#: prefs.js:1122
-msgid ""
-"A request containing the track title, artist, album and duration is sent to "
-"lrclib.net when you open the lyrics panel. No personal data or user "
-"identifiers are included."
-msgstr ""
-
-#: prefs.js:1140
-msgid "How to Enable Vinyl Style for an App"
-msgstr "किसी ऐप के लिए विनाइल स्टाइल कैसे सक्षम करें"
-
-#: prefs.js:1147
-msgid "Start playing music"
-msgstr "संगीत बजाना शुरू करें"
-
-#: prefs.js:1149
-msgid ""
-"Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, "
-"etc.) and play a track so it appears as a media source."
-msgstr ""
-
-#: prefs.js:1154
-msgid "Open the extension popup"
-msgstr "एक्सटेंशन पॉपअप खोलें"
-
-#: prefs.js:1156
-msgid "Click the media controller in the top panel to open the popup player."
-msgstr "पॉपअप प्लेयर खोलने के लिए शीर्ष पैनल में मीडिया नियंत्रक पर क्लिक करें।"
-
-#: prefs.js:1161
-msgid "Double-click the album art"
-msgstr "एल्बम आर्ट पर दोहरा क्लिक करें"
-
-#: prefs.js:1163
-msgid ""
-"Double-click the album art image in the popup to toggle the vinyl record "
-"style for that specific app or browser source. For browsers (Chrome, "
-"Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as "
-"its own separate entry."
-msgstr ""
-
-#: prefs.js:1169
-msgid "Manage saved instances below"
-msgstr "नीचे सहेजे गए इंस्टेंस प्रबंधित करें"
-
-#: prefs.js:1171
-msgid ""
-"All stored instances appear in the section below. Browser web-app sources "
-"appear as e.g. “YouTube Music (Chrome)” and are tracked independently. "
-"Toggle them on/off or remove them at any time."
-msgstr ""
-
-#: prefs.js:1192
-msgid "Saved App Instances"
-msgstr "सहेजे गए ऐप इंस्टेंस"
-
-#: prefs.js:1194
-msgid ""
-"Instances stored by double-clicking the album art in the popup. Icons are "
-"loaded from the system .desktop database. Toggle the vinyl effect on/off or "
-"remove any entry."
-msgstr ""
-
-#: prefs.js:1208
-msgid "Add an App Manually"
-msgstr "एक ऐप मैन्युअल रूप से जोड़ें"
-
-#: prefs.js:1210
-msgid ""
-"Search installed apps — including browsers — to manually add a vinyl entry. "
-"Useful for browser web apps whose instance hasn’t been captured yet via "
-"double-click."
-msgstr ""
-
-#: prefs.js:1218
-msgid ""
-"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr ""
-
-#: prefs.js:1221
-msgid ""
-"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
-"double-click the album art when that browser is playing music — the "
-"extension will capture the exact instance automatically."
-msgstr ""
-
-#: prefs.js:1237
-msgid "Search apps"
-msgstr "ऐप खोजें"
-
-#: prefs.js:1241
-msgid "Type an app or browser name…"
-msgstr "ऐप या ब्राउज़र का नाम टाइप करें…"
-
-#: prefs.js:1310
-msgid "Running Players (Live Detection)"
-msgstr "चल रहे प्लेयर (लाइव डिटेक्शन)"
-
-#: prefs.js:1312
-msgid ""
-"MPRIS players active right now. Click “Use This” to immediately add the "
-"player as a vinyl-enabled instance without waiting for a double-click."
-msgstr ""
-
-#: prefs.js:1319
-msgid "Scan for active players"
-msgstr "सक्रिय प्लेयर खोजें"
-
-#: prefs.js:1320
-msgid "Detects players currently broadcasting on the MPRIS D-Bus"
-msgstr "वर्तमान में MPRIS D-Bus पर प्रसारण करने वाले प्लेयर पहचानता है"
-
-#: prefs.js:1326
-msgid "Refresh"
-msgstr "ताज़ा करें"
-
-#: prefs.js:1453
-msgid "Use This"
-msgstr "इसका उपयोग करें"
-
-#: prefs.js:1457
-#, javascript-format
-msgid "Add “%s” as a vinyl-enabled instance"
-msgstr "“%s” को विनाइल-सक्षम इंस्टेंस के रूप में जोड़ें"
-
-#: prefs.js:1501
-msgid "All running players are already saved"
-msgstr "सभी चल रहे प्लेयर पहले से सहेजे गए हैं"
-
-#: prefs.js:1502
-msgid "Manage them in the Saved App Instances section above"
-msgstr "ऊपर सहेजे गए ऐप इंस्टेंस अनुभाग में प्रबंधित करें"
-
-#: prefs.js:1559
-msgid "No instances saved yet"
-msgstr "अभी तक कोई इंस्टेंस सहेजा नहीं गया"
-
-#: prefs.js:1561
-msgid ""
-"Double-click the album art in the popup while music is playing to save an "
-"instance here."
-msgstr ""
-
-#: prefs.js:1660
-#, javascript-format
-msgid "%s via %s"
-msgstr "%s (%s के माध्यम से)"
-
-#: prefs.js:1669 prefs.js:2134
-msgid "renamed from"
-msgstr "से नाम बदला गया:"
-
-#: prefs.js:1692
-#, javascript-format
-msgid "Rename “%s”"
-msgstr "“%s” का नाम बदलें"
-
-#: prefs.js:1716
-#, javascript-format
-msgid "Remove %s from saved instances"
-msgstr "सहेजे गए इंस्टेंस से %s हटाएं"
-
-#: prefs.js:1733
-msgid "Rename Instance"
-msgstr "इंस्टेंस का नाम बदलें"
-
-#: prefs.js:1735
-#, javascript-format
+msgid "Panel Element Order"
+msgstr "पैनल तत्वों का क्रम"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "ऊपरी बार में दिखाए गए आइकन, लेबल और नियंत्रणों का क्रम बदलने के लिए पंक्तियों को खींचें और छोड़ें। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "App Icon"
+msgstr "ऐप आइकन"
+
+msgid "Track Label"
+msgstr "ट्रैक लेबल"
+
+msgid "Playback Controls"
+msgstr "प्लेबैक नियंत्रण"
+
+msgid "Popup Player Layout"
+msgstr "पॉपअप प्लेयर लेआउट"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "पॉपअप में ट्रैक शीर्षक और कलाकार का संरेखण कैसे होगा"
+
+msgid "Centre-align Track Info"
+msgstr "ट्रैक जानकारी को केंद्र में संरेखित करें"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "सक्रिय होने पर, ट्रैक शीर्षक और कलाकार का नाम एल्बम आर्ट के नीचे केंद्र में दिखेगा। बंद होने पर, वे बाईं ओर संरेखित होंगे। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "सक्रिय होने पर, ट्रैक शीर्षक और कलाकार का नाम एल्बम आर्ट के नीचे केंद्र में दिखेगा। निष्क्रिय होने पर, वे बाईं ओर संरेखित होंगे। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Control Button Order"
+msgstr "नियंत्रण बटन का क्रम"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "पॉपअप प्लेयर में दिखाए गए प्लेबैक नियंत्रण बटनों का क्रम बदलने के लिए पंक्तियों को खींचें और छोड़ें। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Shuffle"
+msgstr "शफ़ल"
+
+msgid "Previous"
+msgstr "पिछला"
+
+msgid "Play / Pause"
+msgstr "चलाएँ / रोकें"
+
+msgid "Next"
+msgstr "अगला"
+
+msgid "Repeat"
+msgstr "दोहराएँ"
+
+msgid "Appearance"
+msgstr "दिखावट"
+
+msgid "Panel Label – Font Family"
+msgstr "पैनल लेबल – फ़ॉन्ट परिवार"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "ऊपरी पैनल बार में दिखाए गए ट्रैक / कलाकार पाठ के लिए उपयोग किया जाने वाला फ़ॉन्ट। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Font Family"
+msgstr "फ़ॉन्ट परिवार"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "डिफ़ॉल्ट रूप से Shell / GTK थीम का फ़ॉन्ट उपयोग किया जाता है"
+
+msgid "Panel App Icon"
+msgstr "पैनल ऐप आइकन"
+
+msgid "Icon Size (px)"
+msgstr "आइकन आकार (px)"
+
+msgid "Player-Tab Icons"
+msgstr "प्लेयर-टैब आइकन"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "ऊपरी पैनल में दिखाए गए एप्लिकेशन आइकन का आकार।"
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Popup – Track Title Font Family"
+msgstr "पॉपअप – ट्रैक शीर्षक फ़ॉन्ट परिवार"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "पॉपअप प्लेयर के अंदर बड़े ट्रैक-शीर्षक लेबल के लिए फ़ॉन्ट।"
+
+msgid "Popup – Artist Name Font Family"
+msgstr "पॉपअप – कलाकार नाम फ़ॉन्ट परिवार"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "पॉपअप के शीर्ष पर प्लेयर-स्विचर टैब में उपयोग किए जाने वाले आइकन आकार और शैली। सिस्टम / Shell थीम डिफ़ॉल्ट का पालन करने के लिए आकार को 0 पर सेट करें। परिवर्तन तुरंत लागू होते हैं।"
+
+msgid "Monochrome Icons"
+msgstr "मोनोक्रोम आइकन"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "ऐप आइकनों को रंगीन के बजाय मोनोक्रोम (प्रतीकात्मक शैली) में दिखाएँ। प्रतीकात्मक आइकन पैनल के पाठ रंग से मेल खाते हैं और हल्के / गहरे थीम के अनुसार अनुकूलित होते हैं। जिन ऐप्स में प्रतीकात्मक संस्करण नहीं है, वे स्वचालित रूप से फीके कर दिए जाते हैं।"
+
+msgid "System default sizes"
+msgstr "सिस्टम डिफ़ॉल्ट आकार"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "मल्टी-टैब आइकन का डिफ़ॉल्ट आकार 18 px है; एकल बड़े आइकन का डिफ़ॉल्ट आकार 28 px है। 0 सेट करने से उस स्थान का सिस्टम डिफ़ॉल्ट पुनर्स्थापित हो जाता है।"
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "मल्टी-प्लेयर टैब आइकन आकार (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = सिस्टम डिफ़ॉल्ट (18 px), सीमा 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "सिंगल-प्लेयर आइकन आकार (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = सिस्टम डिफ़ॉल्ट (28 px), सीमा 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "दिखावट रीसेट करें"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "सभी दिखावट डिफ़ॉल्ट पुनर्स्थापित करने के लिए, परिचय पृष्ठ पर मौजूद «सभी सेटिंग्स रीसेट करें» बटन का उपयोग करें।"
+
+msgid "Reset appearance defaults"
+msgstr "दिखावट डिफ़ॉल्ट रीसेट करें"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "सभी फ़ॉन्ट, रंग और आइकन-आकार अनुकूलनों को साफ़ करता है"
+
+msgid "Text Colour"
+msgstr "पाठ रंग"
+
+msgid "Inherit"
+msgstr "इनहेरिट"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "\"इनहेरिट\" Shell थीम का रंग उपयोग करता है"
+
+
+msgid "Bold"
+msgstr "गाढ़ा"
+
+msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
+msgstr "जब प्रति-ऐप सेटिंग मौजूद नहीं होती, तब यह वैश्विक डिफ़ॉल्ट होता है। ‘Vinyl Apps’ सेक्शन में प्रति-ऐप सेटिंग्स को प्राथमिकता दी जाती है।"
+
+msgid "Use bold font weight"
+msgstr "गाढ़े फ़ॉन्ट का उपयोग करें"
+
+msgid "Detect running players below and click \"Add to Filter\" to add them here."
+msgstr "नीचे चल रहे प्लेयर खोजें और उन्हें यहाँ जोड़ने के लिए \"फ़िल्टर में जोड़ें\" पर क्लिक करें।"
+
+msgid "Filter rule active for \"%s\" — click to disable"
+msgstr "\"%s\" के लिए फ़िल्टर नियम सक्रिय है — अक्षम करने के लिए क्लिक करें"
+
+msgid "Filter rule disabled for \"%s\" — click to enable"
+msgstr "\"%s\" के लिए फ़िल्टर नियम अक्षम है — सक्षम करने के लिए क्लिक करें"
+
+msgid "Remove \"%s\" from the filter list"
+msgstr "\"%s\" को फ़िल्टर सूची से हटाएँ"
+
+msgid "Active MPRIS players found on the session D-Bus. Click \"Add to Filter\" to save a player to the list above."
+msgstr "सत्र D-Bus पर सक्रिय MPRIS प्लेयर पाए गए। किसी प्लेयर को ऊपर की सूची में सहेजने के लिए \"फ़िल्टर में जोड़ें\" पर क्लिक करें।"
+
+msgid "\"%s\" is already in the filter list"
+msgstr "\"%s\" पहले से ही फ़िल्टर सूची में मौजूद है"
+
+msgid "Add \"%s\" to the filter list (enabled by default)"
+msgstr "\"%s\" को फ़िल्टर सूची में जोड़ें (डिफ़ॉल्ट रूप से सक्षम)"
+
+msgid "  • If no lyrics are found, a \"No lyrics found\" message is shown\n"
+msgstr "  • यदि गीत के बोल नहीं मिलते हैं, तो \"गीत नहीं मिले\" संदेश दिखाया जाता है\n"
+
+msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
+msgstr "पॉपअप में एल्बम आर्ट चित्र पर डबल-क्लिक करके उस विशेष ऐप या ब्राउज़र स्रोत के लिए विनाइल रिकॉर्ड शैली चालू या बंद करें। ब्राउज़रों (Chrome, Firefox आदि) में प्रत्येक साइट (YouTube, YouTube Music, Spotify Web) को अलग प्रविष्टि के रूप में सहेजा जाता है।"
+
+msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. \"YouTube Music (Chrome)\" and are tracked independently. Toggle them on/off or remove them at any time."
+msgstr "सभी सहेजे गए इंस्टेंस नीचे के अनुभाग में दिखाई देते हैं। ब्राउज़र वेब-ऐप स्रोत उदाहरण के लिए \"YouTube Music (Chrome)\" के रूप में दिखाई देते हैं और स्वतंत्र रूप से ट्रैक किए जाते हैं। आप उन्हें कभी भी चालू/बंद या हटा सकते हैं।"
+
+msgid "MPRIS players active right now. Click \"Use This\" to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
+msgstr "इस समय सक्रिय MPRIS प्लेयर। डबल-क्लिक की प्रतीक्षा किए बिना प्लेयर को तुरंत विनाइल-सक्षम इंस्टेंस के रूप में जोड़ने के लिए \"इसे उपयोग करें\" पर क्लिक करें।"
+
+msgid "Add \"%s\" as a vinyl-enabled instance"
+msgstr "\"%s\" को विनाइल-सक्षम इंस्टेंस के रूप में जोड़ें"
+
+msgid "Rename \"%s\""
+msgstr "\"%s\" का नाम बदलें"
+
 msgid ""
 "Enter a custom display name for \"%s\".\n"
 "Leave blank to reset to the default."
 msgstr ""
-
-#: prefs.js:1741
-msgid "Cancel"
-msgstr "रद्द करें"
-
-#: prefs.js:1742
-msgid "Rename"
-msgstr "नाम बदलें"
-
-#: prefs.js:1760
-msgid "Display name"
-msgstr "प्रदर्शन नाम"
-
-#: prefs.js:2105
-msgid "Saved Instances"
-msgstr "सहेजे गए इंस्टेंस"
-
-#: prefs.js:2126
-#, javascript-format
-msgid "Browser: %s · Source: %s"
-msgstr "ब्राउज़र: %s · स्रोत: %s"
-
-#: prefs.js:2177
-msgid "Other Apps"
-msgstr "अन्य ऐप्स"
-
-#: prefs.js:2250
-msgid "No matching apps found"
-msgstr "कोई मेल खाने वाला ऐप नहीं मिला"
-
-#: prefs.js:2349
-msgid "About"
-msgstr "के बारे में"
-
-#: prefs.js:2356
-msgid "Beautiful and modern media controls with multi-instance support"
-msgstr "मल्टी-इंस्टेंस सपोर्ट के साथ सुंदर और आधुनिक मीडिया नियंत्रण"
-
-#: prefs.js:2394
-msgid "Version 6.0"
-msgstr "संस्करण 6.0"
-
-#: prefs.js:2401
-msgid "Modern media controls with native GNOME design"
-msgstr "नेटिव GNOME डिज़ाइन के साथ आधुनिक मीडिया नियंत्रण"
-
-#: prefs.js:2415
-msgid "Extension Links"
-msgstr "एक्सटेंशन लिंक"
-
-#: prefs.js:2416 prefs.js:2421
-msgid "Source code, issues, and contributions"
-msgstr "स्रोत कोड, समस्याएं और योगदान"
-
-#: prefs.js:2420
-msgid "View on GitHub"
-msgstr "GitHub पर देखें"
-
-#: prefs.js:2447
-msgid "☕ Buy Me a Coffee"
-msgstr "☕ मुझे एक कॉफ़ी खरीदें"
-
-#: prefs.js:2448
-msgid "Support development with a small donation"
-msgstr "एक छोटे दान के साथ विकास का समर्थन करें"
-
-#: prefs.js:2452
-msgid "☕ Support by buying me a coffee – just scan the QR code!"
-msgstr "☕ कॉफ़ी खरीदकर समर्थन करें – बस QR कोड स्कैन करें!"
-
-#: prefs.js:2453
-msgid "Scan QR code to open Buy Me a Coffee"
-msgstr "Buy Me a Coffee खोलने के लिए QR कोड स्कैन करें"
-
-#: prefs.js:2456
-msgid "❤ GitHub Sponsors"
-msgstr "❤ GitHub प्रायोजक"
-
-#: prefs.js:2457
-msgid "Sponsor via GitHub — one-time or monthly"
-msgstr "GitHub के माध्यम से प्रायोजित करें — एकबारगी या मासिक"
-
-#: prefs.js:2461
-msgid "❤ Support via GitHub Sponsors – just scan the QR code!"
-msgstr "❤ GitHub Sponsors के माध्यम से समर्थन – QR कोड स्कैन करें!"
-
-#: prefs.js:2462
-msgid "Scan QR code to open GitHub Sponsors"
-msgstr "GitHub Sponsors खोलने के लिए QR कोड स्कैन करें"
-
-#: prefs.js:2484
-msgid "Donation Platform"
-msgstr "दान प्लेटफ़ॉर्म"
-
-#: prefs.js:2485
-msgid "Switch to see the QR code for each platform"
-msgstr "प्रत्येक प्लेटफ़ॉर्म का QR कोड देखने के लिए स्विच करें"
-
-#: prefs.js:2523
-msgid "Donation Address"
-msgstr "दान पता"
-
-#: prefs.js:2537
-msgid "Donation address"
-msgstr "दान पता"
-
-#: prefs.js:2579
-msgid "Support Development"
-msgstr "विकास का समर्थन करें"
-
-#: prefs.js:2580
-msgid "Choose your preferred donation platform"
-msgstr "अपना पसंदीदा दान प्लेटफ़ॉर्म चुनें"
-
-#: prefs.js:2622
-msgid "License & Credits"
-msgstr "लाइसेंस और श्रेय"
-
-#: prefs.js:2623
-msgid "Open source software information"
-msgstr "ओपन सोर्स सॉफ़्टवेयर जानकारी"
-
-#: prefs.js:2626
-msgid "Open Source License"
-msgstr "ओपन सोर्स लाइसेंस"
-
-#: prefs.js:2627
-msgid "GPL-3.0 License - Free and open source software"
-msgstr "GPL-3.0 लाइसेंस - मुफ़्त और ओपन सोर्स सॉफ़्टवेयर"
-
-#: prefs.js:2634
-msgid "Media Data Sources"
-msgstr "मीडिया डेटा स्रोत"
-
-#: prefs.js:2636
-msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
-msgstr "MPRIS D-Bus इंटरफ़ेस - मानक मीडिया प्लेयर रिमोट इंटरफ़ेसिंग"
-
-#: prefs.js:2644
-msgid "Key Features"
-msgstr "मुख्य विशेषताएं"
-
-#: prefs.js:2646
-msgid ""
-"• Multi-instance browser support\n"
-"• Per-app rotating vinyl record album art\n"
-"• Animated tonearm\n"
-"• Smooth animations\n"
-"• Double-click to toggle vinyl per app\n"
-"• Triple-click album art to show synced lyrics\n"
-"• Single-click lyrics panel to return to album art\n"
-"• Lyrics synced to playback via lrclib.net\n"
-"• Per-player lyrics toggle (each tab independent)\n"
-"• All seen apps remembered — re-enable any time"
-msgstr ""
-
-#: prefs.js:2710
-msgid "Copy to Clipboard"
-msgstr "क्लिपबोर्ड पर कॉपी करें"
-
-#: prefs.js:2712
-msgid ""
-"Unable to copy automatically. Select the address below and press Ctrl+C:"
-msgstr "स्वचालित रूप से कॉपी करने में असमर्थ। नीचे दिया गया पता चुनें और Ctrl+C दबाएं:"
-
-#: prefs.js:2715
-msgid "Close"
-msgstr "बंद करें"
-
-#: utils/indicator.js:19
-msgid "Media Controls"
-msgstr "मीडिया नियंत्रण"
-
-#. ── New strings added in v5.3+ ─────────────────────────────────────────────
-
-#: ui/generalPage.js
-msgid "Panel Label Width"
-msgstr "पैनल लेबल चौड़ाई"
-
-#: ui/generalPage.js
-msgid "Visible pixel width of the track label in the top bar (60 – 400 px)"
-msgstr "शीर्ष बार में ट्रैक लेबल की दृश्यमान पिक्सेल चौड़ाई (60 – 400 px)"
-
-#: ui/popupPage.js
-msgid "Popup Size"
-msgstr "पॉपअप आकार"
-
-#: ui/popupPage.js
-msgid "Width of the popup media player panel (height scales with album art)"
-msgstr "पॉपअप मीडिया प्लेयर पैनल की चौड़ाई (ऊंचाई एल्बम आर्ट के साथ स्केल होती है)"
-
-#: ui/popupPage.js
-msgid "Popup Width"
-msgstr "पॉपअप चौड़ाई"
-
-#: ui/popupPage.js
-msgid "Width in pixels — album art, labels and lyrics panel all scale with this value (280 – 600 px)"
-msgstr "पिक्सेल चौड़ाई — एल्बम आर्ट, लेबल और गीत बोल पैनल सभी इस मान के साथ स्केल होते हैं (280 – 600 px)"
-
-#: ui/popupPage.js
-msgid "Tonearm Angles"
-msgstr "टोनआर्म कोण"
-
-#: ui/popupPage.js
-msgid "Control how far the animated tonearm swings when playing or at rest"
-msgstr "बजाते समय या आराम में एनिमेटेड टोनआर्म कितनी दूर झूलता है, इसे नियंत्रित करें"
-
-#: ui/popupPage.js
-msgid "Parked (resting) angle"
-msgstr "पार्क किया (आराम) कोण"
-
-#: ui/popupPage.js
-msgid "Degrees from vertical when music is paused or stopped. Higher moves the arm further from the disc (10 – 60°)"
-msgstr "जब संगीत रुका या बंद हो तो ऊर्ध्वाधर से डिग्री। अधिक डिस्क से हाथ दूर ले जाता है (10 – 60°)"
-
-#: ui/popupPage.js
-msgid "Playing angle"
-msgstr "बजाने का कोण"
-
-#: ui/popupPage.js
-msgid "Degrees from vertical when the stylus rests on the groove. Lower brings the arm closer to the disc centre (0 – 30°)"
-msgstr "जब स्टाइलस ग्रूव पर हो तो ऊर्ध्वाधर से डिग्री। कम हाथ को डिस्क केंद्र के करीब लाता है (0 – 30°)"
-
-#: ui/popupPage.js
-msgid "Tip: parked angle must be greater than playing angle"
-msgstr "युक्ति: पार्क कोण बजाने के कोण से अधिक होना चाहिए"
-
-#: ui/popupPage.js
-msgid "E.g. parked = 25°, playing = 8°. If they are equal or reversed the arm will animate incorrectly."
-msgstr "उदा.: पार्क = 25°, बजाना = 8°। समान या उल्टा होने पर हाथ गलत तरीके से एनिमेट होगा।"
-
-#: ui/aboutPage.js
-msgid "Report a Bug"
-msgstr "बग रिपोर्ट करें"
-
-#: ui/aboutPage.js
-msgid "Request a Feature"
-msgstr "सुविधा अनुरोध करें"
-
-#: ui/aboutPage.js
-msgid "Star on GitHub"
-msgstr "GitHub पर स्टार दें"
-
-#. ── New strings added in v5.4 (uploaded JS files) ─────────────────────────
-
-msgid "%d clicks"
-msgstr "%d क्लिक"
-
-msgid "%d times"
-msgstr "%d बार"
-
-msgid "1 click"
-msgstr "1 क्लिक"
-
-msgid "once"
-msgstr "एक बार"
-
-msgid "twice"
-msgstr "दो बार"
-
-msgid "%s — toggle lyrics"
-msgstr "%s — गीत बोल दिखाएं/छुपाएं"
-
-msgid "%s — toggle vinyl effect"
-msgstr "%s — विनाइल प्रभाव टॉगल करें"
-
-msgid "Click the album art %s to show lyrics"
-msgstr "गीत बोल दिखाने के लिए एल्बम आर्ट पर %s क्लिक करें"
-
-msgid "Click again to re-open"
-msgstr "फिर से खोलने के लिए दोबारा क्लिक करें"
-
-msgid "Album Art Click Thresholds"
-msgstr "एल्बम आर्ट क्लिक सीमाएं"
-
-msgid "Set how many rapid clicks trigger each album art action"
-msgstr "प्रत्येक एल्बम आर्ट क्रिया को सक्रिय करने के लिए कितने तेज़ क्लिक चाहिए यह निर्धारित करें"
-
-msgid "Clicks to toggle vinyl effect"
-msgstr "विनाइल प्रभाव टॉगल करने के लिए क्लिक"
-
-msgid "Clicks to toggle lyrics view"
-msgstr "गीत बोल दृश्य टॉगल करने के लिए क्लिक"
-
-msgid "Note: thresholds must be different"
-msgstr "नोट: सीमाएं अलग-अलग होनी चाहिए"
-
-msgid "Rapidly click the album art this many times to enable or disable the vinyl record style for the current app"
-msgstr "वर्तमान ऐप के लिए विनाइल रिकॉर्ड शैली सक्षम या अक्षम करने के लिए एल्बम आर्ट पर इतनी बार तेज़ी से क्लिक करें"
-
-msgid "Rapidly click the album art this many times to open or close the synced lyrics panel"
-msgstr "सिंक्ड गीत बोल पैनल खोलने या बंद करने के लिए एल्बम आर्ट पर इतनी बार तेज़ी से क्लिक करें"
-
-msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
-msgstr "यदि दोनों सीमाएं समान हैं तो गीत बोल क्रिया को प्राथमिकता मिलती है। दोनों को स्वतंत्र रूप से ट्रिगर करने के लिए अलग मान उपयोग करें (जैसे विनाइल 2, गीत बोल 3)।"
+"\"%s\" के लिए एक कस्टम प्रदर्शन नाम दर्ज करें।\n"
+"डिफ़ॉल्ट पर रीसेट करने के लिए खाली छोड़ दें।"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "पॉपअप प्लेयर में कलाकार के नाम की लेबल के लिए फ़ॉन्ट"

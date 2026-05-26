@@ -1,11 +1,7 @@
-# Thai translation for advanced-media-controller.
-# Copyright (C) 2026 Sanjai Shaarugesh
-# GPL-2.0-or-later
-#
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.4\n"
-"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues\n"
+"Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
@@ -223,6 +219,27 @@ msgstr "หมายเหตุ: เกณฑ์ต้องแตกต่า�
 msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
 msgstr "ถ้าเกณฑ์ทั้งสองเท่ากัน การกระทำเนื้อเพลงจะมีความสำคัญสูงกว่า ใช้ค่าที่แตกต่างกัน (เช่น 2 สำหรับไวนิล 3 สำหรับเนื้อเพลง) เพื่อเรียกทั้งสองแยกกัน"
 
+msgid ""
+"- Album cover appears on a spinning vinyl disc\n"
+"- Black vinyl grooves are visible around the edges\n"
+"- Animated tonearm moves in and out with playback state\n"
+"- Rotation pauses smoothly when music pauses\n"
+"  (disc angle is preserved and resumes from the same position)\n"
+"- Disc resets to 0° only on a genuine Stop\n"
+"- Double-click album art to toggle vinyl for THAT player’s app only\n"
+"- Per-app settings override the global default above\n"
+"- All seen apps are stored; re-enable any time from Vinyl Apps page"
+msgstr ""
+"- ปกอัลบั้มจะแสดงบนแผ่น Vinyl ที่กำลังหมุน\n"
+"- ร่องแผ่น Vinyl สีดำสามารถมองเห็นได้รอบขอบ\n"
+"- โทนอาร์มแบบเคลื่อนไหวจะขยับตามสถานะการเล่น\n"
+"- การหมุนจะหยุดอย่างนุ่มนวลเมื่อเพลงถูกหยุดชั่วคราว\n"
+"  (มุมของแผ่นจะถูกเก็บไว้และเล่นต่อจากตำแหน่งเดิม)\n"
+"- แผ่นจะรีเซ็ตกลับไปที่ 0° เฉพาะเมื่อหยุดจริงเท่านั้น\n"
+"- ดับเบิลคลิกที่ปกอัลบั้มเพื่อเปิด/ปิด Vinyl สำหรับแอปของเครื่องเล่นนั้นเท่านั้น\n"
+"- การตั้งค่ารายแอปจะมีผลแทนค่าทั่วไปด้านบน\n"
+"- แอปทั้งหมดที่ตรวจพบจะถูกบันทึกไว้ และสามารถเปิดใช้งานใหม่ได้ทุกเมื่อจากหน้า Vinyl Apps"
+
 msgid "Player Filter"
 msgstr "ตัวกรองเครื่องเล่น"
 
@@ -260,7 +277,7 @@ msgid "No players saved yet"
 msgstr "ยังไม่มีเครื่องเล่นที่บันทึกไว้"
 
 msgid "Detect running players below and click “Add to Filter” to add them here."
-msgstr "ตรวจจับเครื่องเล่นที่ทำงานอยู่ด้านล่างและคลิก “Add to Filter” เพื่อเพิ่มที่นี่"
+msgstr "ตรวจจับเครื่องเล่นที่กำลังทำงานด้านล่าง แล้วคลิก “Add to Filter” เพื่อเพิ่มเข้าที่นี่"
 
 msgid "Filter rule active for “%s” — click to disable"
 msgstr "กฎตัวกรองเปิดใช้งานสำหรับ “%s” — คลิกเพื่อปิด"
@@ -425,10 +442,59 @@ msgid "Start playing music"
 msgstr "เริ่มเล่นดนตรี"
 
 msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
-msgstr "เปิดเครื่องเล่นสื่อหรือเว็บแอปเบราว์เซอร์ใดก็ได้ (YouTube, Spotify Web, SoundCloud ฯลฯ) แล้วเล่นเพลงเพื่อให้แสดงเป็นแหล่งสื่อ"
+msgstr "เปิดเครื่องเล่นสื่อหรือเว็บแอปบนเบราว์เซอร์ใดก็ได้ (YouTube, Spotify Web, SoundCloud เป็นต้น) แล้วเล่นเพลงเพื่อให้ปรากฏเป็นแหล่งสื่อ"
 
 msgid "Open the extension popup"
 msgstr "เปิดป๊อปอัปส่วนขยาย"
+
+msgid ""
+"Source\n"
+"  • Lyrics are fetched from lrclib.net — a free, open public database\n"
+"  • No account or API key is required; the request is made silently in the background\n"
+"\n"
+"Display\n"
+"  • The active lyric line is shown larger and centred in the panel\n"
+"  • The line above and below are shown at medium size; all others fade out\n"
+"  • The panel scrolls smoothly so the active line is always in view\n"
+"\n"
+"Track changes\n"
+"  • When a new song starts while the lyrics panel is open, the view clears\n"
+"    and new lyrics are fetched automatically\n"
+"  • If no lyrics are found, a “No lyrics found” message is shown\n"
+"\n"
+"Multiple players\n"
+"  • Each player tab (Spotify, YouTube, VLC…) has its own independent\n"
+"    lyrics toggle — opening lyrics for one player does not affect any other\n"
+"  • Switching tabs restores the correct view (lyrics or album art) for\n"
+"    the player you switch to\n"
+"\n"
+"Seeking\n"
+"  • When you seek forward or backward, the highlighted line jumps\n"
+"    instantly to the correct position"
+msgstr ""
+"แหล่งที่มา\n"
+"  • เนื้อเพลงถูกดึงมาจาก lrclib.net — ฐานข้อมูลสาธารณะแบบเปิดและฟรี\n"
+"  • ไม่ต้องใช้บัญชีหรือ API key; คำขอจะถูกส่งแบบเงียบ ๆ ในเบื้องหลัง\n"
+"\n"
+"การแสดงผล\n"
+"  • บรรทัดเนื้อเพลงปัจจุบันจะแสดงขนาดใหญ่และอยู่กึ่งกลางแผง\n"
+"  • บรรทัดด้านบนและด้านล่างจะแสดงขนาดกลาง ส่วนบรรทัดอื่นจะค่อย ๆ จางหาย\n"
+"  • แผงจะเลื่อนอย่างนุ่มนวลเพื่อให้บรรทัดปัจจุบันมองเห็นได้เสมอ\n"
+"\n"
+"การเปลี่ยนเพลง\n"
+"  • เมื่อเพลงใหม่เริ่มเล่นขณะที่แผงเนื้อเพลงเปิดอยู่ มุมมองจะถูกล้าง\n"
+"    และดึงเนื้อเพลงใหม่โดยอัตโนมัติ\n"
+"  • หากไม่พบเนื้อเพลง จะแสดงข้อความ “No lyrics found”\n"
+"\n"
+"หลายเครื่องเล่น\n"
+"  • แต่ละแท็บของเครื่องเล่น (Spotify, YouTube, VLC…) มีปุ่มสลับเนื้อเพลง\n"
+"    แยกอิสระของตัวเอง — การเปิดเนื้อเพลงของเครื่องเล่นหนึ่งจะไม่กระทบเครื่องเล่นอื่น\n"
+"  • การสลับแท็บจะคืนค่ามุมมองที่ถูกต้อง (เนื้อเพลงหรือปกอัลบั้ม)\n"
+"    สำหรับเครื่องเล่นที่คุณเลือก\n"
+"\n"
+"การค้นหา\n"
+"  • เมื่อคุณเลื่อนไปข้างหน้าหรือย้อนกลับ บรรทัดที่ไฮไลต์จะกระโดด\n"
+"    ไปยังตำแหน่งที่ถูกต้องทันที"
 
 msgid "Click the media controller in the top panel to open the popup player."
 msgstr "คลิกตัวควบคุมสื่อในแผงด้านบนเพื่อเปิดเครื่องเล่นป๊อปอัป"
@@ -455,13 +521,13 @@ msgid "Add an App Manually"
 msgstr "เพิ่มแอปด้วยตนเอง"
 
 msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
-msgstr "ค้นหาแอปที่ติดตั้ง รวมถึงเบราว์เซอร์ เพื่อเพิ่มรายการไวนิลด้วยตนเอง มีประโยชน์สำหรับเว็บแอปเบราว์เซอร์ที่ยังไม่ถูกจับภาพผ่านการดับเบิลคลิก"
+msgstr "ค้นหาแอปที่ติดตั้งไว้ — รวมถึงเบราว์เซอร์ — เพื่อเพิ่มรายการ Vinyl ด้วยตนเอง เหมาะสำหรับเว็บแอปบนเบราว์เซอร์ที่ยังไม่ถูกตรวจจับผ่านการดับเบิลคลิก"
 
 msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr "แหล่งเบราว์เซอร์ถูกติดตามแยกกัน (YouTube, YouTube Music, Spotify Web)"
+msgstr "ติดตามแหล่งที่มาของเบราว์เซอร์แยกกัน (YouTube, YouTube Music, Spotify Web)"
 
 msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
-msgstr "สำหรับเว็บแอป ให้เพิ่มเบราว์เซอร์เอง (เช่น Google Chrome, Firefox) จากนั้นดับเบิลคลิกอาร์ตเวิร์กอัลบั้มเมื่อเบราว์เซอร์นั้นเล่นดนตรี ส่วนขยายจะจับภาพอินสแตนซ์ที่แน่นอนโดยอัตโนมัติ"
+msgstr "สำหรับเว็บแอป ให้เพิ่มตัวเบราว์เซอร์เอง (เช่น Google Chrome, Firefox) จากนั้นดับเบิลคลิกที่ปกอัลบั้มเมื่อเบราว์เซอร์นั้นกำลังเล่นเพลง — ส่วนขยายจะจับอินสแตนซ์ที่ถูกต้องโดยอัตโนมัติ"
 
 msgid "Search apps"
 msgstr "ค้นหาแอป"
@@ -473,7 +539,7 @@ msgid "Running Players (Live Detection)"
 msgstr "เครื่องเล่นที่ทำงานอยู่ (ตรวจจับแบบสด)"
 
 msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
-msgstr "เครื่องเล่น MPRIS ที่ใช้งานอยู่ตอนนี้ คลิก “Use This” เพื่อเพิ่มเครื่องเล่นเป็นอินสแตนซ์ที่เปิดใช้ไวนิลทันทีโดยไม่ต้องรอการดับเบิลคลิก"
+msgstr "เครื่องเล่น MPRISที่กำลังใช้งานอยู่ตอนนี้ คลิก “Use This” เพื่อเพิ่มเครื่องเล่นเป็นอินสแตนซ์ที่รองรับ Vinyl ได้ทันทีโดยไม่ต้องรอการดับเบิลคลิก"
 
 msgid "Scan for active players"
 msgstr "สแกนหาเครื่องเล่นที่ใช้งานอยู่"
@@ -547,8 +613,8 @@ msgstr "เกี่ยวกับ"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "ตัวควบคุมสื่อที่สวยงามและทันสมัยพร้อมรองรับหลายอินสแตนซ์"
 
-msgid "Version 6.0"
-msgstr "เวอร์ชัน 6.0"
+msgid "Version 6.5"
+msgstr "เวอร์ชัน 6.5"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "ตัวควบคุมสื่อทันสมัยพร้อมการออกแบบ GNOME ดั้งเดิม"
@@ -559,8 +625,8 @@ msgstr "ลิงก์ส่วนขยาย"
 msgid "Source code, issues, and contributions"
 msgstr "ซอร์สโค้ด ปัญหา และการมีส่วนร่วม"
 
-msgid "View on GitHub"
-msgstr "ดูบน GitHub"
+msgid "View on codeberg"
+msgstr "ดูบน codeberg"
 
 msgid "☕ Buy Me a Coffee"
 msgstr "☕ ซื้อกาแฟให้ฉัน"
@@ -574,17 +640,6 @@ msgstr "☕ สนับสนุนโดยซื้อกาแฟให้�
 msgid "Scan QR code to open Buy Me a Coffee"
 msgstr "สแกน QR code เพื่อเปิด Buy Me a Coffee"
 
-msgid "❤ GitHub Sponsors"
-msgstr "❤ ผู้สนับสนุน GitHub"
-
-msgid "Sponsor via GitHub — one-time or monthly"
-msgstr "สนับสนุนผ่าน GitHub — ครั้งเดียวหรือรายเดือน"
-
-msgid "❤ Support via GitHub Sponsors – just scan the QR code!"
-msgstr "❤ สนับสนุนผ่าน GitHub Sponsors – แค่สแกน QR code!"
-
-msgid "Scan QR code to open GitHub Sponsors"
-msgstr "สแกน QR code เพื่อเปิด GitHub Sponsors"
 
 msgid "Donation Platform"
 msgstr "แพลตฟอร์มบริจาค"
@@ -658,5 +713,175 @@ msgstr "รายงานข้อบกพร่อง"
 msgid "Request a Feature"
 msgstr "ขอฟีเจอร์"
 
-msgid "Star on GitHub"
-msgstr "ให้ดาวบน GitHub"
+msgid "Star on codeberg"
+msgstr "ให้ดาวบน codeberg"
+
+msgid ""
+"• Multi-instance browser support\n"
+"• Per-app rotating vinyl record album art\n"
+"• Animated tonearm\n"
+"• Smooth animations\n"
+"• Double-click to toggle vinyl per app\n"
+"• Triple-click album art to show synced lyrics\n"
+"• Single-click lyrics panel to return to album art\n"
+"• Lyrics synced to playback via lrclib.net\n"
+"• Per-player lyrics toggle (each tab independent)\n"
+"• All seen apps remembered — re-enable any time"
+msgstr ""
+"• รองรับหลายอินสแตนซ์ของเบราว์เซอร์\n"
+"• ปกอัลบั้มแผ่นเสียง Vinyl หมุนแยกตามแอป\n"
+"• แขนเครื่องเล่นแผ่นเสียงแบบเคลื่อนไหว\n"
+"• แอนิเมชันลื่นไหล\n"
+"• ดับเบิลคลิกเพื่อเปิดหรือปิด Vinyl แยกตามแอป\n"
+"• ทริปเปิลคลิกที่ปกอัลบั้มเพื่อแสดงเนื้อเพลงแบบซิงก์\n"
+"• คลิกครั้งเดียวที่แผงเนื้อเพลงเพื่อกลับไปยังปกอัลบั้ม\n"
+"• เนื้อเพลงซิงก์กับการเล่นผ่าน lrclib.net\n"
+"• สลับเนื้อเพลงแยกตามเครื่องเล่น (แต่ละแท็บอิสระ)\n"
+"• จดจำแอปทั้งหมดที่เคยพบ — เปิดใช้งานใหม่ได้ทุกเมื่อ"
+
+msgid "Panel Element Order"
+msgstr "ลำดับองค์ประกอบของแผง"
+
+msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
+msgstr "ลากและวางแถวเพื่อจัดเรียงไอคอน ป้ายกำกับ และตัวควบคุมที่แสดงบนแถบด้านบนใหม่ การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "App Icon"
+msgstr "ไอคอนแอป"
+
+msgid "Track Label"
+msgstr "ป้ายชื่อแทร็ก"
+
+msgid "Playback Controls"
+msgstr "ตัวควบคุมการเล่น"
+
+msgid "Popup Player Layout"
+msgstr "เลย์เอาต์เครื่องเล่นป๊อปอัป"
+
+msgid "How the track title and artist are aligned in the popup"
+msgstr "วิธีจัดแนวชื่อเพลงและชื่อศิลปินในป๊อปอัป"
+
+msgid "Centre-align Track Info"
+msgstr "จัดข้อมูลแทร็กให้อยู่กึ่งกลาง"
+
+msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
+msgstr "เมื่อเปิดใช้งาน ชื่อเพลงและชื่อศิลปินจะถูกจัดให้อยู่กึ่งกลางใต้ภาพปกอัลบั้ม เมื่อปิดใช้งาน จะจัดชิดซ้าย การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
+msgstr "เมื่อเปิดใช้งาน ชื่อเพลงและชื่อศิลปินจะถูกจัดให้อยู่กึ่งกลางใต้ภาพปกอัลบั้ม เมื่อปิดใช้งาน จะจัดชิดซ้าย การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Control Button Order"
+msgstr "ลำดับปุ่มควบคุม"
+
+msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+msgstr "ลากและวางแถวเพื่อจัดเรียงปุ่มควบคุมการเล่นที่แสดงในเครื่องเล่นป๊อปอัปใหม่ การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Shuffle"
+msgstr "สุ่มเล่น"
+
+msgid "Previous"
+msgstr "ก่อนหน้า"
+
+msgid "Play / Pause"
+msgstr "เล่น / หยุดชั่วคราว"
+
+msgid "Next"
+msgstr "ถัดไป"
+
+msgid "Repeat"
+msgstr "เล่นซ้ำ"
+
+msgid "Appearance"
+msgstr "ลักษณะที่ปรากฏ"
+
+msgid "Panel Label – Font Family"
+msgstr "ป้ายแผง – ตระกูลแบบอักษร"
+
+msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
+msgstr "แบบอักษรที่ใช้สำหรับข้อความชื่อเพลง / ศิลปินที่แสดงในแถบแผงด้านบน การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Font Family"
+msgstr "ตระกูลแบบอักษร"
+
+msgid "Default uses the Shell / GTK theme font"
+msgstr "ค่าเริ่มต้นจะใช้แบบอักษรของธีม Shell / GTK"
+
+msgid "Panel App Icon"
+msgstr "ไอคอนแอปบนแผง"
+
+msgid "Icon Size (px)"
+msgstr "ขนาดไอคอน (px)"
+
+msgid "Player-Tab Icons"
+msgstr "ไอคอนแท็บเครื่องเล่น"
+
+msgid "Size of the application icon displayed in the top panel."
+msgstr "ขนาดของไอคอนแอปพลิเคชันที่แสดงในแผงด้านบน"
+
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Popup – Track Title Font Family"
+msgstr "ป๊อปอัป – ตระกูลแบบอักษรชื่อเพลง"
+
+msgid "Font for the large track-title label inside the popup player."
+msgstr "แบบอักษรสำหรับป้ายชื่อเพลงขนาดใหญ่ภายในเครื่องเล่นป๊อปอัป"
+
+msgid "Popup – Artist Name Font Family"
+msgstr "ป๊อปอัป – ตระกูลแบบอักษรชื่อศิลปิน"
+
+msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
+msgstr "ขนาดและสไตล์ของไอคอนที่ใช้ในแท็บสลับเครื่องเล่นด้านบนของป๊อปอัป ตั้งค่าขนาดเป็น 0 เพื่อใช้ค่าเริ่มต้นของระบบ / ธีม Shell การเปลี่ยนแปลงจะมีผลทันที"
+
+msgid "Monochrome Icons"
+msgstr "ไอคอนขาวดำ"
+
+msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
+msgstr "แสดงไอคอนแอปเป็นแบบขาวดำ (สไตล์สัญลักษณ์) แทนสี ไอคอนสัญลักษณ์จะเข้ากับสีข้อความของแผงและปรับให้เข้ากับธีมสว่าง / มืด แอปที่ไม่มีเวอร์ชันสัญลักษณ์จะถูกลดความอิ่มสีโดยอัตโนมัติ"
+
+msgid "System default sizes"
+msgstr "ขนาดค่าเริ่มต้นของระบบ"
+
+msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
+msgstr "ไอคอนหลายแท็บมีค่าเริ่มต้นที่ 18 px; ไอคอนเดี่ยวขนาดใหญ่มีค่าเริ่มต้นที่ 28 px การตั้งค่าเป็น 0 จะคืนค่าขนาดเริ่มต้นของระบบสำหรับตำแหน่งนั้น"
+
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "ขนาดไอคอนแท็บหลายเครื่องเล่น (px)"
+
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = ค่าเริ่มต้นของระบบ (18 px), ช่วง 12–32 px"
+
+msgid "Single-player Icon Size (px)"
+msgstr "ขนาดไอคอนเครื่องเล่นเดี่ยว (px)"
+
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = ค่าเริ่มต้นของระบบ (28 px), ช่วง 16–48 px"
+
+msgid "Reset Appearance"
+msgstr "รีเซ็ตลักษณะที่ปรากฏ"
+
+msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
+msgstr "หากต้องการคืนค่าลักษณะที่ปรากฏทั้งหมดเป็นค่าเริ่มต้น ให้ใช้ปุ่ม «รีเซ็ตการตั้งค่าทั้งหมด» ในหน้าเกี่ยวกับ"
+
+msgid "Reset appearance defaults"
+msgstr "รีเซ็ตค่าลักษณะที่ปรากฏเริ่มต้น"
+
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "ล้างการปรับแต่งแบบอักษร สี และขนาดไอคอนทั้งหมด"
+
+msgid "Text Colour"
+msgstr "สีข้อความ"
+
+msgid "Inherit"
+msgstr "สืบทอด"
+
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "«สืบทอด» จะใช้สีของธีม Shell"
+
+msgid "Bold"
+msgstr "ตัวหนา"
+
+msgid "Use bold font weight"
+msgstr "ใช้ความหนาของแบบอักษรตัวหนา"
+
+msgid "Font for the artist-name label inside the popup player."
+msgstr "แบบอักษรสำหรับป้ายชื่อศิลปินในเครื่องเล่นป๊อปอัป"

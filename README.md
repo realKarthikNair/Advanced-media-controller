@@ -274,8 +274,6 @@ If you find this extension useful, consider:
 
 ### ☕ Support Development
 
-<<<<<<< HEAD
-
 <!-- Ko-fi -->
 <a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
   <img src="icons/kofi_symbol.webp"
@@ -287,9 +285,7 @@ If you find this extension useful, consider:
 
 <a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
   <img src="icons/qr-kofi.png"
-       alt="Ko-fi QR" height="260"
-
-       style="border-radius: 12px;">
+       alt="Ko-fi QR" height="260"  style="border-radius: 12px;">
 
 </a>
 
@@ -323,7 +319,7 @@ If you find this extension useful, consider:
 
 <a href="https://liberapay.com/sanjai" target="_blank">
   <img src="icons/qr-liberapay.png"
-       alt="liberapay QR" height="260"  style="border-radius: 12px;">
+       alt="liberapay QR" height="260" style="border-radius: 12px;">
 
 </a>
 

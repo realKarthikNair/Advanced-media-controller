@@ -295,7 +295,6 @@ If you find this extension useful, consider:
 
 <br><br><br>
 
-<<<<<<< HEAD
 
 <!-- Buy Me a Coffee -->
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
@@ -307,9 +306,7 @@ If you find this extension useful, consider:
 
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
   <img src="icons/bmc_qr.png"
-       alt="Buy Me A Coffee QR" height="260"
-
-       style="border-radius: 12px;">
+       alt="Buy Me A Coffee QR" height="260" style="border-radius: 12px;">
 
 </a>
 
@@ -326,9 +323,7 @@ If you find this extension useful, consider:
 
 <a href="https://liberapay.com/sanjai" target="_blank">
   <img src="icons/qr-liberapay.png"
-       alt="liberapay QR" height="260"
-
-       style="border-radius: 12px;">
+       alt="liberapay QR" height="260"  style="border-radius: 12px;">
 
 </a>
 

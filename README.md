@@ -274,10 +274,13 @@ If you find this extension useful, consider:
 
 ### ☕ Support Development
 
+<<<<<<< HEAD
+
 <!-- Ko-fi -->
 <a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
   <img src="icons/kofi_symbol.webp"
        alt="Ko-fi" height="45">
+
 </a>
 
 <br><br>
@@ -285,10 +288,14 @@ If you find this extension useful, consider:
 <a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
   <img src="icons/qr-kofi.png"
        alt="Ko-fi QR" height="260"
+
        style="border-radius: 12px;">
+
 </a>
 
 <br><br><br>
+
+<<<<<<< HEAD
 
 <!-- Buy Me a Coffee -->
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
@@ -301,7 +308,9 @@ If you find this extension useful, consider:
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
   <img src="icons/bmc_qr.png"
        alt="Buy Me A Coffee QR" height="260"
+
        style="border-radius: 12px;">
+
 </a>
 
 <br><br><br>
@@ -310,6 +319,7 @@ If you find this extension useful, consider:
 <a href="https://liberapay.com/sanjai" target="_blank">
   <img src="icons/liberapay_logo_black-on-yellow.svg"
        alt="Liberpay" height="45">
+
 </a>
 
 <br><br>
@@ -317,7 +327,9 @@ If you find this extension useful, consider:
 <a href="https://liberapay.com/sanjai" target="_blank">
   <img src="icons/qr-liberapay.png"
        alt="liberapay QR" height="260"
+
        style="border-radius: 12px;">
+
 </a>
 
 <br><br>

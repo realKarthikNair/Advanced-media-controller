@@ -14,6 +14,7 @@ import { buildPlayerFilterPage } from "./ui/playerFilterPage.js";
 import { buildLyricsPage } from "./ui/lyricsPage.js";
 import { buildVinylAppsPage } from "./ui/vinylAppsPage.js";
 import { createAboutPage } from "./ui/aboutPage.js";
+import { buildProgressBarPage } from "./ui/progressBarPage.js";
 
 export default class MediaControlsPreferences extends ExtensionPreferences {
   fillPreferencesWindow(window) {
@@ -84,6 +85,13 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
     });
     window.add(lyricsPage);
     buildLyricsPage(lyricsPage, settings);
+
+    const progressPage = new Adw.PreferencesPage({
+      title: _("Progress Bar"),
+      icon_name: "media-seek-forward-symbolic",
+    });
+    window.add(progressPage);
+    buildProgressBarPage(progressPage, settings, this.dir.get_path());
 
     // About page
     window.add(createAboutPage(this.dir.get_path(), settings));
@@ -342,7 +350,6 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
     if (!(parent instanceof Gtk.Window)) parent = null;
     dialog.present(parent);
 
-   
     const mapId = entryRow.connect("map", () => {
       entryRow.grab_focus();
       entryRow.disconnect(mapId);
@@ -372,9 +379,7 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
         return raw;
       });
       settings.set_strv("vinyl-app-instances", updated);
-    } catch (_e) {
-      console.error("AMC prefs: failed to rename instance:", _e);
-    }
+    } catch (_e) {}
   }
 
   _updateInstanceEnabledField(settings, normId, enabledValue) {

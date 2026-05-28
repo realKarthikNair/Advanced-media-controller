@@ -79,9 +79,7 @@
       <description>Comma-separated order of panel elements. Valid values: icon, label, controls. Example: "label,icon,controls". Changes apply immediately.</description>
     </key>
 
-    <!-- ═══════════════════════════════════════════════════════
-         APPEARANCE — Panel label font
-         ═══════════════════════════════════════════════════════ -->
+    <!-- APPEARANCE — Panel label font -->
 
     <key name="panel-font-family" type="s">
       <default>""</default>
@@ -115,9 +113,7 @@
       <description>Pixel size of the application icon shown in the top panel.</description>
     </key>
 
-    <!-- ═══════════════════════════════════════════════════════
-         APPEARANCE — Popup title font
-         ═══════════════════════════════════════════════════════ -->
+    <!-- APPEARANCE — Popup title font -->
 
     <key name="popup-title-font-family" type="s">
       <default>""</default>
@@ -171,7 +167,7 @@
       <description>CSS colour for the popup artist label. Empty = inherit from theme.</description>
     </key>
 
-    <!--  APPEARANCE — Player-tab (switcher) icon size -->
+    <!-- APPEARANCE — Player-tab (switcher) icon size -->
 
     <key name="monochrome-icons" type="b">
       <default>false</default>
@@ -331,6 +327,25 @@
       <default>""</default>
       <summary>Player filter list</summary>
       <description>Comma-separated list of MPRIS short names to include or exclude depending on the filter mode</description>
+    </key>
+
+    <!-- Progress Bar Customisation -->
+    <key name="progress-gif-enabled" type="b">
+      <default>false</default>
+      <summary>Enable animated GIF thumb on progress bar</summary>
+      <description>When true, the progress bar slider thumb is replaced with an animated GIF image.</description>
+    </key>
+
+    <key name="progress-gif-path" type="s">
+      <default>""</default>
+      <summary>Path to the animated GIF used as the progress bar thumb</summary>
+      <description>Absolute filesystem path to a .gif file. Empty string means use the default slider thumb. The file should be a valid GIF image.</description>
+    </key>
+
+    <key name="progress-bar-color" type="s">
+      <default>"#3584e4"</default>
+      <summary>Progress bar fill colour</summary>
+      <description>CSS colour string (hex, rgb, rgba) for the filled portion of the progress track. Empty = use shell theme default.</description>
     </key>
 
   </schema>

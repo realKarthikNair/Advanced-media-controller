@@ -3,7 +3,11 @@ import GObject from "gi://GObject";
 import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import Clutter from "gi://Clutter";
+import GdkPixbuf from "gi://GdkPixbuf";
+import Gdk from "gi://Gdk";
 import * as Slider from "resource:///org/gnome/shell/ui/slider.js";
+
+const THUMB_SIZE = 32;
 
 export const ProgressSlider = GObject.registerClass(
   {
@@ -11,17 +15,17 @@ export const ProgressSlider = GObject.registerClass(
       seek: { param_types: [GObject.TYPE_DOUBLE] },
       "drag-begin": {},
       "drag-end": {},
-
       "slider-ratio-changed": { param_types: [GObject.TYPE_DOUBLE] },
     },
   },
   class ProgressSlider extends St.BoxLayout {
-    _init() {
+    _init(settings) {
       super._init({
         vertical: true,
         style: "spacing: 10px; margin-bottom: 20px;",
       });
 
+      this._settings = settings || null;
       this._updateInterval = null;
       this._resumeTimeout = null;
       this._sliderDragging = false;
@@ -32,18 +36,64 @@ export const ProgressSlider = GObject.registerClass(
       this._trackId = null;
       this._canSeek = true;
       this._isDestroyed = false;
-
-      // Per-player snapshot so switching tabs never causes a jump or flicker
       this._playerCache = new Map();
 
+      this._gifAnimation = null;
+      this._gifFrameIter = null;
+      this._gifFrameTimeout = null;
+      this._currentFramePixbuf = null;
+      this._thumbActor = null;
+      this._gifEnabled = false;
+
+      this._trackColor = null;
+      this._settingsChangedIds = [];
+
+      this._connectSettings();
       this._buildUI();
+      this._loadGifThumb();
+    }
+
+    _connectSettings() {
+      if (!this._settings) return;
+
+      const watch = (key, fn) => {
+        const id = this._settings.connect(`changed::${key}`, fn);
+        this._settingsChangedIds.push(id);
+      };
+
+      try {
+        this._gifEnabled = this._settings.get_boolean("progress-gif-enabled");
+      } catch (_) {
+        this._gifEnabled = false;
+      }
+      try {
+        this._trackColor = this._settings.get_string("progress-bar-color");
+      } catch (_) {
+        this._trackColor = null;
+      }
+
+      watch("progress-gif-path", () => this._loadGifThumb());
+      watch("progress-gif-enabled", () => {
+        this._gifEnabled = this._settings.get_boolean("progress-gif-enabled");
+        this._loadGifThumb();
+        this._applyBarColor();
+        this._syncThumbVisibility();
+      });
+      watch("progress-bar-color", () => {
+        this._trackColor = this._settings.get_string("progress-bar-color");
+        this._applyBarColor();
+      });
     }
 
     _buildUI() {
-      const sliderContainer = new St.BoxLayout({ style: "margin: 0 8px;" });
+      const sliderContainer = new St.BoxLayout({
+        style: "margin: 0 8px;",
+        x_expand: true,
+      });
 
       this._positionSlider = new Slider.Slider(0);
       this._positionSlider.accessible_name = "Position";
+      this._positionSlider.x_expand = true;
 
       this._sliderChangedId = this._positionSlider.connect(
         "notify::value",
@@ -83,7 +133,35 @@ export const ProgressSlider = GObject.registerClass(
       });
 
       sliderContainer.add_child(this._positionSlider);
-      this.add_child(sliderContainer);
+
+      this._thumbOverlay = new St.Widget({
+        width: THUMB_SIZE,
+        height: THUMB_SIZE,
+        reactive: false,
+        visible: false,
+      });
+
+      this._sliderWrapper = new St.Widget({
+        layout_manager: new Clutter.BinLayout(),
+        x_expand: true,
+        y_expand: false,
+        style: "min-height: 32px;",
+      });
+
+      this._sliderWrapper.add_child(sliderContainer);
+      this._sliderWrapper.add_child(this._thumbOverlay);
+
+      this._thumbUpdateId = this._positionSlider.connect(
+        "notify::value",
+        () => this._repositionThumb(),
+      );
+
+      this._allocationChangedId = this._sliderWrapper.connect(
+        "notify::allocation",
+        () => this._repositionThumb(),
+      );
+
+      this.add_child(this._sliderWrapper);
 
       const timeBox = new St.BoxLayout({ style: "margin: 0 8px;" });
 
@@ -103,6 +181,246 @@ export const ProgressSlider = GObject.registerClass(
       timeBox.add_child(this._currentTimeLabel);
       timeBox.add_child(this._totalTimeLabel);
       this.add_child(timeBox);
+
+      this._applyBarColor();
+    }
+
+    _applyBarColor() {
+      if (!this._positionSlider) return;
+      const color = this._trackColor ? this._trackColor.trim() : null;
+      let styleStr = "";
+
+      if (color) {
+        styleStr += `-barlevel-active-background-color: ${color}; -barlevel-active-border-color: ${color}; `;
+      }
+
+      if (this._gifEnabled) {
+        styleStr += "-slider-handle-radius: 0px; ";
+      }
+
+      this._positionSlider.style = styleStr.trim() || null;
+    }
+
+    _loadGifThumb() {
+      this._stopGifFrames();
+      this._gifAnimation = null;
+      this._gifFrameIter = null;
+      this._currentFramePixbuf = null;
+
+      if (!this._gifEnabled) {
+        this._syncThumbVisibility();
+        return;
+      }
+
+      let gifPath = null;
+      if (this._settings) {
+        try {
+          gifPath = this._settings.get_string("progress-gif-path");
+        } catch (_) {}
+      }
+
+      if (!gifPath || gifPath === "") {
+        this._syncThumbVisibility();
+        return;
+      }
+
+      try {
+        const file = Gio.File.new_for_path(gifPath);
+        const stream = file.read(null);
+        if (!stream) {
+          this._syncThumbVisibility();
+          return;
+        }
+
+        GdkPixbuf.PixbufAnimation.new_from_stream_async(
+          stream,
+          null,
+          (source, res) => {
+            if (this._isDestroyed) return;
+            try {
+              const anim =
+                GdkPixbuf.PixbufAnimation.new_from_stream_finish(res);
+              if (!anim) {
+                this._syncThumbVisibility();
+                return;
+              }
+
+              if (anim.is_static_image()) {
+                const pixbuf = anim.get_static_image();
+                if (pixbuf) {
+                  this._currentFramePixbuf = pixbuf;
+                  this._applyPixbufToThumb(pixbuf);
+                }
+                this._syncThumbVisibility();
+                return;
+              }
+
+              this._gifAnimation = anim;
+              try {
+                this._gifFrameIter = anim.get_iter(null);
+              } catch (_) {
+                this._gifFrameIter = null;
+              }
+
+              if (this._gifFrameIter) {
+                this._advanceGifFrame();
+              }
+              this._syncThumbVisibility();
+            } catch (_e) {
+              this._tryLoadGifSync(gifPath);
+            }
+          },
+        );
+      } catch (_e) {
+        this._tryLoadGifSync(gifPath);
+      }
+    }
+
+    _tryLoadGifSync(gifPath) {
+      if (this._isDestroyed) return;
+      try {
+        const anim = GdkPixbuf.PixbufAnimation.new_from_file(gifPath);
+        if (!anim) {
+          this._syncThumbVisibility();
+          return;
+        }
+
+        if (anim.is_static_image()) {
+          const pixbuf = anim.get_static_image();
+          if (pixbuf) {
+            this._currentFramePixbuf = pixbuf;
+            this._applyPixbufToThumb(pixbuf);
+          }
+          this._syncThumbVisibility();
+          return;
+        }
+
+        this._gifAnimation = anim;
+        try {
+          this._gifFrameIter = anim.get_iter(null);
+        } catch (_) {
+          this._gifFrameIter = null;
+        }
+
+        if (this._gifFrameIter) {
+          this._advanceGifFrame();
+        }
+        this._syncThumbVisibility();
+      } catch (_e) {
+        this._syncThumbVisibility();
+      }
+    }
+
+    _advanceGifFrame() {
+      if (this._isDestroyed || !this._gifFrameIter) return;
+
+      const pixbuf = this._gifFrameIter.get_pixbuf();
+      if (pixbuf) {
+        this._currentFramePixbuf = pixbuf;
+        this._applyPixbufToThumb(pixbuf);
+      }
+
+      const delay = Math.max(
+        20,
+        this._gifFrameIter.get_delay_time() > 0
+          ? this._gifFrameIter.get_delay_time()
+          : 80,
+      );
+
+      this._gifFrameTimeout = GLib.timeout_add(
+        GLib.PRIORITY_DEFAULT,
+        delay,
+        () => {
+          if (this._isDestroyed || !this._gifFrameIter)
+            return GLib.SOURCE_REMOVE;
+          try {
+            this._gifFrameIter.advance(null);
+          } catch (_) {}
+          this._advanceGifFrame();
+          return GLib.SOURCE_REMOVE;
+        },
+      );
+    }
+
+    _applyPixbufToThumb(pixbuf) {
+      if (!pixbuf || this._isDestroyed) return;
+      try {
+        const scaled = pixbuf.scale_simple(
+          THUMB_SIZE,
+          THUMB_SIZE,
+          GdkPixbuf.InterpType.BILINEAR,
+        );
+        if (!scaled) return;
+
+        this._currentFramePixbuf = scaled;
+
+        if (!this._thumbActor) {
+          this._thumbActor = new St.DrawingArea({
+            width: THUMB_SIZE,
+            height: THUMB_SIZE,
+            reactive: false,
+          });
+          this._thumbActor.connect("repaint", (area) => {
+            const cr = area.get_context();
+            if (!cr) return;
+            try {
+              const pb = this._currentFramePixbuf;
+              if (pb) {
+                cr.arc(
+                  THUMB_SIZE / 2,
+                  THUMB_SIZE / 2,
+                  THUMB_SIZE / 2,
+                  0,
+                  2 * Math.PI,
+                );
+                cr.clip();
+                Gdk.cairo_set_source_pixbuf(cr, pb, 0, 0);
+                cr.paint();
+              }
+            } catch (_) {}
+            cr.$dispose();
+          });
+          this._thumbOverlay.add_child(this._thumbActor);
+        }
+
+        this._thumbActor.queue_repaint();
+      } catch (_e) {}
+    }
+
+    _stopGifFrames() {
+      if (this._gifFrameTimeout) {
+        GLib.source_remove(this._gifFrameTimeout);
+        this._gifFrameTimeout = null;
+      }
+    }
+
+    _syncThumbVisibility() {
+      if (!this._thumbOverlay) return;
+      const show =
+        this._gifEnabled &&
+        (this._gifAnimation !== null || this._currentFramePixbuf !== null);
+      this._thumbOverlay.visible = show;
+      if (show) this._repositionThumb();
+    }
+
+    _repositionThumb() {
+      if (!this._thumbOverlay || !this._thumbOverlay.visible) return;
+      if (!this._sliderWrapper) return;
+
+      try {
+        const alloc = this._sliderWrapper.allocation;
+        const wrapperWidth = alloc.get_width();
+        if (!wrapperWidth || wrapperWidth <= 0) return;
+
+        const ratio = this._positionSlider.value;
+        const margin = 8;
+        const trackWidth = wrapperWidth - margin * 2;
+        const x = margin + ratio * trackWidth - THUMB_SIZE / 2;
+        const wrapperHeight = alloc.get_height();
+        const y = wrapperHeight > 0 ? (wrapperHeight - THUMB_SIZE) / 2 : 0;
+
+        this._thumbOverlay.set_position(Math.round(x), Math.round(y));
+      } catch (_) {}
     }
 
     setPlayerName(name) {
@@ -206,7 +524,6 @@ export const ProgressSlider = GObject.registerClass(
       this._emitRatio(ratio);
     }
 
-    // Emit slider-ratio-changed, guarded so a destroyed widget never throws
     _emitRatio(ratio) {
       if (this._isDestroyed) return;
       try {
@@ -235,7 +552,6 @@ export const ProgressSlider = GObject.registerClass(
         this._positionSlider.unblock_signal_handler(this._sliderChangedId);
         this._currentTimeLabel.text = c.currentTimeText;
         this._totalTimeLabel.text = c.totalTimeText;
-        // Sync vinyl rotation to restored position immediately
         this._emitRatio(c.sliderValue);
       } else {
         this._hardReset();
@@ -288,8 +604,7 @@ export const ProgressSlider = GObject.registerClass(
       this._positionSlider.unblock_signal_handler(this._sliderChangedId);
 
       this._currentTimeLabel.text = this._formatTime(position / 1_000_000);
-
-      // Always notify so vinyl art stays locked to playback position
+      this._repositionThumb();
       this._emitRatio(ratio);
     }
 
@@ -307,16 +622,44 @@ export const ProgressSlider = GObject.registerClass(
     destroy() {
       this._isDestroyed = true;
       this.stopPositionUpdate();
+      this._stopGifFrames();
 
       if (this._resumeTimeout) {
         GLib.source_remove(this._resumeTimeout);
         this._resumeTimeout = null;
       }
       if (this._sliderChangedId) {
-        this._positionSlider.disconnect(this._sliderChangedId);
+        try {
+          this._positionSlider.disconnect(this._sliderChangedId);
+        } catch (_) {}
         this._sliderChangedId = 0;
       }
+      if (this._allocationChangedId) {
+        try {
+          this._sliderWrapper.disconnect(this._allocationChangedId);
+        } catch (_) {}
+        this._allocationChangedId = 0;
+      }
+      if (this._thumbUpdateId) {
+        try {
+          this._positionSlider.disconnect(this._thumbUpdateId);
+        } catch (_) {}
+        this._thumbUpdateId = 0;
+      }
 
+      if (this._settings) {
+        for (const id of this._settingsChangedIds) {
+          try {
+            this._settings.disconnect(id);
+          } catch (_) {}
+        }
+        this._settingsChangedIds = [];
+      }
+
+      this._gifAnimation = null;
+      this._gifFrameIter = null;
+      this._currentFramePixbuf = null;
+      this._thumbActor = null;
       this._playerCache.clear();
       super.destroy();
     }

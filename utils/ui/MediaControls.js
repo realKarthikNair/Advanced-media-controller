@@ -287,7 +287,7 @@ export const MediaControls = GObject.registerClass(
 
       this.add_child(this._infoBox);
 
-      this._progressSlider = new ProgressSlider();
+      this._progressSlider = new ProgressSlider(this._settings);
 
       const seekId = this._progressSlider.connect("seek", (_, position) =>
         this.emit("seek", position),

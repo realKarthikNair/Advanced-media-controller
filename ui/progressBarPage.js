@@ -124,6 +124,9 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     GLib.mkdir_with_parents(USER_THEMES_DIR, 0o755);
 
     const themeEngine = new ThemeEngine(extensionDir);
+    themeEngine.setActiveTheme(
+        (() => { try { return settings.get_string("progress-theme-id") || "default"; } catch (_) { return "default"; } })()
+    );
     let _destroyed = false;
     const _cleanups = [];
 

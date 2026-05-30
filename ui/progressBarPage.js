@@ -151,6 +151,10 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     let previewRatio = 0.48;
     let previewOffset = 0;
     let previewGifPixbuf = null;
+    try {
+        const initGifPath = getCurrentGifPath();
+        if (initGifPath) previewGifPixbuf = _loadFirstFrame(initGifPath, THUMB_SIZE);
+    } catch (_) {}
 
     const previewArea = _buildPreviewArea(PREVIEW_W, PREVIEW_H);
 
@@ -455,6 +459,8 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                     if (installedId) {
                         settings.set_string("progress-theme-id", installedId);
                         themeEngine.setActiveTheme(installedId);
+                        const entry = themeEngine.getThemeEntry(installedId);
+                        if (entry) _applyThemeThumb(entry);
                         previewArea.queue_draw();
                     }
                     _rebuildThemeRows();
@@ -501,6 +507,8 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                     if (loadedId) {
                         settings.set_string("progress-theme-id", loadedId);
                         themeEngine.setActiveTheme(loadedId);
+                        const entry = themeEngine.getThemeEntry(loadedId);
+                        if (entry) _applyThemeThumb(entry);
                         previewArea.queue_draw();
                     }
                     _rebuildThemeRows();
@@ -567,6 +575,62 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         description: _("Replaces the thumb ball with an animated image. Auto-applied when a theme with a bundled thumb is selected."),
     });
     page.add(gifGroup);
+
+    const THUMB_PREVIEW_SIZE = 48;
+    const thumbPreviewArea = new Gtk.DrawingArea({
+        content_width: THUMB_PREVIEW_SIZE,
+        content_height: THUMB_PREVIEW_SIZE,
+        valign: Gtk.Align.CENTER,
+        halign: Gtk.Align.CENTER,
+    });
+    let thumbPreviewOffset = 0;
+    thumbPreviewArea.set_draw_func((_widget, cr) => {
+        const theme = themeEngine.getActiveTheme();
+        const size = THUMB_PREVIEW_SIZE;
+        const cx = size / 2;
+        const cy = size / 2;
+        const r = size / 2 - 1;
+        if (theme && typeof theme.drawThumb === "function") {
+            const tctx2 = {
+                cr, size,
+                ratio: 0.5,
+                offset: thumbPreviewOffset,
+                isPlaying: true,
+                cx, cy, r,
+                pixbuf: previewGifPixbuf,
+            };
+            try { theme.drawThumb(tctx2); } catch (_) {}
+        } else {
+            cr.setSourceRGBA(0.208, 0.518, 0.894, 1.0);
+            cr.arc(cx, cy, r, 0, Math.PI * 2);
+            cr.fill();
+        }
+    });
+
+    let thumbPreviewAnimId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
+        if (_destroyed) return GLib.SOURCE_REMOVE;
+        thumbPreviewOffset = (thumbPreviewOffset + 2) % 10000;
+        thumbPreviewArea.queue_draw();
+        return GLib.SOURCE_CONTINUE;
+    });
+    _cleanups.push(() => { if (thumbPreviewAnimId) { GLib.source_remove(thumbPreviewAnimId); thumbPreviewAnimId = null; } });
+
+    _sc("changed::progress-gif-path", () => {
+        if (_destroyed) return;
+        thumbPreviewArea.queue_draw();
+    });
+    _sc("changed::progress-theme-id", () => {
+        if (_destroyed) return;
+        thumbPreviewArea.queue_draw();
+    });
+
+    const thumbPreviewRow = new Adw.ActionRow({
+        title: _("Thumb Preview"),
+        subtitle: _("Live preview of the current thumb ball"),
+        activatable: false,
+    });
+    thumbPreviewRow.add_suffix(thumbPreviewArea);
+    gifGroup.add(thumbPreviewRow);
 
     const PRESET_GIFS = [
         { id: "sonic",   label: "Sonic",    file: "Sonic.gif",  color: "#1565c0", themeId: "sonic" },

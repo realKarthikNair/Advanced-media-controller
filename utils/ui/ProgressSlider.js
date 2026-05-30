@@ -216,7 +216,7 @@ export const ProgressSlider = GObject.registerClass(
                 this._canvasArea.visible = false;
                 return;
             }
-            const useCanvas = this._activeThemeId !== "default" || this._gifEnabled;
+            const useCanvas = this._gifEnabled || this._activeThemeId !== "default";
             this._positionSlider.visible = !useCanvas;
             this._canvasArea.visible = useCanvas;
         }
@@ -227,7 +227,7 @@ export const ProgressSlider = GObject.registerClass(
                 this._positionSlider.style = null;
                 return;
             }
-            const useCanvas = this._activeThemeId !== "default" || this._gifEnabled;
+            const useCanvas = this._gifEnabled || this._activeThemeId !== "default";
             if (useCanvas) {
                 this._positionSlider.style = "-slider-handle-radius: 0px; opacity: 0;";
                 return;

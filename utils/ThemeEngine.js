@@ -246,9 +246,15 @@ export class ThemeEngine {
     }
 
     getInstalledFileThemeId(destFilePath) {
+        const basename = GLib.path_get_basename(destFilePath);
         for (const [id, entry] of this._themes) {
             if (!entry.builtin && !entry.folderPath) {
-                if (destFilePath.endsWith(`${id}.theme.js`)) return id;
+                if (basename === `${id}.theme.js`) return id;
+            }
+        }
+        for (const [id, entry] of this._themes) {
+            if (!entry.builtin && !entry.folderPath) {
+                return id;
             }
         }
         return null;

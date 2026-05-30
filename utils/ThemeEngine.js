@@ -130,13 +130,31 @@ export class ThemeEngine {
 
     _loadUserThemeFolder(folderPath, folderName) {
         const metaPath = GLib.build_filenamev([folderPath, "metadata.json"]);
-        const jsPath = GLib.build_filenamev([folderPath, `${folderName}.theme.js`]);
-        const fallbackJs = GLib.build_filenamev([folderPath, "theme.js"]);
 
         const meta = _parseMetadata(metaPath);
-        const resolvedJs = GLib.file_test(jsPath, GLib.FileTest.EXISTS) ? jsPath
-            : GLib.file_test(fallbackJs, GLib.FileTest.EXISTS) ? fallbackJs
-            : null;
+
+        let resolvedJs = null;
+        const candidates = [
+            GLib.build_filenamev([folderPath, `${folderName}.theme.js`]),
+            GLib.build_filenamev([folderPath, "theme.js"]),
+        ];
+        for (const c of candidates) {
+            if (GLib.file_test(c, GLib.FileTest.EXISTS)) { resolvedJs = c; break; }
+        }
+        if (!resolvedJs) {
+            try {
+                const dir = Gio.File.new_for_path(folderPath);
+                const iter = dir.enumerate_children("standard::name", Gio.FileQueryInfoFlags.NONE, null);
+                let info;
+                while ((info = iter.next_file(null)) !== null) {
+                    const n = info.get_name();
+                    if (n.endsWith(".theme.js")) {
+                        resolvedJs = GLib.build_filenamev([folderPath, n]);
+                        break;
+                    }
+                }
+            } catch (_) {}
+        }
 
         if (!resolvedJs) return;
 
@@ -220,8 +238,35 @@ export class ThemeEngine {
         return this._userThemesDir;
     }
 
+    getInstalledFolderThemeId(destFolderPath) {
+        for (const [id, entry] of this._themes) {
+            if (!entry.builtin && entry.folderPath === destFolderPath) return id;
+        }
+        return null;
+    }
+
+    getInstalledFileThemeId(destFilePath) {
+        for (const [id, entry] of this._themes) {
+            if (!entry.builtin && !entry.folderPath) {
+                if (destFilePath.endsWith(`${id}.theme.js`)) return id;
+            }
+        }
+        return null;
+    }
+
     installThemeFolder(srcFolderPath) {
         try {
+            let hasJs = false;
+            try {
+                const dir = Gio.File.new_for_path(srcFolderPath);
+                const iter = dir.enumerate_children("standard::name", Gio.FileQueryInfoFlags.NONE, null);
+                let info;
+                while ((info = iter.next_file(null)) !== null) {
+                    if (info.get_name().endsWith(".theme.js")) { hasJs = true; break; }
+                }
+            } catch (_) {}
+            const metaSrc = GLib.build_filenamev([srcFolderPath, "metadata.json"]);
+            if (!GLib.file_test(metaSrc, GLib.FileTest.EXISTS) || !hasJs) return null;
             const name = GLib.path_get_basename(srcFolderPath);
             const dest = GLib.build_filenamev([this._userThemesDir, name]);
             _copyDirRecursive(srcFolderPath, dest);

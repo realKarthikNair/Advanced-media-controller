@@ -85,12 +85,14 @@ export const ProgressSlider = GObject.registerClass(
                 this._trackColor = null;
                 this._useSystemColor = false;
                 this._activeThemeId = "default";
+                this._useNativeSlider = false;
                 return;
             }
             this._gifEnabled = safe(() => this._settings.get_boolean("progress-gif-enabled"), false);
             this._trackColor = safe(() => this._settings.get_string("progress-bar-color"), null);
             this._useSystemColor = safe(() => this._settings.get_boolean("progress-bar-use-system-color"), false);
             this._activeThemeId = safe(() => this._settings.get_string("progress-theme-id"), "default");
+            this._useNativeSlider = safe(() => this._settings.get_boolean("progress-use-native-slider"), false);
             this._themeEngine.setActiveTheme(this._activeThemeId);
         }
 
@@ -119,6 +121,11 @@ export const ProgressSlider = GObject.registerClass(
                 this._themeEngine.setActiveTheme(this._activeThemeId);
                 this._autoLoadThemeGif();
                 this._syncSliderVisibility();
+            });
+            watch("progress-use-native-slider", () => {
+                this._useNativeSlider = this._settings.get_boolean("progress-use-native-slider");
+                this._syncSliderVisibility();
+                this._applyBarStyle();
             });
         }
 
@@ -204,6 +211,11 @@ export const ProgressSlider = GObject.registerClass(
         }
 
         _syncSliderVisibility() {
+            if (this._useNativeSlider) {
+                this._positionSlider.visible = true;
+                this._canvasArea.visible = false;
+                return;
+            }
             const useCanvas = this._activeThemeId !== "default" || this._gifEnabled;
             this._positionSlider.visible = !useCanvas;
             this._canvasArea.visible = useCanvas;
@@ -211,6 +223,10 @@ export const ProgressSlider = GObject.registerClass(
 
         _applyBarStyle() {
             if (!this._positionSlider) return;
+            if (this._useNativeSlider) {
+                this._positionSlider.style = null;
+                return;
+            }
             const useCanvas = this._activeThemeId !== "default" || this._gifEnabled;
             if (useCanvas) {
                 this._positionSlider.style = "-slider-handle-radius: 0px; opacity: 0;";

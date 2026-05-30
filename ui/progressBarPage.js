@@ -16,8 +16,6 @@ const THUMB_SIZE = 28;
 const PREVIEW_W = 300;
 const PREVIEW_H = 48;
 const PREVIEW_MARGIN = THUMB_SIZE / 2 + 4;
-const TRACK_H = 4;
-const TRACK_R = TRACK_H / 2;
 const TAU = Math.PI * 2;
 
 const SAMPLE_THEME_SRC = `\
@@ -113,16 +111,6 @@ function _loadFirstFrame(path, size) {
     } catch (_) { return null; }
 }
 
-function _roundedRectCr(cr, x, y, w, h, r) {
-    const PI = Math.PI;
-    cr.newPath();
-    cr.arc(x + r,     y + r,     r, PI,         3 * PI / 2);
-    cr.arc(x + w - r, y + r,     r, 3 * PI / 2, 0);
-    cr.arc(x + w - r, y + h - r, r, 0,           PI / 2);
-    cr.arc(x + r,     y + h - r, r, PI / 2,      PI);
-    cr.closePath();
-}
-
 function _buildPreviewArea(width, height) {
     return new Gtk.DrawingArea({
         content_width: width,
@@ -156,6 +144,9 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     const getUseSystemColor = () => {
         try { return settings.get_boolean("progress-bar-use-system-color"); } catch (_) { return false; }
     };
+    const getUseNativeSlider = () => {
+        try { return settings.get_boolean("progress-use-native-slider"); } catch (_) { return false; }
+    };
 
     let previewRatio = 0.48;
     let previewOffset = 0;
@@ -164,6 +155,46 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     const previewArea = _buildPreviewArea(PREVIEW_W, PREVIEW_H);
 
     previewArea.set_draw_func((_widget, cr, W, H) => {
+        if (getUseNativeSlider()) {
+            const styleCtx = previewArea.get_style_context();
+            const color = styleCtx.get_color();
+            const fillColor = { r: 0.208, g: 0.518, b: 0.894 };
+            if (!getUseSystemColor()) {
+                const hex = getCurrentColor();
+                try {
+                    const rgba = new Gdk.RGBA();
+                    if (rgba.parse(hex)) {
+                        fillColor.r = rgba.red;
+                        fillColor.g = rgba.green;
+                        fillColor.b = rgba.blue;
+                    }
+                } catch (_) {}
+            }
+            const th = 4;
+            const r = 2;
+            const margin = PREVIEW_MARGIN;
+            const trackW = W - margin * 2;
+            const trackY = H / 2;
+            const ty = trackY - th / 2;
+            const fillEnd = margin + Math.max(0, Math.min(1, previewRatio)) * trackW;
+            cr.save();
+            cr.setSourceRGBA(color.red, color.green, color.blue, 0.15);
+            _roundedRectCr(cr, margin, ty, trackW, th, r);
+            cr.fill();
+            if (previewRatio > 0) {
+                const fillW = Math.max(th, fillEnd - margin);
+                cr.setSourceRGBA(fillColor.r, fillColor.g, fillColor.b, 1.0);
+                _roundedRectCr(cr, margin, ty, fillW, th, r);
+                cr.fill();
+            }
+            const thumbR = 7;
+            cr.setSourceRGBA(fillColor.r, fillColor.g, fillColor.b, 1.0);
+            cr.arc(fillEnd, trackY, thumbR, 0, TAU);
+            cr.fill();
+            cr.restore();
+            return;
+        }
+
         const theme = themeEngine.getActiveTheme();
         if (!theme) { cr.$dispose?.(); return; }
 
@@ -231,9 +262,31 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     previewRow.set_child(previewBox);
     previewGroup.add(previewRow);
 
+    const sliderModeGroup = new Adw.PreferencesGroup({
+        title: _("Slider Style"),
+        description: _("Switch between the themed Cairo renderer and the native GTK slider"),
+    });
+    page.add(sliderModeGroup);
+
+    const nativeSliderRow = new Adw.ActionRow({
+        title: _("Use Native GTK Slider"),
+        subtitle: _("Follows your system theme colour automatically; disables all custom themes"),
+    });
+    const nativeSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER, active: getUseNativeSlider() });
+    nativeSwitch.connect("notify::active", () => {
+        settings.set_boolean("progress-use-native-slider", nativeSwitch.active);
+    });
+    _sc("changed::progress-use-native-slider", () => {
+        if (_destroyed) return;
+        nativeSwitch.active = getUseNativeSlider();
+        previewArea.queue_draw();
+    });
+    nativeSliderRow.add_suffix(nativeSwitch);
+    sliderModeGroup.add(nativeSliderRow);
+
     const themeGroup = new Adw.PreferencesGroup({
         title: _("Theme"),
-        description: _("Choose a built-in theme or install a theme folder"),
+        description: _("Choose a built-in theme or install a custom theme folder"),
     });
     page.add(themeGroup);
 
@@ -263,9 +316,8 @@ export function buildProgressBarPage(page, settings, extensionDir) {
             const isActive = t.id === currentId;
 
             let subtitle = t.builtin ? _("Built-in") : _("User theme");
-            if (t.author) subtitle = _("by %s").format(t.author);
+            if (t.author && t.author !== "Built-in") subtitle = t.author;
             if (!t.builtin && t.version) subtitle += `  ·  v${t.version}`;
-            if (!t.builtin && t.description) subtitle += `\n${t.description}`;
 
             const row = new Adw.ActionRow({
                 title: t.label,
@@ -279,6 +331,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                     settings.set_string("progress-theme-id", t.id);
                     themeEngine.setActiveTheme(t.id);
                     _applyThemeThumb(t);
+                    previewArea.queue_draw();
                 }
             });
             row.add_prefix(check);
@@ -287,6 +340,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 settings.set_string("progress-theme-id", t.id);
                 themeEngine.setActiveTheme(t.id);
                 _applyThemeThumb(t);
+                previewArea.queue_draw();
                 _rebuildThemeRows();
             });
 
@@ -347,7 +401,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 row.add_suffix(btnBox);
             }
 
-            if (!t.builtin && t.meta) {
+            if (!t.builtin && (t.author || t.version || t.description || t.repoUrl)) {
                 const infoBtn = new Gtk.Button({
                     icon_name: "dialog-information-symbolic",
                     valign: Gtk.Align.CENTER,
@@ -377,12 +431,13 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     _sc("changed::progress-theme-id", () => {
         if (_destroyed) return;
         themeEngine.setActiveTheme(getCurrentThemeId());
+        previewArea.queue_draw();
         _rebuildThemeRows();
     });
 
     const installRow = new Adw.ActionRow({
         title: _("Install Theme Folder"),
-        subtitle: _("Select a theme folder (must contain metadata.json + .theme.js)"),
+        subtitle: _("Select a folder containing metadata.json and a .theme.js file"),
         activatable: true,
     });
     installRow.add_prefix(new Gtk.Image({ icon_name: "folder-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
@@ -395,15 +450,33 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 const file = d.select_folder_finish(res);
                 if (!file) return;
                 const dest = themeEngine.installThemeFolder(file.get_path());
-                if (dest) _rebuildThemeRows();
+                if (dest) {
+                    const installedId = themeEngine.getInstalledFolderThemeId(dest);
+                    if (installedId) {
+                        settings.set_string("progress-theme-id", installedId);
+                        themeEngine.setActiveTheme(installedId);
+                        previewArea.queue_draw();
+                    }
+                    _rebuildThemeRows();
+                } else {
+                    const errDlg = new Adw.MessageDialog({
+                        heading: _("Install failed"),
+                        body: _("The folder must contain a metadata.json and a .theme.js file."),
+                        transient_for: root,
+                        modal: true,
+                    });
+                    errDlg.add_response("close", _("OK"));
+                    errDlg.connect("response", (_d) => { _d.destroy(); });
+                    errDlg.present();
+                }
             } catch (_) {}
         });
     });
     themeGroup.add(installRow);
 
     const installFileRow = new Adw.ActionRow({
-        title: _("Install Legacy .theme.js"),
-        subtitle: _("Load a single-file .theme.js (no metadata)"),
+        title: _("Install .theme.js File"),
+        subtitle: _("Load a single-file theme (no metadata)"),
         activatable: true,
     });
     installFileRow.add_prefix(new Gtk.Image({ icon_name: "document-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
@@ -423,7 +496,15 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 const file = d.open_finish(res);
                 if (!file) return;
                 const dest = themeEngine.installThemeFile(file.get_path());
-                if (dest) _rebuildThemeRows();
+                if (dest) {
+                    const loadedId = themeEngine.getInstalledFileThemeId(dest);
+                    if (loadedId) {
+                        settings.set_string("progress-theme-id", loadedId);
+                        themeEngine.setActiveTheme(loadedId);
+                        previewArea.queue_draw();
+                    }
+                    _rebuildThemeRows();
+                }
             } catch (_) {}
         });
     });
@@ -534,6 +615,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 settings.set_string("progress-theme-id", preset.themeId);
                 themeEngine.setActiveTheme(preset.themeId);
                 try { previewGifPixbuf = _loadFirstFrame(resolvedPath, THUMB_SIZE); } catch (_) {}
+                previewArea.queue_draw();
                 _rebuildThemeRows();
                 _updateGifPathRow();
             });
@@ -560,8 +642,13 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     _sc("changed::progress-gif-path", () => {
         if (_destroyed) return;
         _updateGifPathRow();
-        try { previewGifPixbuf = _loadFirstFrame(getCurrentGifPath(), THUMB_SIZE); } catch (_) {}
+        try {
+            const p = getCurrentGifPath();
+            previewGifPixbuf = p ? _loadFirstFrame(p, THUMB_SIZE) : null;
+        } catch (_) {}
+        previewArea.queue_draw();
     });
+
     uploadRow.connect("activated", () => {
         const dlg = new Gtk.FileDialog({ title: _("Choose a GIF or WebP file"), modal: true });
         const filter = new Gtk.FileFilter();
@@ -580,17 +667,20 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 const file = d.open_finish(res);
                 if (!file) return;
                 const srcPath = file.get_path();
-                let destPath = srcPath;
-                if (extensionDir) {
-                    const mediaDir = GLib.build_filenamev([extensionDir, "media"]);
-                    GLib.mkdir_with_parents(mediaDir, 0o755);
-                    const dest = GLib.build_filenamev([mediaDir, GLib.path_get_basename(srcPath)]);
+                const mediaDir = GLib.build_filenamev([USER_THEMES_DIR, "thumbs"]);
+                GLib.mkdir_with_parents(mediaDir, 0o755);
+                const destPath = GLib.build_filenamev([mediaDir, GLib.path_get_basename(srcPath)]);
+                try {
                     Gio.File.new_for_path(srcPath).copy(
-                        Gio.File.new_for_path(dest), Gio.FileCopyFlags.OVERWRITE, null, null
+                        Gio.File.new_for_path(destPath),
+                        Gio.FileCopyFlags.OVERWRITE,
+                        null,
+                        null
                     );
-                    destPath = dest;
+                    settings.set_string("progress-gif-path", destPath);
+                } catch (_) {
+                    settings.set_string("progress-gif-path", srcPath);
                 }
-                settings.set_string("progress-gif-path", destPath);
                 settings.set_boolean("progress-gif-enabled", true);
             } catch (_) {}
         });
@@ -610,6 +700,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         settings.set_string("progress-gif-path", "");
         settings.set_boolean("progress-gif-enabled", false);
         previewGifPixbuf = null;
+        previewArea.queue_draw();
         _updateGifPathRow();
     });
     gifGroup.add(clearGifRow);
@@ -632,6 +723,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         if (_destroyed) return;
         sysSwitch.active = getUseSystemColor();
         colorBtn.sensitive = !sysSwitch.active;
+        previewArea.queue_draw();
     });
     sysColorRow.add_suffix(sysSwitch);
     colorGroup.add(sysColorRow);
@@ -649,6 +741,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     _sc("changed::progress-bar-color", () => {
         if (_destroyed) return;
         try { const rgba = new Gdk.RGBA(); rgba.parse(getCurrentColor()); colorBtn.rgba = rgba; } catch (_) {}
+        previewArea.queue_draw();
     });
     colorRow.add_suffix(colorBtn);
     colorGroup.add(colorRow);
@@ -720,8 +813,10 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         settings.set_string("progress-gif-path", "");
         settings.set_string("progress-bar-color", "#3584e4");
         settings.set_boolean("progress-bar-use-system-color", false);
+        settings.set_boolean("progress-use-native-slider", false);
         themeEngine.setActiveTheme("default");
         previewGifPixbuf = null;
+        previewArea.queue_draw();
         _updateGifPathRow();
         _rebuildThemeRows();
     });
@@ -732,6 +827,16 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         for (const fn of _cleanups) try { fn(); } catch (_) {}
         themeEngine.destroy();
     });
+}
+
+function _roundedRectCr(cr, x, y, w, h, r) {
+    const PI = Math.PI;
+    cr.newPath();
+    cr.arc(x + r,     y + r,     r, PI,         3 * PI / 2);
+    cr.arc(x + w - r, y + r,     r, 3 * PI / 2, 0);
+    cr.arc(x + w - r, y + h - r, r, 0,           PI / 2);
+    cr.arc(x + r,     y + h - r, r, PI / 2,      PI);
+    cr.closePath();
 }
 
 function _showThemeInfoDialog(page, t) {
@@ -761,7 +866,6 @@ function _buildThemeInfoBody(t) {
     if (t.version) lines.push(_("Version: %s").format(t.version));
     if (t.description) lines.push(`\n${t.description}`);
     if (t.repoUrl) lines.push(`\n${t.repoUrl}`);
-    if (t.folderPath) lines.push(`\n${t.folderPath}`);
     return lines.join("\n") || _("No additional information.");
 }
 

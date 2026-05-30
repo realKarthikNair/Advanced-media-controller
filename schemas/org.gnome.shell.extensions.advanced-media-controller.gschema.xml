@@ -340,5 +340,11 @@
       <description>CSS colour string (hex, rgb, rgba) for the filled portion of the progress track</description>
     </key>
 
+    <key name="progress-use-native-slider" type="b">
+      <default>false</default>
+      <summary>Use native GTK progress slider</summary>
+      <description>When true, the native GTK slider is used with the system theme colour instead of the custom Cairo-drawn theme</description>
+    </key>
+
   </schema>
 </schemalist>

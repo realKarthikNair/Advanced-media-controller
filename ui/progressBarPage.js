@@ -576,6 +576,22 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     });
     themeGroup.add(userDirRow);
 
+    const docsRow = new Adw.ActionRow({
+        title: _("Theme Authoring Guide"),
+        subtitle: _("How to create and share custom themes"),
+        activatable: true,
+    });
+    docsRow.add_prefix(new Gtk.Image({ icon_name: "help-contents-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+    docsRow.add_suffix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
+    docsRow.connect("activated", () => {
+        try {
+            Gio.AppInfo.launch_default_for_uri(
+                "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEME_SYSTEM.md", null
+            );
+        } catch (_) {}
+    });
+    themeGroup.add(docsRow);
+
     const gifGroup = new Adw.PreferencesGroup({
         title: _("Animated Thumb (GIF / WebP)"),
         description: _("Replaces the thumb ball with an animated image. Auto-applied when a theme with a bundled thumb is selected."),
@@ -766,7 +782,23 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         previewArea.queue_draw();
         _updateGifPathRow();
     });
-    gifGroup.add(clearGifRow);
+  gifGroup.add(clearGifRow);
+
+  const thumbLink = new Adw.ActionRow({
+      title: _("Get Animated Thumb"),
+      subtitle: _("Download Animated Stickers Here"),
+      activatable: true,
+  });
+  thumbLink.add_prefix(new Gtk.Image({ icon_name: "help-contents-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+  thumbLink.add_suffix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
+  thumbLink.connect("activated", () => {
+      try {
+          Gio.AppInfo.launch_default_for_uri(
+              "https://giphy.com/?type=stickers", null
+          );
+      } catch (_) {}
+  });
+  gifGroup.add(thumbLink);
 
     const colorGroup = new Adw.PreferencesGroup({
         title: _("Bar Colour"),

@@ -342,6 +342,12 @@
       <description>Absolute filesystem path to a .gif file. Empty string means use the default slider thumb. The file should be a valid GIF image.</description>
     </key>
 
+    <key name="progress-bar-use-system-color" type="b">
+      <default>false</default>
+      <summary>Use system theme colour for progress bar</summary>
+      <description>When true, the progress bar uses the GNOME Shell theme accent colour instead of a custom colour. Produces the native default GNOME slider appearance.</description>
+    </key>
+
     <key name="progress-bar-color" type="s">
       <default>"#3584e4"</default>
       <summary>Progress bar fill colour</summary>

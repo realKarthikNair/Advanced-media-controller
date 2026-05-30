@@ -4,6 +4,7 @@ import Gio from "gi://Gio";
 import GLib from "gi://GLib";
 import GdkPixbuf from "gi://GdkPixbuf";
 import Gdk from "gi://Gdk";
+import Cairo from "gi://cairo";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 
 const PRESET_GIFS = [
@@ -172,37 +173,89 @@ function _buildPreviewWidget(ratio, barColor, gifPath, previewSize, getThumbPixb
 }
 
 function _previewZenitsu(cr, trackLeft, trackRight, trackLen, trackY, fillEnd, barH) {
-    const ZIGZAG = 12;
-    const AMP = 4;
-    const steps = Math.ceil(trackLen / ZIGZAG) + 2;
-
-    cr.setLineWidth(barH - 1);
-    cr.setLineJoin(1);
-
-    cr.setSourceRGBA(0.15, 0.15, 0.15, 0.3);
-    cr.newPath();
-    for (let i = 0; i <= steps; i++) {
-        const x = trackLeft + i * ZIGZAG;
-        const y = trackY + (i % 2 === 0 ? -AMP : AMP);
-        if (i === 0) cr.moveTo(x, y); else cr.lineTo(x, y);
-    }
+    cr.setLineWidth(6);
+    cr.setLineCap(1);
+    cr.setSourceRGBA(0.05, 0.04, 0.0, 0.7);
+    cr.moveTo(trackLeft, trackY);
+    cr.lineTo(trackRight, trackY);
     cr.stroke();
 
+    const stripeW = 12;
     cr.save();
-    cr.newPath();
-    cr.rectangle(trackLeft, 0, fillEnd - trackLeft, 200);
+    cr.rectangle(trackLeft, trackY - 4, trackLen, 8);
     cr.clip();
-
-    cr.setSourceRGBA(1.0, 0.85, 0.0, 1.0);
-    cr.newPath();
-    for (let i = 0; i <= steps; i++) {
-        const x = trackLeft + i * ZIGZAG;
-        const y = trackY + (i % 2 === 0 ? -AMP : AMP);
-        if (x > fillEnd) break;
-        if (i === 0) cr.moveTo(x, y); else cr.lineTo(x, y);
+    for (let sx = trackLeft; sx < trackRight + stripeW; sx += stripeW * 2) {
+        cr.setSourceRGBA(1.0, 0.82, 0.0, 0.07);
+        cr.moveTo(sx, trackY - 4);
+        cr.lineTo(sx + stripeW, trackY - 4);
+        cr.lineTo(sx + stripeW - 4, trackY + 4);
+        cr.lineTo(sx - 4, trackY + 4);
+        cr.closePath();
+        cr.fill();
     }
-    cr.stroke();
     cr.restore();
+
+    if (fillEnd > trackLeft + 2) {
+        cr.save();
+        cr.rectangle(trackLeft, 0, fillEnd - trackLeft, 200);
+        cr.clip();
+
+        const outerGlow = new Cairo.LinearGradient(trackLeft, 0, fillEnd, 0);
+        outerGlow.addColorStopRGBA(0.0,  0.9,  0.7,  0.0, 0.5);
+        outerGlow.addColorStopRGBA(0.5,  1.0,  0.82, 0.0, 0.85);
+        outerGlow.addColorStopRGBA(1.0,  1.0,  0.9,  0.1, 1.0);
+        cr.setSource(outerGlow);
+        cr.setLineWidth(7);
+        cr.moveTo(trackLeft, trackY);
+        cr.lineTo(fillEnd, trackY);
+        cr.stroke();
+
+        const coreGrad = new Cairo.LinearGradient(trackLeft, 0, fillEnd, 0);
+        coreGrad.addColorStopRGBA(0.0, 1.0, 0.95, 0.6, 0.7);
+        coreGrad.addColorStopRGBA(1.0, 1.0, 1.0,  1.0, 1.0);
+        cr.setSource(coreGrad);
+        cr.setLineWidth(2.5);
+        cr.moveTo(trackLeft, trackY);
+        cr.lineTo(fillEnd, trackY);
+        cr.stroke();
+
+        for (let sx = trackLeft; sx < fillEnd + stripeW; sx += stripeW * 2) {
+            cr.setSourceRGBA(0.05, 0.02, 0.0, 0.15);
+            cr.moveTo(sx, trackY - 3);
+            cr.lineTo(sx + stripeW * 0.6, trackY - 3);
+            cr.lineTo(sx + stripeW * 0.6 - 3, trackY + 3);
+            cr.lineTo(sx - 3, trackY + 3);
+            cr.closePath();
+            cr.fill();
+        }
+
+        cr.restore();
+
+        const auraGrad = new Cairo.RadialGradient(fillEnd, trackY, 0, fillEnd, trackY, 16);
+        auraGrad.addColorStopRGBA(0.0, 1.0, 1.0,  0.8, 0.95);
+        auraGrad.addColorStopRGBA(0.3, 1.0, 0.88, 0.0, 0.6);
+        auraGrad.addColorStopRGBA(1.0, 1.0, 0.5,  0.0, 0.0);
+        cr.setSource(auraGrad);
+        cr.arc(fillEnd, trackY, 16, 0, 2 * Math.PI);
+        cr.fill();
+
+        cr.setLineWidth(1.5);
+        cr.setLineCap(1);
+        cr.setLineJoin(1);
+        cr.setSourceRGBA(1.0, 1.0, 0.6, 0.9);
+        cr.moveTo(fillEnd + 2, trackY - 10);
+        cr.lineTo(fillEnd - 1, trackY - 1);
+        cr.lineTo(fillEnd + 3, trackY - 1);
+        cr.lineTo(fillEnd + 1, trackY + 10);
+        cr.stroke();
+        cr.setLineWidth(0.7);
+        cr.setSourceRGBA(1.0, 1.0, 1.0, 0.95);
+        cr.moveTo(fillEnd + 2, trackY - 10);
+        cr.lineTo(fillEnd - 1, trackY - 1);
+        cr.lineTo(fillEnd + 3, trackY - 1);
+        cr.lineTo(fillEnd + 1, trackY + 10);
+        cr.stroke();
+    }
 }
 
 function _previewSonic(cr, trackLeft, trackRight, trackLen, trackY, fillEnd, barH) {

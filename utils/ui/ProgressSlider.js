@@ -385,60 +385,160 @@ export const ProgressSlider = GObject.registerClass(
         }
 
         _drawZenitsuTrack(cr, margin, trackY, trackW, W, fillEnd, offset, ratio) {
-            const ZIGZAG = 16;
-            const AMP = 5;
-            const STEPS = Math.ceil(trackW / ZIGZAG) + 2;
+            const t = offset * 0.08;
+            const pulse = 0.5 + 0.5 * Math.sin(t * 3.1);
+            const pulse2 = 0.5 + 0.5 * Math.sin(t * 5.3 + 1.2);
 
             cr.save();
-            cr.setLineWidth(3);
+
+            cr.setLineWidth(6);
             cr.setLineCap(Cairo.LineCap.ROUND);
-            cr.setLineJoin(Cairo.LineJoin.ROUND);
-
-            cr.setSourceRGBA(0.15, 0.15, 0.15, 0.35);
-            cr.newPath();
-            let phase = offset % (ZIGZAG * 2);
-            let startX = margin - phase;
-            for (let i = 0; i <= STEPS + 1; i++) {
-                const x = startX + i * ZIGZAG;
-                const y = trackY + (i % 2 === 0 ? -AMP : AMP);
-                if (i === 0) cr.moveTo(x, y);
-                else cr.lineTo(x, y);
-            }
+            cr.setSourceRGBA(0.05, 0.04, 0.0, 0.7);
+            cr.moveTo(margin, trackY);
+            cr.lineTo(margin + trackW, trackY);
             cr.stroke();
 
-            cr.newPath();
-            cr.rectangle(margin, 0, fillEnd - margin, W);
+            const stripeW = 12;
+            const stripePhase = offset % (stripeW * 2);
+            cr.save();
+            cr.rectangle(margin, trackY - 4, trackW, 8);
             cr.clip();
-
-            const grad = new Cairo.LinearGradient(margin, 0, fillEnd, 0);
-            grad.addColorStopRGBA(0.0, 1.0, 0.85, 0.0, 1.0);
-            grad.addColorStopRGBA(0.4, 0.8, 0.5, 0.0, 1.0);
-            grad.addColorStopRGBA(0.7, 0.5, 0.0, 0.8, 1.0);
-            grad.addColorStopRGBA(1.0, 1.0, 0.9, 0.1, 1.0);
-            cr.setSource(grad);
-
-            cr.newPath();
-            phase = offset % (ZIGZAG * 2);
-            startX = margin - phase;
-            for (let i = 0; i <= STEPS + 1; i++) {
-                const x = startX + i * ZIGZAG;
-                const y = trackY + (i % 2 === 0 ? -AMP : AMP);
-                if (i === 0) cr.moveTo(x, y);
-                else cr.lineTo(x, y);
+            for (let sx = margin - stripePhase; sx < margin + trackW + stripeW; sx += stripeW * 2) {
+                cr.setSourceRGBA(1.0, 0.82, 0.0, 0.07);
+                cr.moveTo(sx, trackY - 4);
+                cr.lineTo(sx + stripeW, trackY - 4);
+                cr.lineTo(sx + stripeW - 4, trackY + 4);
+                cr.lineTo(sx - 4, trackY + 4);
+                cr.closePath();
+                cr.fill();
             }
-            cr.stroke();
-
             cr.restore();
 
-            cr.save();
-            cr.setLineWidth(1.5);
-            const lightningX = fillEnd - 6;
-            cr.setSourceRGBA(1.0, 1.0, 0.0, 0.7 + 0.3 * Math.sin(offset * 0.2));
-            cr.moveTo(lightningX + 3, trackY - 8);
-            cr.lineTo(lightningX, trackY - 1);
-            cr.lineTo(lightningX + 4, trackY - 1);
-            cr.lineTo(lightningX + 1, trackY + 8);
-            cr.stroke();
+            if (ratio > 0.001) {
+                cr.save();
+                cr.rectangle(margin, 0, fillEnd - margin, W);
+                cr.clip();
+
+                const outerGlow = new Cairo.LinearGradient(margin, 0, fillEnd, 0);
+                outerGlow.addColorStopRGBA(0.0,  0.6,  0.45, 0.0,  0.0);
+                outerGlow.addColorStopRGBA(0.15, 0.9,  0.7,  0.0,  0.5);
+                outerGlow.addColorStopRGBA(0.5,  1.0,  0.82, 0.0,  0.8);
+                outerGlow.addColorStopRGBA(0.85, 0.9,  0.55, 0.0,  0.9);
+                outerGlow.addColorStopRGBA(1.0,  1.0,  0.9,  0.1,  1.0);
+                cr.setSource(outerGlow);
+                cr.setLineWidth(7 + pulse * 2);
+                cr.moveTo(margin, trackY);
+                cr.lineTo(fillEnd, trackY);
+                cr.stroke();
+
+                const coreGrad = new Cairo.LinearGradient(margin, 0, fillEnd, 0);
+                coreGrad.addColorStopRGBA(0.0,  1.0, 0.95, 0.6, 0.6);
+                coreGrad.addColorStopRGBA(0.5,  1.0, 1.0,  0.9, 0.9);
+                coreGrad.addColorStopRGBA(1.0,  1.0, 1.0,  1.0, 1.0);
+                cr.setSource(coreGrad);
+                cr.setLineWidth(2.5);
+                cr.moveTo(margin, trackY);
+                cr.lineTo(fillEnd, trackY);
+                cr.stroke();
+
+                const STRIPE2 = 14;
+                const sPhase2 = offset % (STRIPE2 * 2);
+                cr.setLineWidth(1);
+                for (let sx = margin - sPhase2; sx < fillEnd + STRIPE2; sx += STRIPE2 * 2) {
+                    const alpha = 0.18 + 0.10 * pulse;
+                    cr.setSourceRGBA(0.05, 0.02, 0.0, alpha);
+                    cr.moveTo(sx, trackY - 3);
+                    cr.lineTo(sx + STRIPE2 * 0.6, trackY - 3);
+                    cr.lineTo(sx + STRIPE2 * 0.6 - 3, trackY + 3);
+                    cr.lineTo(sx - 3, trackY + 3);
+                    cr.closePath();
+                    cr.fill();
+                }
+
+                cr.restore();
+            }
+
+            const boltSeeds = [0, 1, 2];
+            for (const seed of boltSeeds) {
+                const boltPhase = (offset + seed * 23) % 60;
+                if (boltPhase > 30) continue;
+                const boltAlpha = boltPhase < 5 ? boltPhase / 5 : boltPhase < 20 ? 1.0 : (30 - boltPhase) / 10;
+                if (boltAlpha <= 0) continue;
+
+                const rng = (n) => Math.sin(seed * 17.3 + n * 5.7 + Math.floor(offset / 30) * 3.1) * 0.5 + 0.5;
+                const bx = margin + rng(0) * (fillEnd - margin - 20) + 10;
+                if (bx > fillEnd - 4 || bx < margin + 4) continue;
+
+                const bh = 10 + rng(1) * 8;
+                const bmid = trackY - bh * 0.3 + rng(2) * bh * 0.3;
+                const boff = -3 + rng(3) * 6;
+
+                cr.save();
+                cr.setLineWidth(1.2 + pulse * 0.6);
+                cr.setLineCap(Cairo.LineCap.ROUND);
+                cr.setLineJoin(Cairo.LineJoin.ROUND);
+                cr.setSourceRGBA(1.0, 1.0, 0.5, boltAlpha * 0.55);
+                cr.moveTo(bx + 2, trackY - bh);
+                cr.lineTo(bx + boff, bmid);
+                cr.lineTo(bx + 3 + boff, bmid);
+                cr.lineTo(bx + 1, trackY + bh * 0.7);
+                cr.stroke();
+                cr.setLineWidth(0.6);
+                cr.setSourceRGBA(1.0, 1.0, 1.0, boltAlpha * 0.8);
+                cr.moveTo(bx + 2, trackY - bh);
+                cr.lineTo(bx + boff, bmid);
+                cr.lineTo(bx + 3 + boff, bmid);
+                cr.lineTo(bx + 1, trackY + bh * 0.7);
+                cr.stroke();
+                cr.restore();
+            }
+
+            if (ratio > 0.02) {
+                const auraR = 10 + pulse * 5;
+                const auraGrad = new Cairo.RadialGradient(fillEnd, trackY, 0, fillEnd, trackY, auraR + 8);
+                auraGrad.addColorStopRGBA(0.0,  1.0, 1.0,  0.8, 0.95);
+                auraGrad.addColorStopRGBA(0.25, 1.0, 0.88, 0.0, 0.7 + pulse * 0.2);
+                auraGrad.addColorStopRGBA(0.6,  1.0, 0.65, 0.0, 0.3);
+                auraGrad.addColorStopRGBA(1.0,  1.0, 0.5,  0.0, 0.0);
+                cr.setSource(auraGrad);
+                cr.arc(fillEnd, trackY, auraR + 8, 0, 2 * Math.PI);
+                cr.fill();
+
+                const sparkCount = 6;
+                for (let i = 0; i < sparkCount; i++) {
+                    const sparkT = (offset * 0.12 + i * (Math.PI * 2 / sparkCount)) % (Math.PI * 2);
+                    const sparkR = 6 + pulse2 * 8 + i * 1.5;
+                    const sparkAngle = sparkT + i * 1.05;
+                    const sx = fillEnd + Math.cos(sparkAngle) * sparkR;
+                    const sy = trackY + Math.sin(sparkAngle) * sparkR * 0.5;
+                    const sparkAlpha = 0.4 + 0.55 * Math.abs(Math.sin(sparkT + i));
+                    const sparkLen = 2.5 + pulse * 2;
+                    cr.save();
+                    cr.setLineWidth(1.0);
+                    cr.setLineCap(Cairo.LineCap.ROUND);
+                    cr.setSourceRGBA(1.0, 0.95, 0.3, sparkAlpha);
+                    cr.moveTo(sx, sy);
+                    cr.lineTo(sx + Math.cos(sparkAngle + 0.5) * sparkLen, sy + Math.sin(sparkAngle + 0.5) * sparkLen * 0.5);
+                    cr.stroke();
+                    cr.restore();
+                }
+
+                const headBolt = new Cairo.LinearGradient(fillEnd - 6, 0, fillEnd + 6, 0);
+                headBolt.addColorStopRGBA(0.0, 1.0, 0.9, 0.0, 0.0);
+                headBolt.addColorStopRGBA(0.5, 1.0, 1.0, 0.6, 0.9 + pulse * 0.1);
+                headBolt.addColorStopRGBA(1.0, 1.0, 0.9, 0.0, 0.0);
+                cr.setSource(headBolt);
+                cr.setLineWidth(1.5);
+                cr.setLineCap(Cairo.LineCap.ROUND);
+                cr.setLineJoin(Cairo.LineJoin.ROUND);
+                const hbH = 9 + pulse * 3;
+                cr.moveTo(fillEnd + 2, trackY - hbH);
+                cr.lineTo(fillEnd - 1, trackY - 1);
+                cr.lineTo(fillEnd + 3, trackY - 1);
+                cr.lineTo(fillEnd + 1, trackY + hbH);
+                cr.stroke();
+            }
+
             cr.restore();
         }
 

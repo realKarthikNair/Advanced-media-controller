@@ -127,6 +127,9 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     let _destroyed = false;
     const _cleanups = [];
 
+    globalThis._themeGdk = { Gdk };
+    _cleanups.push(() => { delete globalThis._themeGdk; });
+
     const _sc = (key, fn) => {
         const id = settings.connect(key, fn);
         _cleanups.push(() => { try { settings.disconnect(id); } catch (_) {} });
@@ -586,25 +589,17 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     let thumbPreviewOffset = 0;
     thumbPreviewArea.set_draw_func((_widget, cr) => {
         const theme = themeEngine.getActiveTheme();
+        if (!theme || typeof theme.drawThumb !== "function") return;
         const size = THUMB_PREVIEW_SIZE;
-        const cx = size / 2;
-        const cy = size / 2;
-        const r = size / 2 - 1;
-        if (theme && typeof theme.drawThumb === "function") {
-            const tctx2 = {
-                cr, size,
-                ratio: 0.5,
-                offset: thumbPreviewOffset,
-                isPlaying: true,
-                cx, cy, r,
-                pixbuf: previewGifPixbuf,
-            };
-            try { theme.drawThumb(tctx2); } catch (_) {}
-        } else {
-            cr.setSourceRGBA(0.208, 0.518, 0.894, 1.0);
-            cr.arc(cx, cy, r, 0, Math.PI * 2);
-            cr.fill();
-        }
+        const tctx2 = {
+            cr, size,
+            ratio: 0.5,
+            offset: thumbPreviewOffset,
+            isPlaying: true,
+            cx: size / 2, cy: size / 2, r: size / 2 - 1,
+            pixbuf: previewGifPixbuf,
+        };
+        try { theme.drawThumb(tctx2); } catch (_) {}
     });
 
     let thumbPreviewAnimId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
@@ -680,6 +675,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 themeEngine.setActiveTheme(preset.themeId);
                 try { previewGifPixbuf = _loadFirstFrame(resolvedPath, THUMB_SIZE); } catch (_) {}
                 previewArea.queue_draw();
+                thumbPreviewArea.queue_draw();
                 _rebuildThemeRows();
                 _updateGifPathRow();
             });

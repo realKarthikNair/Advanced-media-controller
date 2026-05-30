@@ -71,7 +71,7 @@ export class ThemeEngine {
         this._monitor = null;
         this._userThemesDir = GLib.build_filenamev([
             GLib.get_user_data_dir(),
-            "gnome-shell", "extensions", "media-controller-themes",
+            "gnome-shell", "extensions", "Advanced-media-controller-themes",
         ]);
         this._loadBuiltins();
         this._watchUserDir();

@@ -9,7 +9,7 @@ import { ThemeEngine } from "../utils/ThemeEngine.js";
 
 const USER_THEMES_DIR = GLib.build_filenamev([
     GLib.get_user_data_dir(),
-    "gnome-shell", "extensions", "media-controller-themes",
+    "gnome-shell", "extensions", "Advanced-media-controller-themes",
 ]);
 
 const THUMB_SIZE = 28;

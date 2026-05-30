@@ -1,0 +1,10 @@
+{
+    "id": "zenitsu",
+    "name": "Zenitsu Thunder",
+    "author": "Advanced Media Controller",
+    "version": "1.0",
+    "description": "Inspired by Zenitsu from Demon Slayer. Golden lightning bolts crackle across the progress bar.",
+    "repoUrl": "https://github.com/advanced-media-controller/amc-gnome-extension",
+    "gnomeVersions": "40-50",
+    "thumb": "thumb.gif"
+}

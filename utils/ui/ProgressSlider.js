@@ -10,7 +10,20 @@ import * as Slider from "resource:///org/gnome/shell/ui/slider.js";
 import { ThemeEngine, ThemeContext, ThumbContext } from "../ThemeEngine.js";
 
 const THUMB_SIZE = 32;
+const THUMB_R = THUMB_SIZE / 2;
 const ANIM_INTERVAL_MS = 33;
+const TRACK_H = 4;
+const TRACK_R = TRACK_H / 2;
+
+function _roundedRect(cr, x, y, w, h, r) {
+    const PI = Math.PI;
+    cr.newPath();
+    cr.arc(x + r,     y + r,     r, PI,       3 * PI / 2);
+    cr.arc(x + w - r, y + r,     r, 3 * PI / 2, 0);
+    cr.arc(x + w - r, y + h - r, r, 0,         PI / 2);
+    cr.arc(x + r,     y + h - r, r, PI / 2,    PI);
+    cr.closePath();
+}
 
 export const ProgressSlider = GObject.registerClass(
     {
@@ -56,7 +69,6 @@ export const ProgressSlider = GObject.registerClass(
             this._settingsChangedIds = [];
 
             this._themeEngine = new ThemeEngine(this._extensionDir);
-
             globalThis._themeGdk = { Gdk };
 
             this._readSettings();
@@ -67,7 +79,7 @@ export const ProgressSlider = GObject.registerClass(
         }
 
         _readSettings() {
-            const safe = (fn, fallback) => { try { return fn(); } catch (_) { return fallback; } };
+            const safe = (fn, fb) => { try { return fn(); } catch (_) { return fb; } };
             if (!this._settings) {
                 this._gifEnabled = false;
                 this._trackColor = null;
@@ -105,6 +117,7 @@ export const ProgressSlider = GObject.registerClass(
             watch("progress-theme-id", () => {
                 this._activeThemeId = this._settings.get_string("progress-theme-id");
                 this._themeEngine.setActiveTheme(this._activeThemeId);
+                this._autoLoadThemeGif();
                 this._syncSliderVisibility();
             });
         }
@@ -114,10 +127,13 @@ export const ProgressSlider = GObject.registerClass(
                 layout_manager: new Clutter.BinLayout(),
                 x_expand: true,
                 y_expand: false,
-                style: "min-height: 40px;",
+                style: `min-height: ${THUMB_SIZE + 8}px;`,
             });
 
-            const sliderContainer = new St.BoxLayout({ style: "margin: 0 8px;", x_expand: true });
+            const sliderContainer = new St.BoxLayout({
+                style: `margin: 0 ${THUMB_R}px;`,
+                x_expand: true,
+            });
 
             this._positionSlider = new Slider.Slider(0);
             this._positionSlider.accessible_name = "Position";
@@ -149,7 +165,7 @@ export const ProgressSlider = GObject.registerClass(
                 reactive: true,
                 can_focus: false,
                 visible: false,
-                style: "margin: 0 8px;",
+                style: `margin: 0 0px;`,
             });
             this._canvasArea.connect("repaint", (area) => this._drawCanvas(area));
             this._canvasArea.connect("button-press-event", (_a, e) => this._onCanvasPress(e));
@@ -229,22 +245,27 @@ export const ProgressSlider = GObject.registerClass(
                 const W = alloc.get_width();
                 const H = alloc.get_height();
                 const ratio = this._positionSlider.value;
-                const margin = 8;
+
+                const margin = THUMB_R + 2;
+                const trackW = W - margin * 2;
                 const trackY = H / 2;
 
                 const theme = this._themeEngine.getActiveTheme();
                 if (!theme) { cr.$dispose(); return; }
 
-                const tctx = new ThemeContext(cr, W, H, ratio, this._animOffset, this._isPlaying, trackY, margin);
+                const tctx = new ThemeContext(
+                    cr, W, H, ratio, this._animOffset, this._isPlaying, trackY, margin
+                );
                 theme.drawTrack(tctx);
 
-                if (typeof theme.drawThumb === "function" && ratio >= 0) {
-                    const thumbX = margin + ratio * (W - margin * 2);
+                if (typeof theme.drawThumb === "function") {
+                    const thumbX = margin + Math.max(0, Math.min(1, ratio)) * trackW;
                     const thumbY = trackY;
-                    const size = THUMB_SIZE;
                     cr.save();
-                    cr.translate(thumbX - size / 2, thumbY - size / 2);
-                    const tctx2 = new ThumbContext(cr, size, ratio, this._animOffset, this._isPlaying, this._currentThumbPixbuf);
+                    cr.translate(thumbX - THUMB_R, thumbY - THUMB_R);
+                    const tctx2 = new ThumbContext(
+                        cr, THUMB_SIZE, ratio, this._animOffset, this._isPlaying, this._currentThumbPixbuf
+                    );
                     theme.drawThumb(tctx2);
                     cr.restore();
                 }
@@ -256,13 +277,12 @@ export const ProgressSlider = GObject.registerClass(
             if (!this._canSeek || this._isDestroyed) return Clutter.EVENT_PROPAGATE;
             const [ax] = event.get_coords();
             const [wx] = this._canvasArea.get_transformed_position();
-            const alloc = this._canvasArea.allocation;
-            const W = alloc.get_width();
-            const margin = 8;
+            const W = this._canvasArea.allocation.get_width();
+            const margin = THUMB_R + 2;
             const trackW = W - margin * 2;
             const thumbX = wx + margin + this._positionSlider.value * trackW;
 
-            if (Math.abs(ax - thumbX) <= THUMB_SIZE / 2 + 4) {
+            if (Math.abs(ax - thumbX) <= THUMB_R + 6) {
                 this._thumbDragging = true;
                 this._thumbPressX = ax;
                 this._thumbPressRatio = this._positionSlider.value;
@@ -286,7 +306,7 @@ export const ProgressSlider = GObject.registerClass(
             const [ax] = event.get_coords();
             const [wx] = this._canvasArea.get_transformed_position();
             const W = this._canvasArea.allocation.get_width();
-            const margin = 8;
+            const margin = THUMB_R + 2;
             const trackW = W - margin * 2;
             const ratio = Math.max(0, Math.min(1, this._thumbPressRatio + (ax - this._thumbPressX) / trackW));
             this._applyRatio(ratio);
@@ -317,6 +337,17 @@ export const ProgressSlider = GObject.registerClass(
             if (this._canvasArea?.visible) this._canvasArea.queue_repaint();
         }
 
+        _autoLoadThemeGif() {
+            if (!this._settings || !this._extensionDir) return;
+            const entry = this._themeEngine.getThemeEntry(this._activeThemeId);
+            if (!entry || entry.builtin) return;
+            if (!entry.thumbFile) return;
+            const current = this._settings.get_string("progress-gif-path");
+            if (current === entry.thumbFile) return;
+            this._settings.set_string("progress-gif-path", entry.thumbFile);
+            this._settings.set_boolean("progress-gif-enabled", true);
+        }
+
         _loadGif() {
             this._stopGifFrames();
             this._gifAnimation = null;
@@ -339,7 +370,8 @@ export const ProgressSlider = GObject.registerClass(
                         const anim = GdkPixbuf.PixbufAnimation.new_from_stream_finish(res);
                         if (!anim) return;
                         if (anim.is_static_image()) {
-                            this._currentThumbPixbuf = anim.get_static_image()?.scale_simple(THUMB_SIZE, THUMB_SIZE, GdkPixbuf.InterpType.BILINEAR) ?? null;
+                            this._currentThumbPixbuf =
+                                anim.get_static_image()?.scale_simple(THUMB_SIZE, THUMB_SIZE, GdkPixbuf.InterpType.BILINEAR) ?? null;
                         } else {
                             this._gifAnimation = anim;
                             try { this._gifFrameIter = anim.get_iter(null); } catch (_) {}
@@ -360,7 +392,8 @@ export const ProgressSlider = GObject.registerClass(
                 const anim = GdkPixbuf.PixbufAnimation.new_from_file(path);
                 if (!anim) return;
                 if (anim.is_static_image()) {
-                    this._currentThumbPixbuf = anim.get_static_image()?.scale_simple(THUMB_SIZE, THUMB_SIZE, GdkPixbuf.InterpType.BILINEAR) ?? null;
+                    this._currentThumbPixbuf =
+                        anim.get_static_image()?.scale_simple(THUMB_SIZE, THUMB_SIZE, GdkPixbuf.InterpType.BILINEAR) ?? null;
                 } else {
                     this._gifAnimation = anim;
                     try { this._gifFrameIter = anim.get_iter(null); } catch (_) {}
@@ -373,9 +406,12 @@ export const ProgressSlider = GObject.registerClass(
             if (this._isDestroyed || !this._gifFrameIter) return;
             const pb = this._gifFrameIter.get_pixbuf();
             if (pb) {
-                try { this._currentThumbPixbuf = pb.scale_simple(THUMB_SIZE, THUMB_SIZE, GdkPixbuf.InterpType.BILINEAR); } catch (_) {}
+                try {
+                    this._currentThumbPixbuf = pb.scale_simple(THUMB_SIZE, THUMB_SIZE, GdkPixbuf.InterpType.BILINEAR);
+                } catch (_) {}
             }
-            const delay = Math.max(20, this._gifFrameIter.get_delay_time() > 0 ? this._gifFrameIter.get_delay_time() : 80);
+            const delay = Math.max(20, this._gifFrameIter.get_delay_time() > 0
+                ? this._gifFrameIter.get_delay_time() : 80);
             this._gifFrameTimeout = GLib.timeout_add(GLib.PRIORITY_DEFAULT, delay, () => {
                 if (this._isDestroyed || !this._gifFrameIter) return GLib.SOURCE_REMOVE;
                 try { this._gifFrameIter.advance(null); } catch (_) {}

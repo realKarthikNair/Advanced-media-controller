@@ -4,51 +4,25 @@ import Gio from "gi://Gio";
 import GLib from "gi://GLib";
 import GdkPixbuf from "gi://GdkPixbuf";
 import Gdk from "gi://Gdk";
-import Cairo from "gi://cairo";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 import { ThemeEngine } from "../utils/ThemeEngine.js";
 
 const USER_THEMES_DIR = GLib.build_filenamev([
     GLib.get_user_data_dir(),
-    "gnome-shell",
-    "extensions",
-    "media-controller-themes",
+    "gnome-shell", "extensions", "media-controller-themes",
 ]);
 
-const SAMPLE_THEME_SRC = `\
-// Advanced Media Controller - Custom Theme
-// Drop this file into: ~/.local/share/gnome-shell/extensions/media-controller-themes/
-// File must end with .theme.js
-//
-// API docs:
-//   theme.drawTrack(ctx)  – draws the progress bar track
-//   theme.drawThumb(ctx)  – draws the thumb ball (called after drawTrack)
-//
-// TrackContext fields:
-//   cr          Cairo context (GPU-composited via Clutter)
-//   W, H        canvas width/height in px
-//   ratio       playback position [0..1]
-//   offset      animation counter, increments by 2 every ~33ms
-//   isPlaying   boolean
-//   trackY      y-center of the track line
-//   margin      horizontal margin (px)
-//   trackW      usable track width
-//   fillEnd     x-pixel where fill ends (= margin + ratio * trackW)
-//   fillStart   same as margin
-//
-// ThumbContext fields:
-//   cr, size    Cairo context + thumb diameter
-//   cx, cy, r   center x/y, radius
-//   ratio, offset, isPlaying
-//   pixbuf      GdkPixbuf | null  (user-uploaded GIF frame)
-//
-// Cairo color helpers (available as Cairo.*):
-//   Cairo.LineCap.ROUND, Cairo.LineCap.BUTT
-//   new Cairo.LinearGradient(x0,y0,x1,y1)
-//   new Cairo.RadialGradient(cx0,cy0,r0,cx1,cy1,r1)
+const THUMB_SIZE = 28;
+const PREVIEW_W = 300;
+const PREVIEW_H = 48;
+const PREVIEW_MARGIN = THUMB_SIZE / 2 + 4;
+const TRACK_H = 4;
+const TRACK_R = TRACK_H / 2;
+const TAU = Math.PI * 2;
 
+const SAMPLE_THEME_SRC = `\
 const theme = {
-    id: "my-custom-theme",       // must be unique
+    id: "my-custom-theme",
     label: "My Custom Theme",
     author: "Your Name",
     version: "1.0",
@@ -56,37 +30,32 @@ const theme = {
     drawTrack(ctx) {
         const { cr, margin, trackY, trackW, fillEnd, ratio, offset } = ctx;
         const pulse = Math.sin(offset * 0.15) * 0.5 + 0.5;
+        const th = 4;
+        const r = 2;
+        const ty = trackY - th / 2;
 
-        // Background rail
         cr.save();
-        cr.setLineWidth(5);
-        cr.setLineCap(Cairo.LineCap.ROUND);
         cr.setSourceRGBA(1, 1, 1, 0.12);
-        cr.moveTo(margin, trackY);
-        cr.lineTo(margin + trackW, trackY);
-        cr.stroke();
+        _roundedRect(cr, margin, ty, trackW, th, r);
+        cr.fill();
 
-        // Filled portion
         if (ratio > 0) {
+            const fillW = Math.max(th, fillEnd - margin);
             const g = new Cairo.LinearGradient(margin, 0, fillEnd, 0);
             g.addColorStopRGBA(0,   0.1, 0.9, 0.6, 1.0);
             g.addColorStopRGBA(0.5, 0.0, 0.7, 1.0, 1.0);
             g.addColorStopRGBA(1,   0.5, 0.2, 1.0, 1.0);
             cr.setSource(g);
-            cr.setLineWidth(5 + pulse * 2);
-            cr.moveTo(margin, trackY);
-            cr.lineTo(fillEnd, trackY);
-            cr.stroke();
+            _roundedRect(cr, margin, ty, fillW + pulse * 2, th, r);
+            cr.fill();
         }
         cr.restore();
     },
 
     drawThumb(ctx) {
-        const { cr, cx, cy, r, offset, ratio } = ctx;
+        const { cr, cx, cy, r, offset } = ctx;
         const pulse = Math.sin(offset * 0.15) * 0.5 + 0.5;
-
         cr.save();
-        // Outer glow
         const glow = new Cairo.RadialGradient(cx, cy, 0, cx, cy, r + 8 + pulse * 4);
         glow.addColorStopRGBA(0,   0.3, 0.9, 1.0, 0.8);
         glow.addColorStopRGBA(0.5, 0.0, 0.6, 1.0, 0.3);
@@ -94,16 +63,12 @@ const theme = {
         cr.setSource(glow);
         cr.arc(cx, cy, r + 8 + pulse * 4, 0, Math.PI * 2);
         cr.fill();
-
-        // Core
         const bg = new Cairo.RadialGradient(cx - r * 0.3, cy - r * 0.3, 0, cx, cy, r);
         bg.addColorStopRGBA(0, 0.6, 1.0, 0.9, 1.0);
         bg.addColorStopRGBA(1, 0.1, 0.5, 0.9, 1.0);
         cr.setSource(bg);
         cr.arc(cx, cy, r, 0, Math.PI * 2);
         cr.fill();
-
-        // Ring
         cr.setSourceRGBA(1, 1, 1, 0.35);
         cr.setLineWidth(1.5);
         cr.arc(cx, cy, r - 0.75, 0, Math.PI * 2);
@@ -111,18 +76,17 @@ const theme = {
         cr.restore();
     },
 };
-`;
 
-function _readSystemAccentColor() {
-    try {
-        const styleManager = Adw.StyleManager.get_default();
-        if (styleManager && typeof styleManager.get_accent_color === "function") {
-            const rgba = styleManager.get_accent_color().to_rgba();
-            return { r: rgba.red, g: rgba.green, b: rgba.blue };
-        }
-    } catch (_) {}
-    return { r: 0.208, g: 0.518, b: 0.894 };
+function _roundedRect(cr, x, y, w, h, r) {
+    const PI = Math.PI;
+    cr.newPath();
+    cr.arc(x + r,     y + r,     r, PI,         3 * PI / 2);
+    cr.arc(x + w - r, y + r,     r, 3 * PI / 2, 0);
+    cr.arc(x + w - r, y + h - r, r, 0,           PI / 2);
+    cr.arc(x + r,     y + h - r, r, PI / 2,      PI);
+    cr.closePath();
 }
+`;
 
 function _rgbaToHex(rgba) {
     const hex = (v) => Math.round(v * 255).toString(16).padStart(2, "0");
@@ -149,15 +113,23 @@ function _loadFirstFrame(path, size) {
     } catch (_) { return null; }
 }
 
-function _buildPreviewArea(width, height, drawFn) {
-    const area = new Gtk.DrawingArea({
+function _roundedRectCr(cr, x, y, w, h, r) {
+    const PI = Math.PI;
+    cr.newPath();
+    cr.arc(x + r,     y + r,     r, PI,         3 * PI / 2);
+    cr.arc(x + w - r, y + r,     r, 3 * PI / 2, 0);
+    cr.arc(x + w - r, y + h - r, r, 0,           PI / 2);
+    cr.arc(x + r,     y + h - r, r, PI / 2,      PI);
+    cr.closePath();
+}
+
+function _buildPreviewArea(width, height) {
+    return new Gtk.DrawingArea({
         content_width: width,
         content_height: height,
         hexpand: true,
         vexpand: false,
     });
-    area.set_draw_func(drawFn);
-    return area;
 }
 
 export function buildProgressBarPage(page, settings, extensionDir) {
@@ -184,53 +156,48 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     const getUseSystemColor = () => {
         try { return settings.get_boolean("progress-bar-use-system-color"); } catch (_) { return false; }
     };
-    const getGifEnabled = () => {
-        try { return settings.get_boolean("progress-gif-enabled"); } catch (_) { return false; }
-    };
-
-    const PREVIEW_W = 280;
-    const PREVIEW_H = 44;
-    const PREVIEW_THUMB = 28;
-    const PREVIEW_BAR_H = 4;
-    const PREVIEW_MARGIN = PREVIEW_THUMB / 2 + 4;
 
     let previewRatio = 0.48;
     let previewOffset = 0;
     let previewGifPixbuf = null;
 
-    const previewArea = _buildPreviewArea(PREVIEW_W, PREVIEW_H, (_widget, cr, W, H) => {
+    const previewArea = _buildPreviewArea(PREVIEW_W, PREVIEW_H);
+
+    previewArea.set_draw_func((_widget, cr, W, H) => {
         const theme = themeEngine.getActiveTheme();
         if (!theme) { cr.$dispose?.(); return; }
+
         const trackY = H / 2;
         const margin = PREVIEW_MARGIN;
-        const { ThemeContext: TCtx, ThumbContext: TbCtx } = { ThemeContext: _makePreviewTrackCtx, ThumbContext: _makePreviewThumbCtx };
-
         const trackW = W - margin * 2;
-        const fillEnd = margin + previewRatio * trackW;
+        const fillEnd = margin + Math.max(0, Math.min(1, previewRatio)) * trackW;
 
         const tctx = {
-            cr, W, H, ratio: previewRatio, offset: previewOffset,
-            isPlaying: true, trackY, margin, trackW, fillEnd, fillStart: margin,
+            cr, W, H,
+            ratio: previewRatio,
+            offset: previewOffset,
+            isPlaying: true,
+            trackY, margin, trackW, fillEnd, fillStart: margin,
         };
-
         try { theme.drawTrack(tctx); } catch (_) {}
 
         if (typeof theme.drawThumb === "function") {
-            const size = PREVIEW_THUMB;
+            const size = THUMB_SIZE;
+            const thumbX = margin + Math.max(0, Math.min(1, previewRatio)) * trackW;
             cr.save();
-            cr.translate(fillEnd - size / 2, trackY - size / 2);
+            cr.translate(thumbX - size / 2, trackY - size / 2);
             const tctx2 = {
-                cr, size, ratio: previewRatio, offset: previewOffset,
-                isPlaying: true, cx: size / 2, cy: size / 2, r: size / 2,
+                cr, size,
+                ratio: previewRatio,
+                offset: previewOffset,
+                isPlaying: true,
+                cx: size / 2, cy: size / 2, r: size / 2 - 1,
                 pixbuf: previewGifPixbuf,
             };
             try { theme.drawThumb(tctx2); } catch (_) {}
             cr.restore();
         }
     });
-
-    function _makePreviewTrackCtx() {}
-    function _makePreviewThumbCtx() {}
 
     let previewAnimId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
         if (_destroyed) return GLib.SOURCE_REMOVE;
@@ -266,31 +233,22 @@ export function buildProgressBarPage(page, settings, extensionDir) {
 
     const themeGroup = new Adw.PreferencesGroup({
         title: _("Theme"),
-        description: _("Choose a built-in theme or install a .theme.js file"),
+        description: _("Choose a built-in theme or install a theme folder"),
     });
     page.add(themeGroup);
-
-    const rebuildThemeList = () => {
-        if (_destroyed) return;
-        const themes = themeEngine.listThemes();
-        const currentId = getCurrentThemeId();
-
-        while (themeGroup.get_first_child?.()?.get_next_sibling?.()) {
-        }
-    };
 
     const themeListBox = new Gtk.ListBox({
         selection_mode: Gtk.SelectionMode.SINGLE,
         css_classes: ["boxed-list"],
         margin_top: 4,
     });
-
     const themeListRow = new Adw.ActionRow({ activatable: false });
     themeListRow.set_child(themeListBox);
     themeGroup.add(themeListRow);
 
     const _rebuildThemeRows = () => {
         if (_destroyed) return;
+
         let child = themeListBox.get_first_child();
         while (child) {
             const next = child.get_next_sibling();
@@ -302,27 +260,68 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         const currentId = getCurrentThemeId();
 
         for (const t of themes) {
+            const isActive = t.id === currentId;
+
+            let subtitle = t.builtin ? _("Built-in") : _("User theme");
+            if (t.author) subtitle = _("by %s").format(t.author);
+            if (!t.builtin && t.version) subtitle += `  ·  v${t.version}`;
+            if (!t.builtin && t.description) subtitle += `\n${t.description}`;
+
             const row = new Adw.ActionRow({
                 title: t.label,
-                subtitle: t.author ? _("by %s").format(t.author) : (t.builtin ? _("Built-in") : _("User theme")),
+                subtitle,
                 activatable: true,
             });
 
-            const check = new Gtk.CheckButton({ valign: Gtk.Align.CENTER, active: t.id === currentId });
+            const check = new Gtk.CheckButton({ valign: Gtk.Align.CENTER, active: isActive });
             check.connect("toggled", () => {
                 if (check.active) {
                     settings.set_string("progress-theme-id", t.id);
                     themeEngine.setActiveTheme(t.id);
+                    _applyThemeThumb(t);
                 }
             });
             row.add_prefix(check);
+
             row.connect("activated", () => {
                 settings.set_string("progress-theme-id", t.id);
                 themeEngine.setActiveTheme(t.id);
+                _applyThemeThumb(t);
                 _rebuildThemeRows();
             });
 
+            if (!t.builtin && t.repoUrl) {
+                const linkBtn = new Gtk.Button({
+                    icon_name: "web-browser-symbolic",
+                    valign: Gtk.Align.CENTER,
+                    css_classes: ["flat"],
+                    tooltip_text: t.repoUrl,
+                });
+                linkBtn.connect("clicked", () => {
+                    try { Gio.AppInfo.launch_default_for_uri(t.repoUrl, null); } catch (_) {}
+                });
+                row.add_suffix(linkBtn);
+            }
+
             if (!t.builtin) {
+                const exportBtn = new Gtk.Button({
+                    icon_name: "document-save-symbolic",
+                    valign: Gtk.Align.CENTER,
+                    css_classes: ["flat"],
+                    tooltip_text: _("Export theme"),
+                });
+                exportBtn.connect("clicked", () => {
+                    const dlg = new Gtk.FileDialog({ title: _("Save theme folder\u2026"), modal: true });
+                    const root = page.get_root?.() ?? null;
+                    dlg.select_folder(root, null, (d, res) => {
+                        try {
+                            const file = d.select_folder_finish(res);
+                            if (!file) return;
+                            themeEngine.exportThemeFile(t.id, file.get_path());
+                        } catch (_) {}
+                    });
+                });
+
                 const delBtn = new Gtk.Button({
                     icon_name: "user-trash-symbolic",
                     valign: Gtk.Align.CENTER,
@@ -331,29 +330,15 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 });
                 delBtn.connect("clicked", () => {
                     try {
-                        const path = GLib.build_filenamev([USER_THEMES_DIR, `${t.id}.theme.js`]);
-                        Gio.File.new_for_path(path).delete(null);
+                        if (t.folderPath) {
+                            _deleteDir(t.folderPath);
+                        } else {
+                            const p = GLib.build_filenamev([USER_THEMES_DIR, `${t.id}.theme.js`]);
+                            Gio.File.new_for_path(p).delete(null);
+                        }
                     } catch (_) {}
                     if (currentId === t.id) settings.set_string("progress-theme-id", "default");
                     _rebuildThemeRows();
-                });
-
-                const exportBtn = new Gtk.Button({
-                    icon_name: "document-save-symbolic",
-                    valign: Gtk.Align.CENTER,
-                    css_classes: ["flat"],
-                    tooltip_text: _("Export theme file"),
-                });
-                exportBtn.connect("clicked", () => {
-                    const dlg = new Gtk.FileDialog({ title: _("Save theme as\u2026"), modal: true });
-                    const root = page.get_root?.() ?? null;
-                    dlg.save(root, null, (d, res) => {
-                        try {
-                            const file = d.save_finish(res);
-                            if (!file) return;
-                            themeEngine.exportThemeFile(t.id, GLib.path_get_dirname(file.get_path()));
-                        } catch (_) {}
-                    });
                 });
 
                 const btnBox = new Gtk.Box({ spacing: 2, valign: Gtk.Align.CENTER });
@@ -362,9 +347,30 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 row.add_suffix(btnBox);
             }
 
+            if (!t.builtin && t.meta) {
+                const infoBtn = new Gtk.Button({
+                    icon_name: "dialog-information-symbolic",
+                    valign: Gtk.Align.CENTER,
+                    css_classes: ["flat"],
+                    tooltip_text: _("Theme info"),
+                });
+                infoBtn.connect("clicked", () => {
+                    _showThemeInfoDialog(page, t);
+                });
+                row.add_suffix(infoBtn);
+            }
+
             themeListBox.append(row);
         }
     };
+
+    function _applyThemeThumb(t) {
+        if (!t.thumbFile) return;
+        settings.set_string("progress-gif-path", t.thumbFile);
+        settings.set_boolean("progress-gif-enabled", true);
+        try { previewGifPixbuf = _loadFirstFrame(t.thumbFile, THUMB_SIZE); } catch (_) {}
+        _updateGifPathRow();
+    }
 
     _rebuildThemeRows();
 
@@ -375,13 +381,34 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     });
 
     const installRow = new Adw.ActionRow({
-        title: _("Install Theme File"),
-        subtitle: _("Load a .theme.js file from your computer"),
+        title: _("Install Theme Folder"),
+        subtitle: _("Select a theme folder (must contain metadata.json + .theme.js)"),
         activatable: true,
     });
-    installRow.add_prefix(new Gtk.Image({ icon_name: "document-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+    installRow.add_prefix(new Gtk.Image({ icon_name: "folder-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
     installRow.add_suffix(new Gtk.Image({ icon_name: "go-next-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
     installRow.connect("activated", () => {
+        const dlg = new Gtk.FileDialog({ title: _("Choose a theme folder"), modal: true });
+        const root = page.get_root?.() ?? null;
+        dlg.select_folder(root, null, (d, res) => {
+            try {
+                const file = d.select_folder_finish(res);
+                if (!file) return;
+                const dest = themeEngine.installThemeFolder(file.get_path());
+                if (dest) _rebuildThemeRows();
+            } catch (_) {}
+        });
+    });
+    themeGroup.add(installRow);
+
+    const installFileRow = new Adw.ActionRow({
+        title: _("Install Legacy .theme.js"),
+        subtitle: _("Load a single-file .theme.js (no metadata)"),
+        activatable: true,
+    });
+    installFileRow.add_prefix(new Gtk.Image({ icon_name: "document-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+    installFileRow.add_suffix(new Gtk.Image({ icon_name: "go-next-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
+    installFileRow.connect("activated", () => {
         const dlg = new Gtk.FileDialog({ title: _("Choose a .theme.js file"), modal: true });
         const filter = new Gtk.FileFilter();
         filter.set_name(_("Theme files (*.theme.js)"));
@@ -400,7 +427,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
             } catch (_) {}
         });
     });
-    themeGroup.add(installRow);
+    themeGroup.add(installFileRow);
 
     const createRow = new Adw.ActionRow({
         title: _("Create New Theme"),
@@ -415,7 +442,6 @@ export function buildProgressBarPage(page, settings, extensionDir) {
             GLib.file_set_contents(destPath, SAMPLE_THEME_SRC);
             themeEngine.installThemeFile(destPath);
             _rebuildThemeRows();
-
             const dialog = new Adw.MessageDialog({
                 heading: _("Theme file created"),
                 body: _("Edit the file to create your custom theme:\n%s").format(destPath),
@@ -429,8 +455,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 if (resp === "ok") {
                     try {
                         Gio.AppInfo.launch_default_for_uri(
-                            Gio.File.new_for_path(USER_THEMES_DIR).get_uri(),
-                            null,
+                            Gio.File.new_for_path(USER_THEMES_DIR).get_uri(), null
                         );
                     } catch (_) {}
                 }
@@ -450,8 +475,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     userDirRow.connect("activated", () => {
         try {
             Gio.AppInfo.launch_default_for_uri(
-                Gio.File.new_for_path(USER_THEMES_DIR).get_uri(),
-                null,
+                Gio.File.new_for_path(USER_THEMES_DIR).get_uri(), null
             );
         } catch (_) {}
     });
@@ -459,32 +483,33 @@ export function buildProgressBarPage(page, settings, extensionDir) {
 
     const gifGroup = new Adw.PreferencesGroup({
         title: _("Animated Thumb (GIF / WebP)"),
-        description: _("Replaces the thumb ball with an animated image. The GIF is rendered by the theme\u2019s drawThumb function."),
+        description: _("Replaces the thumb ball with an animated image. Auto-applied when a theme with a bundled thumb is selected."),
     });
     page.add(gifGroup);
 
     const PRESET_GIFS = [
-        { id: "sonic",   label: "Sonic",    file: "Sonic.gif",   color: "#1565c0", themeId: "sonic" },
-        { id: "nyancat", label: "Nyan Cat", file: "Cat.gif",      color: "#cc6fa8", themeId: "nyancat" },
-        { id: "zenitsu", label: "Zenitsu",  file: "Zenitsu.gif",  color: "#f5a623", themeId: "zenitsu" },
+        { id: "sonic",   label: "Sonic",    file: "Sonic.gif",  color: "#1565c0", themeId: "sonic" },
+        { id: "nyancat", label: "Nyan Cat", file: "Cat.gif",     color: "#cc6fa8", themeId: "nyancat" },
+        { id: "zenitsu", label: "Zenitsu",  file: "Zenitsu.gif", color: "#f5a623", themeId: "zenitsu" },
     ];
 
     for (const preset of PRESET_GIFS) {
         const resolvedPath = _resolveGifPath(extensionDir, preset.file);
-
-        const thumbPixbuf = resolvedPath ? _loadFirstFrame(resolvedPath, 28) : null;
+        const thumbPixbuf = resolvedPath ? _loadFirstFrame(resolvedPath, THUMB_SIZE) : null;
 
         const row = new Adw.ActionRow({
             title: preset.label,
-            subtitle: resolvedPath ? _("Built-in preset") : _("File not found \u2014 add %s to the media folder").format(preset.file),
+            subtitle: resolvedPath
+                ? _("Built-in preset")
+                : _("File not found \u2014 add %s to the media folder").format(preset.file),
             activatable: !!resolvedPath,
         });
 
         if (thumbPixbuf) {
-            const img = new Gtk.DrawingArea({ content_width: 28, content_height: 28, valign: Gtk.Align.CENTER });
+            const img = new Gtk.DrawingArea({ content_width: THUMB_SIZE, content_height: THUMB_SIZE, valign: Gtk.Align.CENTER });
             img.set_draw_func((_w, cr) => {
                 cr.save();
-                cr.arc(14, 14, 14, 0, Math.PI * 2);
+                cr.arc(THUMB_SIZE / 2, THUMB_SIZE / 2, THUMB_SIZE / 2, 0, TAU);
                 cr.clip();
                 Gdk.cairo_set_source_pixbuf(cr, thumbPixbuf, 0, 0);
                 cr.paint();
@@ -492,7 +517,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
             });
             row.add_prefix(img);
         } else {
-            row.add_prefix(new Gtk.Image({ icon_name: "image-missing-symbolic", pixel_size: 28, valign: Gtk.Align.CENTER }));
+            row.add_prefix(new Gtk.Image({ icon_name: "image-missing-symbolic", pixel_size: THUMB_SIZE, valign: Gtk.Align.CENTER }));
         }
 
         if (resolvedPath) {
@@ -508,12 +533,16 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                 settings.set_boolean("progress-bar-use-system-color", false);
                 settings.set_string("progress-theme-id", preset.themeId);
                 themeEngine.setActiveTheme(preset.themeId);
+                try { previewGifPixbuf = _loadFirstFrame(resolvedPath, THUMB_SIZE); } catch (_) {}
                 _rebuildThemeRows();
+                _updateGifPathRow();
             });
             row.add_suffix(applyBtn);
         }
         gifGroup.add(row);
     }
+
+    let gifPathRow;
 
     const uploadRow = new Adw.ActionRow({
         title: _("Upload Custom GIF / WebP"),
@@ -522,10 +551,16 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     });
     uploadRow.add_prefix(new Gtk.Image({ icon_name: "document-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
     uploadRow.add_suffix(new Gtk.Image({ icon_name: "go-next-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
+    gifPathRow = uploadRow;
+
+    function _updateGifPathRow() {
+        if (gifPathRow) gifPathRow.subtitle = getCurrentGifPath() || _("None");
+    }
+
     _sc("changed::progress-gif-path", () => {
         if (_destroyed) return;
-        uploadRow.subtitle = getCurrentGifPath() || _("None");
-        try { previewGifPixbuf = _loadFirstFrame(getCurrentGifPath(), 28); } catch (_) {}
+        _updateGifPathRow();
+        try { previewGifPixbuf = _loadFirstFrame(getCurrentGifPath(), THUMB_SIZE); } catch (_) {}
     });
     uploadRow.connect("activated", () => {
         const dlg = new Gtk.FileDialog({ title: _("Choose a GIF or WebP file"), modal: true });
@@ -550,7 +585,9 @@ export function buildProgressBarPage(page, settings, extensionDir) {
                     const mediaDir = GLib.build_filenamev([extensionDir, "media"]);
                     GLib.mkdir_with_parents(mediaDir, 0o755);
                     const dest = GLib.build_filenamev([mediaDir, GLib.path_get_basename(srcPath)]);
-                    Gio.File.new_for_path(srcPath).copy(Gio.File.new_for_path(dest), Gio.FileCopyFlags.OVERWRITE, null, null);
+                    Gio.File.new_for_path(srcPath).copy(
+                        Gio.File.new_for_path(dest), Gio.FileCopyFlags.OVERWRITE, null, null
+                    );
                     destPath = dest;
                 }
                 settings.set_string("progress-gif-path", destPath);
@@ -565,11 +602,15 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         subtitle: _("Revert to the theme\u2019s default thumb ball"),
         activatable: true,
     });
-    clearGifRow.add_prefix(new Gtk.Image({ icon_name: "user-trash-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER, css_classes: ["error"] }));
+    clearGifRow.add_prefix(new Gtk.Image({
+        icon_name: "user-trash-symbolic", pixel_size: 20,
+        valign: Gtk.Align.CENTER, css_classes: ["error"],
+    }));
     clearGifRow.connect("activated", () => {
         settings.set_string("progress-gif-path", "");
         settings.set_boolean("progress-gif-enabled", false);
         previewGifPixbuf = null;
+        _updateGifPathRow();
     });
     gifGroup.add(clearGifRow);
 
@@ -584,7 +625,9 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         subtitle: _("Follow the GNOME accent colour from Settings \u2192 Appearance"),
     });
     const sysSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER, active: getUseSystemColor() });
-    sysSwitch.connect("notify::active", () => { settings.set_boolean("progress-bar-use-system-color", sysSwitch.active); });
+    sysSwitch.connect("notify::active", () => {
+        settings.set_boolean("progress-bar-use-system-color", sysSwitch.active);
+    });
     _sc("changed::progress-bar-use-system-color", () => {
         if (_destroyed) return;
         sysSwitch.active = getUseSystemColor();
@@ -633,10 +676,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         homogeneous: true,
         column_spacing: 6,
         row_spacing: 6,
-        margin_top: 6,
-        margin_bottom: 6,
-        margin_start: 6,
-        margin_end: 6,
+        margin_top: 6, margin_bottom: 6, margin_start: 6, margin_end: 6,
     });
 
     for (const cp of COLOR_PRESETS) {
@@ -646,11 +686,11 @@ export function buildProgressBarPage(page, settings, extensionDir) {
             const rgba = new Gdk.RGBA();
             rgba.parse(cp.hex);
             cr.setSourceRGBA(rgba.red, rgba.green, rgba.blue, 1.0);
-            cr.arc(12, 12, 11, 0, Math.PI * 2);
+            cr.arc(12, 12, 11, 0, TAU);
             cr.fill();
             cr.setSourceRGBA(0, 0, 0, 0.15);
             cr.setLineWidth(1);
-            cr.arc(12, 12, 11, 0, Math.PI * 2);
+            cr.arc(12, 12, 11, 0, TAU);
             cr.stroke();
         });
         btn.set_child(swatch);
@@ -670,7 +710,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
 
     const resetRow = new Adw.ActionRow({
         title: _("Reset to Defaults"),
-        subtitle: _("Revert to the Default theme, disable GIF thumb, restore GNOME Blue"),
+        subtitle: _("Revert to Default theme, disable GIF thumb, restore GNOME Blue"),
         activatable: true,
     });
     resetRow.add_prefix(new Gtk.Image({ icon_name: "edit-clear-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
@@ -682,6 +722,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         settings.set_boolean("progress-bar-use-system-color", false);
         themeEngine.setActiveTheme("default");
         previewGifPixbuf = null;
+        _updateGifPathRow();
         _rebuildThemeRows();
     });
     resetGroup.add(resetRow);
@@ -691,4 +732,49 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         for (const fn of _cleanups) try { fn(); } catch (_) {}
         themeEngine.destroy();
     });
+}
+
+function _showThemeInfoDialog(page, t) {
+    const dialog = new Adw.MessageDialog({
+        heading: t.label,
+        body: _buildThemeInfoBody(t),
+        transient_for: page.get_root?.() ?? null,
+        modal: true,
+    });
+    if (t.repoUrl) {
+        dialog.add_response("repo", _("Open Repository"));
+        dialog.set_response_appearance("repo", Adw.ResponseAppearance.SUGGESTED);
+    }
+    dialog.add_response("close", _("Close"));
+    dialog.connect("response", (_d, resp) => {
+        if (resp === "repo" && t.repoUrl) {
+            try { Gio.AppInfo.launch_default_for_uri(t.repoUrl, null); } catch (_) {}
+        }
+        dialog.destroy();
+    });
+    dialog.present();
+}
+
+function _buildThemeInfoBody(t) {
+    const lines = [];
+    if (t.author) lines.push(_("Author: %s").format(t.author));
+    if (t.version) lines.push(_("Version: %s").format(t.version));
+    if (t.description) lines.push(`\n${t.description}`);
+    if (t.repoUrl) lines.push(`\n${t.repoUrl}`);
+    if (t.folderPath) lines.push(`\n${t.folderPath}`);
+    return lines.join("\n") || _("No additional information.");
+}
+
+function _deleteDir(path) {
+    const dir = Gio.File.new_for_path(path);
+    try {
+        const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
+        let info;
+        while ((info = iter.next_file(null)) !== null) {
+            const child = GLib.build_filenamev([path, info.get_name()]);
+            if (info.get_file_type() === Gio.FileType.DIRECTORY) _deleteDir(child);
+            else Gio.File.new_for_path(child).delete(null);
+        }
+    } catch (_) {}
+    try { dir.delete(null); } catch (_) {}
 }

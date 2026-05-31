@@ -705,6 +705,22 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     });
     themeGroup.add(docsRow);
 
+    const browseRow = new Adw.ActionRow({
+        title: _("Theme Installation and sharing guide"),
+        subtitle: _("Learn how to install and share you're themes"),
+        activatable: true,
+    });
+    browseRow.add_prefix(new Gtk.Image({ icon_name: "emblem-shared-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+    browseRow.add_suffix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
+    browseRow.connect("activated", () => {
+        try {
+            Gio.AppInfo.launch_default_for_uri(
+                "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEMES.md", null
+            );
+        } catch (_) {}
+    });
+    themeGroup.add(browseRow);
+
     const gifGroup = new Adw.PreferencesGroup({
         title: _("Animated Thumb (GIF / WebP)"),
         description: _("Replaces the thumb ball with an animated image. Auto-applied when a theme with a bundled thumb is selected."),

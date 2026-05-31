@@ -44,6 +44,26 @@ function _loadContentsAsync(gFile) {
     });
 }
 
+function _writeContentsAsync(gFile, bytes) {
+    return new Promise((resolve, reject) => {
+        gFile.replace_contents_bytes_async(
+            GLib.Bytes.new(bytes),
+            null,
+            false,
+            Gio.FileCreateFlags.REPLACE_DESTINATION,
+            null,
+            (_f, res) => {
+                try {
+                    gFile.replace_contents_finish(res);
+                    resolve();
+                } catch (e) {
+                    reject(e);
+                }
+            },
+        );
+    });
+}
+
 function _rimraf(path) {
     try {
         const dir = Gio.File.new_for_path(path);
@@ -127,10 +147,7 @@ async function _installMatrixTheme() {
     const extractDir = `${tmpBase}-extracted`;
 
     try {
-        GLib.mkdir_with_parents(tmpBase, 0o755);
-        Gio.File.new_for_path(archivePath).replace_contents(
-            bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null
-        );
+        await _writeContentsAsync(Gio.File.new_for_path(archivePath), bytes);
 
         const proc = new Gio.Subprocess({
             argv: ["unzip", "-q", "-o", archivePath, "-d", extractDir],
@@ -147,13 +164,12 @@ async function _installMatrixTheme() {
         const dest = GLib.build_filenamev([themesDir, folderName]);
         _copyDirRecursive(themeFolder, dest);
 
-        Gio.File.new_for_path(_sentinelPath()).replace_contents(
+        await _writeContentsAsync(
+            Gio.File.new_for_path(_sentinelPath()),
             new TextEncoder().encode("1"),
-            null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null
         );
     } finally {
-        _rimraf(tmpBase);
-        try { Gio.File.new_for_path(archivePath).delete(null); } catch (_) {}
+        _rimraf(archivePath);
         _rimraf(extractDir);
     }
 }

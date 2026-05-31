@@ -5,25 +5,13 @@ import Gio from "gi://Gio";
 import Clutter from "gi://Clutter";
 import GdkPixbuf from "gi://GdkPixbuf";
 import Gdk from "gi://Gdk";
-import Cairo from "gi://cairo";
 import * as Slider from "resource:///org/gnome/shell/ui/slider.js";
-import { ThemeEngine, ThemeContext, ThumbContext } from "../ThemeEngine.js";
+import { ThemeEngine, ThemeContext, ThumbContext } from "../core/ThemeEngine.js";
 
 const THUMB_SIZE = 32;
 const THUMB_R = THUMB_SIZE / 2;
 const ANIM_INTERVAL_MS = 33;
-const TRACK_H = 4;
-const TRACK_R = TRACK_H / 2;
 
-function _roundedRect(cr, x, y, w, h, r) {
-    const PI = Math.PI;
-    cr.newPath();
-    cr.arc(x + r,     y + r,     r, PI,       3 * PI / 2);
-    cr.arc(x + w - r, y + r,     r, 3 * PI / 2, 0);
-    cr.arc(x + w - r, y + h - r, r, 0,         PI / 2);
-    cr.arc(x + r,     y + h - r, r, PI / 2,    PI);
-    cr.closePath();
-}
 
 export const ProgressSlider = GObject.registerClass(
     {

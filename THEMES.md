@@ -129,11 +129,16 @@ Called ~60 times per second. This is where you draw your progress bar.
 | `fillStart` | number | X where the fill begins — always equals `margin` |
 | `fillEnd` | number | X where the fill ends — `margin + ratio × trackW` — moves right as the song plays |
 
+
 **How the canvas lays out:**
 
-<div style="text-align: center;">
-  <img src="./icons/advanced-media-controller.png" alt="canvas layout" style="display: block; margin-left: auto; margin-right: auto;">
-</div>   
+<div align="center">
+  <img src="./icons/advanced-media-controller.png" alt="Canvas Layout">
+</div>
+
+Draw your background rail from `margin` to `margin + trackW`. Draw your filled portion from `fillStart` to `fillEnd`.
+
+
 
 Draw your background rail from `margin` to `margin + trackW`. Draw your filled portion from `fillStart` to `fillEnd`.
 
@@ -265,18 +270,16 @@ A folder theme must have both `metadata.json` **and** at least one `.theme.js` f
 
 Go to **Progress Bar → Create New Theme**. This writes a working starter file to the themes folder and opens an editor prompt. Or just create a new `.theme.js` file manually — the extension picks it up automatically.
 
+
 ### 2. Understand the coordinate system
 
-```
-┌────────────────────────────────────────────────────┐  H px
-│  margin                              margin         │
-│   │←─────────────── trackW ───────────────→│       │
-│   │                                          │      │
-│   fillStart ●══════════════╗    trackY ──── │       │
-│                          fillEnd             │      │
-└────────────────────────────────────────────────────┘
-   0                                           W px
-```
+<div align="center">
+  <img src="./icons/advanced-media-controller.png" alt="Canvas Layout">
+</div>
+
+- Draw the **background rail** from `margin` to `margin + trackW`
+- Draw the **filled portion** from `fillStart` to `fillEnd`
+- `trackY` is the vertical centre — `H / 2` at runtime
 
 - Draw the **background rail** from `margin` to `margin + trackW`
 - Draw the **filled portion** from `fillStart` to `fillEnd`
@@ -631,7 +634,7 @@ Here's a cheat-sheet of concepts with the exact techniques needed for each:
 The Cairo context (`cr`) is the standard Cairo API exposed through GJS. All coordinates are in pixels.
 
 ```js
-// ── Colour ──────────────────────────────────────────────────────────────────
+//  Colour 
 cr.setSourceRGBA(r, g, b, a);           // all values 0.0..1.0
 // common colours:
 // white     1,   1,   1,   0.9
@@ -640,14 +643,14 @@ cr.setSourceRGBA(r, g, b, a);           // all values 0.0..1.0
 // cyan      0.3, 0.8, 1,   1.0
 // gold      1,   0.8, 0.1, 1.0
 
-// ── Linear gradient (left to right) ─────────────────────────────────────────
+//  Linear gradient (left to right)
 const g = new Cairo.LinearGradient(x0, y0, x1, y1);
 g.addColorStopRGBA(0.0, r, g, b, a);   // colour at (x0,y0)
 g.addColorStopRGBA(0.5, r, g, b, a);   // colour at midpoint
 g.addColorStopRGBA(1.0, r, g, b, a);   // colour at (x1,y1)
 cr.setSource(g);
 
-// ── Radial gradient (glow / disc) ────────────────────────────────────────────
+// Radial gradient (glow / disc) 
 const g = new Cairo.RadialGradient(cx, cy, 0, cx, cy, r);
 // inner circle at cx,cy radius 0 (a point) → outer circle radius r
 g.addColorStopRGBA(0.0, 1.0, 1.0, 0.9, 1.0);  // hot white centre
@@ -655,7 +658,7 @@ g.addColorStopRGBA(0.6, 1.0, 0.5, 0.0, 1.0);  // orange mid
 g.addColorStopRGBA(1.0, 0.4, 0.0, 0.0, 0.0);  // dark transparent edge
 cr.setSource(g);
 
-// ── Shapes ───────────────────────────────────────────────────────────────────
+//  Shapes 
 cr.arc(cx, cy, radius, 0, Math.PI * 2);   // full circle
 cr.arc(cx, cy, radius, 0, Math.PI);       // top half
 cr.fill();     // fills the inside of the current path
@@ -668,20 +671,20 @@ cr.stroke();   // draws the line
 cr.rectangle(x, y, width, height);
 cr.fill();
 
-// ── Line style ────────────────────────────────────────────────────────────────
+//Line style 
 cr.setLineWidth(2.0);
 cr.setLineCap(Cairo.LineCap.ROUND);    // rounded ends
 cr.setLineCap(Cairo.LineCap.BUTT);    // flat ends (default)
 cr.setLineJoin(Cairo.LineJoin.ROUND); // rounded corners
 
-// ── Clipping — draw only inside a shape ──────────────────────────────────────
+// Clipping — draw only inside a shape 
 cr.save();                            // MUST save before clipping
 cr.arc(cx, cy, r, 0, Math.PI * 2);
 cr.clip();
 // ... everything here is clipped to the circle ...
 cr.restore();                         // MUST restore — removes the clip
 
-// ── Painting ─────────────────────────────────────────────────────────────────
+// Painting 
 cr.paint();   // fills the entire clip region with the current source
 ```
 

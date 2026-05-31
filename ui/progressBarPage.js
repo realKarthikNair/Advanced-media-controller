@@ -5,7 +5,7 @@ import GLib from "gi://GLib";
 import GdkPixbuf from "gi://GdkPixbuf";
 import Gdk from "gi://Gdk";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
-import { ThemeEngine } from "../utils/ThemeEngine.js";
+import { ThemeEngine, normaliseThemeUrl } from "../utils/ThemeEngine.js";
 
 const USER_THEMES_DIR = GLib.build_filenamev([
     GLib.get_user_data_dir(),
@@ -523,6 +523,119 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         });
     });
     themeGroup.add(installFileRow);
+
+    const installUrlRow = new Adw.ActionRow({
+        title: _("Install from URL"),
+        subtitle: _("GitHub, Codeberg, GitLab or any raw .theme.js link"),
+        activatable: true,
+    });
+    installUrlRow.add_prefix(new Gtk.Image({ icon_name: "network-receive-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+    installUrlRow.add_suffix(new Gtk.Image({ icon_name: "go-next-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
+    installUrlRow.connect("activated", () => {
+        const root = page.get_root?.() ?? null;
+
+        const urlEntry = new Gtk.Entry({
+            placeholder_text: "https://github.com/user/repo  or  https://codeberg.org/user/repo",
+            hexpand: true,
+            activates_default: true,
+        });
+
+        const spinner = new Gtk.Spinner({ halign: Gtk.Align.CENTER, visible: false });
+
+        const statusLabel = new Gtk.Label({
+            label: "",
+            wrap: true,
+            xalign: 0,
+            visible: false,
+        });
+
+        const contentBox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 10, margin_top: 4 });
+        contentBox.append(urlEntry);
+        contentBox.append(spinner);
+        contentBox.append(statusLabel);
+
+        const dlg = new Adw.MessageDialog({
+            heading: _("Install Theme from URL"),
+            body: _("Paste a GitHub, Codeberg, GitLab repository URL, or a direct .theme.js file link."),
+            transient_for: root,
+            modal: true,
+            extra_child: contentBox,
+        });
+        dlg.add_response("cancel", _("Cancel"));
+        dlg.add_response("install", _("Install"));
+        dlg.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED);
+        dlg.set_default_response("install");
+
+        let _cancellable = null;
+
+        const _setStatus = (msg, isError) => {
+            statusLabel.label = msg;
+            statusLabel.css_classes = isError ? ["error"] : ["dim-label"];
+            statusLabel.visible = !!msg;
+        };
+
+        dlg.connect("response", (_d, resp) => {
+            if (resp === "cancel") {
+                if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
+                dlg.destroy();
+                return;
+            }
+            if (resp !== "install") { dlg.destroy(); return; }
+
+            const input = urlEntry.text.trim();
+            if (!input) return;
+
+            const norm = normaliseThemeUrl(input);
+            if (!norm.ok) {
+                _setStatus(_("Unrecognised URL. Use a GitHub, Codeberg, or GitLab repo/file link."), true);
+                return;
+            }
+
+            dlg.set_response_enabled("install", false);
+            urlEntry.sensitive = false;
+            spinner.start();
+            spinner.visible = true;
+            _setStatus(_("Downloading\u2026"), false);
+
+            _cancellable = new Gio.Cancellable();
+            const cancel = _cancellable;
+
+            themeEngine.installThemeFromUrl(norm.url, norm.single, cancel).then(result => {
+                if (cancel.is_cancelled()) return;
+                _cancellable = null;
+                dlg.destroy();
+                if (result.id) {
+                    settings.set_string("progress-theme-id", result.id);
+                    themeEngine.setActiveTheme(result.id);
+                    const te = themeEngine.getThemeEntry(result.id);
+                    if (te?.thumbFile) _applyThemeThumb(te);
+                    previewArea.queue_draw();
+                }
+                _rebuildThemeRows();
+            }).catch(err => {
+                if (cancel.is_cancelled()) return;
+                _cancellable = null;
+                spinner.stop();
+                spinner.visible = false;
+                dlg.set_response_enabled("install", true);
+                dlg.set_response_enabled("cancel", true);
+                urlEntry.sensitive = true;
+                const msg = err?.message ?? String(err);
+                const friendly = {
+                    empty_response: _("The server returned an empty response. Check the URL."),
+                    extract_failed: _("Could not extract the archive. Make sure \u2018unzip\u2019 or \u2018tar\u2019 is installed."),
+                    no_theme_found: _("No theme found in the repository. It must contain a metadata.json and a .theme.js file."),
+                };
+                _setStatus(friendly[msg] ?? _("Download failed: %s").format(msg), true);
+            });
+        });
+
+        _cleanups.push(() => { if (_cancellable) { _cancellable.cancel(); _cancellable = null; } });
+
+        dlg.present();
+        urlEntry.grab_focus();
+    });
+    themeGroup.add(installUrlRow);
 
     const createRow = new Adw.ActionRow({
         title: _("Create New Theme"),

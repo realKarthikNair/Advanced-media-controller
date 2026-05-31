@@ -4,6 +4,134 @@ import Cairo from "gi://cairo";
 
 export const THEME_API_VERSION = 1;
 
+export function normaliseThemeUrl(raw) {
+    const s = raw.trim().replace(/\/+$/, "");
+    if (!s) return { ok: false, error: "empty" };
+
+    const ghBlob = s.match(
+        /^https?:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\/(.+\.theme\.js)(\?.*)?$/
+    );
+    if (ghBlob)
+        return { ok: true, url: `https://raw.githubusercontent.com/${ghBlob[1]}/${ghBlob[2]}/${ghBlob[3]}`, single: true };
+
+    const ghRaw = s.match(/^https?:\/\/raw\.githubusercontent\.com\/.+\.theme\.js(\?.*)?$/);
+    if (ghRaw) return { ok: true, url: s.split("?")[0], single: true };
+
+    const cbSrc = s.match(
+        /^https?:\/\/codeberg\.org\/([^/]+\/[^/]+)\/src\/branch\/([^/]+)\/(.+\.theme\.js)(\?.*)?$/
+    );
+    if (cbSrc)
+        return { ok: true, url: `https://codeberg.org/${cbSrc[1]}/raw/branch/${cbSrc[2]}/${cbSrc[3]}`, single: true };
+
+    const cbRaw = s.match(/^https?:\/\/codeberg\.org\/.+\/raw\/branch\/.+\.theme\.js(\?.*)?$/);
+    if (cbRaw) return { ok: true, url: s.split("?")[0], single: true };
+
+    const ghRepo = s.match(/^https?:\/\/github\.com\/([^/]+\/[^/?#]+)(\/tree\/([^/?#]+))?([/?#].*)?$/);
+    if (ghRepo) {
+        const branch = ghRepo[3] || "main";
+        return { ok: true, url: `https://github.com/${ghRepo[1]}/archive/refs/heads/${branch}.zip`, single: false };
+    }
+
+    const cbRepo = s.match(/^https?:\/\/codeberg\.org\/([^/]+\/[^/?#]+)(\/src\/branch\/([^/?#]+))?([/?#].*)?$/);
+    if (cbRepo) {
+        const branch = cbRepo[3] || "main";
+        return { ok: true, url: `https://codeberg.org/${cbRepo[1]}/archive/${branch}.zip`, single: false };
+    }
+
+    const glRepo = s.match(/^https?:\/\/gitlab\.com\/([^/]+\/[^/?#]+)(\/tree\/([^/?#]+))?([/?#].*)?$/);
+    if (glRepo) {
+        const branch = glRepo[3] || "main";
+        return { ok: true, url: `https://gitlab.com/${glRepo[1]}/-/archive/${branch}/${glRepo[1].replace("/", "-")}-${branch}.zip`, single: false };
+    }
+
+    if (/\.theme\.js(\?.*)?$/.test(s)) return { ok: true, url: s.split("?")[0], single: true };
+    if (/\.(zip|tar\.gz|tgz)(\?.*)?$/.test(s)) return { ok: true, url: s.split("?")[0], single: false };
+
+    return { ok: false, error: "unrecognised_url" };
+}
+
+function _loadContentsAsync(gFile, cancellable) {
+    return new Promise((resolve, reject) => {
+        gFile.load_contents_async(cancellable, (_f, res) => {
+            try {
+                const [ok, contents] = gFile.load_contents_finish(res);
+                if (ok && contents && contents.length > 0) resolve(contents);
+                else reject(new Error("empty_response"));
+            } catch (e) {
+                reject(e);
+            }
+        });
+    });
+}
+
+function _subprocessWaitAsync(proc) {
+    return new Promise((resolve, reject) => {
+        proc.wait_async(null, (_p, res) => {
+            try {
+                proc.wait_finish(res);
+                resolve(proc.get_exit_status());
+            } catch (e) {
+                reject(e);
+            }
+        });
+    });
+}
+
+async function _extractArchive(archivePath, destDir, isTarGz) {
+    GLib.mkdir_with_parents(destDir, 0o755);
+    const argv = isTarGz
+        ? ["tar", "-xzf", archivePath, "-C", destDir]
+        : ["unzip", "-q", "-o", archivePath, "-d", destDir];
+    const proc = new Gio.Subprocess({
+        argv,
+        flags: Gio.SubprocessFlags.NONE,
+    });
+    proc.init(null);
+    const code = await _subprocessWaitAsync(proc);
+    if (code !== 0) throw new Error("extract_failed");
+}
+
+function _scanForThemeFolderRecursive(path, depth) {
+    if (depth < 0) return null;
+    const hasMeta = GLib.file_test(GLib.build_filenamev([path, "metadata.json"]), GLib.FileTest.EXISTS);
+    let hasJs = false;
+    try {
+        const dir = Gio.File.new_for_path(path);
+        const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
+        let info;
+        while ((info = iter.next_file(null)) !== null) {
+            if (info.get_name().endsWith(".theme.js")) { hasJs = true; break; }
+        }
+    } catch (_) {}
+    if (hasMeta && hasJs) return path;
+    try {
+        const dir = Gio.File.new_for_path(path);
+        const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
+        let info;
+        while ((info = iter.next_file(null)) !== null) {
+            if (info.get_file_type() !== Gio.FileType.DIRECTORY) continue;
+            const sub = GLib.build_filenamev([path, info.get_name()]);
+            const found = _scanForThemeFolderRecursive(sub, depth - 1);
+            if (found) return found;
+        }
+    } catch (_) {}
+    return null;
+}
+
+function _rimraf(path) {
+    try {
+        const dir = Gio.File.new_for_path(path);
+        const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
+        let info;
+        while ((info = iter.next_file(null)) !== null) {
+            const child = GLib.build_filenamev([path, info.get_name()]);
+            if (info.get_file_type() === Gio.FileType.DIRECTORY) _rimraf(child);
+            else { try { Gio.File.new_for_path(child).delete(null); } catch (_) {} }
+        }
+    } catch (_) {}
+    try { Gio.File.new_for_path(path).delete(null); } catch (_) {}
+}
+
 export class ThemeContext {
     constructor(cr, W, H, ratio, offset, isPlaying, trackY, margin) {
         this.cr = cr;
@@ -294,6 +422,48 @@ export class ThemeEngine {
             return dest;
         } catch (_) {
             return null;
+        }
+    }
+
+    async installThemeFromUrl(normUrl, isSingle, cancellable) {
+        const bytes = await _loadContentsAsync(Gio.File.new_for_uri(normUrl), cancellable ?? null);
+
+        if (isSingle) {
+            const basename = GLib.path_get_basename(normUrl.split("?")[0]);
+            const dest = GLib.build_filenamev([this._userThemesDir, basename]);
+            GLib.mkdir_with_parents(this._userThemesDir, 0o755);
+            Gio.File.new_for_path(dest).replace_contents(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
+            this._reloadUserThemes();
+            const id = this.getInstalledFileThemeId(dest);
+            return { ok: true, type: "file", dest, id };
+        }
+
+        const isTarGz = normUrl.endsWith(".tar.gz") || normUrl.endsWith(".tgz");
+        const ext = isTarGz ? ".tar.gz" : ".zip";
+        const tmpBase = GLib.build_filenamev([GLib.get_tmp_dir(), `amc-theme-${GLib.get_monotonic_time()}`]);
+        const archivePath = `${tmpBase}${ext}`;
+        const extractDir = `${tmpBase}-extracted`;
+
+        try {
+            GLib.mkdir_with_parents(tmpBase, 0o755);
+            Gio.File.new_for_path(archivePath).replace_contents(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
+
+            await _extractArchive(archivePath, extractDir, isTarGz);
+
+            const themeFolder = _scanForThemeFolderRecursive(extractDir, 4);
+            if (!themeFolder) throw new Error("no_theme_found");
+
+            const folderName = GLib.path_get_basename(themeFolder);
+            GLib.mkdir_with_parents(this._userThemesDir, 0o755);
+            const dest = GLib.build_filenamev([this._userThemesDir, folderName]);
+            _copyDirRecursive(themeFolder, dest);
+            this._reloadUserThemes();
+            const id = this.getInstalledFolderThemeId(dest);
+            return { ok: true, type: "folder", dest, id };
+        } finally {
+            _rimraf(tmpBase);
+            try { Gio.File.new_for_path(archivePath).delete(null); } catch (_) {}
+            _rimraf(extractDir);
         }
     }
 

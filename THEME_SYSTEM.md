@@ -88,15 +88,10 @@ This function is called ~60 times per second. Draw your progress bar here.
 | `fillEnd` | number | X where your fill ends — moves right as the song plays: `margin + ratio × trackW` |
 
 **Canvas anatomy:**
-```
-(0,0)━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━(W,0)
-      margin                        margin
-       ├──────────── trackW ───────────┤
-       │                               │
-  fillStart ●══════════╗               │   ← trackY
-                    fillEnd        W-margin
-(0,H)━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━(W,H)
-```
+
+<div align="center">
+  <img src="./icons/advanced-media-controller.png" alt="Canvas Layout">
+</div>
 
 ---
 

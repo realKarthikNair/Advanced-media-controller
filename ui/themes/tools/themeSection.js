@@ -122,16 +122,32 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                     tooltip_text: _("Remove theme"),
                 });
                 delBtn.connect("clicked", () => {
-                    try {
-                        if (t.folderPath) {
-                            _deleteDir(t.folderPath);
-                        } else {
-                            const p = GLib.build_filenamev([USER_THEMES_DIR, `${t.id}.theme.js`]);
-                            Gio.File.new_for_path(p).delete(null);
-                        }
-                    } catch (_) {}
-                    if (currentId === t.id) settings.set_string("progress-theme-id", "default");
-                    _rebuildThemeRows();
+                    const confirmDlg = new Adw.MessageDialog({
+                        heading: _("Remove \u201c%s\u201d?").format(t.label),
+                        body: _("This will permanently delete the theme files. This action cannot be undone."),
+                        transient_for: page.get_root?.() ?? null,
+                        modal: true,
+                    });
+                    confirmDlg.add_response("cancel", _("Cancel"));
+                    confirmDlg.add_response("delete", _("Delete"));
+                    confirmDlg.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE);
+                    confirmDlg.set_default_response("cancel");
+                    confirmDlg.connect("response", (_d, resp) => {
+                        confirmDlg.destroy();
+                        if (resp !== "delete") return;
+                        try {
+                            if (t.folderPath) {
+                                _deleteDir(t.folderPath);
+                            } else {
+                                const p = GLib.build_filenamev([USER_THEMES_DIR, `${t.id}.theme.js`]);
+                                Gio.File.new_for_path(p).delete(null);
+                            }
+                        } catch (_) {}
+                        if (getCurrentThemeId() === t.id)
+                            settings.set_string("progress-theme-id", "default");
+                        _rebuildThemeRows();
+                    });
+                    confirmDlg.present();
                 });
 
                 const btnBox = new Gtk.Box({ spacing: 2, valign: Gtk.Align.CENTER });
@@ -322,7 +338,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             _cancellable = new Gio.Cancellable();
             const cancel = _cancellable;
 
-            themeEngine.installThemeFromUrl(norm.url, norm.single, cancel).then(result => {
+            themeEngine.installThemeFromUrl(norm.url, norm.single, cancel, norm.subdir ?? null).then(result => {
                 if (cancel.is_cancelled()) return;
                 _cancellable = null;
                 dlg.destroy();

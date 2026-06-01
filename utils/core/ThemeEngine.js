@@ -88,7 +88,6 @@ export class ThemeEngine {
 
     _loadUserThemeFolder(folderPath, folderName) {
         const metaPath = GLib.build_filenamev([folderPath, "metadata.json"]);
-
         const meta = parseMetadata(metaPath);
 
         let resolvedJs = null;
@@ -211,9 +210,7 @@ export class ThemeEngine {
             }
         }
         for (const [id, entry] of this._themes) {
-            if (!entry.builtin && !entry.folderPath) {
-                return id;
-            }
+            if (!entry.builtin && !entry.folderPath) return id;
         }
         return null;
     }
@@ -255,16 +252,26 @@ export class ThemeEngine {
         }
     }
 
-    async installThemeFromUrl(normUrl, isSingle, cancellable) {
-        const bytes = await loadContentsAsync(Gio.File.new_for_uri(normUrl), cancellable ?? null);
+    async installThemeFromUrl(normUrl, isSingle, cancellable, subdir, onProgress, _cbRepoName, _cbBranch) {
+        if (onProgress) onProgress("downloading", 0);
+
+        const bytes = await loadContentsAsync(
+            Gio.File.new_for_uri(normUrl),
+            cancellable ?? null,
+            () => { if (onProgress) onProgress("downloading", 0.6); }
+        );
+
+        if (onProgress) onProgress("downloading", 1.0);
 
         if (isSingle) {
+            if (onProgress) onProgress("installing", 0.5);
             const basename = GLib.path_get_basename(normUrl.split("?")[0]);
             const dest = GLib.build_filenamev([this._userThemesDir, basename]);
             GLib.mkdir_with_parents(this._userThemesDir, 0o755);
             Gio.File.new_for_path(dest).replace_contents(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
             this._reloadUserThemes();
             const id = this.getInstalledFileThemeId(dest);
+            if (onProgress) onProgress("done", 1.0);
             return { ok: true, type: "file", dest, id };
         }
 
@@ -278,9 +285,61 @@ export class ThemeEngine {
             GLib.mkdir_with_parents(tmpBase, 0o755);
             Gio.File.new_for_path(archivePath).replace_contents(bytes, null, false, Gio.FileCreateFlags.REPLACE_DESTINATION, null);
 
+            if (onProgress) onProgress("extracting", 0.1);
             await extractArchive(archivePath, extractDir, isTarGz);
+            if (onProgress) onProgress("extracting", 0.7);
 
-            const themeFolder = scanForThemeFolderRecursive(extractDir, 4);
+            let searchRoot = extractDir;
+
+            if (subdir) {
+                const subdirParts = subdir.split("/");
+
+                const direct = GLib.build_filenamev([extractDir, ...subdirParts]);
+                if (GLib.file_test(direct, GLib.FileTest.IS_DIR)) {
+                    searchRoot = direct;
+                } else {
+                    let resolved = false;
+
+                    if (_cbRepoName && _cbBranch) {
+                        const cbRoot = GLib.build_filenamev([extractDir, `${_cbRepoName}-${_cbBranch}`, ...subdirParts]);
+                        if (GLib.file_test(cbRoot, GLib.FileTest.IS_DIR)) {
+                            searchRoot = cbRoot;
+                            resolved = true;
+                        }
+                    }
+
+                    if (!resolved) {
+                        try {
+                            const topDir = Gio.File.new_for_path(extractDir);
+                            const iter = topDir.enumerate_children(
+                                "standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null
+                            );
+                            let firstInfo = iter.next_file(null);
+                            while (firstInfo !== null) {
+                                if (firstInfo.get_file_type() === Gio.FileType.DIRECTORY) {
+                                    const candidate = GLib.build_filenamev([extractDir, firstInfo.get_name(), ...subdirParts]);
+                                    if (GLib.file_test(candidate, GLib.FileTest.IS_DIR)) {
+                                        searchRoot = candidate;
+                                        resolved = true;
+                                        break;
+                                    }
+                                }
+                                firstInfo = iter.next_file(null);
+                            }
+                        } catch (_) {}
+                    }
+
+                    if (!resolved) {
+                        const leaf = subdirParts[subdirParts.length - 1];
+                        const found = _findDirRecursive(extractDir, leaf, 6);
+                        if (found) searchRoot = found;
+                    }
+                }
+            }
+
+            if (onProgress) onProgress("installing", 0.85);
+
+            const themeFolder = scanForThemeFolderRecursive(searchRoot, 4);
             if (!themeFolder) throw new Error("no_theme_found");
 
             const folderName = GLib.path_get_basename(themeFolder);
@@ -289,6 +348,7 @@ export class ThemeEngine {
             copyDirRecursive(themeFolder, dest);
             this._reloadUserThemes();
             const id = this.getInstalledFolderThemeId(dest);
+            if (onProgress) onProgress("done", 1.0);
             return { ok: true, type: "folder", dest, id };
         } finally {
             rimraf(tmpBase);
@@ -325,4 +385,24 @@ export class ThemeEngine {
         }
         this._themes.clear();
     }
+}
+
+function _findDirRecursive(basePath, targetName, depth) {
+    if (depth < 0) return null;
+    try {
+        const dir = Gio.File.new_for_path(basePath);
+        const iter = dir.enumerate_children(
+            "standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null
+        );
+        let info;
+        while ((info = iter.next_file(null)) !== null) {
+            if (info.get_file_type() !== Gio.FileType.DIRECTORY) continue;
+            const name = info.get_name();
+            const childPath = GLib.build_filenamev([basePath, name]);
+            if (name === targetName) return childPath;
+            const found = _findDirRecursive(childPath, targetName, depth - 1);
+            if (found) return found;
+        }
+    } catch (_) {}
+    return null;
 }

@@ -23,22 +23,55 @@ export function normaliseThemeUrl(raw) {
     const cbRaw = s.match(/^https?:\/\/codeberg\.org\/.+\/raw\/branch\/.+\.theme\.js(\?.*)?$/);
     if (cbRaw) return { ok: true, url: s.split("?")[0], single: true };
 
-    const ghRepo = s.match(/^https?:\/\/github\.com\/([^/]+\/[^/?#]+)(\/tree\/([^/?#]+))?([/?#].*)?$/);
-    if (ghRepo) {
-        const branch = ghRepo[3] || "main";
-        return { ok: true, url: `https://github.com/${ghRepo[1]}/archive/refs/heads/${branch}.zip`, single: false };
+    const ghSubdir = s.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/tree\/([^/]+)\/(.+)$/);
+    if (ghSubdir) {
+        const [, repo, branch, subdir] = ghSubdir;
+        return {
+            ok: true,
+            url: `https://github.com/${repo}/archive/refs/heads/${branch}.zip`,
+            single: false,
+            subdir: subdir.replace(/\/+$/, ""),
+        };
     }
 
-    const cbRepo = s.match(/^https?:\/\/codeberg\.org\/([^/]+\/[^/?#]+)(\/src\/branch\/([^/?#]+))?([/?#].*)?$/);
-    if (cbRepo) {
-        const branch = cbRepo[3] || "main";
-        return { ok: true, url: `https://codeberg.org/${cbRepo[1]}/archive/${branch}.zip`, single: false };
+    const cbSubdir = s.match(/^https?:\/\/codeberg\.org\/([^/]+\/[^/]+)\/src\/branch\/([^/]+)\/(.+)$/);
+    if (cbSubdir) {
+        const [, repo, branch, subdir] = cbSubdir;
+        const repoName = repo.split("/")[1] ?? repo;
+        return {
+            ok: true,
+            url: `https://codeberg.org/${repo}/archive/${branch}.zip`,
+            single: false,
+            subdir: subdir.replace(/\/+$/, ""),
+            _cbRepoName: repoName,
+            _cbBranch: branch,
+        };
     }
 
-    const glRepo = s.match(/^https?:\/\/gitlab\.com\/([^/]+\/[^/?#]+)(\/tree\/([^/?#]+))?([/?#].*)?$/);
+    const glSubdir = s.match(/^https?:\/\/gitlab\.com\/([^/]+\/[^/]+)\/-\/tree\/([^/]+)\/(.+)$/);
+    if (glSubdir) {
+        const [, repo, branch, subdir] = glSubdir;
+        const slug = repo.replace("/", "-");
+        return {
+            ok: true,
+            url: `https://gitlab.com/${repo}/-/archive/${branch}/${slug}-${branch}.zip`,
+            single: false,
+            subdir: subdir.replace(/\/+$/, ""),
+        };
+    }
+
+    const ghRepo = s.match(/^https?:\/\/github\.com\/([^/]+\/[^/?#]+)([/?#].*)?$/);
+    if (ghRepo)
+        return { ok: true, url: `https://github.com/${ghRepo[1]}/archive/refs/heads/main.zip`, single: false };
+
+    const cbRepo = s.match(/^https?:\/\/codeberg\.org\/([^/]+\/[^/?#]+)([/?#].*)?$/);
+    if (cbRepo)
+        return { ok: true, url: `https://codeberg.org/${cbRepo[1]}/archive/main.zip`, single: false };
+
+    const glRepo = s.match(/^https?:\/\/gitlab\.com\/([^/]+\/[^/?#]+)([/?#].*)?$/);
     if (glRepo) {
-        const branch = glRepo[3] || "main";
-        return { ok: true, url: `https://gitlab.com/${glRepo[1]}/-/archive/${branch}/${glRepo[1].replace("/", "-")}-${branch}.zip`, single: false };
+        const slug = glRepo[1].replace("/", "-");
+        return { ok: true, url: `https://gitlab.com/${glRepo[1]}/-/archive/main/${slug}-main.zip`, single: false };
     }
 
     if (/\.theme\.js(\?.*)?$/.test(s)) return { ok: true, url: s.split("?")[0], single: true };
@@ -47,13 +80,17 @@ export function normaliseThemeUrl(raw) {
     return { ok: false, error: "unrecognised_url" };
 }
 
-export function loadContentsAsync(gFile, cancellable) {
+export function loadContentsAsync(gFile, cancellable, onProgress) {
     return new Promise((resolve, reject) => {
         gFile.load_contents_async(cancellable, (_f, res) => {
             try {
                 const [ok, contents] = gFile.load_contents_finish(res);
-                if (ok && contents && contents.length > 0) resolve(contents);
-                else reject(new Error("empty_response"));
+                if (ok && contents && contents.length > 0) {
+                    if (onProgress) onProgress(1.0);
+                    resolve(contents);
+                } else {
+                    reject(new Error("empty_response"));
+                }
             } catch (e) {
                 reject(e);
             }
@@ -79,10 +116,7 @@ export async function extractArchive(archivePath, destDir, isTarGz) {
     const argv = isTarGz
         ? ["tar", "-xzf", archivePath, "-C", destDir]
         : ["unzip", "-q", "-o", archivePath, "-d", destDir];
-    const proc = new Gio.Subprocess({
-        argv,
-        flags: Gio.SubprocessFlags.NONE,
-    });
+    const proc = new Gio.Subprocess({ argv, flags: Gio.SubprocessFlags.NONE });
     proc.init(null);
     const code = await subprocessWaitAsync(proc);
     if (code !== 0) throw new Error("extract_failed");

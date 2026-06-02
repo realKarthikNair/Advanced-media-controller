@@ -47,7 +47,7 @@ function _hasInfo(t) {
     return !t.builtin && !!(t.author || t.version || t.description || t.repoUrl);
 }
 
-function _loadThumb(thumbFile) {
+function _loadThumbPixbuf(thumbFile) {
     if (!thumbFile) return null;
     try {
         return GdkPixbuf.Pixbuf.new_from_file_at_scale(thumbFile, THUMB_SIZE, THUMB_SIZE, true);
@@ -56,12 +56,42 @@ function _loadThumb(thumbFile) {
     }
 }
 
-function _makeThumbImage(thumbFile) {
-    const pixbuf = _loadThumb(thumbFile);
-    if (!pixbuf) return null;
-    const img = new Gtk.Image({ pixel_size: THUMB_SIZE, valign: Gtk.Align.CENTER });
-    img.set_from_pixbuf(pixbuf);
-    return img;
+function _makeThumbWidget(t, themeEngine) {
+    const entry = themeEngine.getThemeEntry ? themeEngine.getThemeEntry(t.id) : null;
+    const themeObj = entry?.theme ?? null;
+
+    const pixbuf = _loadThumbPixbuf(t.thumbFile);
+
+    if (!themeObj || typeof themeObj.drawThumb !== "function") {
+        if (pixbuf) {
+            const img = new Gtk.Image({ pixel_size: THUMB_SIZE, valign: Gtk.Align.CENTER });
+            img.set_from_pixbuf(pixbuf);
+            return img;
+        }
+        const iconName = t.builtin ? "image-x-generic-symbolic" : "applications-graphics-symbolic";
+        return new Gtk.Image({ icon_name: iconName, pixel_size: THUMB_SIZE, valign: Gtk.Align.CENTER, opacity: 0.5 });
+    }
+
+    const size = THUMB_SIZE;
+    const area = new Gtk.DrawingArea({
+        content_width: size,
+        content_height: size,
+        valign: Gtk.Align.CENTER,
+    });
+    area.set_draw_func((_w, cr) => {
+        const tctx = {
+            cr, size,
+            ratio: 0.5,
+            offset: 0,
+            isPlaying: false,
+            cx: size / 2,
+            cy: size / 2,
+            r: size / 2 - 1,
+            pixbuf,
+        };
+        try { themeObj.drawThumb(tctx); } catch (_) {}
+    });
+    return area;
 }
 
 function _getRoot(page) {
@@ -128,18 +158,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
 
             if (isActive) row.add_css_class("accent");
 
-            const thumbImg = _makeThumbImage(t.thumbFile);
-            if (thumbImg) {
-                row.add_prefix(thumbImg);
-            } else {
-                const iconName = t.builtin ? "image-x-generic-symbolic" : "applications-graphics-symbolic";
-                row.add_prefix(new Gtk.Image({
-                    icon_name: iconName,
-                    pixel_size: 32,
-                    valign: Gtk.Align.CENTER,
-                    opacity: isActive ? 1.0 : 0.5,
-                }));
-            }
+            row.add_prefix(_makeThumbWidget(t, themeEngine));
 
             const check = new Gtk.CheckButton({ valign: Gtk.Align.CENTER, active: isActive });
             check.connect("toggled", () => {

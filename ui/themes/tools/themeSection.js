@@ -2,41 +2,107 @@ import Adw from "gi://Adw";
 import Gtk from "gi://Gtk";
 import Gio from "gi://Gio";
 import GLib from "gi://GLib";
+import GdkPixbuf from "gi://GdkPixbuf";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 import { normaliseThemeUrl } from "../../../utils/core/ThemeEngine.js";
 import { showThemeInfoDialog } from "../themeInfoDialog.js";
-import { USER_THEMES_DIR, SAMPLE_THEME_SRC } from "../constants.js";
+import { USER_THEMES_DIR, SAMPLE_THEME_SRC, THUMB_SIZE } from "../constants.js";
 
-function _deleteDir(path) {
-    const dir = Gio.File.new_for_path(path);
+function _showDialog({ heading, body, responses, defaultResponse, root, onResponse }) {
+    const useAlert = typeof Adw.AlertDialog !== "undefined";
+
+    if (useAlert) {
+        const dlg = new Adw.AlertDialog({ heading, body });
+        for (const [id, label] of responses)
+            dlg.add_response(id, label);
+        if (defaultResponse)
+            dlg.set_default_response(defaultResponse);
+        dlg.connect("response", (_d, resp) => onResponse(resp));
+        dlg.present(root ?? null);
+    } else {
+        const dlg = new Adw.MessageDialog({
+            heading,
+            body,
+            transient_for: root ?? null,
+            modal: true,
+        });
+        for (const [id, label] of responses)
+            dlg.add_response(id, label);
+        if (defaultResponse)
+            dlg.set_default_response(defaultResponse);
+        dlg.connect("response", (_d, resp) => { dlg.destroy(); onResponse(resp); });
+        dlg.present();
+    }
+}
+
+function _themeSubtitle(t) {
+    if (t.builtin) return _("Built-in");
+    const parts = [];
+    if (t.author) parts.push(t.author);
+    if (t.version) parts.push(`v${t.version}`);
+    return parts.join("  ·  ") || _("User theme");
+}
+
+function _hasInfo(t) {
+    return !t.builtin && !!(t.author || t.version || t.description || t.repoUrl);
+}
+
+function _loadThumb(thumbFile) {
+    if (!thumbFile) return null;
     try {
-        const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
-        let info;
-        while ((info = iter.next_file(null)) !== null) {
-            const child = GLib.build_filenamev([path, info.get_name()]);
-            if (info.get_file_type() === Gio.FileType.DIRECTORY) _deleteDir(child);
-            else Gio.File.new_for_path(child).delete(null);
-        }
-    } catch (_) {}
-    try { dir.delete(null); } catch (_) {}
+        return GdkPixbuf.Pixbuf.new_from_file_at_scale(thumbFile, THUMB_SIZE, THUMB_SIZE, true);
+    } catch (_) {
+        return null;
+    }
+}
+
+function _makeThumbImage(thumbFile) {
+    const pixbuf = _loadThumb(thumbFile);
+    if (!pixbuf) return null;
+    const img = new Gtk.Image({ pixel_size: THUMB_SIZE, valign: Gtk.Align.CENTER });
+    img.set_from_pixbuf(pixbuf);
+    return img;
+}
+
+function _getRoot(page) {
+    try { return page.get_root?.() ?? null; } catch (_) { return null; }
 }
 
 export function buildThemeGroup(page, settings, themeEngine, previewArea, applyThemeThumb, getCurrentThemeId, cleanups, destroyedRef) {
     const applyThumb = applyThemeThumb;
+
     const themeGroup = new Adw.PreferencesGroup({
         title: _("Theme"),
-        description: _("Choose a built-in theme or install a custom theme folder"),
+        description: _("Choose a built-in theme or install a custom theme"),
     });
     page.add(themeGroup);
 
-    const themeListBox = new Gtk.ListBox({
-        selection_mode: Gtk.SelectionMode.SINGLE,
-        css_classes: ["boxed-list"],
-        margin_top: 4,
+    const scrollWin = new Gtk.ScrolledWindow({
+        min_content_height: 400,
+        max_content_height: 680,
+        vscrollbar_policy: Gtk.PolicyType.AUTOMATIC,
+        hscrollbar_policy: Gtk.PolicyType.NEVER,
+        margin_top: 2,
+        margin_bottom: 2,
     });
-    const themeListRow = new Adw.ActionRow({ activatable: false });
-    themeListRow.set_child(themeListBox);
-    themeGroup.add(themeListRow);
+
+    const themeListBox = new Gtk.ListBox({
+        selection_mode: Gtk.SelectionMode.NONE,
+        css_classes: ["boxed-list"],
+    });
+    scrollWin.set_child(themeListBox);
+
+    const scrollRow = new Adw.ActionRow({ activatable: false });
+    scrollRow.set_child(scrollWin);
+    themeGroup.add(scrollRow);
+
+    const _activateTheme = (t) => {
+        settings.set_string("progress-theme-id", t.id);
+        themeEngine.setActiveTheme(t.id);
+        if (t.thumbFile) applyThumb(t);
+        previewArea.queue_draw();
+        _rebuildThemeRows();
+    };
 
     const _rebuildThemeRows = () => {
         if (destroyedRef.value) return;
@@ -54,34 +120,36 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
         for (const t of themes) {
             const isActive = t.id === currentId;
 
-            let subtitle = t.builtin ? _("Built-in") : _("User theme");
-            if (t.author && t.author !== "Built-in") subtitle = t.author;
-            if (!t.builtin && t.version) subtitle += `  ·  v${t.version}`;
-
             const row = new Adw.ActionRow({
                 title: t.label,
-                subtitle,
-                activatable: true,
+                subtitle: _themeSubtitle(t),
+                activatable: !isActive,
             });
+
+            if (isActive) row.add_css_class("accent");
+
+            const thumbImg = _makeThumbImage(t.thumbFile);
+            if (thumbImg) {
+                row.add_prefix(thumbImg);
+            } else {
+                const iconName = t.builtin ? "image-x-generic-symbolic" : "applications-graphics-symbolic";
+                row.add_prefix(new Gtk.Image({
+                    icon_name: iconName,
+                    pixel_size: 32,
+                    valign: Gtk.Align.CENTER,
+                    opacity: isActive ? 1.0 : 0.5,
+                }));
+            }
 
             const check = new Gtk.CheckButton({ valign: Gtk.Align.CENTER, active: isActive });
             check.connect("toggled", () => {
-                if (check.active) {
-                    settings.set_string("progress-theme-id", t.id);
-                    themeEngine.setActiveTheme(t.id);
-                    applyThumb(t);
-                    previewArea.queue_draw();
-                }
+                if (check.active) _activateTheme(t);
             });
             row.add_prefix(check);
 
-            row.connect("activated", () => {
-                settings.set_string("progress-theme-id", t.id);
-                themeEngine.setActiveTheme(t.id);
-                applyThumb(t);
-                previewArea.queue_draw();
-                _rebuildThemeRows();
-            });
+            row.connect("activated", () => { _activateTheme(t); });
+
+            const suffixBox = new Gtk.Box({ spacing: 0, valign: Gtk.Align.CENTER });
 
             if (!t.builtin && t.repoUrl) {
                 const linkBtn = new Gtk.Button({
@@ -93,7 +161,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                 linkBtn.connect("clicked", () => {
                     try { Gio.AppInfo.launch_default_for_uri(t.repoUrl, null); } catch (_) {}
                 });
-                row.add_suffix(linkBtn);
+                suffixBox.append(linkBtn);
             }
 
             if (!t.builtin) {
@@ -105,7 +173,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                 });
                 exportBtn.connect("clicked", () => {
                     const dlg = new Gtk.FileDialog({ title: _("Save theme folder\u2026"), modal: true });
-                    const root = page.get_root?.() ?? null;
+                    const root = _getRoot(page);
                     dlg.select_folder(root, null, (d, res) => {
                         try {
                             const file = d.select_folder_finish(res);
@@ -122,52 +190,38 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                     tooltip_text: _("Remove theme"),
                 });
                 delBtn.connect("clicked", () => {
-                    const confirmDlg = new Adw.MessageDialog({
+                    _showDialog({
                         heading: _("Remove \u201c%s\u201d?").format(t.label),
-                        body: _("This will permanently delete the theme files. This action cannot be undone."),
-                        transient_for: page.get_root?.() ?? null,
-                        modal: true,
+                        body: _("This will permanently delete the theme files."),
+                        responses: [["cancel", _("Cancel")], ["delete", _("Delete")]],
+                        defaultResponse: "cancel",
+                        root: _getRoot(page),
+                        onResponse: (resp) => {
+                            if (resp !== "delete") return;
+                            themeEngine.deleteUserTheme(t.id);
+                            if (getCurrentThemeId() === t.id)
+                                settings.set_string("progress-theme-id", "default");
+                            _rebuildThemeRows();
+                        },
                     });
-                    confirmDlg.add_response("cancel", _("Cancel"));
-                    confirmDlg.add_response("delete", _("Delete"));
-                    confirmDlg.set_response_appearance("delete", Adw.ResponseAppearance.DESTRUCTIVE);
-                    confirmDlg.set_default_response("cancel");
-                    confirmDlg.connect("response", (_d, resp) => {
-                        confirmDlg.destroy();
-                        if (resp !== "delete") return;
-                        try {
-                            if (t.folderPath) {
-                                _deleteDir(t.folderPath);
-                            } else {
-                                const p = GLib.build_filenamev([USER_THEMES_DIR, `${t.id}.theme.js`]);
-                                Gio.File.new_for_path(p).delete(null);
-                            }
-                        } catch (_) {}
-                        if (getCurrentThemeId() === t.id)
-                            settings.set_string("progress-theme-id", "default");
-                        _rebuildThemeRows();
-                    });
-                    confirmDlg.present();
                 });
 
-                const btnBox = new Gtk.Box({ spacing: 2, valign: Gtk.Align.CENTER });
-                btnBox.append(exportBtn);
-                btnBox.append(delBtn);
-                row.add_suffix(btnBox);
+                suffixBox.append(exportBtn);
+                suffixBox.append(delBtn);
             }
 
-            if (!t.builtin && (t.author || t.version || t.description || t.repoUrl)) {
+            if (_hasInfo(t)) {
                 const infoBtn = new Gtk.Button({
                     icon_name: "dialog-information-symbolic",
                     valign: Gtk.Align.CENTER,
                     css_classes: ["flat"],
                     tooltip_text: _("Theme info"),
                 });
-                infoBtn.connect("clicked", () => {
-                    showThemeInfoDialog(page, t);
-                });
-                row.add_suffix(infoBtn);
+                infoBtn.connect("clicked", () => { showThemeInfoDialog(page, t); });
+                suffixBox.append(infoBtn);
             }
+
+            if (suffixBox.get_first_child()) row.add_suffix(suffixBox);
 
             themeListBox.append(row);
         }
@@ -175,24 +229,24 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
 
     _rebuildThemeRows();
 
-    const id = settings.connect("changed::progress-theme-id", () => {
+    const idTheme = settings.connect("changed::progress-theme-id", () => {
         if (destroyedRef.value) return;
         themeEngine.setActiveTheme(getCurrentThemeId());
         previewArea.queue_draw();
         _rebuildThemeRows();
     });
-    cleanups.push(() => { try { settings.disconnect(id); } catch (_) {} });
+    cleanups.push(() => { try { settings.disconnect(idTheme); } catch (_) {} });
 
     const installRow = new Adw.ActionRow({
         title: _("Install Theme Folder"),
-        subtitle: _("Select a folder containing metadata.json and a .theme.js file"),
+        subtitle: _("Folder with metadata.json and a .theme.js file"),
         activatable: true,
     });
     installRow.add_prefix(new Gtk.Image({ icon_name: "folder-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
     installRow.add_suffix(new Gtk.Image({ icon_name: "go-next-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
     installRow.connect("activated", () => {
         const dlg = new Gtk.FileDialog({ title: _("Choose a theme folder"), modal: true });
-        const root = page.get_root?.() ?? null;
+        const root = _getRoot(page);
         dlg.select_folder(root, null, (d, res) => {
             try {
                 const file = d.select_folder_finish(res);
@@ -204,20 +258,18 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                         settings.set_string("progress-theme-id", installedId);
                         themeEngine.setActiveTheme(installedId);
                         const entry = themeEngine.getThemeEntry(installedId);
-                        if (entry) applyThumb(entry);
+                        if (entry?.thumbFile) applyThumb(entry);
                         previewArea.queue_draw();
                     }
                     _rebuildThemeRows();
                 } else {
-                    const errDlg = new Adw.MessageDialog({
+                    _showDialog({
                         heading: _("Install failed"),
-                        body: _("The folder must contain a metadata.json and a .theme.js file."),
-                        transient_for: root,
-                        modal: true,
+                        body: _("The folder must contain a metadata.json or a .theme.js file."),
+                        responses: [["close", _("OK")]],
+                        root,
+                        onResponse: () => {},
                     });
-                    errDlg.add_response("close", _("OK"));
-                    errDlg.connect("response", (_d) => { _d.destroy(); });
-                    errDlg.present();
                 }
             } catch (_) {}
         });
@@ -226,7 +278,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
 
     const installFileRow = new Adw.ActionRow({
         title: _("Install .theme.js File"),
-        subtitle: _("Load a single-file theme (no metadata)"),
+        subtitle: _("Single-file theme without metadata"),
         activatable: true,
     });
     installFileRow.add_prefix(new Gtk.Image({ icon_name: "document-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
@@ -240,7 +292,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
         store.append(filter);
         dlg.filters = store;
         dlg.default_filter = filter;
-        const root = page.get_root?.() ?? null;
+        const root = _getRoot(page);
         dlg.open(root, null, (d, res) => {
             try {
                 const file = d.open_finish(res);
@@ -252,7 +304,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                         settings.set_string("progress-theme-id", loadedId);
                         themeEngine.setActiveTheme(loadedId);
                         const entry = themeEngine.getThemeEntry(loadedId);
-                        if (entry) applyThumb(entry);
+                        if (entry?.thumbFile) applyThumb(entry);
                         previewArea.queue_draw();
                     }
                     _rebuildThemeRows();
@@ -264,47 +316,57 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
 
     const installUrlRow = new Adw.ActionRow({
         title: _("Install from URL"),
-        subtitle: _("GitHub, Codeberg, GitLab or any raw .theme.js link"),
+        subtitle: _("GitHub, Codeberg, GitLab \u2014 repo, subfolder, or raw .theme.js"),
         activatable: true,
     });
     installUrlRow.add_prefix(new Gtk.Image({ icon_name: "network-receive-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
     installUrlRow.add_suffix(new Gtk.Image({ icon_name: "go-next-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
     installUrlRow.connect("activated", () => {
-        const root = page.get_root?.() ?? null;
+        const root = _getRoot(page);
 
         const urlEntry = new Gtk.Entry({
-            placeholder_text: "https://github.com/user/repo  or  https://codeberg.org/user/repo",
+            placeholder_text: _("https://github.com/user/repo/tree/main/subfolder"),
             hexpand: true,
             activates_default: true,
         });
 
-        const spinner = new Gtk.Spinner({ halign: Gtk.Align.CENTER, visible: false });
+        const progressBar = new Gtk.ProgressBar({
+            visible: false,
+            show_text: true,
+            hexpand: true,
+        });
+
+        const fileCountLabel = new Gtk.Label({
+            label: "",
+            xalign: 0,
+            visible: false,
+            css_classes: ["caption", "dim-label"],
+        });
 
         const statusLabel = new Gtk.Label({
             label: "",
             wrap: true,
             xalign: 0,
             visible: false,
+            css_classes: ["dim-label"],
         });
+
+        const progressBox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 4 });
+        progressBox.append(progressBar);
+        progressBox.append(fileCountLabel);
 
         const contentBox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 10, margin_top: 4 });
         contentBox.append(urlEntry);
-        contentBox.append(spinner);
+        contentBox.append(progressBox);
         contentBox.append(statusLabel);
 
-        const dlg = new Adw.MessageDialog({
-            heading: _("Install Theme from URL"),
-            body: _("Paste a GitHub, Codeberg, GitLab repository URL, or a direct .theme.js file link."),
-            transient_for: root,
-            modal: true,
-            extra_child: contentBox,
-        });
-        dlg.add_response("cancel", _("Cancel"));
-        dlg.add_response("install", _("Install"));
-        dlg.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED);
-        dlg.set_default_response("install");
-
-        let _cancellable = null;
+        const _STAGE_LABELS = {
+            listing:     _("Listing files\u2026"),
+            downloading: _("Downloading\u2026"),
+            extracting:  _("Extracting\u2026"),
+            installing:  _("Installing\u2026"),
+            done:        _("Done"),
+        };
 
         const _setStatus = (msg, isError) => {
             statusLabel.label = msg;
@@ -312,66 +374,148 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             statusLabel.visible = !!msg;
         };
 
-        dlg.connect("response", (_d, resp) => {
-            if (resp === "cancel") {
-                if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
-                dlg.destroy();
-                return;
-            }
-            if (resp !== "install") { dlg.destroy(); return; }
+        const _onProgress = (stage, fraction, detail) => {
+            GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                if (destroyedRef.value) return GLib.SOURCE_REMOVE;
+                progressBar.visible = true;
+                progressBar.fraction = Math.max(0, Math.min(1, fraction));
+                progressBar.text = _STAGE_LABELS[stage] ?? stage;
+                if (detail) {
+                    fileCountLabel.label = detail;
+                    fileCountLabel.visible = true;
+                } else {
+                    fileCountLabel.visible = false;
+                }
+                return GLib.SOURCE_REMOVE;
+            });
+        };
 
+        let _cancellable = null;
+        let _dlgWidget = null;
+
+        const _doInstall = () => {
             const input = urlEntry.text.trim();
             if (!input) return;
 
             const norm = normaliseThemeUrl(input);
             if (!norm.ok) {
-                _setStatus(_("Unrecognised URL. Use a GitHub, Codeberg, or GitLab repo/file link."), true);
+                _setStatus(_("Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."), true);
                 return;
             }
 
-            dlg.set_response_enabled("install", false);
+            if (_dlgWidget) {
+                try { _dlgWidget.set_response_enabled?.("install", false); } catch (_) {}
+                try { _dlgWidget.set_response_enabled?.("cancel", false); } catch (_) {}
+            }
             urlEntry.sensitive = false;
-            spinner.start();
-            spinner.visible = true;
-            _setStatus(_("Downloading\u2026"), false);
+            progressBar.visible = true;
+            progressBar.fraction = 0;
+            progressBar.text = _("Starting\u2026");
+            fileCountLabel.visible = false;
+            _setStatus("", false);
 
             _cancellable = new Gio.Cancellable();
             const cancel = _cancellable;
 
-            themeEngine.installThemeFromUrl(norm.url, norm.single, cancel, norm.subdir ?? null).then(result => {
+            themeEngine.installThemeFromUrl(
+                norm.url, norm.single, cancel,
+                norm.subdir ?? null, _onProgress,
+                norm._cbRepoName ?? null, norm._cbBranch ?? null
+            ).then(result => {
                 if (cancel.is_cancelled()) return;
                 _cancellable = null;
-                dlg.destroy();
-                if (result.id) {
+                try { _dlgWidget?.close?.(); _dlgWidget?.destroy?.(); } catch (_) {}
+                if (result?.id) {
                     settings.set_string("progress-theme-id", result.id);
                     themeEngine.setActiveTheme(result.id);
-                    const te = themeEngine.getThemeEntry(result.id);
-                    if (te?.thumbFile) applyThumb(te);
+                    const entry = themeEngine.getThemeEntry(result.id);
+                    if (entry?.thumbFile) {
+                        applyThumb({ id: result.id, thumbFile: entry.thumbFile });
+                    } else if (result.thumbFile) {
+                        applyThumb({ id: result.id, thumbFile: result.thumbFile });
+                    }
                     previewArea.queue_draw();
                 }
                 _rebuildThemeRows();
             }).catch(err => {
                 if (cancel.is_cancelled()) return;
                 _cancellable = null;
-                spinner.stop();
-                spinner.visible = false;
-                dlg.set_response_enabled("install", true);
-                dlg.set_response_enabled("cancel", true);
+                progressBar.visible = false;
+                fileCountLabel.visible = false;
+                if (_dlgWidget) {
+                    try { _dlgWidget.set_response_enabled?.("install", true); } catch (_) {}
+                    try { _dlgWidget.set_response_enabled?.("cancel", true); } catch (_) {}
+                }
                 urlEntry.sensitive = true;
                 const msg = err?.message ?? String(err);
                 const friendly = {
                     empty_response: _("The server returned an empty response. Check the URL."),
-                    extract_failed: _("Could not extract the archive. Make sure \u2018unzip\u2019 or \u2018tar\u2019 is installed."),
-                    no_theme_found: _("No theme found in the repository. It must contain a metadata.json and a .theme.js file."),
+                    extract_failed: _("Could not extract the archive. Ensure \u2018unzip\u2019 or \u2018tar\u2019 is installed."),
+                    no_theme_found: _("No theme found. The folder must contain metadata.json or a .theme.js file."),
                 };
                 _setStatus(friendly[msg] ?? _("Download failed: %s").format(msg), true);
             });
-        });
+        };
 
-        cleanups.push(() => { if (_cancellable) { _cancellable.cancel(); _cancellable = null; } });
+        const useAlert = typeof Adw.AlertDialog !== "undefined";
 
-        dlg.present();
-        urlEntry.grab_focus();
+        if (useAlert) {
+            const dlg = new Adw.AlertDialog({
+                heading: _("Install Theme from URL"),
+                body: _("Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."),
+                extra_child: contentBox,
+            });
+            dlg.add_response("cancel", _("Cancel"));
+            dlg.add_response("install", _("Install"));
+            dlg.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED);
+            dlg.set_default_response("install");
+            _dlgWidget = dlg;
+
+            dlg.connect("response", (_d, resp) => {
+                if (resp === "cancel") {
+                    if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
+                    return;
+                }
+                if (resp === "install") _doInstall();
+            });
+
+            cleanups.push(() => {
+                if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
+            });
+
+            dlg.present(root);
+            urlEntry.grab_focus();
+        } else {
+            const dlg = new Adw.MessageDialog({
+                heading: _("Install Theme from URL"),
+                body: _("Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."),
+                transient_for: root,
+                modal: true,
+                extra_child: contentBox,
+            });
+            dlg.add_response("cancel", _("Cancel"));
+            dlg.add_response("install", _("Install"));
+            dlg.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED);
+            dlg.set_default_response("install");
+            _dlgWidget = dlg;
+
+            dlg.connect("response", (_d, resp) => {
+                if (resp === "cancel") {
+                    if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
+                    dlg.destroy();
+                    return;
+                }
+                if (resp !== "install") { dlg.destroy(); return; }
+                _doInstall();
+            });
+
+            cleanups.push(() => {
+                if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
+            });
+
+            dlg.present();
+            urlEntry.grab_focus();
+        }
     });
     themeGroup.add(installUrlRow);
 
@@ -388,26 +532,22 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             GLib.file_set_contents(destPath, SAMPLE_THEME_SRC);
             themeEngine.installThemeFile(destPath);
             _rebuildThemeRows();
-            const dialog = new Adw.MessageDialog({
+            _showDialog({
                 heading: _("Theme file created"),
                 body: _("Edit the file to create your custom theme:\n%s").format(destPath),
-                transient_for: page.get_root?.() ?? null,
-                modal: true,
+                responses: [["ok", _("Open Folder")], ["close", _("OK")]],
+                defaultResponse: "close",
+                root: _getRoot(page),
+                onResponse: (resp) => {
+                    if (resp === "ok") {
+                        try {
+                            Gio.AppInfo.launch_default_for_uri(
+                                Gio.File.new_for_path(USER_THEMES_DIR).get_uri(), null
+                            );
+                        } catch (_) {}
+                    }
+                },
             });
-            dialog.add_response("ok", _("Open Folder"));
-            dialog.add_response("close", _("OK"));
-            dialog.set_response_appearance("ok", Adw.ResponseAppearance.SUGGESTED);
-            dialog.connect("response", (_d, resp) => {
-                if (resp === "ok") {
-                    try {
-                        Gio.AppInfo.launch_default_for_uri(
-                            Gio.File.new_for_path(USER_THEMES_DIR).get_uri(), null
-                        );
-                    } catch (_) {}
-                }
-                dialog.destroy();
-            });
-            dialog.present();
         } catch (_) {}
     });
     themeGroup.add(createRow);
@@ -444,8 +584,8 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
     themeGroup.add(docsRow);
 
     const browseRow = new Adw.ActionRow({
-        title: _("Theme Installation and sharing guide"),
-        subtitle: _("Learn how to install and share you're themes"),
+        title: _("Theme Installation & Sharing Guide"),
+        subtitle: _("Learn how to install and share themes"),
         activatable: true,
     });
     browseRow.add_prefix(new Gtk.Image({ icon_name: "emblem-shared-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));

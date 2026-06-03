@@ -179,18 +179,27 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             if (destroyedRef.value) return GLib.SOURCE_REMOVE;
             const adj = scrollWin.get_vadjustment();
             if (!adj) return GLib.SOURCE_REMOVE;
-            let child = themeListBox.get_first_child();
-            let index = 0;
             const themes = themeEngine.listThemes();
+            let targetIndex = -1;
             for (let i = 0; i < themes.length; i++) {
-                if (themes[i].id === themeId) { index = i; break; }
+                if (themes[i].id === themeId) { targetIndex = i; break; }
             }
-            const total = themes.length;
-            if (total <= 1) return GLib.SOURCE_REMOVE;
-            const upper = adj.get_upper();
+            if (targetIndex < 0) return GLib.SOURCE_REMOVE;
+            let offsetY = 0;
+            let rowHeight = 0;
+            let rowChild = themeListBox.get_first_child();
+            let idx = 0;
+            while (rowChild) {
+                const h = rowChild.get_allocated_height();
+                if (idx === targetIndex) { rowHeight = h; break; }
+                offsetY += h;
+                rowChild = rowChild.get_next_sibling();
+                idx++;
+            }
             const pageSize = adj.get_page_size();
-            const target = (index / total) * (upper - pageSize);
-            adj.set_value(Math.max(0, Math.min(upper - pageSize, target)));
+            const upper = adj.get_upper();
+            const center = offsetY + rowHeight / 2 - pageSize / 2;
+            adj.set_value(Math.max(0, Math.min(upper - pageSize, center)));
             return GLib.SOURCE_REMOVE;
         });
     };
@@ -210,8 +219,9 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             child = next;
         }
 
-        const themes = themeEngine.listThemes();
         const currentId = getCurrentThemeId();
+        const _all = themeEngine.listThemes();
+        const themes = [..._all.filter(t => t.id === currentId), ..._all.filter(t => t.id !== currentId)];
 
         for (const t of themes) {
             const isActive = t.id === currentId;
@@ -318,6 +328,9 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                 return GLib.SOURCE_REMOVE;
             });
         }
+
+        const activeId = getCurrentThemeId();
+        if (activeId) _scrollToTheme(activeId);
     };
 
     _rebuildThemeRows();
@@ -633,17 +646,15 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
     });
     authoringGroup.add(docsRow);
 
-    const browseRow = new Adw.ActionRow({
-        title: _("Theme Installation & Sharing Guide"),
-        subtitle: _("Learn how to install and share themes"),
-        activatable: true,
-    });
-    browseRow.add_prefix(new Gtk.Image({ icon_name: "emblem-shared-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
-    browseRow.add_suffix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
-    browseRow.connect("activated", () => {
-        try { Gio.AppInfo.launch_default_for_uri("https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEMES.md", null); } catch (_) {}
-    });
-    browseRow.add(browseRow);
+    const browseRow = new Adw.ActionRow({ activatable: true });
+        browseRow.set_title(_("Theme Installation &amp; Sharing Guide"));
+        browseRow.set_subtitle(_("Learn how to install and share themes"));
+        browseRow.add_prefix(new Gtk.Image({ icon_name: "emblem-shared-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+        browseRow.add_suffix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
+        browseRow.connect("activated", () => {
+            try { Gio.AppInfo.launch_default_for_uri("https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEMES.md", null); } catch (_) {}
+        });
+        authoringGroup.add(browseRow);
 
     return { themeGroup };
 }

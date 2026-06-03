@@ -7,9 +7,11 @@ import * as Main from "resource:///org/gnome/shell/ui/main.js";
 import GLib from "gi://GLib";
 import { MediaIndicator } from "./utils/indicator.js";
 import * as Mpris from "resource:///org/gnome/shell/ui/mpris.js";
+import { installDefaultThemesIfNeeded } from "./utils/DefaultThemeInstaller.js";
 
 export default class MediaExtension extends Extension {
   enable() {
+    installDefaultThemesIfNeeded();
     this._settings = this.getSettings();
     this._repositionDebounceId = null;
     this._settingsChangedId = 0;
@@ -111,9 +113,7 @@ export default class MediaExtension extends Extension {
         index,
         position,
       );
-    } catch (e) {
-      console.error("[advanced-media-controller] reposition failed:", e);
-    }
+    } catch (e) {}
   }
 
   /**
@@ -180,9 +180,7 @@ export default class MediaExtension extends Extension {
             "The setting has no effect here.",
         );
       }
-    } catch (e) {
-      console.error("[advanced-media-controller] _applyHideDefaultPlayer:", e);
-    }
+    } catch (e) {}
   }
 
   _updateDefaultPlayerVisibility(shouldReset = false) {

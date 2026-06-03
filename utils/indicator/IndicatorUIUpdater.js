@@ -1,8 +1,66 @@
 import * as Main from "resource:///org/gnome/shell/ui/main.js";
 
+const BROWSER_MPRIS_PREFIXES = [
+  "firefox",
+  "chromium",
+  "chrome",
+  "google-chrome",
+  "brave",
+  "opera",
+  "vivaldi",
+  "microsoft-edge",
+  "epiphany",
+  "falkon",
+  "midori",
+  "waterfox",
+  "librewolf",
+  "floorp",
+];
+
 export class IndicatorUIUpdater {
   constructor(indicator) {
     this._indicator = indicator;
+  }
+
+  _isBrowserPlayer(name) {
+    if (!name) return false;
+    const lower = name.toLowerCase();
+    return BROWSER_MPRIS_PREFIXES.some((prefix) => lower.includes(prefix));
+  }
+
+  _browserIsIdle(name, manager) {
+    if (!this._isBrowserPlayer(name)) return false;
+    try {
+      const info = manager.getPlayerInfo(name);
+      if (!info) return true;
+      if (info.status === "Playing" || info.status === "Paused") return false;
+      if (info.status === "Stopped" && info.title) return false;
+      return true;
+    } catch (_) {
+      return true;
+    }
+  }
+
+  _findBestFallback(players, exclude, manager) {
+    let paused = null;
+    let stoppedWithTitle = null;
+    let stoppedAny = null;
+
+    for (const name of players) {
+      if (name === exclude) continue;
+      try {
+        const pInfo = manager.getPlayerInfo(name);
+        if (!pInfo) continue;
+        if (pInfo.status === "Playing") return name;
+        if (pInfo.status === "Paused" && !paused) paused = name;
+        if (pInfo.status === "Stopped") {
+          if (pInfo.title && !stoppedWithTitle) stoppedWithTitle = name;
+          if (!stoppedAny && !this._isBrowserPlayer(name)) stoppedAny = name;
+        }
+      } catch (_) {}
+    }
+
+    return paused ?? stoppedWithTitle ?? stoppedAny ?? null;
   }
 
   updateVisibility() {
@@ -35,15 +93,11 @@ export class IndicatorUIUpdater {
         return;
       }
 
-      // Re-evaluate multi-playing state before visibility decision
       this._indicator._state.refreshMultiPlayingState(manager);
 
       const currentPlayer = this._indicator._state._currentPlayer;
       const info = currentPlayer ? manager.getPlayerInfo(currentPlayer) : null;
 
-      // Show for Playing or Paused. Also show for Stopped if the player is
-      // still registered
-      // briefly between tracks or when the remote stream is paused
       const currentHasMedia =
         info && (info.status === "Playing" || info.status === "Paused");
       const currentIsStopped = info && info.status === "Stopped";
@@ -53,8 +107,34 @@ export class IndicatorUIUpdater {
         return;
       }
 
-      // Current player is Stopped or unknown — try to switch to a better one,
-      // but keep the indicator visible as long as any player is registered
+      if (currentIsStopped && currentPlayer) {
+        const currentIsIdleBrowser = this._browserIsIdle(currentPlayer, manager);
+
+        if (currentIsIdleBrowser) {
+          const fallback = this._findBestFallback(
+            players,
+            currentPlayer,
+            manager,
+          );
+          if (fallback) {
+            if (!this._indicator._state.autoSwitchBlocked)
+              this._indicator._state._currentPlayer = fallback;
+            this.updateUI();
+            this.updateTabs();
+            this._indicator.show();
+            return;
+          }
+          this._indicator._state._currentPlayer = null;
+          this._indicator._panelUI.stopScrolling();
+          this._indicator._panelUI.label.hide();
+          this._indicator.hide();
+          return;
+        }
+
+        this._indicator.show();
+        return;
+      }
+
       if (!this._indicator._state.autoSwitchBlocked) {
         for (const name of players) {
           const pInfo = manager.getPlayerInfo(name);
@@ -62,7 +142,6 @@ export class IndicatorUIUpdater {
             pInfo &&
             (pInfo.status === "Playing" || pInfo.status === "Paused")
           ) {
-            // Auto-switch — no user intent, so do NOT set manuallySelected
             this._indicator._state._currentPlayer = name;
             this.updateUI();
             this._indicator.show();
@@ -80,19 +159,6 @@ export class IndicatorUIUpdater {
             return;
           }
         }
-      }
-
-      // No Playing/Paused player found, but players ARE registered.
-      // Only stay visible if the current player is Stopped (between tracks /
-      // stream briefly dropped) — NOT when the player has fully vanished.
-      // This prevents the panel lingering after a browser tab is closed.
-      if (currentIsStopped && currentPlayer) {
-        // Give a short grace window: the player stays registered for a beat
-        // after the tab closes.  We stay visible here; the "removed" callback
-        // in IndicatorPlayerHandlers will clear _currentPlayer and trigger
-        // another updateVisibility which will then hit the hide() below.
-        this._indicator.show();
-        return;
       }
 
       this._indicator.hide();
@@ -166,15 +232,12 @@ export class IndicatorUIUpdater {
         this._indicator._state._currentPlayer,
       );
 
-      // Hide if show-track-name is off, or if info is missing and we have
-      // no cached text to fall back to
       if (!showTrackName) {
         this._indicator._panelUI.stopScrolling();
         this._indicator._panelUI.label.hide();
         return;
       }
 
-      // If the player is actively Playing or Paused, build and cache the text
       if (info && (info.status === "Playing" || info.status === "Paused")) {
         const showArtist = this._indicator._settings.get_boolean("show-artist");
         const separator =
@@ -184,7 +247,6 @@ export class IndicatorUIUpdater {
         if (showArtist && info.artists && info.artists.length > 0)
           text += separator + info.artists.join(", ");
 
-        // Cache so we can re-display it if the player briefly reports Stopped
         this._lastLabelText = text;
 
         this._indicator._panelUI.startScrolling(
@@ -196,20 +258,25 @@ export class IndicatorUIUpdater {
         return;
       }
 
-      // Player is Stopped or info unavailable
-      // Show the last known track text as a static label so the panel doesn't
-      // go blank the moment the stream is paused remotely
+      if (this._isBrowserPlayer(this._indicator._state._currentPlayer)) {
+        if (!(info && info.title)) {
+          this._lastLabelText = null;
+          this._indicator._panelUI.stopScrolling();
+          this._indicator._panelUI.label.hide();
+          return;
+        }
+      }
+
       if (this._lastLabelText) {
         this._indicator._panelUI.startScrolling(
           this._lastLabelText,
           this._indicator._settings,
-          "Paused", // treat as Paused → static label, no scrolling
+          "Paused",
         );
         this._indicator._panelUI.label.show();
         return;
       }
 
-      // Nothing to show.
       this._indicator._panelUI.stopScrolling();
       this._indicator._panelUI.label.hide();
     } catch (e) {}

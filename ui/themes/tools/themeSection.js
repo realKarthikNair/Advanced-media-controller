@@ -6,30 +6,25 @@ import GdkPixbuf from "gi://GdkPixbuf";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 import { normaliseThemeUrl } from "../../../utils/core/ThemeEngine.js";
 import { showThemeInfoDialog } from "../themeInfoDialog.js";
-import { USER_THEMES_DIR, SAMPLE_THEME_SRC, THUMB_SIZE } from "../constants.js";
+import { resolveGifPath, loadFirstFrame } from "../helpers/previewHelpers.js";
+import { USER_THEMES_DIR, SAMPLE_THEME_SRC, THUMB_SIZE, PRESET_GIFS } from "../constants.js";
+
+const _BUILTIN_MEDIA_MAP = Object.fromEntries(
+    PRESET_GIFS.map(p => [p.themeId, p.file])
+);
 
 function _showDialog({ heading, body, responses, defaultResponse, root, onResponse }) {
     const useAlert = typeof Adw.AlertDialog !== "undefined";
-
     if (useAlert) {
         const dlg = new Adw.AlertDialog({ heading, body });
-        for (const [id, label] of responses)
-            dlg.add_response(id, label);
-        if (defaultResponse)
-            dlg.set_default_response(defaultResponse);
+        for (const [id, label] of responses) dlg.add_response(id, label);
+        if (defaultResponse) dlg.set_default_response(defaultResponse);
         dlg.connect("response", (_d, resp) => onResponse(resp));
         dlg.present(root ?? null);
     } else {
-        const dlg = new Adw.MessageDialog({
-            heading,
-            body,
-            transient_for: root ?? null,
-            modal: true,
-        });
-        for (const [id, label] of responses)
-            dlg.add_response(id, label);
-        if (defaultResponse)
-            dlg.set_default_response(defaultResponse);
+        const dlg = new Adw.MessageDialog({ heading, body, transient_for: root ?? null, modal: true });
+        for (const [id, label] of responses) dlg.add_response(id, label);
+        if (defaultResponse) dlg.set_default_response(defaultResponse);
         dlg.connect("response", (_d, resp) => { dlg.destroy(); onResponse(resp); });
         dlg.present();
     }
@@ -47,30 +42,24 @@ function _hasInfo(t) {
     return !t.builtin && !!(t.author || t.version || t.description || t.repoUrl);
 }
 
-function _loadThumbPixbuf(thumbFile) {
-    if (!thumbFile) return null;
-    try {
-        return GdkPixbuf.Pixbuf.new_from_file_at_scale(thumbFile, THUMB_SIZE, THUMB_SIZE, true);
-    } catch (_) {
-        return null;
+function _resolveBuiltinPixbuf(t, extensionDir) {
+    if (t.thumbFile) {
+        try {
+            return GdkPixbuf.Pixbuf.new_from_file_at_scale(t.thumbFile, THUMB_SIZE, THUMB_SIZE, true);
+        } catch (_) {}
     }
+    const mediaFile = _BUILTIN_MEDIA_MAP[t.id];
+    if (mediaFile && extensionDir) {
+        const resolved = resolveGifPath(extensionDir, mediaFile);
+        if (resolved) return loadFirstFrame(resolved, THUMB_SIZE);
+    }
+    return null;
 }
 
-function _makeThumbWidget(t, themeEngine) {
+function _makeAnimatedThumbWidget(t, themeEngine, extensionDir, cleanups, destroyedRef) {
     const entry = themeEngine.getThemeEntry ? themeEngine.getThemeEntry(t.id) : null;
     const themeObj = entry?.theme ?? null;
-
-    const pixbuf = _loadThumbPixbuf(t.thumbFile);
-
-    if (!themeObj || typeof themeObj.drawThumb !== "function") {
-        if (pixbuf) {
-            const img = new Gtk.Image({ pixel_size: THUMB_SIZE, valign: Gtk.Align.CENTER });
-            img.set_from_pixbuf(pixbuf);
-            return img;
-        }
-        const iconName = t.builtin ? "image-x-generic-symbolic" : "applications-graphics-symbolic";
-        return new Gtk.Image({ icon_name: iconName, pixel_size: THUMB_SIZE, valign: Gtk.Align.CENTER, opacity: 0.5 });
-    }
+    const pixbuf = _resolveBuiltinPixbuf(t, extensionDir);
 
     const size = THUMB_SIZE;
     const area = new Gtk.DrawingArea({
@@ -78,19 +67,59 @@ function _makeThumbWidget(t, themeEngine) {
         content_height: size,
         valign: Gtk.Align.CENTER,
     });
+
+    if (!themeObj || typeof themeObj.drawThumb !== "function") {
+        if (pixbuf) {
+            area.set_draw_func((_w, cr) => {
+                const TAU = Math.PI * 2;
+                cr.save();
+                cr.arc(size / 2, size / 2, size / 2, 0, TAU);
+                cr.clip();
+                try {
+                    const { Gdk } = globalThis._themeGdk ?? {};
+                    if (Gdk) { Gdk.cairo_set_source_pixbuf(cr, pixbuf, 0, 0); cr.paint(); }
+                } catch (_) {}
+                cr.restore();
+            });
+        } else {
+            area.set_draw_func((_w, cr) => {
+                const TAU = Math.PI * 2;
+                const cx = size / 2, cy = size / 2, r = size / 2 - 1;
+                cr.save();
+                cr.setSourceRGBA(0.208, 0.518, 0.894, 1);
+                cr.arc(cx, cy, r, 0, TAU);
+                cr.fill();
+                cr.setSourceRGBA(1, 1, 1, 0.3);
+                cr.setLineWidth(1.5);
+                cr.arc(cx, cy, r - 0.75, 0, TAU);
+                cr.stroke();
+                cr.restore();
+            });
+        }
+        return area;
+    }
+
+    let offset = 0;
     area.set_draw_func((_w, cr) => {
         const tctx = {
             cr, size,
             ratio: 0.5,
-            offset: 0,
-            isPlaying: false,
-            cx: size / 2,
-            cy: size / 2,
-            r: size / 2 - 1,
+            offset,
+            isPlaying: true,
+            cx: size / 2, cy: size / 2, r: size / 2 - 1,
             pixbuf,
         };
         try { themeObj.drawThumb(tctx); } catch (_) {}
     });
+
+    let animId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
+        if (destroyedRef.value) return GLib.SOURCE_REMOVE;
+        offset = (offset + 2) % 10000;
+        area.queue_draw();
+        return GLib.SOURCE_CONTINUE;
+    });
+    cleanups.push(() => { if (animId) { GLib.source_remove(animId); animId = null; } });
+
     return area;
 }
 
@@ -98,18 +127,18 @@ function _getRoot(page) {
     try { return page.get_root?.() ?? null; } catch (_) { return null; }
 }
 
-export function buildThemeGroup(page, settings, themeEngine, previewArea, applyThemeThumb, getCurrentThemeId, cleanups, destroyedRef) {
+export function buildThemeGroup(page, settings, themeEngine, previewArea, applyThemeThumb, getCurrentThemeId, cleanups, destroyedRef, extensionDir) {
     const applyThumb = applyThemeThumb;
 
     const themeGroup = new Adw.PreferencesGroup({
         title: _("Theme"),
-        description: _("Choose a built-in theme or install a custom theme"),
+        description: _("Choose a built-in theme or install a custom one"),
     });
     page.add(themeGroup);
 
     const scrollWin = new Gtk.ScrolledWindow({
-        min_content_height: 400,
-        max_content_height: 680,
+        min_content_height: 360,
+        max_content_height: 620,
         vscrollbar_policy: Gtk.PolicyType.AUTOMATIC,
         hscrollbar_policy: Gtk.PolicyType.NEVER,
         margin_top: 2,
@@ -126,6 +155,17 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
     scrollRow.set_child(scrollWin);
     themeGroup.add(scrollRow);
 
+    const _rowAnimCleanups = [];
+    cleanups.push(() => {
+        for (const fn of _rowAnimCleanups) { try { fn(); } catch (_) {} }
+        _rowAnimCleanups.length = 0;
+    });
+
+    const _clearRowAnims = () => {
+        for (const fn of _rowAnimCleanups) { try { fn(); } catch (_) {} }
+        _rowAnimCleanups.length = 0;
+    };
+
     const _activateTheme = (t) => {
         settings.set_string("progress-theme-id", t.id);
         themeEngine.setActiveTheme(t.id);
@@ -136,6 +176,11 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
 
     const _rebuildThemeRows = () => {
         if (destroyedRef.value) return;
+
+        const vadj = scrollWin.get_vadjustment();
+        const savedScroll = vadj ? vadj.get_value() : 0;
+
+        _clearRowAnims();
 
         let child = themeListBox.get_first_child();
         while (child) {
@@ -158,12 +203,11 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
 
             if (isActive) row.add_css_class("accent");
 
-            row.add_prefix(_makeThumbWidget(t, themeEngine));
+            const thumbWidget = _makeAnimatedThumbWidget(t, themeEngine, extensionDir, _rowAnimCleanups, destroyedRef);
+            row.add_prefix(thumbWidget);
 
             const check = new Gtk.CheckButton({ valign: Gtk.Align.CENTER, active: isActive });
-            check.connect("toggled", () => {
-                if (check.active) _activateTheme(t);
-            });
+            check.connect("toggled", () => { if (check.active) _activateTheme(t); });
             row.add_prefix(check);
 
             row.connect("activated", () => { _activateTheme(t); });
@@ -244,6 +288,15 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
 
             themeListBox.append(row);
         }
+
+        if (savedScroll > 0) {
+            GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+                if (destroyedRef.value) return GLib.SOURCE_REMOVE;
+                const adj = scrollWin.get_vadjustment();
+                if (adj) adj.set_value(savedScroll);
+                return GLib.SOURCE_REMOVE;
+            });
+        }
     };
 
     _rebuildThemeRows();
@@ -255,6 +308,9 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
         _rebuildThemeRows();
     });
     cleanups.push(() => { try { settings.disconnect(idTheme); } catch (_) {} });
+
+    const installGroup = new Adw.PreferencesGroup({ title: _("Install Themes") });
+    page.add(installGroup);
 
     const installRow = new Adw.ActionRow({
         title: _("Install Theme Folder"),
@@ -293,7 +349,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             } catch (_) {}
         });
     });
-    themeGroup.add(installRow);
+    installGroup.add(installRow);
 
     const installFileRow = new Adw.ActionRow({
         title: _("Install .theme.js File"),
@@ -331,7 +387,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             } catch (_) {}
         });
     });
-    themeGroup.add(installFileRow);
+    installGroup.add(installFileRow);
 
     const installUrlRow = new Adw.ActionRow({
         title: _("Install from URL"),
@@ -349,26 +405,9 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             activates_default: true,
         });
 
-        const progressBar = new Gtk.ProgressBar({
-            visible: false,
-            show_text: true,
-            hexpand: true,
-        });
-
-        const fileCountLabel = new Gtk.Label({
-            label: "",
-            xalign: 0,
-            visible: false,
-            css_classes: ["caption", "dim-label"],
-        });
-
-        const statusLabel = new Gtk.Label({
-            label: "",
-            wrap: true,
-            xalign: 0,
-            visible: false,
-            css_classes: ["dim-label"],
-        });
+        const progressBar = new Gtk.ProgressBar({ visible: false, show_text: true, hexpand: true });
+        const fileCountLabel = new Gtk.Label({ label: "", xalign: 0, visible: false, css_classes: ["caption", "dim-label"] });
+        const statusLabel = new Gtk.Label({ label: "", wrap: true, xalign: 0, visible: false, css_classes: ["dim-label"] });
 
         const progressBox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 4 });
         progressBox.append(progressBar);
@@ -399,12 +438,8 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                 progressBar.visible = true;
                 progressBar.fraction = Math.max(0, Math.min(1, fraction));
                 progressBar.text = _STAGE_LABELS[stage] ?? stage;
-                if (detail) {
-                    fileCountLabel.label = detail;
-                    fileCountLabel.visible = true;
-                } else {
-                    fileCountLabel.visible = false;
-                }
+                if (detail) { fileCountLabel.label = detail; fileCountLabel.visible = true; }
+                else fileCountLabel.visible = false;
                 return GLib.SOURCE_REMOVE;
             });
         };
@@ -448,11 +483,8 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                     settings.set_string("progress-theme-id", result.id);
                     themeEngine.setActiveTheme(result.id);
                     const entry = themeEngine.getThemeEntry(result.id);
-                    if (entry?.thumbFile) {
-                        applyThumb({ id: result.id, thumbFile: entry.thumbFile });
-                    } else if (result.thumbFile) {
-                        applyThumb({ id: result.id, thumbFile: result.thumbFile });
-                    }
+                    if (entry?.thumbFile) applyThumb({ id: result.id, thumbFile: entry.thumbFile });
+                    else if (result.thumbFile) applyThumb({ id: result.id, thumbFile: result.thumbFile });
                     previewArea.queue_draw();
                 }
                 _rebuildThemeRows();
@@ -489,19 +521,11 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             dlg.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED);
             dlg.set_default_response("install");
             _dlgWidget = dlg;
-
             dlg.connect("response", (_d, resp) => {
-                if (resp === "cancel") {
-                    if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
-                    return;
-                }
+                if (resp === "cancel") { if (_cancellable) { _cancellable.cancel(); _cancellable = null; } return; }
                 if (resp === "install") _doInstall();
             });
-
-            cleanups.push(() => {
-                if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
-            });
-
+            cleanups.push(() => { if (_cancellable) { _cancellable.cancel(); _cancellable = null; } });
             dlg.present(root);
             urlEntry.grab_focus();
         } else {
@@ -517,26 +541,20 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             dlg.set_response_appearance("install", Adw.ResponseAppearance.SUGGESTED);
             dlg.set_default_response("install");
             _dlgWidget = dlg;
-
             dlg.connect("response", (_d, resp) => {
-                if (resp === "cancel") {
-                    if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
-                    dlg.destroy();
-                    return;
-                }
+                if (resp === "cancel") { if (_cancellable) { _cancellable.cancel(); _cancellable = null; } dlg.destroy(); return; }
                 if (resp !== "install") { dlg.destroy(); return; }
                 _doInstall();
             });
-
-            cleanups.push(() => {
-                if (_cancellable) { _cancellable.cancel(); _cancellable = null; }
-            });
-
+            cleanups.push(() => { if (_cancellable) { _cancellable.cancel(); _cancellable = null; } });
             dlg.present();
             urlEntry.grab_focus();
         }
     });
-    themeGroup.add(installUrlRow);
+    installGroup.add(installUrlRow);
+
+    const authoringGroup = new Adw.PreferencesGroup({ title: _("Authoring") });
+    page.add(authoringGroup);
 
     const createRow = new Adw.ActionRow({
         title: _("Create New Theme"),
@@ -559,17 +577,13 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                 root: _getRoot(page),
                 onResponse: (resp) => {
                     if (resp === "ok") {
-                        try {
-                            Gio.AppInfo.launch_default_for_uri(
-                                Gio.File.new_for_path(USER_THEMES_DIR).get_uri(), null
-                            );
-                        } catch (_) {}
+                        try { Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(USER_THEMES_DIR).get_uri(), null); } catch (_) {}
                     }
                 },
             });
         } catch (_) {}
     });
-    themeGroup.add(createRow);
+    authoringGroup.add(createRow);
 
     const userDirRow = new Adw.ActionRow({
         title: _("Open Themes Folder"),
@@ -578,13 +592,9 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
     });
     userDirRow.add_prefix(new Gtk.Image({ icon_name: "folder-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
     userDirRow.connect("activated", () => {
-        try {
-            Gio.AppInfo.launch_default_for_uri(
-                Gio.File.new_for_path(USER_THEMES_DIR).get_uri(), null
-            );
-        } catch (_) {}
+        try { Gio.AppInfo.launch_default_for_uri(Gio.File.new_for_path(USER_THEMES_DIR).get_uri(), null); } catch (_) {}
     });
-    themeGroup.add(userDirRow);
+    authoringGroup.add(userDirRow);
 
     const docsRow = new Adw.ActionRow({
         title: _("Theme Authoring Guide"),
@@ -594,13 +604,9 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
     docsRow.add_prefix(new Gtk.Image({ icon_name: "help-contents-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
     docsRow.add_suffix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
     docsRow.connect("activated", () => {
-        try {
-            Gio.AppInfo.launch_default_for_uri(
-                "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEME_SYSTEM.md", null
-            );
-        } catch (_) {}
+        try { Gio.AppInfo.launch_default_for_uri("https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEME_SYSTEM.md", null); } catch (_) {}
     });
-    themeGroup.add(docsRow);
+    authoringGroup.add(docsRow);
 
     const browseRow = new Adw.ActionRow({
         title: _("Theme Installation & Sharing Guide"),
@@ -610,13 +616,9 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
     browseRow.add_prefix(new Gtk.Image({ icon_name: "emblem-shared-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
     browseRow.add_suffix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
     browseRow.connect("activated", () => {
-        try {
-            Gio.AppInfo.launch_default_for_uri(
-                "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEMES.md", null
-            );
-        } catch (_) {}
+        try { Gio.AppInfo.launch_default_for_uri("https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEMES.md", null); } catch (_) {}
     });
-    themeGroup.add(browseRow);
+    authoringGroup.add(browseRow);
 
     return { themeGroup };
 }

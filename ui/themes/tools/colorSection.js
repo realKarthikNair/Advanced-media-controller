@@ -8,7 +8,7 @@ import { TAU, COLOR_PRESETS } from "../constants.js";
 export function buildColorGroup(page, settings, previewArea, getCurrentColor, getUseSystemColor, cleanups, destroyedRef) {
     const colorGroup = new Adw.PreferencesGroup({
         title: _("Bar Colour"),
-        description: _("Used by themes that respect the bar colour setting"),
+        description: _("Applied by themes that respect the bar colour setting"),
     });
     page.add(colorGroup);
 
@@ -39,15 +39,28 @@ export function buildColorGroup(page, settings, previewArea, getCurrentColor, ge
         subtitle: _("Click the swatch to open the colour picker"),
         activatable: false,
     });
-    colorBtn = new Gtk.ColorButton({ valign: Gtk.Align.CENTER, use_alpha: false, sensitive: !getUseSystemColor() });
-    try { const rgba = new Gdk.RGBA(); rgba.parse(getCurrentColor()); colorBtn.rgba = rgba; } catch (_) {}
+    colorBtn = new Gtk.ColorButton({
+        valign: Gtk.Align.CENTER,
+        use_alpha: false,
+        sensitive: !getUseSystemColor(),
+    });
+    try {
+        const rgba = new Gdk.RGBA();
+        rgba.parse(getCurrentColor());
+        colorBtn.rgba = rgba;
+    } catch (_) {}
+
     colorBtn.connect("color-set", () => {
         try { settings.set_string("progress-bar-color", rgbaToHex(colorBtn.get_rgba())); } catch (_) {}
     });
 
     const idBarColor = settings.connect("changed::progress-bar-color", () => {
         if (destroyedRef.value) return;
-        try { const rgba = new Gdk.RGBA(); rgba.parse(getCurrentColor()); colorBtn.rgba = rgba; } catch (_) {}
+        try {
+            const rgba = new Gdk.RGBA();
+            rgba.parse(getCurrentColor());
+            colorBtn.rgba = rgba;
+        } catch (_) {}
         previewArea.queue_draw();
     });
     cleanups.push(() => { try { settings.disconnect(idBarColor); } catch (_) {} });
@@ -55,31 +68,35 @@ export function buildColorGroup(page, settings, previewArea, getCurrentColor, ge
     colorRow.add_suffix(colorBtn);
     colorGroup.add(colorRow);
 
-    const colorPresetsGroup = new Adw.PreferencesGroup({ title: _("Colour Presets") });
-    page.add(colorPresetsGroup);
+    const presetsGroup = new Adw.PreferencesGroup({ title: _("Colour Presets") });
+    page.add(presetsGroup);
 
     const colorFlow = new Gtk.FlowBox({
         max_children_per_line: 10,
         min_children_per_line: 4,
         selection_mode: Gtk.SelectionMode.NONE,
         homogeneous: true,
-        column_spacing: 6,
-        row_spacing: 6,
-        margin_top: 6, margin_bottom: 6, margin_start: 6, margin_end: 6,
+        column_spacing: 8,
+        row_spacing: 8,
+        margin_top: 8,
+        margin_bottom: 8,
+        margin_start: 8,
+        margin_end: 8,
     });
 
     for (const cp of COLOR_PRESETS) {
         const btn = new Gtk.Button({ tooltip_text: cp.label, css_classes: ["flat"] });
-        const swatch = new Gtk.DrawingArea({ content_width: 24, content_height: 24 });
+        const swatch = new Gtk.DrawingArea({ content_width: 28, content_height: 28 });
         swatch.set_draw_func((_w, cr) => {
             const rgba = new Gdk.RGBA();
             rgba.parse(cp.hex);
+            const cx = 14, cy = 14, r = 12;
             cr.setSourceRGBA(rgba.red, rgba.green, rgba.blue, 1.0);
-            cr.arc(12, 12, 11, 0, TAU);
+            cr.arc(cx, cy, r, 0, TAU);
             cr.fill();
-            cr.setSourceRGBA(0, 0, 0, 0.15);
-            cr.setLineWidth(1);
-            cr.arc(12, 12, 11, 0, TAU);
+            cr.setSourceRGBA(0, 0, 0, 0.12);
+            cr.setLineWidth(1.5);
+            cr.arc(cx, cy, r, 0, TAU);
             cr.stroke();
         });
         btn.set_child(swatch);
@@ -92,7 +109,7 @@ export function buildColorGroup(page, settings, previewArea, getCurrentColor, ge
 
     const colorFlowRow = new Adw.ActionRow({ activatable: false });
     colorFlowRow.set_child(colorFlow);
-    colorPresetsGroup.add(colorFlowRow);
+    presetsGroup.add(colorFlowRow);
 
-    return { colorGroup, colorPresetsGroup };
+    return { colorGroup, colorPresetsGroup: presetsGroup };
 }

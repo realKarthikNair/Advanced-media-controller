@@ -15,6 +15,7 @@ export function buildPreview(themeEngine, getUseNativeSlider, getCurrentColor, g
             const styleCtx = previewArea.get_style_context();
             const color = styleCtx.get_color();
             const fillColor = { r: 0.208, g: 0.518, b: 0.894 };
+
             if (!getUseSystemColor()) {
                 const hex = getCurrentColor();
                 try {
@@ -26,6 +27,7 @@ export function buildPreview(themeEngine, getUseNativeSlider, getCurrentColor, g
                     }
                 } catch (_) {}
             }
+
             const th = 4;
             const r = 2;
             const margin = PREVIEW_MARGIN;
@@ -33,20 +35,27 @@ export function buildPreview(themeEngine, getUseNativeSlider, getCurrentColor, g
             const trackY = H / 2;
             const ty = trackY - th / 2;
             const fillEnd = margin + Math.max(0, Math.min(1, previewRatio)) * trackW;
+
             cr.save();
             cr.setSourceRGBA(color.red, color.green, color.blue, 0.15);
             roundedRectCr(cr, margin, ty, trackW, th, r);
             cr.fill();
+
             if (previewRatio > 0) {
                 const fillW = Math.max(th, fillEnd - margin);
                 cr.setSourceRGBA(fillColor.r, fillColor.g, fillColor.b, 1.0);
                 roundedRectCr(cr, margin, ty, fillW, th, r);
                 cr.fill();
             }
+
             const thumbR = 7;
             cr.setSourceRGBA(fillColor.r, fillColor.g, fillColor.b, 1.0);
             cr.arc(fillEnd, trackY, thumbR, 0, TAU);
             cr.fill();
+            cr.setSourceRGBA(1, 1, 1, 0.4);
+            cr.setLineWidth(1.5);
+            cr.arc(fillEnd, trackY, thumbR - 0.75, 0, TAU);
+            cr.stroke();
             cr.restore();
             return;
         }

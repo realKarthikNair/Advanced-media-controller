@@ -51,12 +51,17 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     } catch (_) {}
 
     const previewGroup = new Adw.PreferencesGroup({
-        title: _("Live Preview"),
-        description: _("Drag the slider to preview any position"),
+        title: _("Preview"),
+        description: _("Drag the slider to preview any playback position"),
     });
     page.add(previewGroup);
 
-    const previewBox = new Gtk.Box({ orientation: Gtk.Orientation.VERTICAL, spacing: 8, margin_top: 8, margin_bottom: 8 });
+    const previewBox = new Gtk.Box({
+        orientation: Gtk.Orientation.VERTICAL,
+        spacing: 6,
+        margin_top: 10,
+        margin_bottom: 4,
+    });
     previewBox.append(previewArea);
 
     const previewSlider = new Gtk.Scale({
@@ -82,7 +87,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
 
     const nativeSliderRow = new Adw.ActionRow({
         title: _("Use Native GTK Slider"),
-        subtitle: _("Follows your system theme colour automatically; disables all custom themes"),
+        subtitle: _("Follows your system theme colour automatically; disables custom themes"),
     });
     const nativeSwitch = new Gtk.Switch({ valign: Gtk.Align.CENTER, active: getUseNativeSlider() });
     nativeSwitch.connect("notify::active", () => {
@@ -105,7 +110,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
 
     buildThemeGroup(
         page, settings, themeEngine, previewArea,
-        _applyThemeThumb, getCurrentThemeId, _cleanups, destroyedRef
+        _applyThemeThumb, getCurrentThemeId, _cleanups, destroyedRef, extensionDir
     );
 
     buildGifGroup(
@@ -124,10 +129,14 @@ export function buildProgressBarPage(page, settings, extensionDir) {
 
     const resetRow = new Adw.ActionRow({
         title: _("Reset to Defaults"),
-        subtitle: _("Revert to Default theme, disable GIF thumb, restore GNOME Blue"),
+        subtitle: _("Revert to Default theme, disable animated thumb, restore GNOME Blue"),
         activatable: true,
     });
-    resetRow.add_prefix(new Gtk.Image({ icon_name: "edit-clear-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+    resetRow.add_prefix(new Gtk.Image({
+        icon_name: "edit-clear-symbolic",
+        pixel_size: 20,
+        valign: Gtk.Align.CENTER,
+    }));
     resetRow.connect("activated", () => {
         settings.set_string("progress-theme-id", "default");
         settings.set_boolean("progress-gif-enabled", false);

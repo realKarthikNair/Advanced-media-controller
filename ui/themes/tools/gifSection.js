@@ -9,18 +9,20 @@ import { USER_THEMES_DIR, THUMB_SIZE, TAU, PRESET_GIFS } from "../constants.js";
 
 export function buildGifGroup(page, settings, themeEngine, previewArea, getPreviewGifPixbuf, setPreviewGifPixbuf, getCurrentGifPath, extensionDir, cleanups, destroyedRef) {
     const gifGroup = new Adw.PreferencesGroup({
-        title: _("Animated Thumb (GIF / WebP)"),
-        description: _("Replaces the thumb ball with an animated image. Auto-applied when a theme with a bundled thumb is selected."),
+        title: _("Animated Thumb"),
+        description: _("Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."),
     });
     page.add(gifGroup);
 
     const THUMB_PREVIEW_SIZE = 48;
+
     const thumbPreviewArea = new Gtk.DrawingArea({
         content_width: THUMB_PREVIEW_SIZE,
         content_height: THUMB_PREVIEW_SIZE,
         valign: Gtk.Align.CENTER,
         halign: Gtk.Align.CENTER,
     });
+
     let thumbPreviewOffset = 0;
     thumbPreviewArea.set_draw_func((_widget, cr) => {
         const theme = themeEngine.getActiveTheme();
@@ -58,12 +60,15 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
     cleanups.push(() => { try { settings.disconnect(idThemeId); } catch (_) {} });
 
     const thumbPreviewRow = new Adw.ActionRow({
-        title: _("Thumb Preview"),
-        subtitle: _("Live preview of the current thumb ball"),
+        title: _("Live Thumb Preview"),
+        subtitle: _("Current thumb ball animation"),
         activatable: false,
     });
     thumbPreviewRow.add_suffix(thumbPreviewArea);
     gifGroup.add(thumbPreviewRow);
+
+    const presetsGroup = new Adw.PreferencesGroup({ title: _("Preset Animations") });
+    page.add(presetsGroup);
 
     for (const preset of PRESET_GIFS) {
         const resolvedPath = resolveGifPath(extensionDir, preset.file);
@@ -78,18 +83,28 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
         });
 
         if (thumbPixbuf) {
-            const img = new Gtk.DrawingArea({ content_width: THUMB_SIZE, content_height: THUMB_SIZE, valign: Gtk.Align.CENTER });
+            const img = new Gtk.DrawingArea({
+                content_width: THUMB_SIZE,
+                content_height: THUMB_SIZE,
+                valign: Gtk.Align.CENTER,
+            });
             img.set_draw_func((_w, cr) => {
                 cr.save();
                 cr.arc(THUMB_SIZE / 2, THUMB_SIZE / 2, THUMB_SIZE / 2, 0, TAU);
                 cr.clip();
-                Gdk.cairo_set_source_pixbuf(cr, thumbPixbuf, 0, 0);
-                cr.paint();
+                try {
+                    const { Gdk } = globalThis._themeGdk ?? {};
+                    if (Gdk) { Gdk.cairo_set_source_pixbuf(cr, thumbPixbuf, 0, 0); cr.paint(); }
+                } catch (_) {}
                 cr.restore();
             });
             row.add_prefix(img);
         } else {
-            row.add_prefix(new Gtk.Image({ icon_name: "image-missing-symbolic", pixel_size: THUMB_SIZE, valign: Gtk.Align.CENTER }));
+            row.add_prefix(new Gtk.Image({
+                icon_name: "image-missing-symbolic",
+                pixel_size: THUMB_SIZE,
+                valign: Gtk.Align.CENTER,
+            }));
         }
 
         if (resolvedPath) {
@@ -111,14 +126,17 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
             });
             row.add_suffix(applyBtn);
         }
-        gifGroup.add(row);
+        presetsGroup.add(row);
     }
+
+    const customGroup = new Adw.PreferencesGroup({ title: _("Custom Animation") });
+    page.add(customGroup);
 
     let gifPathRow;
 
     const uploadRow = new Adw.ActionRow({
-        title: _("Upload Custom GIF / WebP"),
-        subtitle: getCurrentGifPath() || _("None"),
+        title: _("Upload GIF / WebP"),
+        subtitle: getCurrentGifPath() || _("None selected"),
         activatable: true,
     });
     uploadRow.add_prefix(new Gtk.Image({ icon_name: "document-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
@@ -126,7 +144,7 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
     gifPathRow = uploadRow;
 
     const _updateGifPathRow = () => {
-        if (gifPathRow) gifPathRow.subtitle = getCurrentGifPath() || _("None");
+        if (gifPathRow) gifPathRow.subtitle = getCurrentGifPath() || _("None selected");
     };
 
     const idGifPathUpload = settings.connect("changed::progress-gif-path", () => {
@@ -176,7 +194,7 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
             } catch (_) {}
         });
     });
-    gifGroup.add(uploadRow);
+    customGroup.add(uploadRow);
 
     const clearGifRow = new Adw.ActionRow({
         title: _("Clear Animated Thumb"),
@@ -184,8 +202,10 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
         activatable: true,
     });
     clearGifRow.add_prefix(new Gtk.Image({
-        icon_name: "user-trash-symbolic", pixel_size: 20,
-        valign: Gtk.Align.CENTER, css_classes: ["error"],
+        icon_name: "user-trash-symbolic",
+        pixel_size: 20,
+        valign: Gtk.Align.CENTER,
+        css_classes: ["error"],
     }));
     clearGifRow.connect("activated", () => {
         settings.set_string("progress-gif-path", "");
@@ -194,23 +214,19 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
         previewArea.queue_draw();
         _updateGifPathRow();
     });
-    gifGroup.add(clearGifRow);
+    customGroup.add(clearGifRow);
 
     const thumbLink = new Adw.ActionRow({
-        title: _("Get Animated Thumb"),
-        subtitle: _("Download Animated Stickers Here"),
+        title: _("Find More Stickers"),
+        subtitle: _("Browse animated stickers on GIPHY"),
         activatable: true,
     });
-    thumbLink.add_prefix(new Gtk.Image({ icon_name: "help-contents-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
-    thumbLink.add_suffix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
+    thumbLink.add_prefix(new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
+    thumbLink.add_suffix(new Gtk.Image({ icon_name: "go-next-symbolic", pixel_size: 16, valign: Gtk.Align.CENTER }));
     thumbLink.connect("activated", () => {
-        try {
-            Gio.AppInfo.launch_default_for_uri(
-                "https://giphy.com/?type=stickers", null
-            );
-        } catch (_) {}
+        try { Gio.AppInfo.launch_default_for_uri("https://giphy.com/?type=stickers", null); } catch (_) {}
     });
-    gifGroup.add(thumbLink);
+    customGroup.add(thumbLink);
 
     return { gifGroup, _updateGifPathRow };
 }

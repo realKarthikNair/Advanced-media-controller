@@ -13,6 +13,8 @@ import { buildThemeGroup } from "./tools/themeSection.js";
 import { buildGifGroup } from "./tools/gifSection.js";
 import { buildColorGroup } from "./tools/colorSection.js";
 
+
+
 export function buildProgressBarPage(page, settings, extensionDir) {
     GLib.mkdir_with_parents(USER_THEMES_DIR, 0o755);
 
@@ -112,6 +114,8 @@ export function buildProgressBarPage(page, settings, extensionDir) {
         page, settings, themeEngine, previewArea,
         _applyThemeThumb, getCurrentThemeId, _cleanups, destroyedRef, extensionDir
     );
+
+  
 
     buildGifGroup(
         page, settings, themeEngine, previewArea,

@@ -174,6 +174,27 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
         _rebuildThemeRows();
     };
 
+    const _scrollToTheme = (themeId) => {
+        GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+            if (destroyedRef.value) return GLib.SOURCE_REMOVE;
+            const adj = scrollWin.get_vadjustment();
+            if (!adj) return GLib.SOURCE_REMOVE;
+            let child = themeListBox.get_first_child();
+            let index = 0;
+            const themes = themeEngine.listThemes();
+            for (let i = 0; i < themes.length; i++) {
+                if (themes[i].id === themeId) { index = i; break; }
+            }
+            const total = themes.length;
+            if (total <= 1) return GLib.SOURCE_REMOVE;
+            const upper = adj.get_upper();
+            const pageSize = adj.get_page_size();
+            const target = (index / total) * (upper - pageSize);
+            adj.set_value(Math.max(0, Math.min(upper - pageSize, target)));
+            return GLib.SOURCE_REMOVE;
+        });
+    };
+
     const _rebuildThemeRows = () => {
         if (destroyedRef.value) return;
 
@@ -280,7 +301,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                     css_classes: ["flat"],
                     tooltip_text: _("Theme info"),
                 });
-                infoBtn.connect("clicked", () => { showThemeInfoDialog(page, t); });
+                infoBtn.connect("clicked", () => { showThemeInfoDialog(page, t, themeEngine); });
                 suffixBox.append(infoBtn);
             }
 
@@ -314,7 +335,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
 
     const installRow = new Adw.ActionRow({
         title: _("Install Theme Folder"),
-        subtitle: _("Folder with metadata.json and a .theme.js file"),
+        subtitle: _("Folder with a .theme.js file (and optional metadata.json)"),
         activatable: true,
     });
     installRow.add_prefix(new Gtk.Image({ icon_name: "folder-open-symbolic", pixel_size: 20, valign: Gtk.Align.CENTER }));
@@ -337,10 +358,11 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                         previewArea.queue_draw();
                     }
                     _rebuildThemeRows();
+                    if (installedId) _scrollToTheme(installedId);
                 } else {
                     _showDialog({
                         heading: _("Install failed"),
-                        body: _("The folder must contain a metadata.json or a .theme.js file."),
+                        body: _("The folder must contain a .theme.js file."),
                         responses: [["close", _("OK")]],
                         root,
                         onResponse: () => {},
@@ -383,6 +405,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                         previewArea.queue_draw();
                     }
                     _rebuildThemeRows();
+                    if (loadedId) _scrollToTheme(loadedId);
                 }
             } catch (_) {}
         });
@@ -400,7 +423,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
         const root = _getRoot(page);
 
         const urlEntry = new Gtk.Entry({
-            placeholder_text: _("https://github.com/user/repo/tree/main/subfolder"),
+            placeholder_text: _("https://codeberg.org/user/repo"),
             hexpand: true,
             activates_default: true,
         });
@@ -474,7 +497,8 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
             themeEngine.installThemeFromUrl(
                 norm.url, norm.single, cancel,
                 norm.subdir ?? null, _onProgress,
-                norm._cbRepoName ?? null, norm._cbBranch ?? null
+                norm._cbRepoName ?? null, norm._cbBranch ?? null,
+                norm
             ).then(result => {
                 if (cancel.is_cancelled()) return;
                 _cancellable = null;
@@ -488,6 +512,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                     previewArea.queue_draw();
                 }
                 _rebuildThemeRows();
+                if (result?.id) _scrollToTheme(result.id);
             }).catch(err => {
                 if (cancel.is_cancelled()) return;
                 _cancellable = null;
@@ -502,7 +527,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
                 const friendly = {
                     empty_response: _("The server returned an empty response. Check the URL."),
                     extract_failed: _("Could not extract the archive. Ensure \u2018unzip\u2019 or \u2018tar\u2019 is installed."),
-                    no_theme_found: _("No theme found. The folder must contain metadata.json or a .theme.js file."),
+                    no_theme_found: _("No theme found. The folder must contain a .theme.js file."),
                 };
                 _setStatus(friendly[msg] ?? _("Download failed: %s").format(msg), true);
             });
@@ -618,7 +643,7 @@ export function buildThemeGroup(page, settings, themeEngine, previewArea, applyT
     browseRow.connect("activated", () => {
         try { Gio.AppInfo.launch_default_for_uri("https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEMES.md", null); } catch (_) {}
     });
-    authoringGroup.add(browseRow);
+    browseRow.add(browseRow);
 
     return { themeGroup };
 }

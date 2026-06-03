@@ -111,7 +111,7 @@ export function showThemeInfoDialog(page, t, themeEngine) {
         const subLabel = new Gtk.Label({
             label: parts.join("  ·  "),
             xalign: 0,
-            css_classes: ["dim-label", "caption" ,"bold"],
+             css_classes: ["repo-link"],
         });
         metaBox.append(subLabel);
     }
@@ -137,7 +137,7 @@ export function showThemeInfoDialog(page, t, themeEngine) {
             use_markup: true,
             xalign: 0,
             wrap: true,
-            css_classes: ["dim-label", "caption"],
+            css_classes: ["repo-link"],
         });
         contentBox.append(urlLabel);
     }

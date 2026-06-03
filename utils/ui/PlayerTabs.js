@@ -11,7 +11,42 @@ import {
 } from "../icon/IconResolver.js";
 import { playerConstant } from "./playerConstant.js";
 
-// Default icon sizes — used when settings keys are absent or set to 0
+const _BROWSER_MPRIS_PREFIXES = [
+  "firefox",
+  "chromium",
+  "chrome",
+  "google-chrome",
+  "brave",
+  "opera",
+  "vivaldi",
+  "microsoft-edge",
+  "epiphany",
+  "falkon",
+  "midori",
+  "waterfox",
+  "librewolf",
+  "floorp",
+];
+
+function _isBrowserPlayer(name) {
+  if (!name) return false;
+  const lower = name.toLowerCase();
+  return _BROWSER_MPRIS_PREFIXES.some((prefix) => lower.includes(prefix));
+}
+
+function _browserPlayerHasMedia(playerName, manager) {
+  if (!manager || !playerName) return false;
+  try {
+    const info = manager.getPlayerInfo(playerName);
+    if (!info) return false;
+    if (info.status === "Playing" || info.status === "Paused") return true;
+    if (info.status === "Stopped" && info.title) return true;
+    return false;
+  } catch (_) {
+    return false;
+  }
+}
+
 const _DEFAULT_TAB_ICON_SIZE    = 18;
 const _DEFAULT_SINGLE_ICON_SIZE = 28;
 
@@ -415,6 +450,21 @@ export const PlayerTabs = GObject.registerClass(
       this._dark = _isDarkTheme();
 
       if (players.length <= 1) {
+        if (
+          currentPlayer &&
+          _isBrowserPlayer(currentPlayer) &&
+          !_browserPlayerHasMedia(currentPlayer, manager)
+        ) {
+          this._singleRow.hide();
+          this._singleRow.opacity = 0;
+          this._switcherRow.hide();
+          this._switcherRow.opacity = 0;
+          this._cancelAllClickTimers();
+          this._destroyTabButtons();
+          this._tabRow.destroy_all_children();
+          return;
+        }
+
         const gicon = currentPlayer
           ? resolveGicon(currentPlayer, manager)
           : Gio.ThemedIcon.new("audio-x-generic-symbolic");
@@ -437,13 +487,53 @@ export const PlayerTabs = GObject.registerClass(
         this._destroyTabButtons();
         this._tabRow.destroy_all_children();
       } else {
+        const visiblePlayers = players.filter((p) => {
+          if (!_isBrowserPlayer(p)) return true;
+          return _browserPlayerHasMedia(p, manager);
+        });
+
+        if (visiblePlayers.length === 0) {
+          this._singleRow.hide();
+          this._singleRow.opacity = 0;
+          this._switcherRow.hide();
+          this._switcherRow.opacity = 0;
+          this._cancelAllClickTimers();
+          this._destroyTabButtons();
+          this._tabRow.destroy_all_children();
+          return;
+        }
+
+        if (visiblePlayers.length === 1) {
+          const solo = visiblePlayers[0];
+          const gicon = resolveGicon(solo, manager);
+
+          this._singleColourGicon = gicon;
+          this._singlePlayerName = solo;
+          this._singleManager = manager || null;
+
+          this._singleIcon.gicon = gicon;
+          applyMonochromeToIcon(
+            this._singleIcon,
+            gicon,
+            solo,
+            manager,
+            this._isMonochrome(),
+          );
+
+          this._activateSingleMode();
+          this._cancelAllClickTimers();
+          this._destroyTabButtons();
+          this._tabRow.destroy_all_children();
+          return;
+        }
+
         this._tabRow.style = _switcherFrameStyle(this._dark);
         this._activateMultiMode();
         this._cancelAllClickTimers();
         this._destroyTabButtons();
         this._tabRow.destroy_all_children();
 
-        for (const pName of players) {
+        for (const pName of visiblePlayers) {
           const entry = this._createTab(pName, currentPlayer, manager);
           this._buttonEntries.push(entry);
           this._tabRow.add_child(entry.button);

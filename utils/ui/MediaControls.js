@@ -356,7 +356,7 @@ export const MediaControls = GObject.registerClass(
 
       this._signalIds = this._signalIds.filter(({ source, id }) => {
         if (source === this._controlButtons) {
-          try { source.disconnect(id); } catch (_) {}
+          source.disconnect(id);
           return false;
         }
         return true;
@@ -796,9 +796,7 @@ export const MediaControls = GObject.registerClass(
         this._albumArt = null;
       }
 
-      try {
-        PlayerTabs.clearIconCache();
-      } catch (_) {}
+      PlayerTabs.clearIconCache();
 
       super.destroy();
     }

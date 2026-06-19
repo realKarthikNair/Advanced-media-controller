@@ -94,20 +94,10 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
   _refreshInstancesList(settings) {
     const { instancesGroup, instanceRows } = this._vinylHelpers;
 
-    for (const row of instanceRows.values()) {
-      try {
-        instancesGroup.remove(row);
-      } catch (_e) {}
-    }
+    for (const row of instanceRows.values()) instancesGroup.remove(row);
     instanceRows.clear();
 
-    const rawInstances = (() => {
-      try {
-        return settings.get_strv("vinyl-app-instances") ?? [];
-      } catch (_e) {
-        return [];
-      }
-    })();
+    const rawInstances = settings.get_strv("vinyl-app-instances") ?? [];
 
     const enabledIds = settings.get_strv("vinyl-app-ids");
 
@@ -338,11 +328,10 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
       this._renameInstance(settings, normId, newName, resolvedName);
     });
 
-    let parent = this._vinylHelpers.instancesGroup?.get_root?.();
+    let parent = this._vinylHelpers.instancesGroup.get_root();
     if (!(parent instanceof Gtk.Window)) parent = null;
     dialog.present(parent);
 
-   
     const mapId = entryRow.connect("map", () => {
       entryRow.grab_focus();
       entryRow.disconnect(mapId);
@@ -350,70 +339,60 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
   }
 
   _renameInstance(settings, normId, newName, resolvedName) {
-    try {
-      const existing = settings.get_strv("vinyl-app-instances") ?? [];
-      const isComposite = normId.includes("--");
-      const updated = existing.map((raw) => {
-        try {
-          const obj = JSON.parse(raw);
-          const lower = (obj.id ?? "").toLowerCase();
-          const isMatch = isComposite
-            ? lower === normId
-            : lower === normId || lower.split(".").pop() === normId;
-          if (isMatch) {
-            if (!newName) {
-              const copy = Object.assign({}, obj);
-              delete copy.customName;
-              return JSON.stringify(copy);
-            }
-            return JSON.stringify({ ...obj, customName: newName });
+    const existing = settings.get_strv("vinyl-app-instances") ?? [];
+    const isComposite = normId.includes("--");
+    const updated = existing.map((raw) => {
+      try {
+        const obj = JSON.parse(raw);
+        const lower = (obj.id ?? "").toLowerCase();
+        const isMatch = isComposite
+          ? lower === normId
+          : lower === normId || lower.split(".").pop() === normId;
+        if (isMatch) {
+          if (!newName) {
+            const copy = Object.assign({}, obj);
+            delete copy.customName;
+            return JSON.stringify(copy);
           }
-        } catch (_) {}
-        return raw;
-      });
-      settings.set_strv("vinyl-app-instances", updated);
-    } catch (_e) {
-      console.error("AMC prefs: failed to rename instance:", _e);
-    }
+          return JSON.stringify({ ...obj, customName: newName });
+        }
+      } catch (_) {}
+      return raw;
+    });
+    settings.set_strv("vinyl-app-instances", updated);
   }
 
   _updateInstanceEnabledField(settings, normId, enabledValue) {
-    try {
-      const existing = settings.get_strv("vinyl-app-instances") ?? [];
-      const isComposite = normId.includes("--");
-      const updated = existing.map((raw) => {
-        try {
-          const obj = JSON.parse(raw);
-          const lower = (obj.id ?? "").toLowerCase();
-          const isMatch = isComposite
-            ? lower === normId
-            : lower === normId || lower.split(".").pop() === normId;
-          if (isMatch) {
-            return JSON.stringify({ ...obj, enabled: enabledValue });
-          }
-        } catch (_) {}
-        return raw;
-      });
-      settings.set_strv("vinyl-app-instances", updated);
-    } catch (_e) {}
+    const existing = settings.get_strv("vinyl-app-instances") ?? [];
+    const isComposite = normId.includes("--");
+    const updated = existing.map((raw) => {
+      try {
+        const obj = JSON.parse(raw);
+        const lower = (obj.id ?? "").toLowerCase();
+        const isMatch = isComposite
+          ? lower === normId
+          : lower === normId || lower.split(".").pop() === normId;
+        if (isMatch) return JSON.stringify({ ...obj, enabled: enabledValue });
+      } catch (_) {}
+      return raw;
+    });
+    settings.set_strv("vinyl-app-instances", updated);
   }
 
   _deleteInstance(settings, id, normId) {
-    try {
-      const existing = settings.get_strv("vinyl-app-instances") ?? [];
-      const isComposite = normId.includes("--");
-      const filtered = existing.filter((raw) => {
-        try {
-          const obj = JSON.parse(raw);
-          const lower = (obj.id ?? "").toLowerCase();
-          if (isComposite) return lower !== normId;
-          return lower !== normId && lower.split(".").pop() !== normId;
-        } catch (_) {
-          return true;
-        }
-      });
-      settings.set_strv("vinyl-app-instances", filtered);
-    } catch (_e) {}
+    const existing = settings.get_strv("vinyl-app-instances") ?? [];
+    const isComposite = normId.includes("--");
+    const filtered = existing.filter((raw) => {
+      try {
+        const obj = JSON.parse(raw);
+        const lower = (obj.id ?? "").toLowerCase();
+        if (isComposite) return lower !== normId;
+        return lower !== normId && lower.split(".").pop() !== normId;
+      } catch (_) {
+        return true;
+      }
+    });
+    settings.set_strv("vinyl-app-instances", filtered);
     this._setAppVinylState(settings, id, normId, false);
   }
 
@@ -582,13 +561,7 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
 
     const enabledIds = settings.get_strv("vinyl-app-ids");
 
-    const rawInstances = (() => {
-      try {
-        return settings.get_strv("vinyl-app-instances") ?? [];
-      } catch (_e) {
-        return [];
-      }
-    })();
+    const rawInstances = settings.get_strv("vinyl-app-instances") ?? [];
 
     const shownInstanceIds = new Set();
     const instanceRows = [];
@@ -779,18 +752,16 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
               busName: "",
               enabled: true,
             });
-            try {
-              const existing = settings.get_strv("vinyl-app-instances") ?? [];
-              const deduped = existing.filter((raw) => {
-                try {
-                  return JSON.parse(raw).id?.toLowerCase() !== normId;
-                } catch (_) {
-                  return true;
-                }
-              });
-              deduped.push(record);
-              settings.set_strv("vinyl-app-instances", deduped);
-            } catch (_e) {}
+            const existing = settings.get_strv("vinyl-app-instances") ?? [];
+            const deduped = existing.filter((raw) => {
+              try {
+                return JSON.parse(raw).id?.toLowerCase() !== normId;
+              } catch (_) {
+                return true;
+              }
+            });
+            deduped.push(record);
+            settings.set_strv("vinyl-app-instances", deduped);
           } else {
             this._updateInstanceEnabledField(settings, normId, false);
           }
@@ -856,39 +827,38 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
       tokens.delete(generic);
     }
 
-    try {
-      const allApps = Gio.AppInfo.get_all();
+    const allApps = Gio.AppInfo.get_all();
 
-      for (const app of allApps) {
-        const appId = (app.get_id() ?? "").toLowerCase();
-        if (tokens.has(appId)) return app;
-        const appIdClean = appId.endsWith(".desktop")
-          ? appId.slice(0, -8)
-          : appId;
-        if (tokens.has(appIdClean)) return app;
-      }
+    for (const app of allApps) {
+      const appId = (app.get_id() ?? "").toLowerCase();
+      if (tokens.has(appId)) return app;
+      const appIdClean = appId.endsWith(".desktop")
+        ? appId.slice(0, -8)
+        : appId;
+      if (tokens.has(appIdClean)) return app;
+    }
 
-      for (const app of allApps) {
-        const appId = (app.get_id() ?? "").toLowerCase();
-        const appIdClean = appId.endsWith(".desktop")
-          ? appId.slice(0, -8)
-          : appId;
-        for (const seg of appIdClean.split(".")) {
-          if (seg.length > 2 && tokens.has(seg)) return app;
-        }
+    for (const app of allApps) {
+      const appId = (app.get_id() ?? "").toLowerCase();
+      const appIdClean = appId.endsWith(".desktop")
+        ? appId.slice(0, -8)
+        : appId;
+      for (const seg of appIdClean.split(".")) {
+        if (seg.length > 2 && tokens.has(seg)) return app;
       }
+    }
 
-      for (const app of allApps) {
-        const name = (app.get_display_name() ?? "")
-          .toLowerCase()
-          .replace(/\s+/g, "");
-        if (tokens.has(name)) return app;
-        const firstWord = (app.get_display_name() ?? "")
-          .toLowerCase()
-          .split(/\s+/)[0];
-        if (firstWord.length > 2 && tokens.has(firstWord)) return app;
-      }
-    } catch (_e) {}
+    for (const app of allApps) {
+      const name = (app.get_display_name() ?? "")
+        .toLowerCase()
+        .replace(/\s+/g, "");
+      if (tokens.has(name)) return app;
+      const firstWord = (app.get_display_name() ?? "")
+        .toLowerCase()
+        .split(/\s+/)[0];
+      if (firstWord.length > 2 && tokens.has(firstWord)) return app;
+    }
+
     return null;
   }
 

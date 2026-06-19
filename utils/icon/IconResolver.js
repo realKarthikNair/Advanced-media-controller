@@ -319,20 +319,15 @@ export function applyMonochromeToIcon(stIcon, colourGicon, playerName, manager, 
 }
 
 function _ensureDesaturateEffect(actor) {
-  try {
-    const existing = actor.get_effect("amc-desaturate");
-    if (!existing) {
-      const fx = new Clutter.DesaturateEffect({ factor: 1.0 });
-      actor.add_effect_with_name("amc-desaturate", fx);
-    }
-  } catch (_) {}
+  if (!actor.get_effect("amc-desaturate")) {
+    const fx = new Clutter.DesaturateEffect({ factor: 1.0 });
+    actor.add_effect_with_name("amc-desaturate", fx);
+  }
 }
 
 function _removeDesaturateEffect(actor) {
-  try {
-    if (actor.get_effect("amc-desaturate"))
-      actor.remove_effect_by_name("amc-desaturate");
-  } catch (_) {}
+  if (actor.get_effect("amc-desaturate"))
+    actor.remove_effect_by_name("amc-desaturate");
 }
 
 function _appMatchesIdentity(app, identity) {

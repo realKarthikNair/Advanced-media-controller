@@ -25,7 +25,12 @@ export default class MediaExtension extends Extension {
 
     this._hideDefaultChangedId = this._settings.connect(
       "changed::hide-default-player",
-      () => this._applyHideDefaultPlayer(this._updateDefaultPlayerVisibility()),
+      () => {
+        this._applyHideDefaultPlayer(
+          this._settings.get_boolean("hide-default-player"),
+        );
+        this._updateDefaultPlayerVisibility();
+      },
     );
 
     this._updateDefaultPlayerVisibility();
@@ -67,11 +72,8 @@ export default class MediaExtension extends Extension {
     }
 
     this._applyHideDefaultPlayer(false);
-
-    if (this._indicator) {
-      this._indicator.destroy();
-      this._indicator = null;
-    }
+    this._indicator.destroy();
+    this._indicator = null;
 
     this._updateDefaultPlayerVisibility(true);
 
@@ -96,29 +98,22 @@ export default class MediaExtension extends Extension {
   _repositionIndicator() {
     if (!this._indicator) return;
 
-    try {
-      const container = this._indicator.container;
-      const parent = container.get_parent?.();
-      if (parent) parent.remove_child(container);
+    const container = this._indicator.container;
+    const parent = container.get_parent();
+    if (parent) parent.remove_child(container);
 
-      if (Main.panel.statusArea[this._statusAreaKey])
-        delete Main.panel.statusArea[this._statusAreaKey];
+    delete Main.panel.statusArea[this._statusAreaKey];
 
-      const { position, index } = this._getPanelPlacement();
-      Main.panel.addToStatusArea(
-        this._statusAreaKey,
-        this._indicator,
-        index,
-        position,
-      );
-    } catch (e) {
-      console.error("[advanced-media-controller] reposition failed:", e);
-    }
+    const { position, index } = this._getPanelPlacement();
+    Main.panel.addToStatusArea(
+      this._statusAreaKey,
+      this._indicator,
+      index,
+      position,
+    );
   }
 
-  /**
-   * @returns {{ position: string, index: number }}
-   */
+  /** @returns {{ position: string, index: number }} */
   _getPanelPlacement() {
     const position = this._settings.get_string("panel-position");
     const rawIndex = this._settings.get_int("panel-index");
@@ -136,53 +131,20 @@ export default class MediaExtension extends Extension {
   }
 
   _applyHideDefaultPlayer(hide) {
-    try {
-      const dateMenu = Main.panel.statusArea?.dateMenu;
-      if (!dateMenu) return;
+    const mediaSection = this._getMediaSection();
+    if (mediaSection) mediaSection.visible = !hide;
+  }
 
-      // GNOME 45+ path (mediaSection under _messageList)
-      const mediaSection = dateMenu._messageList?._mediaSection;
-      if (mediaSection) {
-        mediaSection.visible = !hide;
-        return;
-      }
+  // GNOME 48 moved the media section from _messageList._mediaSection to
+  // _messageList._messageView._mediaSource and renamed Mpris.MediaSection
+  // to Mpris.MprisSource. Pre-48 path is kept for 45-47
+  _getMediaSection() {
+    const messageList = Main.panel.statusArea.dateMenu._messageList;
+    return messageList._messageView?._mediaSource ?? messageList._mediaSection;
+  }
 
-      const legacyList = dateMenu._messageList?._mprisMediaPlayersList;
-      if (legacyList) {
-        legacyList.visible = !hide;
-        return;
-      }
-
-      const messageList = dateMenu._messageList;
-      if (!messageList) return;
-
-      let found = false;
-      let child = messageList.get_first_child?.();
-      while (child) {
-        const ctorName = child.constructor?.name ?? "";
-        if (
-          ctorName === "MediaSection" ||
-          ctorName === "MprisSection" ||
-          ctorName === "MprisSource" ||
-          ctorName === "MprisMediaPlayersList"
-        ) {
-          child.visible = !hide;
-          found = true;
-          break;
-        }
-        child = child.get_next_sibling?.();
-      }
-
-      if (!found) {
-        console.info(
-          "[advanced-media-controller] hide-default-player: " +
-            "native media section not found on this GNOME Shell version. " +
-            "The setting has no effect here.",
-        );
-      }
-    } catch (e) {
-      console.error("[advanced-media-controller] _applyHideDefaultPlayer:", e);
-    }
+  _getQuickSettingsMedia() {
+    return Main.panel.statusArea.quickSettings._mediaSection;
   }
 
   _updateDefaultPlayerVisibility(shouldReset = false) {
@@ -190,57 +152,37 @@ export default class MediaExtension extends Extension {
     const hide = this._settings.get_boolean("hide-default-player");
 
     const MprisSource = Mpris.MprisSource ?? Mpris.MediaSection;
-
-    const dateMenu = Main.panel.statusArea?.dateMenu;
-    const mediaSection =
-      dateMenu?._messageList?._messageView?._mediaSource ??
-      dateMenu?._messageList?._mediaSection ??
-      dateMenu?._messageList?._mprisMediaPlayersList ??
-      null;
-
-    const qsMedia =
-      Main.panel.statusArea?.quickSettings?._media ??
-      Main.panel.statusArea?.quickSettings?._mediaSection ??
-      Main.panel.statusArea?.quickSettings?._mprisSection ??
-      null;
+    const mediaSection = this._getMediaSection();
+    const qsMedia = this._getQuickSettingsMedia();
 
     if (shouldReset || hide === false) {
       if (this._injectionManager) {
         this._injectionManager.clear();
         this._injectionManager = null;
       }
+      // kick the proxy callbacks so the native sections repopulate
+      if (mediaSection) mediaSection._onProxyReady?.();
+      if (qsMedia) qsMedia._onProxyReady?.();
+      return;
+    }
 
-      // Restore native proxy callbacks
-      if (mediaSection && mediaSection._onProxyReady)
-        mediaSection._onProxyReady();
-      if (qsMedia && qsMedia._onProxyReady) qsMedia._onProxyReady();
-    } else if (!this._injectionManager && hide === true && MprisSource) {
-      try {
-        this._injectionManager = new InjectionManager();
-        this._injectionManager.overrideMethod(
-          MprisSource.prototype,
-          "_addPlayer",
-          () => {
-            return function () {};
-          },
-        );
-      } catch (e) {
-        console.warn("[advanced-media-controller] InjectionManager failed:", e);
-        this._injectionManager = null;
+    if (this._injectionManager || !MprisSource) return;
+
+    this._injectionManager = new InjectionManager();
+    this._injectionManager.overrideMethod(
+      MprisSource.prototype,
+      "_addPlayer",
+      () => function () {},
+    );
+
+    // evict existing players from both panel sections
+    for (const section of [mediaSection, qsMedia]) {
+      if (!section || !section._players) continue;
+      for (const player of section._players.values()) {
+        const busName = player._busName || player.busName;
+        if (section._onNameOwnerChanged && busName)
+          section._onNameOwnerChanged(null, null, [busName, busName, ""]);
       }
-
-      [mediaSection, qsMedia].forEach((section) => {
-        if (section && section._players) {
-          for (const player of section._players.values()) {
-            const busName = player._busName || player.busName;
-            if (section._onNameOwnerChanged && busName) {
-              try {
-                section._onNameOwnerChanged(null, null, [busName, busName, ""]);
-              } catch (_) {}
-            }
-          }
-        }
-      });
     }
   }
 }

@@ -54,9 +54,7 @@ export class IndicatorPlayerHandlers {
       if (this._indicator._state._tabPinned) {
         this._indicator._state._tabPinned = false;
         // Sync the pin button visual state in the PlayerTabs widget
-        try {
-          this._indicator._controls._playerTabs?.setPinned(false);
-        } catch (_) {}
+        this._indicator._controls._playerTabs.setPinned(false);
       }
       this._selectNextPlayer();
     }
@@ -116,11 +114,36 @@ export class IndicatorPlayerHandlers {
         this._indicator._state._manuallySelected = false;
       }
 
+      if (
+        info &&
+        info.status === "Stopped" &&
+        !this._indicator._state.autoSwitchBlocked &&
+        this._indicator._uiUpdater._browserIsIdle(
+          name,
+          this._indicator._manager,
+        )
+      ) {
+        const players = this._indicator._manager.getPlayers();
+        const fallback = this._indicator._uiUpdater._findBestFallback(
+          players,
+          name,
+          this._indicator._manager,
+        );
+        if (fallback) this._indicator._state._currentPlayer = fallback;
+      }
+
       this._indicator._uiUpdater.updateUI();
       this._indicator._uiUpdater.updateVisibility();
 
       if (this._indicator.menu.isOpen && this._indicator._controls) {
-        this._indicator._controls.update(info, name, this._indicator._manager);
+        const activeInfo = this._indicator._manager.getPlayerInfo(
+          this._indicator._state._currentPlayer,
+        );
+        this._indicator._controls.update(
+          activeInfo,
+          this._indicator._state._currentPlayer,
+          this._indicator._manager,
+        );
       }
     } else if (info && info.status === "Playing") {
       // A different player started Playing
@@ -173,11 +196,14 @@ export class IndicatorPlayerHandlers {
     }
 
     if (players.length > 0) {
-      // Keep the current player set so the indicator stays visible even when
-      // the player reports Stopped (GSConnect, Shortwave, remote streams).
-      this._indicator._state._currentPlayer = players[0];
+      const fallback = this._indicator._uiUpdater._findBestFallback(
+        players,
+        null,
+        this._indicator._manager,
+      );
+      this._indicator._state._currentPlayer = fallback ?? players[0];
+      this._indicator._uiUpdater.updateUI();
       this._indicator._uiUpdater.updateTabs();
-      // updateVisibility will decide show/hide based on the full player list.
       this._indicator._uiUpdater.updateVisibility();
     } else {
       // No players at all — safe to hide.

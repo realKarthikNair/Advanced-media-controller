@@ -4,21 +4,17 @@ import GLib from "gi://GLib";
 const decode = (data) => new TextDecoder().decode(data);
 
 const CACHE_MAX = 80;
-
 const TIMEOUT_S = 6;
 
 export class LyricsClient {
   constructor() {
     this._session = new Soup.Session();
     this._session.timeout = TIMEOUT_S;
-
     this._cache = new Map();
-
     this._inflight = new Map();
   }
 
   /**
-
    * @param {string} title
    * @param {string} artist
    * @param {string} album
@@ -26,25 +22,19 @@ export class LyricsClient {
    * @returns {Promise<{time:number,text:string}[]|null>}
    */
   async getLyrics(title, artist, album, durationSec) {
-    if (!this._session) return null;
     if (!title && !artist) return null;
 
     const key = this._cacheKey(title, artist, album, durationSec);
 
-    if (this._cache.has(key)) {
-      return this._lruGet(key);
-    }
+    if (this._cache.has(key)) return this._lruGet(key);
 
-    if (this._inflight.has(key)) {
-      return this._inflight.get(key);
-    }
+    if (this._inflight.has(key)) return this._inflight.get(key);
 
     const promise = this._fetchAll(title, artist, album, durationSec, key);
     this._inflight.set(key, promise);
 
     try {
-      const result = await promise;
-      return result;
+      return await promise;
     } finally {
       this._inflight.delete(key);
     }
@@ -54,15 +44,13 @@ export class LyricsClient {
     if (!title && !artist) return;
     const key = this._cacheKey(title, artist, album, durationSec);
     if (this._cache.has(key) || this._inflight.has(key)) return;
-    // Fire and forget; result lands in cache
+    // fire-and-forget; result lands in cache for next call
     this.getLyrics(title, artist, album, durationSec).catch(() => {});
   }
 
   destroy() {
-    if (this._session) {
-      this._session.abort();
-      this._session = null;
-    }
+    this._session.abort();
+    this._session = null;
     this._cache.clear();
     this._inflight.clear();
   }
@@ -73,165 +61,131 @@ export class LyricsClient {
 
   _lruGet(key) {
     const v = this._cache.get(key);
+    // move to tail so LRU eviction skips recently used entries
     this._cache.delete(key);
     this._cache.set(key, v);
     return v;
   }
 
   _setCache(key, value) {
-    if (this._cache.size >= CACHE_MAX) {
+    if (this._cache.size >= CACHE_MAX)
       this._cache.delete(this._cache.keys().next().value);
-    }
     this._cache.set(key, value);
   }
 
-  // Fire all three fetches in parallel; resolve with the first non-null result
+  // Fires all three sources in parallel; first truthy result wins.
+  // lrclib exact > lrclib search get priority over ovh (no timestamps).
   async _fetchAll(title, artist, album, durationSec, key) {
-    try {
-      // Build three concurrent promises
-      const exact = this._lrclibExact(title, artist, album, durationSec);
-      const search = this._lrclibSearch(title, artist, durationSec);
-      const ovh = this._lyricsOvh(title, artist, durationSec);
+    const exact = this._lrclibExact(title, artist, album, durationSec);
+    const search = this._lrclibSearch(title, artist, durationSec);
+    const ovh = this._lyricsOvh(title, artist, durationSec);
 
-      // race helper: resolves only on a truthy value, never rejects
-      const firstOf = (p) =>
-        new Promise((res) =>
-          p
-            .then((v) => {
-              if (v) res(v);
-            })
-            .catch(() => {}),
-        );
+    // wraps a promise so it only resolves on a truthy value, never rejects
+    const firstOf = (p) =>
+      new Promise((res) =>
+        p
+          .then((v) => {
+            if (v) res(v);
+          })
+          .catch(() => {}),
+      );
 
-      let result = null;
+    const winner = await Promise.race([
+      Promise.race([firstOf(exact), firstOf(search)]),
+      firstOf(ovh),
+      Promise.allSettled([exact, search, ovh]).then(
+        ([a, b, c]) => a.value ?? b.value ?? c.value ?? null,
+      ),
+    ]);
 
-      const round1 = Promise.race([firstOf(exact), firstOf(search)]);
-
-      const round2 = firstOf(ovh);
-
-      const winner = await Promise.race([
-        round1,
-        round2,
-
-        (async () => {
-          const [a, b, c] = await Promise.allSettled([exact, search, ovh]);
-          return a.value ?? b.value ?? c.value ?? null;
-        })(),
-      ]);
-
-      result = winner ?? null;
-      this._setCache(key, result);
-      return result;
-    } catch (_) {
-      this._setCache(key, null);
-      return null;
-    }
+    const result = winner ?? null;
+    this._setCache(key, result);
+    return result;
   }
 
   async _lrclibExact(title, artist, album, durationSec) {
-    if (!this._session) return null;
-    try {
-      const p = new URLSearchParams();
-      p.set("track_name", title || "");
-      p.set("artist_name", artist || "");
-      if (album) p.set("album_name", album);
-      if (durationSec > 0) p.set("duration", String(Math.round(durationSec)));
+    const p = new URLSearchParams();
+    p.set("track_name", title || "");
+    p.set("artist_name", artist || "");
+    if (album) p.set("album_name", album);
+    if (durationSec > 0) p.set("duration", String(Math.round(durationSec)));
 
-      const data = await this._fetchJSON(
-        `https://lrclib.net/api/get?${p.toString()}`,
-      );
-      if (!data?.syncedLyrics) return null;
-      return this._parseLRC(data.syncedLyrics);
-    } catch (_) {
-      return null;
-    }
+    const data = await this._fetchJSON(`https://lrclib.net/api/get?${p}`).catch(
+      () => null,
+    );
+    if (!data?.syncedLyrics) return null;
+    return this._parseLRC(data.syncedLyrics);
   }
 
   async _lrclibSearch(title, artist, durationSec) {
-    if (!this._session) return null;
-    try {
-      const q = encodeURIComponent(`${title} ${artist}`.trim());
-      const data = await this._fetchJSON(
-        `https://lrclib.net/api/search?q=${q}`,
-      );
+    const q = encodeURIComponent(`${title} ${artist}`.trim());
+    const data = await this._fetchJSON(
+      `https://lrclib.net/api/search?q=${q}`,
+    ).catch(() => null);
 
-      if (!Array.isArray(data) || data.length === 0) return null;
+    if (!Array.isArray(data) || data.length === 0) return null;
 
-      const withSynced = data.filter((r) => r.syncedLyrics);
-      if (withSynced.length === 0) return null;
+    const withSynced = data.filter((r) => r.syncedLyrics);
+    if (withSynced.length === 0) return null;
 
-      // Pick closest by duration; reject if >5 s off
-      let best = null,
-        bestDiff = Infinity;
-      for (const r of withSynced) {
-        const diff =
-          durationSec > 0 ? Math.abs((r.duration ?? 0) - durationSec) : 0;
-        if (diff < bestDiff) {
-          bestDiff = diff;
-          best = r;
-        }
+    // pick the result closest in duration; drop if >5 s off
+    let best = null,
+      bestDiff = Infinity;
+    for (const r of withSynced) {
+      const diff =
+        durationSec > 0 ? Math.abs((r.duration ?? 0) - durationSec) : 0;
+      if (diff < bestDiff) {
+        bestDiff = diff;
+        best = r;
       }
-      if (!best) return null;
-      if (durationSec > 0 && bestDiff > 5) return null;
-
-      return this._parseLRC(best.syncedLyrics);
-    } catch (_) {
-      return null;
     }
+    if (!best || (durationSec > 0 && bestDiff > 5)) return null;
+
+    return this._parseLRC(best.syncedLyrics);
   }
 
   async _lyricsOvh(title, artist, durationSec) {
-    if (!this._session) return null;
     if (!title || !artist) return null;
-    try {
-      const enc = (s) => encodeURIComponent(s.trim());
-      const data = await this._fetchJSON(
-        `https://api.lyrics.ovh/v1/${enc(artist)}/${enc(title)}`,
-      );
-      if (!data?.lyrics) return null;
 
-      const rawLines = data.lyrics
-        .split("\n")
-        .map((l) => l.trim())
-        .filter((l) => l.length > 0 && !l.match(/^\[.*\]$/)); // drop section tags
+    const enc = (s) => encodeURIComponent(s.trim());
+    const data = await this._fetchJSON(
+      `https://api.lyrics.ovh/v1/${enc(artist)}/${enc(title)}`,
+    ).catch(() => null);
+    if (!data?.lyrics) return null;
 
-      if (rawLines.length === 0) return null;
+    // ovh returns plain text with [Verse] tags — strip them
+    const rawLines = data.lyrics
+      .split("\n")
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0 && !l.match(/^\[.*\]$/));
+    if (rawLines.length === 0) return null;
 
-      // Distribute lines evenly across the track duration (or 4 min default)
-      const totalMs = durationSec > 10 ? durationSec * 1000 : 240_000;
-      const step = totalMs / (rawLines.length + 1);
-      return rawLines.map((text, i) => ({
-        time: Math.round(step * (i + 1)),
-        text,
-      }));
-    } catch (_) {
-      return null;
-    }
+    // no timestamps available, so distribute lines evenly (4-min default)
+    const totalMs = durationSec > 10 ? durationSec * 1000 : 240_000;
+    const step = totalMs / (rawLines.length + 1);
+    return rawLines.map((text, i) => ({
+      time: Math.round(step * (i + 1)),
+      text,
+    }));
   }
 
   async _fetchJSON(url) {
-    if (!this._session) throw new Error("destroyed");
-
     const msg = Soup.Message.new("GET", url);
-    if (!msg) throw new Error("bad url");
-
     msg.request_headers.append(
       "User-Agent",
       "AdvancedMediaController/5 (https://codeberg.org)",
     );
-    // ask for gzip compression — dramatically reduces payload on slow links
     msg.request_headers.append("Accept-Encoding", "gzip, deflate");
     msg.request_headers.append("Accept", "application/json");
 
     const bytes = await this._session.send_and_read_async(
       msg,
-      GLib.PRIORITY_HIGH, // elevated priority over idle tasks
+      GLib.PRIORITY_HIGH,
       null,
     );
-
     if (msg.status_code !== 200) throw new Error(`HTTP ${msg.status_code}`);
 
-    const raw = bytes?.get_data();
+    const raw = bytes.get_data();
     if (!raw) throw new Error("empty body");
 
     return JSON.parse(decode(raw));
@@ -239,8 +193,9 @@ export class LyricsClient {
 
   _parseLRC(lrcText) {
     if (!lrcText) return null;
-    const lines = [];
     const RE = /^\[(\d{2}):(\d{2})\.(\d{2,3})\](.*)/;
+    const lines = [];
+
     for (const raw of lrcText.split("\n")) {
       const m = raw.match(RE);
       if (!m) continue;

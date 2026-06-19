@@ -112,11 +112,7 @@ export function buildPlayerFilterPage(page, settings, findAppInfo) {
   let savedFilterRows = [];
 
   const rebuildSavedList = () => {
-    for (const r of savedFilterRows) {
-      try {
-        savedGroup.remove(r);
-      } catch (_e) {}
-    }
+    for (const r of savedFilterRows) savedGroup.remove(r);
     savedFilterRows = [];
 
     const entries = parseList();
@@ -257,11 +253,7 @@ export function buildPlayerFilterPage(page, settings, findAppInfo) {
   const _liveAddBtns = new Map();
 
   const clearLiveRows = () => {
-    for (const r of filterLiveRows) {
-      try {
-        liveGroup.remove(r);
-      } catch (_e) {}
-    }
+    for (const r of filterLiveRows) liveGroup.remove(r);
     filterLiveRows = [];
     _liveAddBtns.clear();
   };

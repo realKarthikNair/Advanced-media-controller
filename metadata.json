@@ -10,11 +10,6 @@
   "name": "Advanced Media Controller",
   "settings-schema": "org.gnome.shell.extensions.advanced-media-controller",
   "shell-version": [
-    "40",
-    "41",
-    "42",
-    "43",
-    "44",
     "45",
     "46",
     "47",

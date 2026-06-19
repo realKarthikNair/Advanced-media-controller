@@ -121,19 +121,18 @@ export const LyricsWidget = GObject.registerClass(
       );
 
       this._interfaceSettings = null;
-      try {
-        const src = Gio.SettingsSchemaSource.get_default();
-        if (src.lookup(playerConstant.INTERFACE_SCHEMA, true)) {
-          this._interfaceSettings = new Gio.Settings({
-            schema_id: playerConstant.INTERFACE_SCHEMA,
-          });
-          this._interfaceSettings.connectObject(
-            `changed::${COLOR_SCHEME_KEY}`,
-            () => this._onThemeChanged(),
-            this,
-          );
-        }
-      } catch (_e) {}
+      // schema may not exist on every distro build, so check before instantiating
+      const src = Gio.SettingsSchemaSource.get_default();
+      if (src?.lookup(playerConstant.INTERFACE_SCHEMA, true)) {
+        this._interfaceSettings = new Gio.Settings({
+          schema_id: playerConstant.INTERFACE_SCHEMA,
+        });
+        this._interfaceSettings.connectObject(
+          `changed::${COLOR_SCHEME_KEY}`,
+          () => this._onThemeChanged(),
+          this,
+        );
+      }
 
       this.connectObject(
         "notify::mapped",
@@ -155,10 +154,8 @@ export const LyricsWidget = GObject.registerClass(
 
     _onPopupWidthChanged() {
       if (!this._settings) return;
-      try {
-        const w = Math.max(280, this._settings.get_int("popup-width"));
-        this.setSize(w, w);
-      } catch (_e) {}
+      const w = Math.max(280, this._settings.get_int("popup-width"));
+      this.setSize(w, w);
     }
 
     setSize(width, height) {
@@ -194,6 +191,7 @@ export const LyricsWidget = GObject.registerClass(
       try {
         fg = this.get_theme_node().get_foreground_color();
       } catch (_e) {
+        // theme node not ready yet — happens during early allocation
         return;
       }
       const r = fg.red / 255,
@@ -220,6 +218,7 @@ export const LyricsWidget = GObject.registerClass(
           (fg.red * 299 + fg.green * 587 + fg.blue * 114) / (255 * 1000) > 0.5
         );
       } catch (_e) {
+        // fallback if node isn't ready — assume dark so text stays visible
         return true;
       }
     }

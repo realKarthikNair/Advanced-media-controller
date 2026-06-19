@@ -5,48 +5,6 @@ import Gdk from "gi://Gdk";
 import GObject from "gi://GObject";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 
-function _makeSpinRow(opts) {
-  if (typeof Adw.SpinRow !== "undefined") return new Adw.SpinRow(opts);
-  const row = new Adw.ActionRow({
-    title: opts.title,
-    subtitle: opts.subtitle ?? "",
-  });
-  const spin = new Gtk.SpinButton({
-    adjustment: opts.adjustment,
-    valign: Gtk.Align.CENTER,
-    digits: 0,
-  });
-  row.add_suffix(spin);
-  row.activatable_widget = spin;
-  Object.defineProperty(row, "value", {
-    get: () => spin.value,
-    set: (v) => {
-      spin.value = v;
-    },
-  });
-  spin.connect("value-changed", () => row.notify("value"));
-  return row;
-}
-
-function _makeSwitchRow(opts) {
-  if (typeof Adw.SwitchRow !== "undefined") return new Adw.SwitchRow(opts);
-  const row = new Adw.ActionRow({
-    title: opts.title,
-    subtitle: opts.subtitle ?? "",
-  });
-  const sw = new Gtk.Switch({ valign: Gtk.Align.CENTER, active: false });
-  row.add_suffix(sw);
-  row.activatable_widget = sw;
-  Object.defineProperty(row, "active", {
-    get: () => sw.active,
-    set: (v) => {
-      sw.active = v;
-    },
-  });
-  sw.connect("notify::active", () => row.notify("active"));
-  return row;
-}
-
 /**
  * Builds and returns the Popup Player preferences page
  *
@@ -68,7 +26,7 @@ export function buildPopupPage(settings) {
   });
   popupPage.add(sizeGroup);
 
-  const popupWidthRow = _makeSpinRow({
+  const popupWidthRow = new Adw.SpinRow({
     title: _("Popup Width"),
     subtitle: _(
       "Width in pixels — album art, labels and lyrics panel all scale with this value (280 – 600 px)",
@@ -96,7 +54,7 @@ export function buildPopupPage(settings) {
   });
   popupPage.add(titleScrollGroup);
 
-  const enableTitleScrollRow = _makeSwitchRow({
+  const enableTitleScrollRow = new Adw.SwitchRow({
     title: _("Enable Title Scrolling"),
     subtitle: _(
       "Scroll long track titles from start to end, pause, then repeat. " +
@@ -111,7 +69,7 @@ export function buildPopupPage(settings) {
   );
   titleScrollGroup.add(enableTitleScrollRow);
 
-  const titleScrollSpeedRow = _makeSpinRow({
+  const titleScrollSpeedRow = new Adw.SpinRow({
     title: _("Title Scroll Speed"),
     subtitle: _("1 = slowest, 10 = fastest"),
     adjustment: new Gtk.Adjustment({
@@ -137,7 +95,7 @@ export function buildPopupPage(settings) {
   });
   popupPage.add(artistScrollGroup);
 
-  const enableArtistScrollRow = _makeSwitchRow({
+  const enableArtistScrollRow = new Adw.SwitchRow({
     title: _("Enable Artist Scrolling"),
     subtitle: _(
       "Scroll long artist names from start to end, pause, then repeat. " +
@@ -152,7 +110,7 @@ export function buildPopupPage(settings) {
   );
   artistScrollGroup.add(enableArtistScrollRow);
 
-  const artistScrollSpeedRow = _makeSpinRow({
+  const artistScrollSpeedRow = new Adw.SpinRow({
     title: _("Artist Scroll Speed"),
     subtitle: _("1 = slowest, 10 = fastest"),
     adjustment: new Gtk.Adjustment({
@@ -178,7 +136,7 @@ export function buildPopupPage(settings) {
   });
   popupPage.add(albumArtGroup);
 
-  const enableRotationRow = _makeSwitchRow({
+  const enableRotationRow = new Adw.SwitchRow({
     title: _("Enable Vinyl Record Rotation (Global Default)"),
     subtitle: _(
       "Global default when no per-app setting exists. " +
@@ -194,7 +152,7 @@ export function buildPopupPage(settings) {
   );
   albumArtGroup.add(enableRotationRow);
 
-  const rotationSpeedRow = _makeSpinRow({
+  const rotationSpeedRow = new Adw.SpinRow({
     title: _("Rotation Speed (seconds per revolution)"),
     subtitle: _("5 = fastest, 60 = slowest. Recommended: 20\u201330"),
     adjustment: new Gtk.Adjustment({
@@ -252,7 +210,7 @@ export function buildPopupPage(settings) {
   });
   popupPage.add(tonearmGroup);
 
-  const parkedAngleRow = _makeSpinRow({
+  const parkedAngleRow = new Adw.SpinRow({
     title: _("Parked (resting) angle"),
     subtitle: _(
       "Degrees from vertical when music is paused or stopped. Higher moves the arm further from the disc (10 – 60°)",
@@ -273,7 +231,7 @@ export function buildPopupPage(settings) {
   );
   tonearmGroup.add(parkedAngleRow);
 
-  const playingAngleRow = _makeSpinRow({
+  const playingAngleRow = new Adw.SpinRow({
     title: _("Playing angle"),
     subtitle: _(
       "Degrees from vertical when the stylus rests on the groove. Lower brings the arm closer to the disc centre (0 – 30°)",
@@ -317,7 +275,7 @@ export function buildPopupPage(settings) {
   });
   popupPage.add(clickGroup);
 
-  const vinylClickRow = _makeSpinRow({
+  const vinylClickRow = new Adw.SpinRow({
     title: _("Clicks to toggle vinyl effect"),
     subtitle: _(
       "Rapidly click the album art this many times to enable or disable the vinyl record style for the current app",
@@ -338,7 +296,7 @@ export function buildPopupPage(settings) {
   );
   clickGroup.add(vinylClickRow);
 
-  const lyricsClickRow = _makeSpinRow({
+  const lyricsClickRow = new Adw.SpinRow({
     title: _("Clicks to toggle lyrics view"),
     subtitle: _(
       "Rapidly click the album art this many times to open or close the synced lyrics panel",

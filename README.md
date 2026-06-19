@@ -8,335 +8,389 @@
 
 # Advanced Media Controller
 
-### GNOME Shell Extension
+### A GNOME Shell extension I got tired of not having
 
-_A beautiful, modern media controller for GNOME Shell with MPRIS-compatible player integration_
+_MPRIS media controls that actually look like they belong in your panel, not bolted onto it_
 
 [![License: GPL v3](https://img.shields.io/badge/License-GPLv3-blue.svg)](https://www.gnu.org/licenses/gpl-3.0)
 [![Made with GJS](https://img.shields.io/badge/Made%20with-GJS-orange.svg)](https://gjs.guide/)
 [![JavaScript](https://img.shields.io/badge/Language-JavaScript-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
-[Features](#-features) • [Installation](#-installation) • [Usage](#-usage) • [Screenshots](#-screenshots) • [Contributing](#-contributing)
+[Features](#features) • [Install](#install) • [Using it](#using-it) • [Screenshots](#-screenshots) • [Contributing](#contributing)
 
 </div>
 
 ---
 
-## ✨ Features
+I wanted a media widget on my panel that didn't look like a debug overlay. Most MPRIS applets either show a wall of text or a single tiny play button and call it a day. This one has album art, a vinyl spin animation if you're into that kind of thing, and it actually handles having five browser tabs playing audio at once without falling over. Built it for myself first, cleaned it up enough to share.
 
-### 🎨 Modern & Beautiful UI
+---
 
-- **Sleek album art display** — View your album covers in stunning detail
-- **Smooth animations** — Buttery smooth transitions and interactions
-- **Native GNOME design** — Perfectly integrated with your desktop theme
-- **Dark mode friendly** — Looks gorgeous in both light and dark themes
+## Features
+
+### It doesn't look like a GNOME extension from 2015
+
+- Real album art, rendered properly, not squished into a 24px box
+- Transitions that don't stutter when you skip tracks fast
+- Matches your shell theme instead of fighting it
+- Dark and light both get equal attention — I'm not just slapping `#fff` on everything and calling it "light mode support"
 
 <div align="center">
 
+<table>
+<tr>
+<td align="center" width="50%">
 <details open>
 <summary><b>🌙 Dark Theme</b></summary>
 <br>
-<img width="580" height="703" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img.png">
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img.png">
 </details>
-<details>
+</td>
+<td align="center" width="50%">
+<details open>
 <summary><b>☀️ Light Theme</b></summary>
 <br>
-<img width="580" height="703" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img-l.png">
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img-l.png">
 </details>
+</td>
+</tr>
+</table>
 
 <br>
-<em>Beautiful media controls integrated seamlessly into GNOME Shell</em>
+<em>Same widget, two themes, zero compromise either direction.</em>
 </div>
 
-### 🎛️ Rich Media Controls
+### The controls you'd expect, none of the ones you wouldn't
 
-- ▶️ **Play/Pause** — Quick playback control
-- ⏭️ **Next/Previous** — Skip through your tracks
-- 🔀 **Shuffle** — Randomize your playlist
-- 🔁 **Repeat** — Loop your favorite songs (None/Track/Playlist)
-- 📊 **Progress slider** — Seek to any position in your track
-- 🎵 **Track information** — Display artist, title, and album
+- Play / pause
+- Next / previous
+- Shuffle
+- Repeat (off, track, playlist — the usual three states)
+- A seek bar that actually drags smoothly instead of jumping in increments
+- Artist / title / album shown without truncating into nonsense
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img5.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img5.png">
-  <img src="icons/img5.png" alt="Panel Controls" width="600">
-</picture>
+<table>
+<tr>
+<td align="center" width="50%">
+<details open>
+<summary><b>🌙 Dark Theme</b></summary>
+<br>
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img5.gif">
+</details>
+</td>
+<td align="center" width="50%">
+<details open>
+<summary><b>☀️ Light Theme</b></summary>
+<br>
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img5.gif">
+</details>
+</td>
+</tr>
+</table>
 
 <br>
-<em>Quick controls right in your top panel</em>
+<em>Top-panel controls — no popup needed for the basics.</em>
 </div>
 
-### 🌐 Multi-Instance Browser Support
+### Multiple players, no flickering, no confusion
 
-Works flawlessly with **multiple browser tabs** playing media simultaneously!
+This is the part that actually took effort. If you've got Spotify running and three YouTube tabs open in Firefox, most MPRIS clients either pick one at random or just break. This one tracks every player independently and lets you flip between them.
 
-- 🦊 **Firefox** — Multiple tabs with different videos
-- 🌐 **Chrome/Chromium** — Each tab appears as a separate player
-- 🦁 **Brave** — Full multi-instance support
-- 🔵 **Edge** — Seamlessly manages multiple media sources
+- 🦊 Firefox — each tab is its own MPRIS source, handled correctly
+- 🌐 Chrome / Chromium — same deal
+- 🦁 Brave — tested, works
+- 🔵 Edge — also tested, also works
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img2.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img2.png">
-  <img src="icons/img2.png" alt="Multi-Instance Support 1" width="600">
-</picture>
+<table>
+<tr>
+<td align="center" width="50%">
+<details open>
+<summary><b>🌙 Dark Theme</b></summary>
+<br>
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img10.png">
+</details>
+</td>
+<td align="center" width="50%">
+<details open>
+<summary><b>☀️ Light Theme</b></summary>
+<br>
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img-10-l.png">
+</details>
+</td>
+</tr>
+</table>
 
 <br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img3.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img3.png">
-  <img src="icons/img3.png" alt="Multi-Instance Support 2" width="600">
-</picture>
-
-<br>
-<em>Switch between multiple media sources effortlessly</em>
+<em>Switching sources is one click, not a guessing game.</em>
 </div>
 
-### 🌀 Rotating Album Art Cover
+### The vinyl thing (yes, it spins)
 
-![Rotating album art](https://github.com/user-attachments/assets/2ce518d1-e1f5-435b-a07e-8c8d02e04402)
-
-### 🔄 Rotating Album & Artist Name
-
-![Rotating label](https://github.com/user-attachments/assets/87015682-1818-439e-a16a-9b46a83200e5)
-
-### 💿 Vinyl Record Effect
-
-Double-click album art cover to enable or disable the vinyl record effect.
-
-![Vinyl record effect](https://github.com/user-attachments/assets/cdaab701-b012-466a-ae71-52133d4f785a)
-
-### ⚙️ Highly Customizable
-
-#### Panel Position & Layout
-
-- Choose between **Left**, **Center**, or **Right** panel position
-- Customize panel index (position within the area)
-- Show/hide individual components
-
-#### Label Customization
-
-- 📝 **Custom label format** — Arrange artist, title, album, track number
-- 📏 **Adjustable length** — Fixed or dynamic title length
-- 🌊 **Smooth scrolling** — For long track names
-- ⚡ **Adjustable scroll speed** — Control animation speed
-- ⏸️ **Scroll pause time** — Configure pause between scrolls
+Honestly this started as "what if the album art just spun like a record while something's playing" and I liked it enough to keep it. The artist name rotates with it. Completely optional, lives behind a double-click.
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img4.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img4.png">
-  <img src="icons/img4.png" alt="Settings Panel" width="600">
-</picture>
+<table>
+<tr>
+<td align="center" width="50%">
+<details open>
+<summary><b>🌙 Dark Theme</b></summary>
+<br>
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img10.png">
+</details>
+</td>
+<td align="center" width="50%">
+<details open>
+<summary><b>☀️ Light Theme</b></summary>
+<br>
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img-10-l.png">
+</details>
+</td>
+</tr>
+</table>
 
 <br>
-<em>Customize exactly how it appears in your panel</em>
+<em>It's a small thing. It's a fun thing.</em>
 </div>
 
-### 🎮 Available Actions
+<br>
+<br>
 
-- Play/Pause/Stop
-- Next/Previous track
-- Volume up/down
-- Toggle shuffle/repeat
-- Show popup menu
-- Raise/Quit player
-- Open preferences
+
+<div align="center">
+  <br>
+<em>Double-click the album art to toggle the vinyl effect on or off</em>
+  <br>
+  <br>
+<table>
+<tr>
+<td align="center" width="50%">
+<details open>
+<summary><b>🌙 Dark Theme</b></summary>
+<br>
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img9.gif">
+</details>
+</td>
+<td align="center" width="50%">
+<details open>
+<summary><b>☀️ Light Theme</b></summary>
+<br>
+<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img9-l.gif">
+</details>
+</td>
+</tr>
+</table>
+
+<br>
+<em>Double-click toggles it. That's the whole interaction.</em>
+</div>
+
+### Settings that don't make you edit a config file by hand
+
+#### Panel position
+
+- Left, center, or right — your call
+- Index control if you've got other extensions fighting for the same slot
+- Toggle individual pieces (art, label, controls) on or off independently
+
+#### Label behavior
+
+- Custom format string — order artist / title / album / track number however you want them
+- Fixed-width or dynamic title length
+- Smooth marquee scroll for tracks with names longer than your panel
+- Scroll speed and pause-between-loops, both adjustable, because everyone has an opinion on this and I didn't want to pick for you
+
+<div align="center">
+
+<table>
+<tr>
+<td align="center" width="50%">
+<details open>
+<summary><b>General section</b></summary>
+<br>
+<img width="100%" alt="Preferences — General section, panel placement and label options" src="img/img4.png">
+</details>
+</td>
+<td align="center" width="50%">
+<details open>
+<summary><b>Vinyl Apps section</b></summary>
+<br>
+<img width="100%" alt="Preferences — Vinyl Apps section, per-app vinyl toggle and saved instances" src="img/img6.png">
+</details>
+</td>
+</tr>
+<tr>
+<td align="center" width="50%">
+<details open>
+<summary><b>Appearance section</b></summary>
+<br>
+<img width="100%" alt="Preferences — Appearance section, theming and visual options" src="img/img7.png">
+</details>
+</td>
+<td align="center" width="50%">
+<details open>
+<summary><b>About section</b></summary>
+<br>
+<img width="100%" alt="Preferences — About section, version and links" src="img/img8.png">
+</details>
+</td>
+</tr>
+</table>
+
+<br>
+<em>Preferences panel — built with GTK4/Libadwaita, not a wall of GSettings keys.</em>
+</div>
+
+### Everything it can actually do
+
+- Play / Pause / Stop
+- Next / Previous track
+- Volume up / down
+- Toggle shuffle / repeat
+- Pop open the full menu
+- Raise or quit the player
+- Jump straight to preferences
 
 ---
 
-## 📦 Installation
+## Install
 
-### Method 1: GNOME Extensions Website (Recommended)
+### Option 1 — GNOME Extensions site (easiest)
 
-1. Visit [GNOME Extensions](https://extensions.gnome.org/) (coming soon)
-2. Search for "Advanced Media Controller"
-3. Click the toggle switch to install
-4. Enjoy!
+It's live on the official site. Click through, flip the toggle, done — no terminal required.
 
-### Method 2: Manual Installation
+<div align="center">
+
+<a href="https://extensions.gnome.org/extension/9184/advanced-media-controller/">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="img/gnome.png">
+    <source media="(prefers-color-scheme: light)" srcset="img/gnome.png">
+    <img src="img/gnome.png" alt="Get it on GNOME Extensions" height="100">
+  </picture>
+</a>
+
+</div>
+
+### Option 2 — clone it yourself
 
 ```bash
-# Clone the repository
-git clone https://github.com/Sanjai-Shaarugesh/Advanced-media-controller.git
+# grab the repo
+git clone https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller.git
 cd Advanced-media-controller
 
-# Copy to extensions directory
+# drop it into your extensions folder
 cp -r . ~/.local/share/gnome-shell/extensions/Advanced-media-controller/
 
-# Restart GNOME Shell
-# X11: Alt+F2, type 'r', press Enter
-# Wayland: Log out and log back in
+# reload GNOME Shell
+# X11: Alt+F2 → type 'r' → Enter
+# Wayland: log out, log back in (no way around this one, sorry)
 
-# Enable the extension
+# enable it
 gnome-extensions enable advanced-media-controller@sanjai.com
 ```
 
-### Method 3: From Release Package
+### Option 3 — grab a release zip
 
 ```bash
-# Download the latest release
-wget https://github.com/Sanjai-Shaarugesh/advanced-media-controller/releases/latest/download/Advanced-media-controller.github.com.zip
+# pull the latest packaged release
+wget https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/releases/latest/download/Advanced-media-controller.zip
 
-# Install
-gnome-extensions install Advanced-media-controller.github.com.zip
+# install it
+gnome-extensions install Advanced-media-controller.zip
 
-# Enable
-gnome-extensions enable Advanced-media-controller.github.com
+# enable it
+gnome-extensions enable advanced-media-controller@sanjai.com
 ```
 
 ---
 
-## 🎮 Usage
+## Using it
 
-### Quick Start
+### The 30-second version
 
-1. Install the extension
-2. Open any media player (Rhythmbox, VLC, Firefox with YouTube, etc.)
-3. The media controller appears automatically in your panel
-4. Click to see full controls!
+1. Install it (see above)
+2. Start playing something — Rhythmbox, VLC, a YouTube tab, whatever
+3. The controller shows up in your panel on its own, no config needed
+4. Click it to open the full popup with everything
 
-### Basic Controls
+### Day to day
 
-- **Click the play button** in the panel for quick play/pause
-- **Click the extension** to open the full control popup
-- **Use the slider** to seek through your track
-- **Click player icons** to switch between multiple media sources
-
----
-
-## 🎨 Screenshots
-
-<div align="center">
-
-### Main Interface
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img1.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img1.png">
-  <img src="icons/img1.png" alt="Main Interface" width="600">
-</picture>
-
-<br>
-<em>Clean, modern interface with album art</em>
-
-### Panel Integration
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img5.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img5.png">
-  <img src="icons/img5.png" alt="Panel Integration" width="600">
-</picture>
-
-<br>
-<em>Perfectly integrated into GNOME's top panel</em>
-
-### Multiple Players
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img2.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img2.png">
-  <img src="icons/img2.png" alt="Multiple Players 1" width="600">
-</picture>
-
-<br>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img3.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img3.png">
-  <img src="icons/img3.png" alt="Multiple Players 2" width="600">
-</picture>
-
-<br>
-<em>Easy switching between multiple media sources</em>
-
-### Settings Panel
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="icons/img4.png">
-  <source media="(prefers-color-scheme: light)" srcset="icons/img4.png">
-  <img src="icons/img4.png" alt="Settings" width="600">
-</picture>
-
-<br>
-<em>Extensive customization options</em>
-
-</div>
+- **Panel play button** — quick play/pause without opening anything
+- **Click the applet** — full popup: art, seek bar, all the controls
+- **Drag the seek bar** — jump to any point in the track
+- **Click a player icon** — switch which source you're controlling, if you've got more than one going
 
 ---
 
-## 🔧 Supported Players
 
-This extension works with **any MPRIS-compatible media player**, including:
+## Supported players
+
+Anything that speaks MPRIS, which is most things at this point:
 
 - 🎵 Rhythmbox
 - 🎬 VLC
 - 🎧 Spotify
-- 🌐 Web browsers (Firefox, Chrome, Brave, Edge)
+- 🌐 Firefox, Chrome, Brave, Edge — any Chromium or Gecko browser with active media
 - 🎼 Lollypop
 - 📻 Gapless
-- And many more!
+- Probably whatever else you're running — open an issue if something doesn't show up
 
 ---
 
-## 🐛 Troubleshooting
+## Troubleshooting
 
-### Extension doesn't appear
+### Nothing shows up in the panel
 
-1. Make sure the extension is enabled: `gnome-extensions list`
-2. Check if you have media playing
-3. Restart GNOME Shell (Alt+F2, type 'r', Enter on X11)
-4. Check system logs: `journalctl -f -o cat /usr/bin/gnome-shell`
+1. Confirm it's actually enabled: `gnome-extensions list` — look for `advanced-media-controller@sanjai.com`
+2. Is something actually playing? No active player, no widget — that's intentional, not a bug
+3. Reload the shell (Alt+F2, `r`, Enter — X11 only, Wayland users log out)
+4. Tail the logs if it's still not showing: `journalctl -f -o cat /usr/bin/gnome-shell`
 
-### Controls not responding
+### Buttons don't do anything
 
-- Ensure your media player supports MPRIS (most modern players do)
-- Try restarting the media player
-- Check extension settings for conflicts
+- Double-check your player actually implements MPRIS — most do, but not all
+- Restart the player itself first, it's usually that
+- Peek at the extension settings for anything conflicting
 
----
-
-## 🤝 Contributing
-
-We love contributions! Whether it's:
-
-- 🐛 Bug reports
-- 💡 Feature requests
-- 📝 Documentation improvements
-- 🎨 UI/UX enhancements
-- 🌍 Translations
-- 💻 Code contributions
-
-Please read our [CONTRIBUTING.md](CONTRIBUTING.md) guide to get started!
+If none of that fixes it, open an issue with your GNOME Shell version and what player you're using — "it's broken" without details is hard to act on.
 
 ---
 
-## 📜 License
+## Contributing
 
-This project is licensed under the **GPL-3.0 License** — see the [LICENSE](LICENSE) file for details.
+Bug reports, feature requests, docs fixes, UI polish, translations, actual code — all of it is welcome. I'm one person maintaining this in spare time, so PRs genuinely help.
+
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR — it's short, mostly just "how to file an issue that I can actually act on."
 
 ---
 
-## 💖 Support
+## License
 
-If you find this extension useful, consider:
+GPL-3.0. Full text in [LICENSE](LICENSE).
 
-- ⭐ **Starring** the repository
-- 🐛 **Reporting** bugs
-- 💡 **Suggesting** features
-- 🌍 **Translating** to your language
-- ☕ **Buying me a coffee**
+---
+
+## Support
+
+This is a free-time project — no company behind it, no funding, just me fixing bugs after work. If it's useful to you:
+
+- ⭐ Star the repo — costs nothing, helps visibility
+- 🐛 File bugs when you hit them
+- 💡 Suggest features, even half-baked ones
+- 🌍 Translate it if your language isn't covered
+- ☕ Or just throw a few bucks at the coffee fund below, entirely optional
 
 <div align="center">
 
-### ☕ Support Development
+### Support development
+
+<table>
+<tr>
+<td align="center" width="33%">
 
 <!-- Ko-fi -->
 <a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
@@ -355,11 +409,12 @@ If you find this extension useful, consider:
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="icons/qr-kofi.png">
     <source media="(prefers-color-scheme: light)" srcset="icons/qr-kofi.png">
-    <img src="icons/qr-kofi.png" alt="Ko-fi QR" height="260" style="border-radius: 12px;">
+    <img width="100%" src="icons/qr-kofi.png" alt="Ko-fi QR" style="border-radius: 12px;">
   </picture>
 </a>
 
-<br><br><br>
+</td>
+<td align="center" width="33%">
 
 <!-- Buy Me a Coffee -->
 <a href="https://buymeacoffee.com/sanjai" target="_blank">
@@ -378,11 +433,12 @@ If you find this extension useful, consider:
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="icons/bmc_qr.png">
     <source media="(prefers-color-scheme: light)" srcset="icons/bmc_qr.png">
-    <img src="icons/bmc_qr.png" alt="Buy Me A Coffee QR" height="260" style="border-radius: 12px;">
+    <img width="100%" src="icons/bmc_qr.png" alt="Buy Me A Coffee QR" style="border-radius: 12px;">
   </picture>
 </a>
 
-<br><br><br>
+</td>
+<td align="center" width="33%">
 
 <!-- Liberapay -->
 <a href="https://liberapay.com/sanjai" target="_blank">
@@ -401,68 +457,76 @@ If you find this extension useful, consider:
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="icons/qr-liberapay.png">
     <source media="(prefers-color-scheme: light)" srcset="icons/qr-liberapay.png">
-    <img src="icons/qr-liberapay.png" alt="Liberapay QR" height="260" style="border-radius: 12px;">
+    <img width="100%" src="icons/qr-liberapay.png" alt="Liberapay QR" style="border-radius: 12px;">
   </picture>
 </a>
 
-<br><br>
+</td>
+</tr>
+</table>
 
-<sub><i>Your support helps maintain and improve this project 💙</i></sub>
+<br>
+
+<sub><i>Whatever you can spare keeps this maintained. No pressure either way.</i></sub>
 
 </div>
 
 ---
 
-## 🏆 Credits
+## Credits
 
-### Data Sources
+### Built on
 
-- **MPRIS D-Bus Interface** — Standard media player remote interfacing specification
-- **GNOME Shell** — For the amazing desktop environment
+- **MPRIS** — the D-Bus spec that makes any of this possible in the first place
+- **GNOME Shell** — for being extensible enough to let weird little projects like this exist
 
-### Built With
+### Stack
 
 - JavaScript (GJS)
-- GNOME Shell API
+- GNOME Shell's extension API
 - D-Bus
-- GTK4/Libadwaita (preferences)
-- Love and coffee ☕
+- GTK4 / Libadwaita for the preferences UI
+- An unreasonable amount of coffee
 
 <div align="center">
 
 <a href="https://extensions.gnome.org/extension/9184/advanced-media-controller/">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://github.com/Sanjai-Shaarugesh/Advanced-Weather-Companion/raw/main/images/gnome.png">
-    <source media="(prefers-color-scheme: light)" srcset="https://github.com/Sanjai-Shaarugesh/Advanced-Weather-Companion/raw/main/images/gnome.png">
-    <img src="https://github.com/Sanjai-Shaarugesh/Advanced-Weather-Companion/raw/main/images/gnome.png" alt="Get it on GNOME Extensions" height="100">
+    <source media="(prefers-color-scheme: dark)" srcset="img/gnome.png">
+    <source media="(prefers-color-scheme: light)" srcset="img/gnome.png">
+    <img src="img/gnome.png" alt="Get it on GNOME Extensions" height="100">
   </picture>
 </a>
 
 </div>
 
-### Special Thanks
+### Thanks
 
-- The GNOME community
-- All contributors and testers
-- Everyone who reported bugs and suggested features
-
----
-
-## 📮 Contact
-
-- **Issues**: [GitHub Issues](https://github.com/Sanjai-Shaarugesh/Advanced-media-controller/issues)
-- **Discussions**: [GitHub Discussions](https://github.com/Sanjai-Shaarugesh/Advanced-media-controller/discussions)
+- The GNOME community generally — extensions wouldn't be a thing without the platform work
+- Everyone who's opened an issue, however small
+- Anyone who tested an early build and told me what was broken instead of just uninstalling silently
 
 ---
 
-## 🗺️ Planned Features
+## Contact
 
-- [ ] 🌍 More translations
-- [ ] 🎛️ Advanced EQ controls
-- [ ] 🔊 Per-player volume control
-- [ ] 📊 Playback statistics
-- [ ] 🎨 Custom themes
-- [ ] ⌨️ Keyboard shortcuts
+- **Issues**: [Codeberg Issues](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/issues)
+- **Discussions**: use the issue tracker with a `question` label — Codeberg doesn't have a separate discussions tab
+
+---
+
+## What's next
+
+Roughly in the order I'll get to them, no promises on timing:
+
+- [ ] 🌍 More language coverage
+- [ ] 🎛️ Some kind of EQ control, if I can make it not feel bolted-on
+- [ ] 🔊 Per-player volume, independent of system volume
+- [ ] 📊 Basic playback stats (mostly because I'm curious what I actually listen to)
+- [ ] 🎨 A couple of alternate visual themes
+- [ ] ⌨️ Keyboard shortcuts for the common actions
+
+Got an idea that's not on here? Open an issue — that's literally what decides the order.
 
 ---
 
@@ -474,12 +538,10 @@ If you find this extension useful, consider:
 
 <div align="center">
 
-## ⭐ Star History
-
-**Star ⭐ this repository if you find it useful!**
+**If this saved you from another janky media applet, a star helps other people find it too.**
 
 ---
 
-Made with ❤️ by [Sanjai Shaarugesh](https://github.com/Sanjai-Shaarugesh)
+Built by [Sanjai Shaarugesh](https://codeberg.org/sanjai-shaarugesh) — mostly late at night, mostly with coffee.
 
 </div>

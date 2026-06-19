@@ -61,10 +61,10 @@ How: Add a slider below the seek bar (like GNOME's volume control)
 
 ### First Time?
 
-1. **Fork** this repo on GitHub
+1. **Fork** this repo on codeberg
 2. **Clone** your fork:
    ```bash
-   git clone https://github.com/Sanjai-Shaarugesh/Advanced-media-controller.git
+   git clone https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller
    ```
 3. **Install** for testing:
    ```bash
@@ -106,7 +106,7 @@ How: Add a slider below the seek bar (like GNOME's volume control)
    git push origin fix/my-bug-fix
    ```
 
-6. **Open a Pull Request** on GitHub
+6. **Open a Pull Request** on codeberg
 
 ---
 
@@ -302,31 +302,96 @@ If you find this extension useful, consider:
 
 <div align="center">
 
-### ☕ Support Development
+### Support development
 
-<a href="https://buymeacoffee.com/sanjai">
-<img src="https://www.buymeacoffee.com/assets/img/custom_images/orange_img.png" alt="Buy Me A Coffee" height="41" width="174">
-</a>
+<table>
+<tr>
+<td align="center" width="33%">
 
-<br><br>
-
-<a href="https://buymeacoffee.com/sanjai">
-<img src="icons/qr.png" alt="Buy Me A Coffee QR Code" height="300" style="border-radius: 12px;">
+<!-- Ko-fi -->
+<a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/kofi_symbol.webp">
+    <source media="(prefers-color-scheme: light)" srcset="icons/kofi_symbol.webp">
+    <img src="icons/kofi_symbol.webp" alt="Ko-fi" height="45">
+  </picture>
 </a>
 
 <br>
+<strong>Ko-fi</strong>
+<br><br>
 
-*Your support helps maintain and improve this extension!* 💙
+<a href="https://ko-fi.com/sanjai_shaarugesh" target="_blank">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/qr-kofi.png">
+    <source media="(prefers-color-scheme: light)" srcset="icons/qr-kofi.png">
+    <img width="100%" src="icons/qr-kofi.png" alt="Ko-fi QR" style="border-radius: 12px;">
+  </picture>
+</a>
+
+</td>
+<td align="center" width="33%">
+
+<!-- Buy Me a Coffee -->
+<a href="https://buymeacoffee.com/sanjai" target="_blank">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/bmc_white.svg">
+    <source media="(prefers-color-scheme: light)" srcset="icons/bmc.svg">
+    <img src="icons/bmc.svg" alt="Buy Me A Coffee" height="45">
+  </picture>
+</a>
+
+<br>
+<strong>Buy Me a Coffee</strong>
+<br><br>
+
+<a href="https://buymeacoffee.com/sanjai" target="_blank">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/bmc_qr.png">
+    <source media="(prefers-color-scheme: light)" srcset="icons/bmc_qr.png">
+    <img width="100%" src="icons/bmc_qr.png" alt="Buy Me A Coffee QR" style="border-radius: 12px;">
+  </picture>
+</a>
+
+</td>
+<td align="center" width="33%">
+
+<!-- Liberapay -->
+<a href="https://liberapay.com/sanjai" target="_blank">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/liberapay_logo_white-on-yellow.svg">
+    <source media="(prefers-color-scheme: light)" srcset="icons/liberapay_logo_black-on-yellow.svg">
+    <img src="icons/liberapay_logo_black-on-yellow.svg" alt="Liberapay" height="45">
+  </picture>
+</a>
+
+<br>
+<strong>Liberapay</strong>
+<br><br>
+
+<a href="https://liberapay.com/sanjai" target="_blank">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="icons/qr-liberapay.png">
+    <source media="(prefers-color-scheme: light)" srcset="icons/qr-liberapay.png">
+    <img width="100%" src="icons/qr-liberapay.png" alt="Liberapay QR" style="border-radius: 12px;">
+  </picture>
+</a>
+
+</td>
+</tr>
+</table>
+
+<br>
+
+<sub><i>Whatever you can spare keeps this maintained. No pressure either way.</i></sub>
 
 </div>
 
 ---
 
 ## ❓ Need Help?
-<div align="center">
-💬 Ask in [GitHub Discussions](https://github.com/Sanjai-Shaarugesh/Advanced-media-controller/discussions)
-🐛 Check existing [Issues](https://github.com/Sanjai-Shaarugesh/Advanced-media-controller/issues)
-</div>
+- **Issues**: [Codeberg Issues](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/issues)
+- **Discussions**: use the issue tracker with a `question` label — Codeberg doesn't have a separate discussions tab
 
 ---
 
@@ -356,7 +421,7 @@ Simple rules:
 
 
 
-Made with ❤️ by [Sanjai Shaarugesh](https://github.com/Sanjai-Shaarugesh)
+Made with ❤️ by [Sanjai Shaarugesh](https://codeberg.org/sanjai-shaarugesh)
 
 </div>
 
@@ -365,8 +430,8 @@ Made with ❤️ by [Sanjai Shaarugesh](https://github.com/Sanjai-Shaarugesh)
 
 **Ready to contribute? Let's do this! 🚀**
 
-[Report Bug](https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues) · 
-[Suggest Feature](https://github.com/Sanjai-Shaarugesh/Advance-media-controller/issues) · 
-[Ask Question](https://github.com/Sanjai-Shaarugesh/Advance-media-controller/discussions)
+[Report Bug](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/issues) · 
+[Suggest Feature](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/issues) · 
+
 
 </div>

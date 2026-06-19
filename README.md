@@ -33,11 +33,16 @@ _A beautiful, modern media controller for GNOME Shell with MPRIS-compatible play
 
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://github.com/user-attachments/assets/bf9bd6a5-baf8-4430-8a86-e781d8bc890d">
-  <source media="(prefers-color-scheme: light)" srcset="https://github.com/user-attachments/assets/bf9bd6a5-baf8-4430-8a86-e781d8bc890d">
-  <img width="580" height="703" alt="Beautiful media controls integrated seamlessly into GNOME Shell" src="https://github.com/user-attachments/assets/bf9bd6a5-baf8-4430-8a86-e781d8bc890d">
-</picture>
+<details open>
+<summary><b>🌙 Dark Theme</b></summary>
+<br>
+<img width="580" height="703" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img.png">
+</details>
+<details>
+<summary><b>☀️ Light Theme</b></summary>
+<br>
+<img width="580" height="703" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img-l.png">
+</details>
 
 <br>
 <em>Beautiful media controls integrated seamlessly into GNOME Shell</em>

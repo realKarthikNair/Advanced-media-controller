@@ -273,7 +273,7 @@
     </key>
 
     <key name="lyrics-click-count" type="i">
-      <default>3</default>
+      <default>1</default>
       <range min="1" max="5" />
       <summary>Clicks to toggle lyrics view</summary>
       <description>Number of rapid clicks on album art to open or close the lyrics panel</description>

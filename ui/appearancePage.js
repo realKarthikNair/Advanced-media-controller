@@ -30,44 +30,6 @@ function _getDefaultFontFamily() {
     return "Sans";
 }
 
-function _makeSpinRow(opts) {
-    if (typeof Adw.SpinRow !== "undefined") return new Adw.SpinRow(opts);
-    const row = new Adw.ActionRow({
-        title: opts.title,
-        subtitle: opts.subtitle ?? "",
-    });
-    const spin = new Gtk.SpinButton({
-        adjustment: opts.adjustment,
-        valign: Gtk.Align.CENTER,
-        digits: 0,
-    });
-    row.add_suffix(spin);
-    row.activatable_widget = spin;
-    Object.defineProperty(row, "value", {
-        get: () => spin.value,
-        set: (v) => { spin.value = v; },
-    });
-    spin.connect("value-changed", () => row.notify("value"));
-    return row;
-}
-
-function _makeSwitchRow(opts) {
-    if (typeof Adw.SwitchRow !== "undefined") return new Adw.SwitchRow(opts);
-    const row = new Adw.ActionRow({
-        title: opts.title,
-        subtitle: opts.subtitle ?? "",
-    });
-    const sw = new Gtk.Switch({ valign: Gtk.Align.CENTER, active: false });
-    row.add_suffix(sw);
-    row.activatable_widget = sw;
-    Object.defineProperty(row, "active", {
-        get: () => sw.active,
-        set: (v) => { sw.active = v; },
-    });
-    sw.connect("notify::active", () => row.notify("active"));
-    return row;
-}
-
 function _makeColorRow(opts) {
     const { title, subtitle, settings, key, defaultHint } = opts;
 
@@ -337,7 +299,7 @@ function _buildFontGroup(cfg) {
     const group = new Adw.PreferencesGroup();
     page.add(group);
 
-    const sizeRow = _makeSpinRow({
+    const sizeRow = new Adw.SpinRow({
         title: _("Font Size (px)"),
         subtitle: `${sizeLower}–${sizeUpper} px`,
         adjustment: new Gtk.Adjustment({
@@ -351,7 +313,7 @@ function _buildFontGroup(cfg) {
     settings.bind(sizeKey, sizeRow, "value", Gio.SettingsBindFlags.DEFAULT);
     group.add(sizeRow);
 
-    const boldRow = _makeSwitchRow({
+    const boldRow = new Adw.SwitchRow({
         title: _("Bold"),
         subtitle: _("Use bold font weight"),
     });
@@ -395,7 +357,7 @@ export function buildAppearancePage(settings) {
     });
     page.add(panelIconGroup);
 
-    const panelIconRow = _makeSpinRow({
+    const panelIconRow = new Adw.SpinRow({
         title: _("Icon Size (px)"),
         subtitle: _("12–32 px. Takes effect immediately."),
         adjustment: new Gtk.Adjustment({
@@ -445,7 +407,7 @@ export function buildAppearancePage(settings) {
     });
     page.add(tabIconGroup);
 
-    const monoRow = _makeSwitchRow({
+    const monoRow = new Adw.SwitchRow({
         title: _("Monochrome Icons"),
         subtitle: _(
             "Show app icons in monochrome (symbolic style) instead of colour. " +
@@ -471,7 +433,7 @@ export function buildAppearancePage(settings) {
     }));
     tabIconGroup.add(tabIconNote);
 
-    const tabIconRow = _makeSpinRow({
+    const tabIconRow = new Adw.SpinRow({
         title: _("Multi-player Tab Icon Size (px)"),
         subtitle: _("0 = system default (18 px), range 12–32 px"),
         adjustment: new Gtk.Adjustment({
@@ -483,7 +445,7 @@ export function buildAppearancePage(settings) {
     settings.bind("tab-icon-size", tabIconRow, "value", Gio.SettingsBindFlags.DEFAULT);
     tabIconGroup.add(tabIconRow);
 
-    const singleIconRow = _makeSpinRow({
+    const singleIconRow = new Adw.SpinRow({
         title: _("Single-player Icon Size (px)"),
         subtitle: _("0 = system default (28 px), range 16–48 px"),
         adjustment: new Gtk.Adjustment({

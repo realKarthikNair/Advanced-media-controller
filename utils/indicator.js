@@ -102,45 +102,35 @@ export const MediaIndicator = GObject.registerClass(
 
     _applyHideDefaultPlayer() {
       const hide = this._settings.get_boolean("hide-default-player");
-      try {
-        this._setDefaultPlayerVisible(!hide);
-      } catch (e) {}
+      this._setDefaultPlayerVisible(!hide);
     }
 
     _setDefaultPlayerVisible(visible) {
-      const dateMenu = Main.panel.statusArea?.dateMenu;
+      const dateMenu = Main.panel.statusArea.dateMenu;
       if (!dateMenu) return;
 
-      try {
-        const ms = dateMenu._messageList?._mediaSection;
-        if (ms) ms.visible = visible;
-      } catch (_e) {}
+      const ms = dateMenu._messageList?._mediaSection;
+      if (ms) ms.visible = visible;
 
-      try {
-        const ml = dateMenu._messageList?._mprisMediaPlayersList;
-        if (ml) ml.visible = visible;
-      } catch (_e) {}
+      const ml = dateMenu._messageList?._mprisMediaPlayersList;
+      if (ml) ml.visible = visible;
 
-      try {
-        const ind = dateMenu._indicator;
-        if (ind) {
-          if (ind._primaryIndicator) ind._primaryIndicator.visible = visible;
+      const ind = dateMenu._indicator;
+      if (ind) {
+        if (ind._primaryIndicator) ind._primaryIndicator.visible = visible;
 
-          const ml2 = ind._messageList?._mediaSection;
-          if (ml2) ml2.visible = visible;
+        const ml2 = ind._messageList?._mediaSection;
+        if (ml2) ml2.visible = visible;
 
-          const ml3 = ind._messageList?._mprisMediaPlayersList;
-          if (ml3) ml3.visible = visible;
-        }
-      } catch (_e) {}
+        const ml3 = ind._messageList?._mprisMediaPlayersList;
+        if (ml3) ml3.visible = visible;
+      }
 
-      try {
-        const cl = dateMenu._clock;
-        if (cl) {
-          const ms = cl._messageList?._mediaSection;
-          if (ms) ms.visible = visible;
-        }
-      } catch (_e) {}
+      const cl = dateMenu._clock;
+      if (cl) {
+        const cms = cl._messageList?._mediaSection;
+        if (cms) cms.visible = visible;
+      }
     }
 
     _reinitManager() {

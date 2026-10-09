@@ -425,7 +425,7 @@ export function createAboutPage(extensionDirPath, settings) {
     subtitle: _(
       "\u2022 Multi-instance browser support\n\u2022 Per-app rotating vinyl record album art\n" +
         "\u2022 Animated tonearm\n\u2022 Smooth animations\n\u2022 Double-click to toggle vinyl per app\n" +
-        "\u2022 Triple-click album art to show synced lyrics\n" +
+        "\u2022 Single-click album art to show synced lyrics\n" +
         "\u2022 Single-click lyrics panel to return to album art\n" +
         "\u2022 Lyrics synced to playback via lrclib.net\n" +
         "\u2022 Per-player lyrics toggle (each tab independent)\n" +
@@ -469,66 +469,5 @@ export function createAboutPage(extensionDirPath, settings) {
 }
 
 function _copyToClipboard(text, _label) {
-  const display = Gdk.Display.get_default();
-  if (display) {
-    const clipboard = display.get_clipboard();
-    if (clipboard) {
-      clipboard.set(text);
-      return;
-    }
-  }
-  _showCopyDialog(text);
-}
-
-function _showCopyDialog(text) {
-  if (typeof Adw.AlertDialog !== "undefined") {
-    const dialog = new Adw.AlertDialog({
-      heading: _("Copy to Clipboard"),
-      body: _(
-        "Unable to copy automatically. Select the address below and press Ctrl+C:",
-      ),
-    });
-    dialog.add_response("close", _("Close"));
-    dialog.set_default_response("close");
-    const box = new Gtk.Box({
-      orientation: Gtk.Orientation.VERTICAL,
-      spacing: 12,
-      margin_top: 12,
-      margin_bottom: 12,
-      margin_start: 12,
-      margin_end: 12,
-    });
-    box.append(
-      new Gtk.Entry({
-        text,
-        editable: false,
-        can_focus: true,
-        width_chars: 40,
-      }),
-    );
-    dialog.set_extra_child(box);
-    dialog.present(null);
-  } else {
-    const dialog = new Gtk.MessageDialog({
-      modal: true,
-      message_type: Gtk.MessageType.INFO,
-      buttons: Gtk.ButtonsType.CLOSE,
-      text: _("Copy to Clipboard"),
-      secondary_text: _(
-        "Unable to copy automatically. Select the address below and press Ctrl+C:",
-      ),
-    });
-    const entry = new Gtk.Entry({
-      text,
-      editable: false,
-      can_focus: true,
-      width_chars: 40,
-      margin_start: 12,
-      margin_end: 12,
-      margin_bottom: 12,
-    });
-    dialog.get_message_area().append(entry);
-    dialog.connect("response", () => dialog.destroy());
-    dialog.present();
-  }
+  Gdk.Display.get_default().get_clipboard().set(text);
 }

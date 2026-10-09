@@ -2,6 +2,8 @@ import St from "gi://St";
 import GObject from "gi://GObject";
 import Clutter from "gi://Clutter";
 import GLib from "gi://GLib";
+import Pango from "gi://Pango";
+
 import { ControlButtons } from "./ControlButtons.js";
 import { AlbumArt } from "./AlbumArt.js";
 import { ProgressSlider } from "./ProgressSlider.js";
@@ -13,88 +15,47 @@ import { LyricsWidget } from "../../Lyrics/widgets/_LyricsWidget.js";
 const LOOP_PAUSE_MS = 1200;
 const BASE_PX_PER_SEC = 50;
 const LYRICS_POLL_MS = 250;
+const MIN_POPUP_WIDTH = 280;
 
-/** @param {Gio.Settings} s @returns {number} */
-function _popupWidth(s) {
-  try {
-    return Math.max(280, s.get_int("popup-width"));
-  } catch (_e) {
-    return 340;
-  }
+const APPEARANCE_KEYS = [
+  "popup-title-font-family",
+  "popup-title-font-size",
+  "popup-title-font-bold",
+  "popup-title-font-color",
+  "popup-artist-font-family",
+  "popup-artist-font-size",
+  "popup-artist-font-bold",
+  "popup-artist-font-color",
+];
+
+const popupWidth = (s) => Math.max(MIN_POPUP_WIDTH, s.get_int("popup-width"));
+const titleWidth = (s) => Math.round(popupWidth(s) * 0.88);
+const artistWidth = (s) => Math.round(popupWidth(s) * 0.82);
+
+const infoAlign = (s) =>
+  s.get_boolean("info-align-center")
+    ? Clutter.ActorAlign.CENTER
+    : Clutter.ActorAlign.START;
+
+const trackKey = (info) =>
+  `${info.title || ""}||${(info.artists || []).join(",")}`;
+
+function textStyle(s, kind, defaults) {
+  const size = s.get_int(`popup-${kind}-font-size`) || defaults.size;
+  const bold = s.get_boolean(`popup-${kind}-font-bold`);
+  const family = s.get_string(`popup-${kind}-font-family`).trim();
+  const color = s.get_string(`popup-${kind}-font-color`).trim();
+
+  let style = `font-size: ${size}px; font-weight: ${bold ? "700" : defaults.weight};`;
+  if (family) style += ` font-family: ${family};`;
+  if (color) style += ` color: ${color};`;
+  return style;
 }
 
-function _titleW(s) {
-  return Math.round(_popupWidth(s) * 0.88);
-}
-
-function _artistW(s) {
-  return Math.round(_popupWidth(s) * 0.82);
-}
-
-/** Returns Clutter.ActorAlign based on info-align-center setting */
-function _infoAlign(s) {
-  try {
-    const center = s.get_boolean("info-align-center");
-    return center ? Clutter.ActorAlign.CENTER : Clutter.ActorAlign.START;
-  } catch (_e) {
-    return Clutter.ActorAlign.CENTER;
-  }
-}
-
-/** Read popup-button-order, returning an array of button ids in order.
- *  Valid ids: "shuffle","previous","play","next","repeat"
- *  Falls back to the standard order if the setting is missing/invalid.
- */
-function _buttonOrder(s) {
-  const DEFAULT = ["shuffle", "previous", "play", "next", "repeat"];
-  try {
-    const raw = s.get_string("popup-button-order");
-    if (!raw) return DEFAULT;
-    const parsed = raw.split(",").map((t) => t.trim()).filter(Boolean);
-    const VALID = new Set(DEFAULT);
-    const seen = new Set();
-    const out = [];
-    for (const id of parsed) {
-      if (VALID.has(id) && !seen.has(id)) { out.push(id); seen.add(id); }
-    }
-    for (const id of DEFAULT) { if (!seen.has(id)) out.push(id); }
-    return out;
-  } catch (_e) {
-    return DEFAULT;
-  }
-}
-
-/** Build CSS style string for popup title from appearance settings. */
-function _popupTitleStyle(s) {
-  try {
-    const size   = s.get_int("popup-title-font-size") || 16;
-    const bold   = s.get_boolean("popup-title-font-bold");
-    const family = (s.get_string("popup-title-font-family") || "").trim();
-    const color  = (s.get_string("popup-title-font-color") || "").trim();
-    let style = `font-size: ${size}px; font-weight: ${bold ? "700" : "normal"};`;
-    if (family) style += ` font-family: ${family};`;
-    if (color)  style += ` color: ${color};`;
-    return style;
-  } catch (_) {
-    return "font-weight: 700; font-size: 16px;";
-  }
-}
-
-/** Build CSS style string for popup artist from appearance settings. */
-function _popupArtistStyle(s) {
-  try {
-    const size   = s.get_int("popup-artist-font-size") || 13;
-    const bold   = s.get_boolean("popup-artist-font-bold");
-    const family = (s.get_string("popup-artist-font-family") || "").trim();
-    const color  = (s.get_string("popup-artist-font-color") || "").trim();
-    let style = `font-size: ${size}px; font-weight: ${bold ? "700" : "500"};`;
-    if (family) style += ` font-family: ${family};`;
-    if (color)  style += ` color: ${color};`;
-    return style;
-  } catch (_) {
-    return "font-size: 13px; font-weight: 500;";
-  }
-}
+const popupTitleStyle = (s) =>
+  textStyle(s, "title", { size: 16, weight: "normal" });
+const popupArtistStyle = (s) =>
+  textStyle(s, "artist", { size: 13, weight: "500" });
 
 export const MediaControls = GObject.registerClass(
   {
@@ -112,8 +73,8 @@ export const MediaControls = GObject.registerClass(
     },
   },
   class MediaControls extends St.BoxLayout {
-    _init(settings) {
-      const w = _popupWidth(settings);
+    _init(settings, extensionDir = null) {
+      const w = popupWidth(settings);
 
       super._init({
         vertical: true,
@@ -122,6 +83,7 @@ export const MediaControls = GObject.registerClass(
       });
 
       this._settings = settings;
+      this._extensionDir = extensionDir;
       this._currentPlayerName = null;
       this._currentManager = null;
       this._playerSliderPositions = new Map();
@@ -140,80 +102,63 @@ export const MediaControls = GObject.registerClass(
 
       this._signalIds = [];
 
-      const widthId = this._settings.connect("changed::popup-width", () => {
-        if (!this._isDestroyed) this._applyPopupWidth();
-      });
-      this._signalIds.push({ source: this._settings, id: widthId });
-
-      const orderChangedId = this._settings.connect(
-        "changed::popup-button-order",
-        () => { if (!this._isDestroyed) this._rebuildControlButtons(); },
+      this._connect(settings, "changed::popup-width", () =>
+        this._applyPopupWidth(),
       );
-      this._signalIds.push({ source: this._settings, id: orderChangedId });
-
-      // Live-update info box alignment when the setting changes
-      const alignChangedId = this._settings.connect(
-        "changed::info-align-center",
-        () => { if (!this._isDestroyed) this._applyInfoAlignment(); },
+      this._connect(settings, "changed::popup-button-order", () =>
+        this._rebuildControlButtons(),
       );
-      this._signalIds.push({ source: this._settings, id: alignChangedId });
+      this._connect(settings, "changed::info-align-center", () =>
+        this._applyInfoAlignment(),
+      );
 
-      // Live-update fonts when any appearance key changes
-      const POPUP_APPEARANCE_KEYS = [
-        "popup-title-font-family", "popup-title-font-size",
-        "popup-title-font-bold",  "popup-title-font-color",
-        "popup-artist-font-family", "popup-artist-font-size",
-        "popup-artist-font-bold", "popup-artist-font-color",
-      ];
-      for (const key of POPUP_APPEARANCE_KEYS) {
-        const aid = this._settings.connect(`changed::${key}`, () => {
-          if (this._isDestroyed || !this._currentTrackInfo) return;
+      for (const key of APPEARANCE_KEYS) {
+        this._connect(settings, `changed::${key}`, () => {
+          if (!this._currentTrackInfo) return;
           this._stopTitleLabel();
           this._stopArtistLabel();
-          const info = this._currentTrackInfo;
-          this._updateTitleLabel(info.title || "Unknown", info.status);
-          if (info.artists && info.artists.length > 0)
-            this._updateArtistLabel(info.artists.join(", "), info.status);
+          this._refreshLabels();
         });
-        this._signalIds.push({ source: this._settings, id: aid });
       }
 
       this._buildUI();
     }
 
-    _applyPopupWidth() {
-      const w = _popupWidth(this._settings);
-      this.style = `min-width: ${w}px; max-width: ${w}px;`;
-
-      const tw = _titleW(this._settings);
-      const aw = _artistW(this._settings);
-      this._titleSlot.style = `min-height: 28px; max-width: ${tw}px;`;
-      this._artistSlot.style = `min-height: 22px; max-width: ${aw}px;`;
-
-      if (this._currentTrackInfo) {
-        const info = this._currentTrackInfo;
-        this._updateTitleLabel(info.title || "Unknown", info.status);
-        if (info.artists && info.artists.length > 0)
-          this._updateArtistLabel(info.artists.join(", "), info.status);
-      }
-
-      if (this._lyricsView && this._lyricsView.setSize)
-        this._lyricsView.setSize(w, w);
+    _connect(source, signal, callback) {
+      const id = source.connect(signal, (...args) => {
+        if (!this._isDestroyed) callback(...args);
+      });
+      this._signalIds.push({ source, id });
     }
 
-    /** Apply x_align to both the infoBox and its slot children based on setting */
+    _refreshLabels() {
+      const info = this._currentTrackInfo;
+      this._updateTitleLabel(info.title || "Unknown", info.status);
+      if (info.artists?.length)
+        this._updateArtistLabel(info.artists.join(", "), info.status);
+    }
+
+    _applyPopupWidth() {
+      const w = popupWidth(this._settings);
+      this.style = `min-width: ${w}px; max-width: ${w}px;`;
+      this._titleSlot.style = `min-height: 28px; max-width: ${titleWidth(this._settings)}px;`;
+      this._artistSlot.style = `min-height: 22px; max-width: ${artistWidth(this._settings)}px;`;
+
+      if (this._currentTrackInfo) this._refreshLabels();
+
+      this._lyricsView?.setSize?.(w, w);
+    }
+
     _applyInfoAlignment() {
-      if (!this._infoBox) return;
-      const align = _infoAlign(this._settings);
+      const align = infoAlign(this._settings);
       this._infoBox.x_align = align;
-      if (this._titleSlot) this._titleSlot.x_align = align;
-      if (this._artistSlot) this._artistSlot.x_align = align;
+      this._titleSlot.x_align = align;
+      this._artistSlot.x_align = align;
     }
 
     _buildUI() {
-      const tw = _titleW(this._settings);
-      const aw = _artistW(this._settings);
-      const align = _infoAlign(this._settings);
+      const settings = this._settings;
+      const align = infoAlign(settings);
 
       const headerBox = new St.BoxLayout({
         style: "margin-bottom: 20px; spacing: 8px;",
@@ -221,47 +166,35 @@ export const MediaControls = GObject.registerClass(
         x_expand: true,
       });
       this._playerTabs = new PlayerTabs();
-      this._playerTabs.setSettings(this._settings);
-
-      const tabsId = this._playerTabs.connect("player-changed", (_, name) =>
+      this._playerTabs.setSettings(settings);
+      this._connect(this._playerTabs, "player-changed", (_tabs, name) =>
         this.emit("player-changed", name),
       );
-      this._signalIds.push({ source: this._playerTabs, id: tabsId });
-
-      const pinId = this._playerTabs.connect(
-        "pin-toggled",
-        (_, pinned, playerName) => this.emit("pin-toggled", pinned, playerName),
+      this._connect(this._playerTabs, "pin-toggled", (_tabs, pinned, name) =>
+        this.emit("pin-toggled", pinned, name),
       );
-      this._signalIds.push({ source: this._playerTabs, id: pinId });
-
       headerBox.add_child(this._playerTabs);
       this.add_child(headerBox);
 
       this._artSlot = new St.Bin({
         x_align: Clutter.ActorAlign.CENTER,
         x_expand: true,
-        style: "margin-bottom: 0;",
       });
 
-      this._albumArt = new AlbumArt(this._settings, null, null);
-
-      const artClickId = this._albumArt.connect("triple-click", () =>
+      this._albumArt = new AlbumArt(settings, null, null);
+      this._connect(this._albumArt, "single-click", () =>
         this._onAlbumArtTripleClick(),
       );
-      this._signalIds.push({ source: this._albumArt, id: artClickId });
 
-      const w = _popupWidth(this._settings);
-      this._lyricsView = new LyricsWidget(w, w, this._settings);
-
-      const lyrDismissId = this._lyricsView.connect("dismiss", () =>
+      const w = popupWidth(settings);
+      this._lyricsView = new LyricsWidget(w, w, settings);
+      this._connect(this._lyricsView, "dismiss", () =>
         this._hideLyricsForPlayer(this._currentPlayerName),
       );
-      this._signalIds.push({ source: this._lyricsView, id: lyrDismissId });
 
       this._artSlot.set_child(this._albumArt);
       this.add_child(this._artSlot);
 
-      // Info box: alignment controlled by info-align-center setting
       this._infoBox = new St.BoxLayout({
         vertical: true,
         style: "spacing: 4px; margin-top: 16px; margin-bottom: 16px;",
@@ -273,93 +206,63 @@ export const MediaControls = GObject.registerClass(
         x_align: align,
         y_align: Clutter.ActorAlign.CENTER,
         x_expand: true,
-        style: `min-height: 28px; max-width: ${tw}px;`,
+        style: `min-height: 28px; max-width: ${titleWidth(settings)}px;`,
       });
-      this._infoBox.add_child(this._titleSlot);
-
       this._artistSlot = new St.BoxLayout({
         x_align: align,
         y_align: Clutter.ActorAlign.CENTER,
         x_expand: true,
-        style: `min-height: 22px; max-width: ${aw}px;`,
+        style: `min-height: 22px; max-width: ${artistWidth(settings)}px;`,
       });
+      this._infoBox.add_child(this._titleSlot);
       this._infoBox.add_child(this._artistSlot);
-
       this.add_child(this._infoBox);
 
-      this._progressSlider = new ProgressSlider(this._settings);
-
-      const seekId = this._progressSlider.connect("seek", (_, position) =>
+      this._progressSlider = new ProgressSlider(settings, this._extensionDir);
+      this._connect(this._progressSlider, "seek", (_s, position) =>
         this.emit("seek", position),
       );
-      const dragBeginId = this._progressSlider.connect("drag-begin", () =>
+      this._connect(this._progressSlider, "drag-begin", () =>
         this.stopPositionUpdate(),
       );
-      const dragEndId = this._progressSlider.connect("drag-end", () => {
-        if (this._currentPlayerName) {
-          this._playerSliderPositions.set(this._currentPlayerName, {
-            position: this._progressSlider.currentPosition,
-            length: this._progressSlider.trackLength,
-            value: this._progressSlider.sliderValue,
-          });
-        }
+      this._connect(this._progressSlider, "drag-end", () => {
+        if (!this._currentPlayerName) return;
+        this._playerSliderPositions.set(this._currentPlayerName, {
+          position: this._progressSlider.currentPosition,
+          length: this._progressSlider.trackLength,
+          value: this._progressSlider.sliderValue,
+        });
       });
-      const ratioId = this._progressSlider.connect(
+      this._connect(
+        this._progressSlider,
         "slider-ratio-changed",
-        (_, ratio) => {
-          if (this._albumArt && this._albumArt.syncRotationToPosition)
-            this._albumArt.syncRotationToPosition(ratio);
+        (_s, ratio) => {
+          this._albumArt?.syncRotationToPosition?.(ratio);
         },
-      );
-      this._signalIds.push(
-        { source: this._progressSlider, id: seekId },
-        { source: this._progressSlider, id: dragBeginId },
-        { source: this._progressSlider, id: dragEndId },
-        { source: this._progressSlider, id: ratioId },
       );
       this.add_child(this._progressSlider);
 
-      this._controlButtons = new ControlButtons(this._settings);
+      this._controlButtons = new ControlButtons(settings);
       this._wireControlButtons();
       this.add_child(this._controlButtons);
     }
 
-    /** Disconnect old control-button signals and connect fresh ones. */
     _wireControlButtons() {
-      const ppId = this._controlButtons.connect("play-pause", () =>
-        this.emit("play-pause"),
-      );
-      const nxId = this._controlButtons.connect("next", () =>
-        this.emit("next"),
-      );
-      const pvId = this._controlButtons.connect("previous", () =>
-        this.emit("previous"),
-      );
-      const shId = this._controlButtons.connect("shuffle", () =>
-        this.emit("shuffle"),
-      );
-      const rpId = this._controlButtons.connect("repeat", () =>
-        this.emit("repeat"),
-      );
-      this._signalIds.push(
-        { source: this._controlButtons, id: ppId },
-        { source: this._controlButtons, id: nxId },
-        { source: this._controlButtons, id: pvId },
-        { source: this._controlButtons, id: shId },
-        { source: this._controlButtons, id: rpId },
-      );
+      for (const signal of [
+        "play-pause",
+        "next",
+        "previous",
+        "shuffle",
+        "repeat",
+      ])
+        this._connect(this._controlButtons, signal, () => this.emit(signal));
     }
 
-    /** Rebuild ControlButtons widget live when order setting changes. */
     _rebuildControlButtons() {
-      if (!this._controlButtons) return;
-
       this._signalIds = this._signalIds.filter(({ source, id }) => {
-        if (source === this._controlButtons) {
-          try { source.disconnect(id); } catch (_) {}
-          return false;
-        }
-        return true;
+        if (source !== this._controlButtons) return true;
+        source.disconnect(id);
+        return false;
       });
 
       this.remove_child(this._controlButtons);
@@ -374,103 +277,98 @@ export const MediaControls = GObject.registerClass(
     }
 
     _calcSpeed(speedPref, status) {
-      const eff =
+      const effective =
         status === "Paused"
           ? Math.max(1, Math.floor(speedPref / 3))
           : speedPref;
-      return Math.round(BASE_PX_PER_SEC * (eff / 5));
+      return Math.round((BASE_PX_PER_SEC * effective) / 5);
     }
 
     _updateSlotLabel(
       slot,
       existing,
-      fullText,
-      enabled,
-      viewW,
+      text,
+      scrollEnabled,
+      viewWidth,
       speedPref,
       status,
-      textStyle,
+      style,
     ) {
-      if (!enabled) {
-        if (existing) existing.destroy();
+      if (!scrollEnabled) {
+        existing?.destroy();
         slot.destroy_all_children();
-        const lbl = new St.Label({
-          text: fullText,
+
+        const label = new St.Label({
+          text,
           y_align: Clutter.ActorAlign.CENTER,
-          style: `${textStyle} max-width: ${viewW}px;`,
+          style: `${style} max-width: ${viewWidth}px;`,
         });
-        lbl.clutter_text.ellipsize = 3;
-        lbl.clutter_text.single_line_mode = true;
-        slot.add_child(lbl);
+        label.clutter_text.ellipsize = Pango.EllipsizeMode.END;
+        label.clutter_text.single_line_mode = true;
+        slot.add_child(label);
         return null;
       }
 
       const speed = this._calcSpeed(speedPref, status);
       if (existing) {
         existing.setScrollSpeed(speed);
-        existing.setTextStyle(textStyle);
-        existing.setText(fullText);
+        existing.setTextStyle(style);
+        existing.setText(text);
         return existing;
       }
 
       slot.destroy_all_children();
       const widget = new ScrollingLabel({
-        text: fullText,
-        viewportWidth: viewW,
+        text,
+        viewportWidth: viewWidth,
         isScrolling: true,
         initPaused: false,
         scrollSpeed: speed,
         scrollPauseTime: LOOP_PAUSE_MS,
-        textStyle,
+        textStyle: style,
       });
       slot.add_child(widget);
       return widget;
     }
 
-    _updateTitleLabel(fullText, status) {
-      const enabled = this._settings.get_boolean("enable-title-scroll");
-      const speed = this._settings.get_int("title-scroll-speed");
+    _updateTitleLabel(text, status) {
+      const s = this._settings;
       this._titleScrollLabel = this._updateSlotLabel(
         this._titleSlot,
         this._titleScrollLabel,
-        fullText,
-        enabled,
-        _titleW(this._settings),
-        speed,
+        text,
+        s.get_boolean("enable-title-scroll"),
+        titleWidth(s),
+        s.get_int("title-scroll-speed"),
         status,
-        _popupTitleStyle(this._settings),
+        popupTitleStyle(s),
       );
     }
 
-    _updateArtistLabel(fullText, status) {
-      const enabled = this._settings.get_boolean("enable-artist-scroll");
-      const speed = this._settings.get_int("artist-scroll-speed");
+    _updateArtistLabel(text, status) {
+      const s = this._settings;
       this._artistScrollLabel = this._updateSlotLabel(
         this._artistSlot,
         this._artistScrollLabel,
-        fullText,
-        enabled,
-        _artistW(this._settings),
-        speed,
+        text,
+        s.get_boolean("enable-artist-scroll"),
+        artistWidth(s),
+        s.get_int("artist-scroll-speed"),
         status,
-        _popupArtistStyle(this._settings),
+        popupArtistStyle(s),
       );
     }
 
     _stopTitleLabel() {
-      if (this._titleScrollLabel) {
-        this._titleScrollLabel.destroy();
-        this._titleScrollLabel = null;
-      }
-      if (this._titleSlot) this._titleSlot.destroy_all_children();
+      this._titleScrollLabel?.destroy();
+      this._titleScrollLabel = null;
+      this._titleSlot?.destroy_all_children();
     }
 
     _stopArtistLabel() {
-      if (this._artistScrollLabel) {
-        this._artistScrollLabel.destroy();
-        this._artistScrollLabel = null;
-      }
-      if (this._artistSlot) this._artistSlot.destroy_all_children();
+      this._artistScrollLabel?.destroy();
+      this._artistScrollLabel = null;
+      this._artistSlot?.destroy_all_children();
     }
 
     update(info, playerName, manager) {
@@ -483,9 +381,8 @@ export const MediaControls = GObject.registerClass(
 
       this._progressSlider.setPlayerName(playerName);
 
-      if (playerChanged) this._albumArt.setPlayer(manager, playerName);
-
       if (playerChanged) {
+        this._albumArt.setPlayer(manager, playerName);
         if (info.artUrl) this._albumArt.loadCover(info.artUrl, true);
         else this._albumArt.setDefaultCover();
       } else if (
@@ -498,7 +395,7 @@ export const MediaControls = GObject.registerClass(
 
       this._updateTitleLabel(info.title || "Unknown", info.status);
 
-      if (info.artists && info.artists.length > 0) {
+      if (info.artists?.length) {
         this._updateArtistLabel(info.artists.join(", "), info.status);
         this._artistSlot.show();
       } else {
@@ -508,10 +405,9 @@ export const MediaControls = GObject.registerClass(
 
       this._controlButtons.updateButtons(info);
 
-      const metadata = this._getMetadata(playerName, manager);
       this._progressSlider.updatePlaybackState(
         info.status === "Playing",
-        metadata,
+        this._getMetadata(playerName, manager),
         info.status,
       );
 
@@ -520,50 +416,35 @@ export const MediaControls = GObject.registerClass(
       else this._albumArt.stopRotation();
 
       if (!this._settings.get_boolean("enable-lyrics")) {
-        const s = this._playerLyricsState.get(playerName);
-        if (s && s.visible) this._hideLyricsForPlayer(playerName);
+        if (this._playerLyricsState.get(playerName)?.visible)
+          this._hideLyricsForPlayer(playerName);
         return;
       }
 
-      const playerState = this._getPlayerLyricsState(playerName);
+      const state = this._getPlayerLyricsState(playerName);
 
       if (playerChanged) {
         this._stopLyricsSyncTimer();
-        this._applyLyricsState(playerName, playerState);
+        this._applyLyricsState(playerName, state);
         return;
       }
 
-      if (playerState.visible) {
-        const newKey = `${info.title || ""}||${(info.artists || []).join(",")}`;
-        if (newKey !== playerState.lastKey) {
-          playerState.lastKey = newKey;
-          this._lyricsView.clear();
-          this._fetchLyricsForCurrentTrack();
-        }
-        this._pushLyricsPosition();
+      if (!state.visible) return;
+
+      const key = trackKey(info);
+      if (key !== state.lastKey) {
+        state.lastKey = key;
+        this._lyricsView.clear();
+        this._fetchLyricsForCurrentTrack();
       }
+      this._pushLyricsPosition();
     }
 
     _getMetadata(playerName, manager) {
-      if (!playerName || !manager) return null;
-      try {
-        const proxy = manager._proxies.get(playerName);
-        if (!proxy) return null;
-        const metaV = proxy.get_cached_property("Metadata");
-        if (!metaV) return null;
-
-        const meta = {};
-        const len = metaV.n_children();
-        for (let i = 0; i < len; i++) {
-          const item = metaV.get_child_value(i);
-          const key = item.get_child_value(0).get_string()[0];
-          const val = item.get_child_value(1).get_variant();
-          if (key) meta[key] = val ? val.recursiveUnpack() : null;
-        }
-        return meta;
-      } catch (_) {
-        return null;
-      }
+      const metadata = manager?._proxies
+        ?.get(playerName)
+        ?.get_cached_property("Metadata");
+      return metadata?.recursiveUnpack() ?? null;
     }
 
     updateTabs(players, currentPlayer, manager) {
@@ -572,36 +453,35 @@ export const MediaControls = GObject.registerClass(
 
     startPositionUpdate() {
       this._progressSlider.startPositionUpdate();
-      if (this._titleScrollLabel) this._titleScrollLabel.resumeScrolling();
-      if (this._artistScrollLabel) this._artistScrollLabel.resumeScrolling();
+      this._titleScrollLabel?.resumeScrolling();
+      this._artistScrollLabel?.resumeScrolling();
 
-      const state = this._playerLyricsState.get(this._currentPlayerName);
-      if (state && state.visible) this._startLyricsSyncTimer();
+      if (this._playerLyricsState.get(this._currentPlayerName)?.visible)
+        this._startLyricsSyncTimer();
     }
 
     stopPositionUpdate() {
       this._progressSlider.stopPositionUpdate();
-      if (this._titleScrollLabel) this._titleScrollLabel.pauseScrolling();
-      if (this._artistScrollLabel) this._artistScrollLabel.pauseScrolling();
-      if (this._albumArt) this._albumArt.pauseRotation();
+      this._titleScrollLabel?.pauseScrolling();
+      this._artistScrollLabel?.pauseScrolling();
+      this._albumArt?.pauseRotation();
       this._stopLyricsSyncTimer();
     }
 
     onSeeked(position) {
-      this._progressSlider.onSeeked(position);
+      const slider = this._progressSlider;
+      slider.onSeeked(position);
+
       if (this._currentPlayerName) {
         this._playerSliderPositions.set(this._currentPlayerName, {
-          position: this._progressSlider.currentPosition,
-          length: this._progressSlider.trackLength,
-          value:
-            this._progressSlider.currentPosition /
-            this._progressSlider.trackLength,
+          position: slider.currentPosition,
+          length: slider.trackLength,
+          value: slider.currentPosition / slider.trackLength,
         });
       }
 
-      const seekState = this._playerLyricsState.get(this._currentPlayerName);
-      if (seekState && seekState.visible && this._lyricsView)
-        this._lyricsView.setPosition(position * 1000);
+      if (this._playerLyricsState.get(this._currentPlayerName)?.visible)
+        this._lyricsView?.setPosition(position * 1000);
     }
 
     onMenuClosed() {
@@ -614,8 +494,7 @@ export const MediaControls = GObject.registerClass(
         GLib.PRIORITY_DEFAULT,
         LYRICS_POLL_MS,
         () => {
-          const s = this._playerLyricsState.get(this._currentPlayerName);
-          if (!s || !s.visible) {
+          if (!this._playerLyricsState.get(this._currentPlayerName)?.visible) {
             this._lyricsSyncTimer = null;
             return GLib.SOURCE_REMOVE;
           }
@@ -633,11 +512,15 @@ export const MediaControls = GObject.registerClass(
     }
 
     _pushLyricsPosition() {
-      const state = this._playerLyricsState.get(this._currentPlayerName);
-      if (!state || !state.visible || !this._lyricsView) return;
-      const posUs =
-        (this._progressSlider && this._progressSlider.currentPosition) || 0;
-      this._lyricsView.setPosition(posUs / 1000);
+      if (
+        !this._playerLyricsState.get(this._currentPlayerName)?.visible ||
+        !this._lyricsView
+      )
+        return;
+
+      this._lyricsView.setPosition(
+        (this._progressSlider?.currentPosition || 0) / 1000,
+      );
     }
 
     _getPlayerLyricsState(playerName) {
@@ -649,31 +532,32 @@ export const MediaControls = GObject.registerClass(
       return this._playerLyricsState.get(playerName);
     }
 
-    _applyLyricsState(playerName, state) {
-      if (state.visible) {
-        this._artSlot.set_child(this._lyricsView);
-        const info = this._currentTrackInfo;
-        const newKey = info
-          ? `${info.title || ""}||${(info.artists || []).join(",")}`
-          : null;
-        if (newKey && newKey !== state.lastKey) {
-          state.lastKey = newKey;
-          this._lyricsView.clear();
-          this._fetchLyricsForCurrentTrack();
-        }
-        this._pushLyricsPosition();
-        this._startLyricsSyncTimer();
-      } else {
-        if (this._artSlot && this._artSlot.get_child() === this._lyricsView)
+    _applyLyricsState(_playerName, state) {
+      if (!state.visible) {
+        if (this._artSlot?.get_child() === this._lyricsView)
           this._artSlot.set_child(this._albumArt);
         this._stopLyricsSyncTimer();
+        return;
       }
+
+      this._artSlot.set_child(this._lyricsView);
+
+      const info = this._currentTrackInfo;
+      const key = info ? trackKey(info) : null;
+      if (key && key !== state.lastKey) {
+        state.lastKey = key;
+        this._lyricsView.clear();
+        this._fetchLyricsForCurrentTrack();
+      }
+      this._pushLyricsPosition();
+      this._startLyricsSyncTimer();
     }
 
     _onAlbumArtTripleClick() {
       if (!this._settings.get_boolean("enable-lyrics")) return;
-      const state = this._getPlayerLyricsState(this._currentPlayerName);
-      if (state.visible) this._hideLyricsForPlayer(this._currentPlayerName);
+
+      if (this._getPlayerLyricsState(this._currentPlayerName).visible)
+        this._hideLyricsForPlayer(this._currentPlayerName);
       else this._showLyricsForPlayer(this._currentPlayerName);
     }
 
@@ -688,87 +572,72 @@ export const MediaControls = GObject.registerClass(
         return;
       }
 
-      const newKey = `${info.title || ""}||${(info.artists || []).join(",")}`;
-      state.lastKey = newKey;
-      if (!this._lyricsCache.has(newKey)) this._lyricsView.clear();
+      state.lastKey = trackKey(info);
+      if (!this._lyricsCache.has(state.lastKey)) this._lyricsView.clear();
       this._fetchLyricsForCurrentTrack();
       this._startLyricsSyncTimer();
     }
 
     _hideLyricsForPlayer(playerName) {
-      const state = this._getPlayerLyricsState(playerName);
-      state.visible = false;
+      this._getPlayerLyricsState(playerName).visible = false;
       this._stopLyricsSyncTimer();
-      if (this._artSlot) this._artSlot.set_child(this._albumArt);
+      this._artSlot?.set_child(this._albumArt);
     }
 
     async _fetchLyricsForCurrentTrack() {
-      if (!this._currentTrackInfo || !this._currentPlayerName) return;
-
-      const fetchPlayerName = this._currentPlayerName;
       const info = this._currentTrackInfo;
-      const trackKey = `${info.title || ""}||${(info.artists || []).join(",")}`;
+      const playerName = this._currentPlayerName;
+      if (!info || !playerName) return;
 
-      if (this._lyricsCache.has(trackKey)) {
-        const cached = this._lyricsCache.get(trackKey);
-        const state = this._getPlayerLyricsState(fetchPlayerName);
-        if (state.visible && this._currentPlayerName === fetchPlayerName) {
-          this._lyricsView.setLyrics(cached);
+      const key = trackKey(info);
+      const stillShowing = () =>
+        this._getPlayerLyricsState(playerName).visible &&
+        this._currentPlayerName === playerName;
+
+      if (this._lyricsCache.has(key)) {
+        if (stillShowing()) {
+          this._lyricsView.setLyrics(this._lyricsCache.get(key));
           this._pushLyricsPosition();
         }
         return;
       }
 
-      if (!this._lyricsClient) this._lyricsClient = new LyricsClient();
-
-      const artist = (info.artists || []).join(", ");
-      const durationS = (info.length || 0) > 0 ? info.length / 1_000_000 : 0;
+      this._lyricsClient ??= new LyricsClient();
 
       try {
         const lines = await this._lyricsClient.getLyrics(
           info.title || "",
-          artist,
+          (info.artists || []).join(", "),
           info.album || "",
-          durationS,
+          info.length > 0 ? info.length / 1_000_000 : 0,
         );
+        this._lyricsCache.set(key, lines ?? null);
 
-        this._lyricsCache.set(
-          trackKey,
-          lines !== null && lines !== undefined ? lines : null,
-        );
-
-        const state = this._getPlayerLyricsState(fetchPlayerName);
-        if (!state.visible || this._currentPlayerName !== fetchPlayerName)
-          return;
+        if (this._isDestroyed || !stillShowing()) return;
 
         this._lyricsView.setLyrics(lines);
         this._pushLyricsPosition();
-      } catch (_e) {
-        const state = this._getPlayerLyricsState(fetchPlayerName);
-        if (state.visible && this._currentPlayerName === fetchPlayerName)
+      } catch (e) {
+        console.warn(`Lyrics lookup failed: ${e.message}`);
+        if (!this._isDestroyed && stillShowing())
           this._lyricsView.setLyrics(null);
       }
     }
 
     updateLyricsPosition(positionUs) {
-      const state = this._playerLyricsState.get(this._currentPlayerName);
-      if (!state || !state.visible || !this._lyricsView) return;
-      this._lyricsView.setPosition(positionUs / 1000);
+      if (this._playerLyricsState.get(this._currentPlayerName)?.visible)
+        this._lyricsView?.setPosition(positionUs / 1000);
     }
 
     destroy() {
       this._isDestroyed = true;
 
-      for (const { source, id } of this._signalIds) {
-        try {
-          source.disconnect(id);
-        } catch (_) {}
-      }
+      this._signalIds.forEach(({ source, id }) => source.disconnect(id));
       this._signalIds = [];
 
       this._stopTitleLabel();
       this._stopArtistLabel();
-      if (this._progressSlider) this._progressSlider.stopPositionUpdate();
+      this._progressSlider?.stopPositionUpdate();
       this._stopLyricsSyncTimer();
 
       this._playerSliderPositions.clear();
@@ -776,29 +645,19 @@ export const MediaControls = GObject.registerClass(
       this._playerLyricsState.clear();
       this._lyricsCache.clear();
 
-      if (this._lyricsClient) {
-        this._lyricsClient.destroy();
-        this._lyricsClient = null;
-      }
+      this._lyricsClient?.destroy();
+      this._lyricsClient = null;
 
-      if (this._artSlot) {
-        this._artSlot.set_child(null);
-        this._artSlot = null;
-      }
+      this._artSlot?.set_child(null);
+      this._artSlot = null;
 
-      if (this._lyricsView) {
-        this._lyricsView.destroy();
-        this._lyricsView = null;
-      }
+      this._lyricsView?.destroy();
+      this._lyricsView = null;
 
-      if (this._albumArt) {
-        this._albumArt.destroy();
-        this._albumArt = null;
-      }
+      this._albumArt?.destroy();
+      this._albumArt = null;
 
-      try {
-        PlayerTabs.clearIconCache();
-      } catch (_) {}
+      PlayerTabs.clearIconCache();
 
       super.destroy();
     }

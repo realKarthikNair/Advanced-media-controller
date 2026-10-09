@@ -1,211 +1,266 @@
 import GLib from "gi://GLib";
 import Gio from "gi://Gio";
+import Soup from "gi://Soup";
+
+Gio._promisify(
+  Soup.Session.prototype,
+  "send_and_read_async",
+  "send_and_read_finish",
+);
+Gio._promisify(Gio.Subprocess.prototype, "wait_async", "wait_finish");
+
+const noQuery = (url) => url.split("?")[0];
+const archiveSlug = (repo) => repo.replace("/", "-");
 
 export function normaliseThemeUrl(raw) {
-    const s = raw.trim().replace(/\/+$/, "");
-    if (!s) return { ok: false, error: "empty" };
+  const s = raw.trim().replace(/\/+$/, "");
+  if (!s) return { ok: false, error: "empty" };
 
-    const ghBlob = s.match(
-        /^https?:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\/(.+\.theme\.js)(\?.*)?$/
-    );
-    if (ghBlob)
-        return { ok: true, url: `https://raw.githubusercontent.com/${ghBlob[1]}/${ghBlob[2]}/${ghBlob[3]}`, single: true };
+  let m;
 
-    const ghRaw = s.match(/^https?:\/\/raw\.githubusercontent\.com\/.+\.theme\.js(\?.*)?$/);
-    if (ghRaw) return { ok: true, url: s.split("?")[0], single: true };
+  if (
+    (m = s.match(
+      /^https?:\/\/github\.com\/([^/]+\/[^/]+)\/blob\/([^/]+)\/(.+\.theme\.js)(\?.*)?$/,
+    ))
+  )
+    return {
+      ok: true,
+      url: `https://raw.githubusercontent.com/${m[1]}/${m[2]}/${m[3]}`,
+      single: true,
+    };
 
-    const cbSrc = s.match(
-        /^https?:\/\/codeberg\.org\/([^/]+\/[^/]+)\/src\/branch\/([^/]+)\/(.+\.theme\.js)(\?.*)?$/
-    );
-    if (cbSrc)
-        return { ok: true, url: `https://codeberg.org/${cbSrc[1]}/raw/branch/${cbSrc[2]}/${cbSrc[3]}`, single: true };
+  if (/^https?:\/\/raw\.githubusercontent\.com\/.+\.theme\.js(\?.*)?$/.test(s))
+    return { ok: true, url: noQuery(s), single: true };
 
-    const cbRaw = s.match(/^https?:\/\/codeberg\.org\/.+\/raw\/branch\/.+\.theme\.js(\?.*)?$/);
-    if (cbRaw) return { ok: true, url: s.split("?")[0], single: true };
+  if (
+    (m = s.match(
+      /^https?:\/\/codeberg\.org\/([^/]+\/[^/]+)\/src\/branch\/([^/]+)\/(.+\.theme\.js)(\?.*)?$/,
+    ))
+  )
+    return {
+      ok: true,
+      url: `https://codeberg.org/${m[1]}/raw/branch/${m[2]}/${m[3]}`,
+      single: true,
+    };
 
-    const ghSubdir = s.match(/^https?:\/\/github\.com\/([^/]+\/[^/]+)\/tree\/([^/]+)\/(.+)$/);
-    if (ghSubdir) {
-        const [, repo, branch, subdir] = ghSubdir;
-        return {
-            ok: true,
-            url: `https://github.com/${repo}/archive/refs/heads/${branch}.zip`,
-            single: false,
-            subdir: subdir.replace(/\/+$/, ""),
-        };
-    }
+  if (
+    /^https?:\/\/codeberg\.org\/.+\/raw\/branch\/.+\.theme\.js(\?.*)?$/.test(s)
+  )
+    return { ok: true, url: noQuery(s), single: true };
 
-    const cbSubdir = s.match(/^https?:\/\/codeberg\.org\/([^/]+\/[^/]+)\/src\/branch\/([^/]+)\/(.+)$/);
-    if (cbSubdir) {
-        const [, repo, branch, subdir] = cbSubdir;
-        const repoName = repo.split("/")[1] ?? repo;
-        return {
-            ok: true,
-            url: `https://codeberg.org/${repo}/archive/${branch}.zip`,
-            single: false,
-            subdir: subdir.replace(/\/+$/, ""),
-            _cbRepoName: repoName,
-            _cbBranch: branch,
-        };
-    }
+  if (
+    (m = s.match(
+      /^https?:\/\/github\.com\/([^/]+\/[^/]+)\/tree\/([^/]+)\/(.+)$/,
+    ))
+  ) {
+    const [, repo, branch, subdir] = m;
+    return {
+      ok: true,
+      url: `https://github.com/${repo}/archive/refs/heads/${branch}.zip`,
+      single: false,
+      subdir: subdir.replace(/\/+$/, ""),
+    };
+  }
 
-    const glSubdir = s.match(/^https?:\/\/gitlab\.com\/([^/]+\/[^/]+)\/-\/tree\/([^/]+)\/(.+)$/);
-    if (glSubdir) {
-        const [, repo, branch, subdir] = glSubdir;
-        const slug = repo.replace("/", "-");
-        return {
-            ok: true,
-            url: `https://gitlab.com/${repo}/-/archive/${branch}/${slug}-${branch}.zip`,
-            single: false,
-            subdir: subdir.replace(/\/+$/, ""),
-        };
-    }
+  if (
+    (m = s.match(
+      /^https?:\/\/codeberg\.org\/([^/]+\/[^/]+)\/src\/branch\/([^/]+)\/(.+)$/,
+    ))
+  ) {
+    const [, repo, branch, subdir] = m;
+    return {
+      ok: true,
+      url: `https://codeberg.org/${repo}/archive/${branch}.zip`,
+      single: false,
+      subdir: subdir.replace(/\/+$/, ""),
+      cbRepoName: repo.split("/")[1] ?? repo,
+      cbBranch: branch,
+    };
+  }
 
-    const ghRepo = s.match(/^https?:\/\/github\.com\/([^/]+\/[^/?#]+)([/?#].*)?$/);
-    if (ghRepo)
-        return { ok: true, url: `https://github.com/${ghRepo[1]}/archive/refs/heads/main.zip`, single: false };
+  if (
+    (m = s.match(
+      /^https?:\/\/gitlab\.com\/([^/]+\/[^/]+)\/-\/tree\/([^/]+)\/(.+)$/,
+    ))
+  ) {
+    const [, repo, branch, subdir] = m;
+    return {
+      ok: true,
+      url: `https://gitlab.com/${repo}/-/archive/${branch}/${archiveSlug(repo)}-${branch}.zip`,
+      single: false,
+      subdir: subdir.replace(/\/+$/, ""),
+    };
+  }
 
-    const cbRepo = s.match(/^https?:\/\/codeberg\.org\/([^/]+\/[^/?#]+)([/?#].*)?$/);
-    if (cbRepo)
-        return { ok: true, url: `https://codeberg.org/${cbRepo[1]}/archive/main.zip`, single: false };
+  if ((m = s.match(/^https?:\/\/github\.com\/([^/]+\/[^/?#]+)([/?#].*)?$/)))
+    return {
+      ok: true,
+      url: `https://github.com/${m[1]}/archive/refs/heads/main.zip`,
+      single: false,
+    };
 
-    const glRepo = s.match(/^https?:\/\/gitlab\.com\/([^/]+\/[^/?#]+)([/?#].*)?$/);
-    if (glRepo) {
-        const slug = glRepo[1].replace("/", "-");
-        return { ok: true, url: `https://gitlab.com/${glRepo[1]}/-/archive/main/${slug}-main.zip`, single: false };
-    }
+  if ((m = s.match(/^https?:\/\/codeberg\.org\/([^/]+\/[^/?#]+)([/?#].*)?$/)))
+    return {
+      ok: true,
+      url: `https://codeberg.org/${m[1]}/archive/main.zip`,
+      single: false,
+    };
 
-    if (/\.theme\.js(\?.*)?$/.test(s)) return { ok: true, url: s.split("?")[0], single: true };
-    if (/\.(zip|tar\.gz|tgz)(\?.*)?$/.test(s)) return { ok: true, url: s.split("?")[0], single: false };
+  if ((m = s.match(/^https?:\/\/gitlab\.com\/([^/]+\/[^/?#]+)([/?#].*)?$/)))
+    return {
+      ok: true,
+      url: `https://gitlab.com/${m[1]}/-/archive/main/${archiveSlug(m[1])}-main.zip`,
+      single: false,
+    };
 
-    return { ok: false, error: "unrecognised_url" };
+  if (/\.theme\.js(\?.*)?$/.test(s))
+    return { ok: true, url: noQuery(s), single: true };
+
+  if (/\.(zip|tar\.gz|tgz)(\?.*)?$/.test(s))
+    return { ok: true, url: noQuery(s), single: false };
+
+  return { ok: false, error: "unrecognised_url" };
 }
 
-export function loadContentsAsync(gFile, cancellable, onProgress) {
-    return new Promise((resolve, reject) => {
-        gFile.load_contents_async(cancellable, (_f, res) => {
-            try {
-                const [ok, contents] = gFile.load_contents_finish(res);
-                if (ok && contents && contents.length > 0) {
-                    if (onProgress) onProgress(1.0);
-                    resolve(contents);
-                } else {
-                    reject(new Error("empty_response"));
-                }
-            } catch (e) {
-                reject(e);
-            }
-        });
-    });
+export async function fetchBytes(url, cancellable, onProgress) {
+  const session = new Soup.Session({ timeout: 30 });
+  try {
+    const message = Soup.Message.new("GET", url);
+    const bytes = await session.send_and_read_async(
+      message,
+      GLib.PRIORITY_DEFAULT,
+      cancellable,
+    );
+
+    if (message.get_status() !== Soup.Status.OK)
+      throw new Error(`http_${message.get_status()}`);
+    if (bytes.get_size() === 0) throw new Error("empty_response");
+
+    onProgress?.(1.0);
+    return bytes.get_data();
+  } finally {
+    session.abort();
+  }
 }
 
-export function subprocessWaitAsync(proc) {
-    return new Promise((resolve, reject) => {
-        proc.wait_async(null, (_p, res) => {
-            try {
-                proc.wait_finish(res);
-                resolve(proc.get_exit_status());
-            } catch (e) {
-                reject(e);
-            }
-        });
-    });
+export async function subprocessWaitAsync(proc) {
+  await proc.wait_async(null);
+  return proc.get_exit_status();
 }
 
 export async function extractArchive(archivePath, destDir, isTarGz) {
-    GLib.mkdir_with_parents(destDir, 0o755);
-    const argv = isTarGz
-        ? ["tar", "-xzf", archivePath, "-C", destDir]
-        : ["unzip", "-q", "-o", archivePath, "-d", destDir];
-    const proc = new Gio.Subprocess({ argv, flags: Gio.SubprocessFlags.NONE });
-    proc.init(null);
-    const code = await subprocessWaitAsync(proc);
-    if (code !== 0) throw new Error("extract_failed");
+  GLib.mkdir_with_parents(destDir, 0o755);
+
+  const argv = isTarGz
+    ? ["tar", "-xzf", archivePath, "-C", destDir]
+    : ["unzip", "-q", "-o", archivePath, "-d", destDir];
+  const proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.NONE);
+
+  if ((await subprocessWaitAsync(proc)) !== 0)
+    throw new Error("extract_failed");
+}
+
+export function listDir(path) {
+  const iter = Gio.File.new_for_path(path).enumerate_children(
+    "standard::name,standard::type",
+    Gio.FileQueryInfoFlags.NONE,
+    null,
+  );
+  const entries = [];
+
+  for (
+    let info = iter.next_file(null);
+    info !== null;
+    info = iter.next_file(null)
+  ) {
+    entries.push({
+      name: info.get_name(),
+      isDir: info.get_file_type() === Gio.FileType.DIRECTORY,
+    });
+  }
+  iter.close(null);
+  return entries;
 }
 
 export function scanForThemeFolderRecursive(path, depth) {
-    if (depth < 0) return null;
-    const hasMeta = GLib.file_test(GLib.build_filenamev([path, "metadata.json"]), GLib.FileTest.EXISTS);
-    let hasJs = false;
-    try {
-        const dir = Gio.File.new_for_path(path);
-        const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
-        let info;
-        while ((info = iter.next_file(null)) !== null) {
-            if (info.get_name().endsWith(".theme.js")) { hasJs = true; break; }
-        }
-    } catch (_) {}
-    if (hasMeta && hasJs) return path;
-    try {
-        const dir = Gio.File.new_for_path(path);
-        const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
-        let info;
-        while ((info = iter.next_file(null)) !== null) {
-            if (info.get_file_type() !== Gio.FileType.DIRECTORY) continue;
-            const sub = GLib.build_filenamev([path, info.get_name()]);
-            const found = scanForThemeFolderRecursive(sub, depth - 1);
-            if (found) return found;
-        }
-    } catch (_) {}
-    return null;
+  if (depth < 0) return null;
+
+  const entries = listDir(path);
+  const hasMeta = entries.some((e) => e.name === "metadata.json");
+  const hasScript = entries.some((e) => e.name.endsWith(".theme.js"));
+  if (hasMeta && hasScript) return path;
+
+  for (const dir of entries.filter((e) => e.isDir)) {
+    const found = scanForThemeFolderRecursive(
+      GLib.build_filenamev([path, dir.name]),
+      depth - 1,
+    );
+    if (found) return found;
+  }
+  return null;
 }
 
 export function rimraf(path) {
-    try {
-        const dir = Gio.File.new_for_path(path);
-        const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
-        let info;
-        while ((info = iter.next_file(null)) !== null) {
-            const child = GLib.build_filenamev([path, info.get_name()]);
-            if (info.get_file_type() === Gio.FileType.DIRECTORY) rimraf(child);
-            else { try { Gio.File.new_for_path(child).delete(null); } catch (_) {} }
-        }
-    } catch (_) {}
-    try { Gio.File.new_for_path(path).delete(null); } catch (_) {}
+  const file = Gio.File.new_for_path(path);
+  const type = file.query_file_type(
+    Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
+    null,
+  );
+  if (type === Gio.FileType.UNKNOWN) return;
+
+  if (type === Gio.FileType.DIRECTORY) {
+    for (const { name } of listDir(path))
+      rimraf(GLib.build_filenamev([path, name]));
+  }
+  file.delete(null);
 }
 
 export function copyDirRecursive(src, dst) {
-    GLib.mkdir_with_parents(dst, 0o755);
-    const dir = Gio.File.new_for_path(src);
-    const iter = dir.enumerate_children("standard::name,standard::type", Gio.FileQueryInfoFlags.NONE, null);
-    let info;
-    while ((info = iter.next_file(null)) !== null) {
-        const name = info.get_name();
-        const srcChild = GLib.build_filenamev([src, name]);
-        const dstChild = GLib.build_filenamev([dst, name]);
-        if (info.get_file_type() === Gio.FileType.DIRECTORY) {
-            copyDirRecursive(srcChild, dstChild);
-        } else {
-            Gio.File.new_for_path(srcChild).copy(
-                Gio.File.new_for_path(dstChild), Gio.FileCopyFlags.OVERWRITE, null, null
-            );
-        }
+  GLib.mkdir_with_parents(dst, 0o755);
+
+  for (const { name, isDir } of listDir(src)) {
+    const from = GLib.build_filenamev([src, name]);
+    const to = GLib.build_filenamev([dst, name]);
+
+    if (isDir) {
+      copyDirRecursive(from, to);
+    } else {
+      Gio.File.new_for_path(from).copy(
+        Gio.File.new_for_path(to),
+        Gio.FileCopyFlags.OVERWRITE,
+        null,
+        null,
+      );
     }
+  }
 }
 
 export function parseMetadata(metaPath) {
-    try {
-        const [ok, bytes] = GLib.file_get_contents(metaPath);
-        if (!ok) return null;
-        return JSON.parse(new TextDecoder().decode(bytes));
-    } catch (_) {
-        return null;
-    }
+  try {
+    const [, bytes] = GLib.file_get_contents(metaPath);
+    return JSON.parse(new TextDecoder().decode(bytes));
+  } catch {
+    return null;
+  }
 }
 
 export function loadThemeJs(jsPath, Cairo, THEME_API_VERSION) {
-    try {
-        const [ok, bytes] = GLib.file_get_contents(jsPath);
-        if (!ok) return null;
-        const src = new TextDecoder().decode(bytes);
-        const fn = new Function(
-            "Cairo", "GLib", "THEME_API_VERSION",
-            `"use strict";\n${src}\nif(typeof theme==="undefined")throw new Error("theme not defined");return theme;`
-        );
-        const theme = fn(Cairo, GLib, THEME_API_VERSION);
-        if (!theme || typeof theme.id !== "string" || typeof theme.drawTrack !== "function")
-            return null;
-        return theme;
-    } catch (_) {
-        return null;
-    }
+  try {
+    const [, bytes] = GLib.file_get_contents(jsPath);
+    const src = new TextDecoder().decode(bytes);
+    const factory = new Function(
+      "Cairo",
+      "GLib",
+      "THEME_API_VERSION",
+      `"use strict";\n${src}\nif (typeof theme === "undefined") throw new Error("theme not defined");\nreturn theme;`,
+    );
+    const theme = factory(Cairo, GLib, THEME_API_VERSION);
+
+    if (typeof theme?.id !== "string" || typeof theme.drawTrack !== "function")
+      return null;
+    return theme;
+  } catch (e) {
+    console.error(`Failed to load theme ${jsPath}: ${e.message}`);
+    return null;
+  }
 }

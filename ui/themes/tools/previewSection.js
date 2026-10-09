@@ -1,111 +1,137 @@
 import Gdk from "gi://Gdk";
 import GLib from "gi://GLib";
+
 import { buildPreviewArea, roundedRectCr } from "../helpers/previewHelpers.js";
-import { PREVIEW_W, PREVIEW_H, PREVIEW_MARGIN, THUMB_SIZE, TAU } from "../constants.js";
+import {
+  PREVIEW_W,
+  PREVIEW_H,
+  PREVIEW_MARGIN,
+  THUMB_SIZE,
+  TAU,
+} from "../constants.js";
 
-export function buildPreview(themeEngine, getUseNativeSlider, getCurrentColor, getUseSystemColor, cleanups, destroyedRef) {
-    let previewRatio = 0.48;
-    let previewOffset = 0;
-    let previewGifPixbuf = null;
+const TRACK_HEIGHT = 4;
 
-    const previewArea = buildPreviewArea(PREVIEW_W, PREVIEW_H);
+export function buildPreview(
+  themeEngine,
+  getUseNativeSlider,
+  getCurrentColor,
+  getUseSystemColor,
+  cleanups,
+) {
+  let ratio = 0.48;
+  let offset = 0;
+  let gifPixbuf = null;
 
-    previewArea.set_draw_func((_widget, cr, W, H) => {
-        if (getUseNativeSlider()) {
-            const styleCtx = previewArea.get_style_context();
-            const color = styleCtx.get_color();
-            const fillColor = { r: 0.208, g: 0.518, b: 0.894 };
+  const area = buildPreviewArea(PREVIEW_W, PREVIEW_H);
 
-            if (!getUseSystemColor()) {
-                const hex = getCurrentColor();
-                try {
-                    const rgba = new Gdk.RGBA();
-                    if (rgba.parse(hex)) {
-                        fillColor.r = rgba.red;
-                        fillColor.g = rgba.green;
-                        fillColor.b = rgba.blue;
-                    }
-                } catch (_) {}
-            }
-
-            const th = 4;
-            const r = 2;
-            const margin = PREVIEW_MARGIN;
-            const trackW = W - margin * 2;
-            const trackY = H / 2;
-            const ty = trackY - th / 2;
-            const fillEnd = margin + Math.max(0, Math.min(1, previewRatio)) * trackW;
-
-            cr.save();
-            cr.setSourceRGBA(color.red, color.green, color.blue, 0.15);
-            roundedRectCr(cr, margin, ty, trackW, th, r);
-            cr.fill();
-
-            if (previewRatio > 0) {
-                const fillW = Math.max(th, fillEnd - margin);
-                cr.setSourceRGBA(fillColor.r, fillColor.g, fillColor.b, 1.0);
-                roundedRectCr(cr, margin, ty, fillW, th, r);
-                cr.fill();
-            }
-
-            const thumbR = 7;
-            cr.setSourceRGBA(fillColor.r, fillColor.g, fillColor.b, 1.0);
-            cr.arc(fillEnd, trackY, thumbR, 0, TAU);
-            cr.fill();
-            cr.setSourceRGBA(1, 1, 1, 0.4);
-            cr.setLineWidth(1.5);
-            cr.arc(fillEnd, trackY, thumbR - 0.75, 0, TAU);
-            cr.stroke();
-            cr.restore();
-            return;
-        }
-
-        const theme = themeEngine.getActiveTheme();
-        if (!theme) { cr.$dispose?.(); return; }
-
-        const trackY = H / 2;
-        const margin = PREVIEW_MARGIN;
-        const trackW = W - margin * 2;
-        const fillEnd = margin + Math.max(0, Math.min(1, previewRatio)) * trackW;
-
-        const tctx = {
-            cr, W, H,
-            ratio: previewRatio,
-            offset: previewOffset,
-            isPlaying: true,
-            trackY, margin, trackW, fillEnd, fillStart: margin,
-        };
-        try { theme.drawTrack(tctx); } catch (_) {}
-
-        if (typeof theme.drawThumb === "function") {
-            const size = THUMB_SIZE;
-            const thumbX = margin + Math.max(0, Math.min(1, previewRatio)) * trackW;
-            cr.save();
-            cr.translate(thumbX - size / 2, trackY - size / 2);
-            const tctx2 = {
-                cr, size,
-                ratio: previewRatio,
-                offset: previewOffset,
-                isPlaying: true,
-                cx: size / 2, cy: size / 2, r: size / 2 - 1,
-                pixbuf: previewGifPixbuf,
-            };
-            try { theme.drawThumb(tctx2); } catch (_) {}
-            cr.restore();
-        }
+  const drawNative = (cr, W, H) => {
+    const trough = area.get_color();
+    const fill = new Gdk.RGBA({
+      red: 0.208,
+      green: 0.518,
+      blue: 0.894,
+      alpha: 1,
     });
+    if (!getUseSystemColor()) fill.parse(getCurrentColor());
 
-    let previewAnimId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
-        if (destroyedRef.value) return GLib.SOURCE_REMOVE;
-        previewOffset = (previewOffset + 2) % 10000;
-        previewArea.queue_draw();
-        return GLib.SOURCE_CONTINUE;
-    });
-    cleanups.push(() => { if (previewAnimId) { GLib.source_remove(previewAnimId); previewAnimId = null; } });
+    const trackW = W - PREVIEW_MARGIN * 2;
+    const trackY = H / 2;
+    const top = trackY - TRACK_HEIGHT / 2;
+    const fillEnd = PREVIEW_MARGIN + ratio * trackW;
+    const radius = TRACK_HEIGHT / 2;
 
-    const setPreviewRatio = (v) => { previewRatio = v; };
-    const setPreviewGifPixbuf = (pb) => { previewGifPixbuf = pb; };
-    const getPreviewGifPixbuf = () => previewGifPixbuf;
+    cr.setSourceRGBA(trough.red, trough.green, trough.blue, 0.15);
+    roundedRectCr(cr, PREVIEW_MARGIN, top, trackW, TRACK_HEIGHT, radius);
+    cr.fill();
 
-    return { previewArea, setPreviewRatio, setPreviewGifPixbuf, getPreviewGifPixbuf };
+    cr.setSourceRGBA(fill.red, fill.green, fill.blue, 1);
+    roundedRectCr(
+      cr,
+      PREVIEW_MARGIN,
+      top,
+      Math.max(TRACK_HEIGHT, fillEnd - PREVIEW_MARGIN),
+      TRACK_HEIGHT,
+      radius,
+    );
+    cr.fill();
+
+    cr.arc(fillEnd, trackY, 7, 0, TAU);
+    cr.fill();
+    cr.setSourceRGBA(1, 1, 1, 0.4);
+    cr.setLineWidth(1.5);
+    cr.arc(fillEnd, trackY, 6.25, 0, TAU);
+    cr.stroke();
+  };
+
+  const drawThemed = (cr, W, H) => {
+    const theme = themeEngine.getActiveTheme();
+    if (!theme) return;
+
+    const trackW = W - PREVIEW_MARGIN * 2;
+    const trackY = H / 2;
+    const fillEnd = PREVIEW_MARGIN + ratio * trackW;
+
+    // themes are user supplied scripts, a broken one must not kill the page
+    try {
+      theme.drawTrack({
+        cr,
+        W,
+        H,
+        ratio,
+        offset,
+        isPlaying: true,
+        trackY,
+        margin: PREVIEW_MARGIN,
+        trackW,
+        fillEnd,
+        fillStart: PREVIEW_MARGIN,
+      });
+
+      if (typeof theme.drawThumb === "function") {
+        const size = THUMB_SIZE;
+        cr.save();
+        cr.translate(fillEnd - size / 2, trackY - size / 2);
+        theme.drawThumb({
+          cr,
+          size,
+          ratio,
+          offset,
+          isPlaying: true,
+          cx: size / 2,
+          cy: size / 2,
+          r: size / 2 - 1,
+          pixbuf: gifPixbuf,
+        });
+        cr.restore();
+      }
+    } catch (e) {
+      console.error(`Theme "${theme.id}" failed to draw: ${e.message}`);
+    }
+  };
+
+  area.set_draw_func((_area, cr, W, H) => {
+    cr.save();
+    if (getUseNativeSlider()) drawNative(cr, W, H);
+    else drawThemed(cr, W, H);
+    cr.restore();
+  });
+
+  const timer = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
+    offset = (offset + 2) % 10000;
+    area.queue_draw();
+    return GLib.SOURCE_CONTINUE;
+  });
+  cleanups.push(() => GLib.source_remove(timer));
+
+  return {
+    previewArea: area,
+    setPreviewRatio: (v) => {
+      ratio = Math.min(1, Math.max(0, v));
+    },
+    setPreviewGifPixbuf: (pixbuf) => {
+      gifPixbuf = pixbuf;
+    },
+    getPreviewGifPixbuf: () => gifPixbuf,
+  };
 }

@@ -381,44 +381,27 @@ export const PlayerTabs = GObject.registerClass(
       if (!this._pinButton) return;
       const current = this._pinButton.get_parent();
       if (current === target) return;
-      if (current) {
-        try {
-          current.remove_child(this._pinButton);
-        } catch (_) {}
-      }
+      if (current) current.remove_child(this._pinButton);
       target.add_child(this._pinButton);
     }
 
     _easeOpacity(actor, target, ms) {
       if (!actor) return;
-      try {
-        actor.save_easing_state();
-        actor.set_easing_duration(ms);
-        actor.set_easing_mode(playerConstant.ANIM_MODE);
-        actor.opacity = target;
-        actor.restore_easing_state();
-      } catch (_) {
-        try {
-          actor.opacity = target;
-        } catch (__) {}
-      }
+      actor.save_easing_state();
+      actor.set_easing_duration(ms);
+      actor.set_easing_mode(playerConstant.ANIM_MODE);
+      actor.opacity = target;
+      actor.restore_easing_state();
     }
 
     _easeScale(actor, scale, ms) {
       if (!actor) return;
-      try {
-        actor.save_easing_state();
-        actor.set_easing_duration(ms);
-        actor.set_easing_mode(playerConstant.ANIM_MODE);
-        actor.scale_x = scale;
-        actor.scale_y = scale;
-        actor.restore_easing_state();
-      } catch (_) {
-        try {
-          actor.scale_x = scale;
-          actor.scale_y = scale;
-        } catch (__) {}
-      }
+      actor.save_easing_state();
+      actor.set_easing_duration(ms);
+      actor.set_easing_mode(playerConstant.ANIM_MODE);
+      actor.scale_x = scale;
+      actor.scale_y = scale;
+      actor.restore_easing_state();
     }
 
     get isPinned() {
@@ -714,13 +697,11 @@ export const PlayerTabs = GObject.registerClass(
 
       const ICON_KEYS = ["tab-icon-size", "single-icon-size", "monochrome-icons"];
       for (const key of ICON_KEYS) {
-        try {
-          const sid = settings.connect(`changed::${key}`, () => {
-            this._applyIconSizes();
-            this._applyMonochrome();
-          });
-          this._settingsSignalIds.push(sid);
-        } catch (_) {}
+        const sid = settings.connect(`changed::${key}`, () => {
+          this._applyIconSizes();
+          this._applyMonochrome();
+        });
+        this._settingsSignalIds.push(sid);
       }
     }
 
@@ -729,12 +710,8 @@ export const PlayerTabs = GObject.registerClass(
       const singleSz = _singleIconSize(this._settings);
       const tabSz    = _tabIconSize(this._settings);
 
-      if (this._singleIcon) {
-        try { this._singleIcon.icon_size = singleSz; } catch (_) {}
-      }
-      for (const { icon } of this._buttonEntries) {
-        try { icon.icon_size = tabSz; } catch (_) {}
-      }
+      if (this._singleIcon) this._singleIcon.icon_size = singleSz;
+      for (const { icon } of this._buttonEntries) icon.icon_size = tabSz;
     }
 
     _isMonochrome() {
@@ -792,49 +769,34 @@ export const PlayerTabs = GObject.registerClass(
       this._cancelAllPulseTimers();
 
       if (this._singleIconButton) {
-        for (const [idProp, btnProp] of [
-          ["_singleIconPressId", "_singleIconButton"],
-          ["_singleHoverEnterId", "_singleIconButton"],
-          ["_singleHoverLeaveId", "_singleIconButton"],
-        ]) {
-          if (this[idProp] && this[btnProp]) {
-            try {
-              this[btnProp].disconnect(this[idProp]);
-            } catch (_) {}
-            this[idProp] = 0;
-          }
+        if (this._singleIconPressId) {
+          this._singleIconButton.disconnect(this._singleIconPressId);
+          this._singleIconPressId = 0;
+        }
+        if (this._singleHoverEnterId) {
+          this._singleIconButton.disconnect(this._singleHoverEnterId);
+          this._singleHoverEnterId = 0;
+        }
+        if (this._singleHoverLeaveId) {
+          this._singleIconButton.disconnect(this._singleHoverLeaveId);
+          this._singleHoverLeaveId = 0;
         }
       }
 
       this._destroyTabButtons();
 
       if (this._pinButton) {
-        for (const [prop, clear] of [
-          [
-            "_pinClickId",
-            () => {
-              this._pinClickId = 0;
-            },
-          ],
-          [
-            "_pinEnterId",
-            () => {
-              this._pinEnterId = 0;
-            },
-          ],
-          [
-            "_pinLeaveId",
-            () => {
-              this._pinLeaveId = 0;
-            },
-          ],
-        ]) {
-          if (this[prop]) {
-            try {
-              this._pinButton.disconnect(this[prop]);
-            } catch (_) {}
-            clear();
-          }
+        if (this._pinClickId) {
+          this._pinButton.disconnect(this._pinClickId);
+          this._pinClickId = 0;
+        }
+        if (this._pinEnterId) {
+          this._pinButton.disconnect(this._pinEnterId);
+          this._pinEnterId = 0;
+        }
+        if (this._pinLeaveId) {
+          this._pinButton.disconnect(this._pinLeaveId);
+          this._pinLeaveId = 0;
         }
       }
 

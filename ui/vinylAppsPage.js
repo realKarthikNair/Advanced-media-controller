@@ -245,11 +245,7 @@ export function buildVinylAppsPage(page, settings, helpers) {
   let vinylLiveRows = [];
 
   const clearVinylLiveRows = () => {
-    for (const r of vinylLiveRows) {
-      try {
-        livePlayerGroup.remove(r);
-      } catch (_e) {}
-    }
+    for (const r of vinylLiveRows) livePlayerGroup.remove(r);
     vinylLiveRows = [];
   };
 

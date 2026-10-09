@@ -29,7 +29,7 @@ function _artSize(settings) {
 export const AlbumArt = GObject.registerClass(
   {
     Signals: {
-      "triple-click": {},
+      "single-click": {},
     },
   },
   class AlbumArt extends St.BoxLayout {
@@ -607,7 +607,7 @@ export const AlbumArt = GObject.registerClass(
 
     _dispatchClickAction(count, vinylClicks, lyricsClicks) {
       if (count === lyricsClicks) {
-        this.emit("triple-click"); // signal name kept for backward-compat
+        this.emit("single-click"); // signal name kept for backward-compat
       } else if (count === vinylClicks) {
         this._toggleVinylForCurrentPlayer();
       }

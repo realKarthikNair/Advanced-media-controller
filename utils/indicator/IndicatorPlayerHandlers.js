@@ -54,9 +54,7 @@ export class IndicatorPlayerHandlers {
       if (this._indicator._state._tabPinned) {
         this._indicator._state._tabPinned = false;
         // Sync the pin button visual state in the PlayerTabs widget
-        try {
-          this._indicator._controls._playerTabs?.setPinned(false);
-        } catch (_) {}
+        this._indicator._controls._playerTabs.setPinned(false);
       }
       this._selectNextPlayer();
     }

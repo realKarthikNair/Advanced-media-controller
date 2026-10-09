@@ -164,9 +164,7 @@ export class PanelUI {
 
   _applyPanelIconSize() {
     if (!this._icon || !this._extSettings) return;
-    try {
-      this._icon.icon_size = _panelIconSize(this._extSettings);
-    } catch (_) {}
+    this._icon.icon_size = _panelIconSize(this._extSettings);
   }
 
   _watchTheme() {
@@ -449,16 +447,14 @@ export class PanelUI {
 
   _applyMonochrome() {
     if (!this._icon || !this._extSettings) return;
-    try {
-      const mono = this._extSettings.get_boolean("monochrome-icons");
-      applyMonochromeToIcon(
-        this._icon,
-        this._lastColourGicon || this._icon.gicon,
-        this._lastIconSource,
-        this._manager,
-        mono,
-      );
-    } catch (_) {}
+    const mono = this._extSettings.get_boolean("monochrome-icons");
+    applyMonochromeToIcon(
+      this._icon,
+      this._lastColourGicon || this._icon.gicon,
+      this._lastIconSource,
+      this._manager,
+      mono,
+    );
   }
 
   _crossfadeIcon(newGicon) {
@@ -547,15 +543,9 @@ function _panelButtonStyle(_dark) {
 
 function _easeOpacity(actor, target, ms) {
   if (!actor) return;
-  try {
-    actor.save_easing_state();
-    actor.set_easing_duration(ms);
-    actor.set_easing_mode(Clutter.AnimationMode.EASE_OUT_QUAD);
-    actor.opacity = target;
-    actor.restore_easing_state();
-  } catch (_) {
-    try {
-      actor.opacity = target;
-    } catch (__) {}
-  }
+  actor.save_easing_state();
+  actor.set_easing_duration(ms);
+  actor.set_easing_mode(Clutter.AnimationMode.EASE_OUT_QUAD);
+  actor.opacity = target;
+  actor.restore_easing_state();
 }

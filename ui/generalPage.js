@@ -5,78 +5,6 @@ import Gdk from "gi://Gdk";
 import GObject from "gi://GObject";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 
-function _makeSpinRow(opts) {
-  if (typeof Adw.SpinRow !== "undefined") {
-    return new Adw.SpinRow(opts);
-  }
-
-  const row = new Adw.ActionRow({
-    title: opts.title,
-    subtitle: opts.subtitle ?? "",
-  });
-  const spin = new Gtk.SpinButton({
-    adjustment: opts.adjustment,
-    valign: Gtk.Align.CENTER,
-    digits: 0,
-  });
-  row.add_suffix(spin);
-  row.activatable_widget = spin;
-
-  Object.defineProperty(row, "value", {
-    get: () => spin.value,
-    set: (v) => {
-      spin.value = v;
-    },
-  });
-
-  spin.connect("value-changed", () => row.notify("value"));
-  return row;
-}
-
-function _makeSwitchRow(opts) {
-  if (typeof Adw.SwitchRow !== "undefined") {
-    return new Adw.SwitchRow(opts);
-  }
-  const row = new Adw.ActionRow({
-    title: opts.title,
-    subtitle: opts.subtitle ?? "",
-  });
-  const sw = new Gtk.Switch({ valign: Gtk.Align.CENTER, active: false });
-  row.add_suffix(sw);
-  row.activatable_widget = sw;
-  Object.defineProperty(row, "active", {
-    get: () => sw.active,
-    set: (v) => {
-      sw.active = v;
-    },
-  });
-  sw.connect("notify::active", () => row.notify("active"));
-  return row;
-}
-
-function _makeEntryRow(opts) {
-  if (typeof Adw.EntryRow !== "undefined") {
-    return new Adw.EntryRow(opts);
-  }
-  const row = new Adw.ActionRow({ title: opts.title });
-  const entry = new Gtk.Entry({
-    text: opts.text ?? "",
-    valign: Gtk.Align.CENTER,
-    hexpand: true,
-  });
-  row.add_suffix(entry);
-  row.activatable_widget = entry;
-  Object.defineProperty(row, "text", {
-    get: () => entry.text,
-    set: (v) => {
-      entry.text = v;
-    },
-  });
-
-  entry.connect("activate", () => row.emit("apply"));
-  return row;
-}
-
 /**
  * @param {Gio.Settings} settings
  * @returns {Adw.PreferencesPage}
@@ -108,7 +36,7 @@ export function buildGeneralPage(settings) {
   );
   panelGroup.add(positionRow);
 
-  const indexRow = _makeSpinRow({
+  const indexRow = new Adw.SpinRow({
     title: _("Panel Index"),
     subtitle: _("Position within the panel area (-1 = automatic)"),
     adjustment: new Gtk.Adjustment({
@@ -134,7 +62,7 @@ export function buildGeneralPage(settings) {
   });
   generalPage.add(labelGroup);
 
-  const showTrackRow = _makeSwitchRow({
+  const showTrackRow = new Adw.SwitchRow({
     title: _("Show Track Name"),
     subtitle: _("Display the current track title in the panel"),
   });
@@ -146,7 +74,7 @@ export function buildGeneralPage(settings) {
   );
   labelGroup.add(showTrackRow);
 
-  const showArtistRow = _makeSwitchRow({
+  const showArtistRow = new Adw.SwitchRow({
     title: _("Show Artist Name"),
     subtitle: _("Append the artist name to the track title"),
   });
@@ -158,7 +86,7 @@ export function buildGeneralPage(settings) {
   );
   labelGroup.add(showArtistRow);
 
-  const separatorRow = _makeEntryRow({
+  const separatorRow = new Adw.EntryRow({
     title: _("Title / Artist Separator"),
     text: settings.get_string("separator-text"),
     show_apply_button: true,
@@ -175,7 +103,7 @@ export function buildGeneralPage(settings) {
   });
   generalPage.add(panelScrollGroup);
 
-  const enablePanelScrollRow = _makeSwitchRow({
+  const enablePanelScrollRow = new Adw.SwitchRow({
     title: _("Enable Panel Label Scrolling"),
     subtitle: _(
       "Scroll the track/artist text one full loop then pause before repeating. " +
@@ -190,7 +118,7 @@ export function buildGeneralPage(settings) {
   );
   panelScrollGroup.add(enablePanelScrollRow);
 
-  const panelScrollSpeedRow = _makeSpinRow({
+  const panelScrollSpeedRow = new Adw.SpinRow({
     title: _("Panel Scroll Speed"),
     subtitle: _("1 = slowest, 10 = fastest"),
     adjustment: new Gtk.Adjustment({
@@ -209,7 +137,7 @@ export function buildGeneralPage(settings) {
   );
   panelScrollGroup.add(panelScrollSpeedRow);
 
-  const panelLabelWidthRow = _makeSpinRow({
+  const panelLabelWidthRow = new Adw.SpinRow({
     title: _("Panel Label Width"),
     subtitle: _(
       "Visible pixel width of the track label in the top bar (60 – 400 px). " +
@@ -350,7 +278,7 @@ export function buildGeneralPage(settings) {
   });
   generalPage.add(infoAlignGroup);
 
-  const infoAlignRow = _makeSwitchRow({
+  const infoAlignRow = new Adw.SwitchRow({
     title: _("Centre-align Track Info"),
     subtitle: _(
       "When on, the track title and artist name are centred under the album art. " +

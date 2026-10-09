@@ -90,8 +90,9 @@ export class ThemeEngine {
     this._extensionDir = extensionDir;
     this._themes = new Map();
     this._activeThemeId = "default";
-    this._monitor = null;
+    this._monitors = [];
     this._reloadTimer = 0;
+    this._destroyed = false;
     this._userThemesDir = GLib.build_filenamev([
       GLib.get_user_data_dir(),
       "gnome-shell",
@@ -111,11 +112,7 @@ export class ThemeEngine {
 
     GLib.mkdir_with_parents(this._userThemesDir, 0o755);
     this._reloadUserThemes();
-
-    this._monitor = Gio.File.new_for_path(
-      this._userThemesDir,
-    ).monitor_directory(Gio.FileMonitorFlags.NONE, null);
-    this._monitor.connect("changed", () => this._queueReload());
+    this._watchThemeDirs();
   }
 
   _findBuiltinThumb(themeId) {
@@ -133,19 +130,57 @@ export class ThemeEngine {
     return null;
   }
 
+  // The root folder and every theme folder are watched, because a monitor
+  // does not report changes made to files inside subfolders.
+  _watchThemeDirs() {
+    this._unwatchThemeDirs();
+
+    const paths = [this._userThemesDir];
+    try {
+      for (const { name, isDir } of listDir(this._userThemesDir)) {
+        if (isDir)
+          paths.push(GLib.build_filenamev([this._userThemesDir, name]));
+      }
+    } catch (e) {
+      console.warn(`Could not list themes folder: ${e.message}`);
+    }
+
+    for (const path of paths) {
+      try {
+        const monitor = Gio.File.new_for_path(path).monitor_directory(
+          Gio.FileMonitorFlags.NONE,
+          null,
+        );
+        monitor.connect("changed", () => this._queueReload());
+        this._monitors.push(monitor);
+      } catch (e) {
+        console.warn(`Could not watch ${path}: ${e.message}`);
+      }
+    }
+  }
+
+  _unwatchThemeDirs() {
+    for (const monitor of this._monitors) monitor.cancel();
+    this._monitors = [];
+  }
+
   reload() {
     this._reloadUserThemes();
+    this._watchThemeDirs();
   }
 
   _queueReload() {
-    if (this._reloadTimer) GLib.source_remove(this._reloadTimer);
+    if (this._destroyed) return;
+    if (this._reloadTimer) GLib.Source.remove(this._reloadTimer);
 
     this._reloadTimer = GLib.timeout_add(
       GLib.PRIORITY_DEFAULT,
       RELOAD_DELAY_MS,
       () => {
         this._reloadTimer = 0;
+        if (this._destroyed) return GLib.SOURCE_REMOVE;
         this._reloadUserThemes();
+        this._watchThemeDirs();
         return GLib.SOURCE_REMOVE;
       },
     );
@@ -156,7 +191,13 @@ export class ThemeEngine {
       if (!BUILTIN_IDS.has(id)) this._themes.delete(id);
     }
 
-    const entries = listDir(this._userThemesDir);
+    let entries;
+    try {
+      entries = listDir(this._userThemesDir);
+    } catch (e) {
+      console.warn(`Could not read themes folder: ${e.message}`);
+      return;
+    }
 
     for (const { name } of entries.filter((e) => e.isDir))
       this._loadThemeFolder(
@@ -223,8 +264,17 @@ export class ThemeEngine {
     });
   }
 
+  // User themes are re-read on every switch, so a theme that was just
+  // installed (or replaced) is picked up without restarting the extension.
   setActiveTheme(id) {
-    this._activeThemeId = id || "default";
+    const themeId = id || "default";
+
+    if (!BUILTIN_IDS.has(themeId)) {
+      this._reloadUserThemes();
+      this._watchThemeDirs();
+    }
+
+    this._activeThemeId = themeId;
   }
 
   getActiveTheme() {
@@ -301,7 +351,7 @@ export class ThemeEngine {
       console.error(`Could not install theme folder: ${e.message}`);
       return null;
     }
-    this._reloadUserThemes();
+    this.reload();
     return dest;
   }
 
@@ -321,7 +371,7 @@ export class ThemeEngine {
       console.error(`Could not install theme file: ${e.message}`);
       return null;
     }
-    this._reloadUserThemes();
+    this.reload();
     return dest;
   }
 
@@ -334,6 +384,7 @@ export class ThemeEngine {
         GLib.build_filenamev([this._userThemesDir, `${themeId}.theme.js`]),
     );
     this._themes.delete(themeId);
+    this._watchThemeDirs();
     return true;
   }
 
@@ -368,7 +419,6 @@ export class ThemeEngine {
     }
   }
 
-  // `target` is the object returned by normaliseThemeUrl
   async installThemeFromUrl(target, cancellable, onProgress) {
     onProgress?.("downloading", 0, null);
 
@@ -399,7 +449,7 @@ export class ThemeEngine {
         GLib.path_get_basename(target.url),
       ]);
       GLib.file_set_contents(dest, bytes);
-      this._reloadUserThemes();
+      this.reload();
       onProgress?.("done", 1.0, null);
       return this._installResult(
         "file",
@@ -436,7 +486,7 @@ export class ThemeEngine {
         GLib.path_get_basename(themeFolder),
       ]);
       copyDirRecursive(themeFolder, dest);
-      this._reloadUserThemes();
+      this.reload();
       onProgress?.("done", 1.0, null);
       return this._installResult(
         "folder",
@@ -544,7 +594,7 @@ export class ThemeEngine {
       return null;
     }
 
-    this._reloadUserThemes();
+    this.reload();
     onProgress?.("done", 1.0, null);
     return this._installResult(
       "folder",
@@ -554,12 +604,12 @@ export class ThemeEngine {
   }
 
   destroy() {
+    this._destroyed = true;
     if (this._reloadTimer) {
-      GLib.source_remove(this._reloadTimer);
+      GLib.Source.remove(this._reloadTimer);
       this._reloadTimer = 0;
     }
-    this._monitor?.cancel();
-    this._monitor = null;
+    this._unwatchThemeDirs();
     this._themes.clear();
   }
 }

@@ -13,7 +13,7 @@ const REPOSITION_DELAY_MS = 150;
 
 export default class MediaExtension extends Extension {
   enable() {
-    installDefaultThemesIfNeeded();
+    this._themeInstallCancellable = installDefaultThemesIfNeeded();
 
     this._settings = this.getSettings();
     this._indicator = new MediaIndicator(this._settings, this);
@@ -33,6 +33,9 @@ export default class MediaExtension extends Extension {
   }
 
   disable() {
+    this._themeInstallCancellable?.cancel();
+    this._themeInstallCancellable = null;
+
     this._clearRepositionTimeout();
     this._settings.disconnectObject(this);
 

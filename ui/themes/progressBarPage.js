@@ -14,6 +14,9 @@ import { buildThemeGroup } from "./tools/themeSection.js";
 import { buildGifGroup } from "./tools/gifSection.js";
 import { buildColorGroup } from "./tools/colorSection.js";
 
+const LINK_IMAGE = "icons/banner.png";
+const LINK_URL = "https://codeberg.org/sanjai-shaarugesh/Demons-slayer-themes";
+
 export function buildProgressBarPage(page, settings, extensionDir) {
   GLib.mkdir_with_parents(USER_THEMES_DIR, 0o755);
 
@@ -178,6 +181,64 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     previewArea.queue_draw();
   });
   resetGroup.add(resetRow);
+
+  const openLink = () => {
+    try {
+      Gio.AppInfo.launch_default_for_uri(LINK_URL, null);
+    } catch (e) {
+      console.error(e);
+    }
+  };
+
+  const linkGroup = new Adw.PreferencesGroup({
+    title: _("Demons Slayer Themes"),
+    description: _("You can get Demons Slayer themes from here"),
+  });
+  page.add(linkGroup);
+
+  const linkBox = new Gtk.Box({
+    orientation: Gtk.Orientation.VERTICAL,
+    spacing: 12,
+  });
+  linkGroup.add(linkBox);
+
+  const imagePath = `${extensionDir}/${LINK_IMAGE}`;
+  const linkImage = Gio.File.new_for_path(imagePath).query_exists(null)
+    ? Gtk.Picture.new_for_filename(imagePath)
+    : new Gtk.Image({ icon_name: "web-browser-symbolic", pixel_size: 96 });
+  if (linkImage instanceof Gtk.Picture) {
+    linkImage.content_fit = Gtk.ContentFit.COVER;
+    linkImage.can_shrink = true;
+    linkImage.height_request = 180;
+    linkImage.hexpand = true;
+  }
+
+  const imageCard = new Gtk.Box({
+    css_classes: ["card"],
+    overflow: Gtk.Overflow.HIDDEN,
+    tooltip_text: LINK_URL,
+    cursor: Gdk.Cursor.new_from_name("pointer", null),
+  });
+  imageCard.append(linkImage);
+  const click = new Gtk.GestureClick();
+  click.connect("released", openLink);
+  imageCard.add_controller(click);
+  linkBox.append(imageCard);
+
+  const urlList = new Gtk.ListBox({
+    selection_mode: Gtk.SelectionMode.NONE,
+    css_classes: ["boxed-list"],
+  });
+  const urlRow = new Adw.ActionRow({
+    title: LINK_URL,
+    activatable: true,
+  });
+  urlRow.add_suffix(
+    new Gtk.Image({ icon_name: "adw-external-link-symbolic", pixel_size: 16 }),
+  );
+  urlRow.connect("activated", openLink);
+  urlList.append(urlRow);
+  linkBox.append(urlList);
 
   page.connect("destroy", () => {
     cleanups.forEach((fn) => fn());

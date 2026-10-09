@@ -62,6 +62,7 @@ export const LyricsWidget = GObject.registerClass(
       this._height = height;
       this._settings = settings;
       this._widthChangedId = 0;
+      this._fontChangedId = 0;
 
       this._canvas = new St.DrawingArea({
         style: "padding:0;margin:0;",
@@ -130,6 +131,8 @@ export const LyricsWidget = GObject.registerClass(
         this._interfaceSettings.connectObject(
           `changed::${COLOR_SCHEME_KEY}`,
           () => this._onThemeChanged(),
+          "changed::font-name",
+          () => this._onFontChanged(),
           this,
         );
       }
@@ -147,9 +150,37 @@ export const LyricsWidget = GObject.registerClass(
           "changed::popup-width",
           () => this._onPopupWidthChanged(),
         );
+        this._fontChangedId = this._settings.connect(
+          "changed::lyrics-font-family",
+          () => this._onFontChanged(),
+        );
       }
 
       this._startAnim();
+    }
+
+    _fontFamily() {
+      const custom = this._settings?.get_string("lyrics-font-family").trim();
+      if (custom) return custom;
+
+      const system = this._interfaceSettings?.get_string("font-name");
+      const family = system
+        ? Pango.FontDescription.from_string(system).get_family()
+        : null;
+      return family || "Sans";
+    }
+
+    _font(size, bold) {
+      const desc = new Pango.FontDescription();
+      desc.set_family(this._fontFamily());
+      desc.set_size(size * Pango.SCALE);
+      desc.set_weight(bold ? Pango.Weight.BOLD : Pango.Weight.NORMAL);
+      return desc;
+    }
+
+    _onFontChanged() {
+      this._invalidateGeometry();
+      this._canvas.queue_repaint();
     }
 
     _onPopupWidthChanged() {
@@ -478,9 +509,7 @@ export const LyricsWidget = GObject.registerClass(
               ? neighborSize
               : inactiveSize;
 
-          const font = Pango.FontDescription.from_string(
-            `Sans Bold ${fontSize}`,
-          );
+          const font = this._font(fontSize, true);
           layout.set_font_description(font);
           layout.set_text(this._lyrics[i].text, -1);
 
@@ -630,7 +659,7 @@ export const LyricsWidget = GObject.registerClass(
 
       //  Label text
       const layout = PangoCairo.create_layout(cr);
-      layout.set_font_description(Pango.FontDescription.from_string("Sans 10"));
+      layout.set_font_description(this._font(10, false));
       layout.set_width((width - 48) * Pango.SCALE);
       layout.set_alignment(Pango.Alignment.CENTER);
 
@@ -707,9 +736,7 @@ export const LyricsWidget = GObject.registerClass(
 
       // ── "No lyrics found" text + shimmer ─────────────────────────────────
       const layout = PangoCairo.create_layout(cr);
-      layout.set_font_description(
-        Pango.FontDescription.from_string(`Sans Bold ${fontSize}`),
-      );
+      layout.set_font_description(this._font(fontSize, true));
       layout.set_width((width - paddingX * 2) * Pango.SCALE);
       layout.set_alignment(Pango.Alignment.CENTER);
       layout.set_text("No lyrics found", -1);
@@ -747,9 +774,7 @@ export const LyricsWidget = GObject.registerClass(
 
       // Subtitle
       const sub = PangoCairo.create_layout(cr);
-      sub.set_font_description(
-        Pango.FontDescription.from_string(`Sans ${Math.max(9, fontSize - 3)}`),
-      );
+      sub.set_font_description(this._font(Math.max(9, fontSize - 3), false));
       sub.set_width((width - paddingX * 2) * Pango.SCALE);
       sub.set_alignment(Pango.Alignment.CENTER);
       sub.set_text("Synced lyrics unavailable", -1);
@@ -783,6 +808,10 @@ export const LyricsWidget = GObject.registerClass(
       if (this._widthChangedId && this._settings) {
         this._settings.disconnect(this._widthChangedId);
         this._widthChangedId = 0;
+      }
+      if (this._fontChangedId && this._settings) {
+        this._settings.disconnect(this._fontChangedId);
+        this._fontChangedId = 0;
       }
 
       St.ThemeContext.get_for_stage(global.stage).disconnectObject(this);

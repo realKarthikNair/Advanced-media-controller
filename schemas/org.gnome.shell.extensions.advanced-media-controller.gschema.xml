@@ -314,6 +314,7 @@
       <description>Angle in degrees when music is actively playing</description>
     </key>
 
+
     <key name="vinyl-click-count" type="i">
       <default>2</default>
       <range min="1" max="5" />
@@ -328,6 +329,22 @@
       <summary>Clicks to toggle lyrics view</summary>
       <description
             >Number of rapid clicks on album art to open or close the lyrics panel</description>
+    </key>
+
+    <key name="immersive-click-count" type="i">
+      <default>4</default>
+      <range min="1" max="5" />
+      <summary>Clicks to toggle immersive mode</summary>
+      <description
+            >Number of rapid clicks on album art to switch immersive cover on or off for the current player</description>
+    </key>
+
+
+    <key name="lyrics-font-family" type="s">
+      <default>""</default>
+      <summary>Lyrics font family</summary>
+      <description
+            >Font family for the synced lyrics. Empty = use the system interface font.</description>
     </key>
 
     <key name="enable-lyrics" type="b">

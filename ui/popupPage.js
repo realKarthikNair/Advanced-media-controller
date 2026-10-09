@@ -141,7 +141,9 @@ export function buildPopupPage(settings) {
 
   const immersiveRow = new Adw.SwitchRow({
     title: _("Enable for all apps"),
-    subtitle: _("Per-app choices below take priority over this switch"),
+    subtitle: _(
+      "Per-app choices in the Immersive tab take priority over this switch",
+    ),
   });
   settings.bind(
     "immersive-cover",
@@ -150,81 +152,6 @@ export function buildPopupPage(settings) {
     Gio.SettingsBindFlags.DEFAULT,
   );
   immersiveGroup.add(immersiveRow);
-
-  const perAppRow = new Adw.ExpanderRow({
-    title: _("Per-app override"),
-    subtitle: _("Force the immersive cover on or off for a single app"),
-  });
-  immersiveGroup.add(perAppRow);
-
-  const MEDIA_CATEGORIES = ["audio", "music", "video", "player", "multimedia"];
-  const BROWSER_IDS = [
-    "firefox",
-    "org.mozilla.firefox",
-    "google-chrome",
-    "chromium",
-    "chromium-browser",
-    "brave-browser",
-    "com.brave.Browser",
-    "microsoft-edge",
-    "vivaldi-stable",
-    "opera",
-    "epiphany",
-    "org.gnome.Epiphany",
-  ];
-
-  const appKey = (app) =>
-    (app.get_id() ?? "").replace(/\.desktop$/, "").toLowerCase();
-  const inList = (list, id) => list.some((x) => x.toLowerCase() === id);
-  const without = (list, id) => list.filter((x) => x.toLowerCase() !== id);
-
-  const seenApps = new Set();
-  const overrideApps = Gio.AppInfo.get_all()
-    .filter((app) => {
-      const id = appKey(app);
-      if (!id || seenApps.has(id) || !app.should_show()) return false;
-      const cats = (app.get_categories() ?? "").toLowerCase();
-      const ok =
-        MEDIA_CATEGORIES.some((c) => cats.includes(c)) ||
-        BROWSER_IDS.some((b) => b.toLowerCase() === id);
-      if (ok) seenApps.add(id);
-      return ok;
-    })
-    .sort((a, b) => a.get_name().localeCompare(b.get_name()));
-
-  for (const app of overrideApps) {
-    const id = appKey(app);
-    const row = new Adw.ComboRow({
-      title: app.get_name(),
-      subtitle: id,
-      model: Gtk.StringList.new([_("Default"), _("On"), _("Off")]),
-    });
-    if (app.get_icon())
-      row.add_prefix(
-        new Gtk.Image({
-          gicon: app.get_icon(),
-          pixel_size: 24,
-          valign: Gtk.Align.CENTER,
-        }),
-      );
-
-    row.selected = inList(settings.get_strv("immersive-app-ids"), id)
-      ? 1
-      : inList(settings.get_strv("immersive-app-disabled-ids"), id)
-        ? 2
-        : 0;
-
-    row.connect("notify::selected", () => {
-      const on = without(settings.get_strv("immersive-app-ids"), id);
-      const off = without(settings.get_strv("immersive-app-disabled-ids"), id);
-      if (row.selected === 1) on.push(id);
-      else if (row.selected === 2) off.push(id);
-      settings.set_strv("immersive-app-ids", on);
-      settings.set_strv("immersive-app-disabled-ids", off);
-    });
-
-    perAppRow.add_row(row);
-  }
 
   //  Album Art & Vinyl
   const albumArtGroup = new Adw.PreferencesGroup({
@@ -414,10 +341,31 @@ export function buildPopupPage(settings) {
   );
   clickGroup.add(lyricsClickRow);
 
+  const immersiveClickRow = new Adw.SpinRow({
+    title: _("Clicks to toggle immersive mode"),
+    subtitle: _(
+      "Rapidly click the album art this many times to switch the immersive cover on or off for the current app",
+    ),
+    adjustment: new Gtk.Adjustment({
+      lower: 1,
+      upper: 5,
+      step_increment: 1,
+      page_increment: 1,
+      value: settings.get_int("immersive-click-count"),
+    }),
+  });
+  settings.bind(
+    "immersive-click-count",
+    immersiveClickRow,
+    "value",
+    Gio.SettingsBindFlags.DEFAULT,
+  );
+  clickGroup.add(immersiveClickRow);
+
   const thresholdNote = new Adw.ActionRow({
     title: _("Note: thresholds must be different"),
     subtitle: _(
-      "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently.",
+      "If two thresholds are set to the same number the lyrics action wins, then immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, 4 for immersive) to trigger each independently.",
     ),
     activatable: false,
   });

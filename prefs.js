@@ -13,6 +13,7 @@ import { buildAppearancePage } from "./ui/appearancePage.js";
 import { buildPlayerFilterPage } from "./ui/playerFilterPage.js";
 import { buildLyricsPage } from "./ui/lyricsPage.js";
 import { buildVinylAppsPage } from "./ui/vinylAppsPage.js";
+import { buildImmersiveAppsPage } from "./ui/immersiveAppsPage.js";
 import { createAboutPage } from "./ui/aboutPage.js";
 import { buildProgressBarPage } from "./ui/themes/progressBarPage.js";
 import { presentDialog } from "./ui/themes/helpers/widgets.js";
@@ -149,6 +150,13 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
       currentSearchQuery: "",
     };
     buildVinylAppsPage(vinylPage, settings, this._vinylHelpers);
+
+    const immersivePage = new Adw.PreferencesPage({
+      title: _("Immersive"),
+      icon_name: "view-fullscreen-symbolic",
+    });
+    window.add(immersivePage);
+    buildImmersiveAppsPage(immersivePage, settings);
 
     const filterPage = new Adw.PreferencesPage({
       title: _("Player Filter"),

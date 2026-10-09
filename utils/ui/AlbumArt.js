@@ -253,6 +253,39 @@ export const AlbumArt = GObject.registerClass(
       }
     }
 
+    _toggleImmersiveForCurrentPlayer() {
+      const ids = resolveCanonicalIds(this._playerName, this._manager);
+
+      if (ids.size === 0) {
+        const cur = this._settings.get_boolean("immersive-cover");
+        this._settings.set_boolean("immersive-cover", !cur);
+        return;
+      }
+
+      const without = (list) =>
+        list.filter((id) => !isVinylEnabledForIds(ids, [id]));
+      const enabled = this._settings.get_strv("immersive-app-ids");
+      const disabled = this._settings.get_strv("immersive-app-disabled-ids");
+      const target = this._resolvePreferredId() ?? [...ids][0];
+
+      if (this._immersive) {
+        this._settings.set_strv("immersive-app-ids", without(enabled));
+        this._settings.set_strv("immersive-app-disabled-ids", [
+          ...without(disabled),
+          target,
+        ]);
+      } else {
+        this._settings.set_strv(
+          "immersive-app-disabled-ids",
+          without(disabled),
+        );
+        this._settings.set_strv("immersive-app-ids", [
+          ...without(enabled),
+          target,
+        ]);
+      }
+    }
+
     _saveInstance(preferredId) {
       if (!preferredId) return;
 
@@ -610,13 +643,16 @@ export const AlbumArt = GObject.registerClass(
 
       let vinylClicks = 2;
       let lyricsClicks = 3;
+      let immersiveClicks = 4;
       try {
         vinylClicks = this._settings.get_int("vinyl-click-count");
         lyricsClicks = this._settings.get_int("lyrics-click-count");
+        immersiveClicks = this._settings.get_int("immersive-click-count");
       } catch (_e) {}
 
       vinylClicks = Math.max(1, Math.min(5, vinylClicks));
       lyricsClicks = Math.max(1, Math.min(5, lyricsClicks));
+      immersiveClicks = Math.max(1, Math.min(5, immersiveClicks));
 
       if (this._lastClickTime > 0 && elapsedMs < MULTI_CLICK_MS) {
         this._clickCount++;
@@ -631,13 +667,18 @@ export const AlbumArt = GObject.registerClass(
       }
 
       const count = this._clickCount;
-      const maxThreshold = Math.max(vinylClicks, lyricsClicks);
+      const maxThreshold = Math.max(vinylClicks, lyricsClicks, immersiveClicks);
 
       if (count >= maxThreshold) {
         this._clickTimeout = null;
         this._clickCount = 0;
         this._lastClickTime = 0;
-        this._dispatchClickAction(count, vinylClicks, lyricsClicks);
+        this._dispatchClickAction(
+          count,
+          vinylClicks,
+          lyricsClicks,
+          immersiveClicks,
+        );
         return;
       }
 
@@ -648,15 +689,22 @@ export const AlbumArt = GObject.registerClass(
           this._clickTimeout = null;
           this._clickCount = 0;
           this._lastClickTime = 0;
-          this._dispatchClickAction(count, vinylClicks, lyricsClicks);
+          this._dispatchClickAction(
+            count,
+            vinylClicks,
+            lyricsClicks,
+            immersiveClicks,
+          );
           return GLib.SOURCE_REMOVE;
         },
       );
     }
 
-    _dispatchClickAction(count, vinylClicks, lyricsClicks) {
+    _dispatchClickAction(count, vinylClicks, lyricsClicks, immersiveClicks) {
       if (count === lyricsClicks) {
         this.emit("single-click"); // signal name kept for backward-compat
+      } else if (count === immersiveClicks) {
+        this._toggleImmersiveForCurrentPlayer();
       } else if (count === vinylClicks && !this._immersive) {
         this._toggleVinylForCurrentPlayer();
       }

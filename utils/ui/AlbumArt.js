@@ -20,7 +20,7 @@ import {
 /** @param {Gio.Settings} settings @returns {number} */
 function _artSize(settings) {
   try {
-    return Math.max(180, settings.get_int("popup-width"));
+    return Math.max(280, settings.get_int("popup-width"));
   } catch (_e) {
     return 340;
   }
@@ -30,6 +30,8 @@ export const AlbumArt = GObject.registerClass(
   {
     Signals: {
       "single-click": {},
+      "cover-changed": { param_types: [GObject.TYPE_STRING] },
+      "immersive-changed": { param_types: [GObject.TYPE_BOOLEAN] },
     },
   },
   class AlbumArt extends St.BoxLayout {
@@ -51,7 +53,10 @@ export const AlbumArt = GObject.registerClass(
       this._isRotating = false;
       this._isPlaying = false;
 
-      this._vinylMode = this._isVinylEnabledForCurrentPlayer();
+      this._coverUri = null;
+      this._immersive = this._isImmersiveForCurrentPlayer();
+      this._vinylMode =
+        !this._immersive && this._isVinylEnabledForCurrentPlayer();
 
       // Multi-click detection
       this._clickCount = 0;
@@ -67,6 +72,16 @@ export const AlbumArt = GObject.registerClass(
         },
       );
 
+      this._settings.connectObject(
+        "changed::immersive-cover",
+        () => this._onVinylAppsSettingChanged(),
+        "changed::immersive-app-ids",
+        () => this._onVinylAppsSettingChanged(),
+        "changed::immersive-app-disabled-ids",
+        () => this._onVinylAppsSettingChanged(),
+        this,
+      );
+
       // Resize every UI element when the user changes popup-width
       this._sizeChangedId = this._settings.connect(
         "changed::popup-width",
@@ -80,6 +95,35 @@ export const AlbumArt = GObject.registerClass(
       this._manager = manager;
       this._playerName = playerName;
       if (!this._isDestroyed) this._onVinylAppsSettingChanged();
+    }
+
+    get immersive() {
+      return this._immersive;
+    }
+
+    get coverUri() {
+      return this._coverUri;
+    }
+
+    _emitCover(uri) {
+      this._coverUri = uri;
+      this.emit("cover-changed", uri ?? "");
+    }
+
+    _isImmersiveForCurrentPlayer() {
+      const ids = resolveCanonicalIds(this._playerName, this._manager);
+      if (
+        isVinylEnabledForIds(
+          ids,
+          this._settings.get_strv("immersive-app-disabled-ids"),
+        )
+      )
+        return false;
+      if (
+        isVinylEnabledForIds(ids, this._settings.get_strv("immersive-app-ids"))
+      )
+        return true;
+      return this._settings.get_boolean("immersive-cover");
     }
 
     //  Per-app vinyl helpers
@@ -338,11 +382,15 @@ export const AlbumArt = GObject.registerClass(
     }
 
     _onVinylAppsSettingChanged() {
-      const newVinyl = this._isVinylEnabledForCurrentPlayer();
-      if (newVinyl === this._vinylMode) return;
+      const newImmersive = this._isImmersiveForCurrentPlayer();
+      const newVinyl = !newImmersive && this._isVinylEnabledForCurrentPlayer();
+      if (newVinyl === this._vinylMode && newImmersive === this._immersive)
+        return;
 
       const wasPlaying = this._isPlaying;
+      const immersiveChanged = newImmersive !== this._immersive;
       this._vinylMode = newVinyl;
+      this._immersive = newImmersive;
 
       this.stopRotation();
       this._updateMode();
@@ -350,6 +398,7 @@ export const AlbumArt = GObject.registerClass(
       if (this._currentArtUrl) this.loadCover(this._currentArtUrl, true);
 
       if (this._vinylMode && wasPlaying) this.startRotation(true);
+      if (immersiveChanged) this.emit("immersive-changed", newImmersive);
     }
 
     //  Build UI
@@ -608,7 +657,7 @@ export const AlbumArt = GObject.registerClass(
     _dispatchClickAction(count, vinylClicks, lyricsClicks) {
       if (count === lyricsClicks) {
         this.emit("single-click"); // signal name kept for backward-compat
-      } else if (count === vinylClicks) {
+      } else if (count === vinylClicks && !this._immersive) {
         this._toggleVinylForCurrentPlayer();
       }
     }
@@ -621,6 +670,7 @@ export const AlbumArt = GObject.registerClass(
         this._vinylContainer.hide();
         this._normalContainer.show();
       }
+      this._normalContainer.opacity = this._immersive ? 0 : 255;
     }
 
     // Vinyl disc drawing
@@ -733,12 +783,15 @@ export const AlbumArt = GObject.registerClass(
       this._coverCache.set(imageUrl, {
         normal: normalStyle,
         vinyl: vinylStyle,
+        uri: imageUrl,
       });
+      this._emitCover(imageUrl);
     }
 
     _applyCoverStyle(styles) {
       this._normalCoverImage.style = styles.normal;
       this._vinylCoverImage.style = styles.vinyl;
+      this._emitCover(styles.uri);
     }
 
     _downloadCover(url) {
@@ -797,6 +850,7 @@ export const AlbumArt = GObject.registerClass(
         background-repeat: no-repeat;
         background-image: ${ph}; opacity: 0.3;
       `;
+      this._emitCover(null);
     }
 
     //  Rotation
@@ -894,6 +948,7 @@ export const AlbumArt = GObject.registerClass(
         this._settings.disconnect(this._sizeChangedId);
         this._sizeChangedId = 0;
       }
+      this._settings.disconnectObject(this);
 
       this._normalButton?.disconnectObject(this);
       this._vinylButton?.disconnectObject(this);

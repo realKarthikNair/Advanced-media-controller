@@ -129,6 +129,103 @@ export function buildPopupPage(settings) {
   );
   artistScrollGroup.add(artistScrollSpeedRow);
 
+  //  Immersive Cover
+  const immersiveGroup = new Adw.PreferencesGroup({
+    title: _("Immersive Cover"),
+    description: _(
+      "Use the album art as the popup background with every control drawn on top. " +
+        "Replaces the square and vinyl covers.",
+    ),
+  });
+  popupPage.add(immersiveGroup);
+
+  const immersiveRow = new Adw.SwitchRow({
+    title: _("Enable for all apps"),
+    subtitle: _("Per-app choices below take priority over this switch"),
+  });
+  settings.bind(
+    "immersive-cover",
+    immersiveRow,
+    "active",
+    Gio.SettingsBindFlags.DEFAULT,
+  );
+  immersiveGroup.add(immersiveRow);
+
+  const perAppRow = new Adw.ExpanderRow({
+    title: _("Per-app override"),
+    subtitle: _("Force the immersive cover on or off for a single app"),
+  });
+  immersiveGroup.add(perAppRow);
+
+  const MEDIA_CATEGORIES = ["audio", "music", "video", "player", "multimedia"];
+  const BROWSER_IDS = [
+    "firefox",
+    "org.mozilla.firefox",
+    "google-chrome",
+    "chromium",
+    "chromium-browser",
+    "brave-browser",
+    "com.brave.Browser",
+    "microsoft-edge",
+    "vivaldi-stable",
+    "opera",
+    "epiphany",
+    "org.gnome.Epiphany",
+  ];
+
+  const appKey = (app) =>
+    (app.get_id() ?? "").replace(/\.desktop$/, "").toLowerCase();
+  const inList = (list, id) => list.some((x) => x.toLowerCase() === id);
+  const without = (list, id) => list.filter((x) => x.toLowerCase() !== id);
+
+  const seenApps = new Set();
+  const overrideApps = Gio.AppInfo.get_all()
+    .filter((app) => {
+      const id = appKey(app);
+      if (!id || seenApps.has(id) || !app.should_show()) return false;
+      const cats = (app.get_categories() ?? "").toLowerCase();
+      const ok =
+        MEDIA_CATEGORIES.some((c) => cats.includes(c)) ||
+        BROWSER_IDS.some((b) => b.toLowerCase() === id);
+      if (ok) seenApps.add(id);
+      return ok;
+    })
+    .sort((a, b) => a.get_name().localeCompare(b.get_name()));
+
+  for (const app of overrideApps) {
+    const id = appKey(app);
+    const row = new Adw.ComboRow({
+      title: app.get_name(),
+      subtitle: id,
+      model: Gtk.StringList.new([_("Default"), _("On"), _("Off")]),
+    });
+    if (app.get_icon())
+      row.add_prefix(
+        new Gtk.Image({
+          gicon: app.get_icon(),
+          pixel_size: 24,
+          valign: Gtk.Align.CENTER,
+        }),
+      );
+
+    row.selected = inList(settings.get_strv("immersive-app-ids"), id)
+      ? 1
+      : inList(settings.get_strv("immersive-app-disabled-ids"), id)
+        ? 2
+        : 0;
+
+    row.connect("notify::selected", () => {
+      const on = without(settings.get_strv("immersive-app-ids"), id);
+      const off = without(settings.get_strv("immersive-app-disabled-ids"), id);
+      if (row.selected === 1) on.push(id);
+      else if (row.selected === 2) off.push(id);
+      settings.set_strv("immersive-app-ids", on);
+      settings.set_strv("immersive-app-disabled-ids", off);
+    });
+
+    perAppRow.add_row(row);
+  }
+
   //  Album Art & Vinyl
   const albumArtGroup = new Adw.PreferencesGroup({
     title: _("Album Art"),
@@ -336,116 +433,142 @@ export function buildPopupPage(settings) {
 
   //  Popup Button Order
   const btnOrderGroup = new Adw.PreferencesGroup({
-      title: _("Control Button Order"),
-      description: _(
-        "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately.",
-      ),
+    title: _("Control Button Order"),
+    description: _(
+      "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately.",
+    ),
+  });
+  popupPage.add(btnOrderGroup);
+
+  const POPUP_BUTTONS = [
+    {
+      id: "shuffle",
+      label: _("Shuffle"),
+      icon: "media-playlist-shuffle-symbolic",
+    },
+    {
+      id: "previous",
+      label: _("Previous"),
+      icon: "media-skip-backward-symbolic",
+    },
+    {
+      id: "play",
+      label: _("Play / Pause"),
+      icon: "media-playback-start-symbolic",
+    },
+    { id: "next", label: _("Next"), icon: "media-skip-forward-symbolic" },
+    {
+      id: "repeat",
+      label: _("Repeat"),
+      icon: "media-playlist-repeat-symbolic",
+    },
+  ];
+
+  const _readBtnOrder = () => {
+    try {
+      const raw = settings.get_string("popup-button-order");
+      if (!raw) throw new Error("empty");
+      return raw
+        .split(",")
+        .map((s) => s.trim())
+        .filter(Boolean);
+    } catch (_e) {
+      return ["shuffle", "previous", "play", "next", "repeat"];
+    }
+  };
+
+  const _writeBtnOrder = (arr) =>
+    settings.set_string("popup-button-order", arr.join(","));
+
+  const _rebuildBtnOrderRows = () => {
+    if (btnOrderGroup.listBox) {
+      btnOrderGroup.remove(btnOrderGroup.listBox);
+    }
+
+    const listBox = new Gtk.ListBox({
+      css_classes: ["boxed-list"],
+      selection_mode: Gtk.SelectionMode.NONE,
     });
-    popupPage.add(btnOrderGroup);
-  
-    const POPUP_BUTTONS = [
-      { id: "shuffle",  label: _("Shuffle"),   icon: "media-playlist-shuffle-symbolic" },
-      { id: "previous", label: _("Previous"),  icon: "media-skip-backward-symbolic" },
-      { id: "play",     label: _("Play / Pause"), icon: "media-playback-start-symbolic" },
-      { id: "next",     label: _("Next"),       icon: "media-skip-forward-symbolic" },
-      { id: "repeat",   label: _("Repeat"),     icon: "media-playlist-repeat-symbolic" },
-    ];
-  
-    const _readBtnOrder = () => {
-      try {
-        const raw = settings.get_string("popup-button-order");
-        if (!raw) throw new Error("empty");
-        return raw.split(",").map(s => s.trim()).filter(Boolean);
-      } catch (_e) {
-        return ["shuffle", "previous", "play", "next", "repeat"];
-      }
-    };
-  
-    const _writeBtnOrder = (arr) =>
-      settings.set_string("popup-button-order", arr.join(","));
-  
-    const _rebuildBtnOrderRows = () => {
-      if (btnOrderGroup.listBox) {
-        btnOrderGroup.remove(btnOrderGroup.listBox);
-      }
-  
-      const listBox = new Gtk.ListBox({
-        css_classes: ["boxed-list"],
-        selection_mode: Gtk.SelectionMode.NONE,
-      });
-      btnOrderGroup.listBox = listBox;
-      btnOrderGroup.add(listBox);
-  
-      const currentOrder = _readBtnOrder();
-  
-      currentOrder.forEach((id) => {
-        const meta = POPUP_BUTTONS.find(b => b.id === id) ||
-          { id, label: id, icon: "application-x-executable-symbolic" };
-  
-        const row = new Adw.ActionRow({ title: meta.label, activatable: false });
-        
-        row.add_prefix(new Gtk.Image({
+    btnOrderGroup.listBox = listBox;
+    btnOrderGroup.add(listBox);
+
+    const currentOrder = _readBtnOrder();
+
+    currentOrder.forEach((id) => {
+      const meta = POPUP_BUTTONS.find((b) => b.id === id) || {
+        id,
+        label: id,
+        icon: "application-x-executable-symbolic",
+      };
+
+      const row = new Adw.ActionRow({ title: meta.label, activatable: false });
+
+      row.add_prefix(
+        new Gtk.Image({
           icon_name: "list-drag-handle-symbolic",
           pixel_size: 16,
           valign: Gtk.Align.CENTER,
           margin_end: 8,
-          css_classes: ["dim-label"]
-        }));
-  
-        row.add_prefix(new Gtk.Image({
+          css_classes: ["dim-label"],
+        }),
+      );
+
+      row.add_prefix(
+        new Gtk.Image({
           icon_name: meta.icon,
           pixel_size: 20,
           valign: Gtk.Align.CENTER,
-        }));
-  
-        // DND: Drag Source
-        const dragSource = new Gtk.DragSource({ actions: Gdk.DragAction.MOVE });
-        dragSource.connect("prepare", () => {
-          const val = new GObject.Value();
-          val.init(GObject.TYPE_STRING);
-          val.set_string(meta.id);
-          return Gdk.ContentProvider.new_for_value(val);
-        });
-        row.add_controller(dragSource);
-  
-        // DND: Drop Target
-        const dropTarget = new Gtk.DropTarget({
-          actions: Gdk.DragAction.MOVE,
-          formats: Gdk.ContentFormats.new_for_gtype(GObject.TYPE_STRING)
-        });
-        
-        dropTarget.connect("drop", (target, value) => {
-          const sourceId = typeof value === "string" ? value : value.get_string();
-          if (sourceId === meta.id) return false;
-  
-          const order = _readBtnOrder();
-          const fromIdx = order.indexOf(sourceId);
-          const toIdx = order.indexOf(meta.id);
-  
-          if (fromIdx > -1 && toIdx > -1) {
-            order.splice(fromIdx, 1);
-            order.splice(toIdx, 0, sourceId);
-            _writeBtnOrder(order);
-            _rebuildBtnOrderRows();
-            return true;
-          }
-          return false;
-        });
-        row.add_controller(dropTarget);
-  
-        listBox.append(row);
+        }),
+      );
+
+      // DND: Drag Source
+      const dragSource = new Gtk.DragSource({ actions: Gdk.DragAction.MOVE });
+      dragSource.connect("prepare", () => {
+        const val = new GObject.Value();
+        val.init(GObject.TYPE_STRING);
+        val.set_string(meta.id);
+        return Gdk.ContentProvider.new_for_value(val);
       });
-    };
-  
-    _rebuildBtnOrderRows();
-  
-    const _btnOrderChangedId = settings.connect(
-      "changed::popup-button-order",
-      _rebuildBtnOrderRows,
-    );
-    popupPage.connect("destroy", () => {
-      settings.disconnect(_btnOrderChangedId);
+      row.add_controller(dragSource);
+
+      // DND: Drop Target
+      const dropTarget = new Gtk.DropTarget({
+        actions: Gdk.DragAction.MOVE,
+        formats: Gdk.ContentFormats.new_for_gtype(GObject.TYPE_STRING),
+      });
+
+      dropTarget.connect("drop", (target, value) => {
+        const sourceId = typeof value === "string" ? value : value.get_string();
+        if (sourceId === meta.id) return false;
+
+        const order = _readBtnOrder();
+        const fromIdx = order.indexOf(sourceId);
+        const toIdx = order.indexOf(meta.id);
+
+        if (fromIdx > -1 && toIdx > -1) {
+          order.splice(fromIdx, 1);
+          order.splice(toIdx, 0, sourceId);
+          _writeBtnOrder(order);
+          _rebuildBtnOrderRows();
+          return true;
+        }
+        return false;
+      });
+      row.add_controller(dropTarget);
+
+      listBox.append(row);
     });
-  
-    return popupPage;
-  }
+  };
+
+  _rebuildBtnOrderRows();
+
+  const _btnOrderChangedId = settings.connect(
+    "changed::popup-button-order",
+    _rebuildBtnOrderRows,
+  );
+  popupPage.connect("destroy", () => {
+    settings.disconnect(_btnOrderChangedId);
+  });
+
+  return popupPage;
+}

@@ -2,7 +2,11 @@ import St from "gi://St";
 import GObject from "gi://GObject";
 import Clutter from "gi://Clutter";
 import GLib from "gi://GLib";
+import Gio from "gi://Gio";
+import GdkPixbuf from "gi://GdkPixbuf";
+import Gdk from "gi://Gdk";
 import Pango from "gi://Pango";
+import Cairo from "cairo";
 
 import { ControlButtons } from "./ControlButtons.js";
 import { AlbumArt } from "./AlbumArt.js";
@@ -16,6 +20,10 @@ const LOOP_PAUSE_MS = 1200;
 const BASE_PX_PER_SEC = 50;
 const LYRICS_POLL_MS = 250;
 const MIN_POPUP_WIDTH = 280;
+const BACKDROP_WIDTH = 512;
+const BACKDROP_RATIO = 2.4;
+const FADE_START = 0.6;
+const ART_OVERLAP = 0.18;
 
 const APPEARANCE_KEYS = [
   "popup-title-font-family",
@@ -104,6 +112,11 @@ export const MediaControls = GObject.registerClass(
       this._immersive = false;
       this._frameStyles = new Map();
       this._coverUri = null;
+      this._backdropUri = null;
+      this._backdropColor = "#000";
+      this._gradient = null;
+      this._lyricsGradient = false;
+      this._coverAspect = 1;
       this._repinId = 0;
 
       this._connect(settings, "changed::popup-width", () =>
@@ -114,6 +127,9 @@ export const MediaControls = GObject.registerClass(
       );
       this._connect(settings, "changed::info-align-center", () =>
         this._applyInfoAlignment(),
+      );
+      this._connect(settings, "changed::lyrics-gradient-background", () =>
+        this._syncLyricsBackdrop(),
       );
 
       for (const key of APPEARANCE_KEYS) {
@@ -187,11 +203,28 @@ export const MediaControls = GObject.registerClass(
       this._resetFrame();
 
       if (this._immersive) {
-        let bg = "";
-        if (this._coverUri) {
-          const uri = this._coverUri.replace(/'/g, "%27");
-          bg = ` background-image: url('${uri}'); background-size: cover; background-position: center;`;
-        }
+        this._lyricsGradient = this._lyricsGradientOn();
+        const backdropCss = (width) => {
+          if (!this._backdropUri) return "";
+          if (this._lyricsGradient && this._gradient) {
+            const [from, to] = this._gradient;
+            return (
+              ` background-gradient-direction: vertical;` +
+              ` background-gradient-start: ${from};` +
+              ` background-gradient-end: ${to};`
+            );
+          }
+          const uri = this._backdropUri.replace(/'/g, "%27");
+          const bgWidth = Math.ceil(width) + 2;
+          const bgHeight = Math.round(bgWidth * BACKDROP_RATIO);
+          return (
+            ` background-image: url('${uri}');` +
+            ` background-size: ${bgWidth}px ${bgHeight}px;` +
+            ` background-position: 0px 0px;` +
+            ` background-repeat: no-repeat;` +
+            ` background-color: ${this._backdropColor};`
+          );
+        };
 
         let radiusStyle = " border-radius: 18px;";
         const frame = this.mapped ? this._frameActors() : [];
@@ -203,16 +236,15 @@ export const MediaControls = GObject.registerClass(
 
           const node = frame[frame.length - 1].get_theme_node();
           const radius = node.get_border_radius(St.Corner.TOPLEFT);
-          const inner = Math.max(
-            0,
-            radius - node.get_border_width(St.Side.TOP),
-          );
-          radiusStyle = ` border-radius: ${inner}px;`;
+          radiusStyle = ` border-radius: ${radius}px;`;
+
+          const extra = pad[1] + pad[3];
+          const bg = backdropCss(w + extra);
 
           frame.forEach((actor, i) => {
             this._frameStyles.set(actor, actor.style ?? "");
             actor.style =
-              "padding: 0; margin: 0; box-shadow: none;" +
+              "padding: 0; margin: 0; border: none; box-shadow: none;" +
               (i === frame.length - 1
                 ? ` border-radius: ${radius}px;${bg}`
                 : " background: none; border: none;");
@@ -227,22 +259,170 @@ export const MediaControls = GObject.registerClass(
               " -arrow-border-width: 0; -arrow-shadow: none;";
           }
 
-          const extra = pad[1] + pad[3];
           style = `min-width: ${w + extra}px; max-width: ${w + extra}px; padding: 0;`;
           contentStyle = `padding: ${pad[0]}px ${pad[1]}px ${pad[2]}px ${pad[3]}px;`;
         } else {
-          style += ` border-radius: 18px;${bg}`;
+          style += ` border-radius: 18px;${backdropCss(w)}`;
         }
 
-        contentStyle +=
-          `${radiusStyle} color: #fff;` +
-          " background-gradient-direction: vertical;" +
-          " background-gradient-start: rgba(0,0,0,0.35);" +
-          " background-gradient-end: rgba(0,0,0,0.85);";
+        contentStyle += `${radiusStyle} color: #fff;`;
       }
 
       this.style = style;
       this._content.style = contentStyle;
+
+      this._infoBox.style = this._immersive
+        ? "spacing: 4px; margin-top: 8px; margin-bottom: 8px;"
+        : "spacing: 4px; margin-top: 16px; margin-bottom: 16px;";
+
+      this._placeHeader();
+      this._refitArtSlot();
+    }
+
+    _placeHeader() {
+      const header = this._header;
+
+      if (this._immersive) {
+        this._progressSlider.setCenterChild(header);
+      } else if (header.get_parent() !== this._content) {
+        this._progressSlider.setCenterChild(null);
+        this._content.insert_child_at_index(header, 0);
+      }
+
+      header.x_expand = !this._immersive;
+      header.style = this._immersive
+        ? "spacing: 8px;"
+        : "margin-bottom: 20px; spacing: 8px;";
+    }
+
+    _artSlotStyle() {
+      if (!this._immersive || !this._coverUri || !this._artSlot) return "";
+      const room =
+        Math.round(this._content.width * this._coverAspect) -
+        this._artSlot.y -
+        Math.round(this._content.width * ART_OVERLAP);
+      return room > 0 ? `max-height: ${room}px;` : "";
+    }
+
+    _refitArtSlot() {
+      if (!this._artSlot || this._artSlot.get_child() !== this._albumArt)
+        return;
+      const style = this._artSlotStyle();
+      if ((this._artSlot.style ?? "") !== style) this._artSlot.style = style;
+    }
+
+    _setCover(uri) {
+      this._coverUri = uri || null;
+      this._backdropUri = this._coverUri
+        ? this._composeBackdrop(this._coverUri)
+        : null;
+    }
+
+    _lyricsGradientOn() {
+      return (
+        this._immersive &&
+        this._artSlot?.get_child() === this._lyricsView &&
+        this._settings.get_boolean("lyrics-gradient-background")
+      );
+    }
+
+    _syncLyricsBackdrop() {
+      if (this._lyricsGradientOn() === this._lyricsGradient) return;
+      this._applyRootStyle();
+    }
+
+    _tone(pixbuf, from, to) {
+      const small = pixbuf.scale_simple(16, 16, GdkPixbuf.InterpType.BILINEAR);
+      const px = small.get_pixels();
+      const step = small.get_n_channels();
+      const stride = small.get_rowstride();
+      const rgb = [0, 0, 0];
+      let count = 0;
+
+      for (let y = from; y < to; y++) {
+        for (let x = 0; x < 16; x++) {
+          const i = y * stride + x * step;
+          for (let c = 0; c < 3; c++) rgb[c] += px[i + c];
+          count++;
+        }
+      }
+      return rgb.map((v) => v / count / 255);
+    }
+
+    _composeBackdrop(uri) {
+      try {
+        const src = Gio.File.new_for_uri(uri).get_path();
+        const cover = GdkPixbuf.Pixbuf.new_from_file(src);
+        this._coverAspect = cover.get_height() / cover.get_width();
+
+        const base = this._tone(cover, 10, 16).map((v) => v * 0.55);
+        const end = base.map((v) => v * 0.6);
+        const top = this._tone(cover, 0, 6).map((v) => v * 0.7);
+        const css = (rgb) =>
+          `rgb(${rgb.map((v) => Math.round(v * 255)).join(",")})`;
+        this._backdropColor = css(end);
+        this._gradient = [css(top), css(end)];
+
+        const name = GLib.compute_checksum_for_string(
+          GLib.ChecksumType.SHA1,
+          uri,
+          -1,
+        );
+        const dir = GLib.build_filenamev([
+          GLib.get_user_cache_dir(),
+          "mpris-covers",
+          "backdrop",
+        ]);
+        GLib.mkdir_with_parents(dir, 0o755);
+        const out = GLib.build_filenamev([dir, `${name}-v3.png`]);
+        if (GLib.file_test(out, GLib.FileTest.EXISTS)) return `file://${out}`;
+
+        const width = BACKDROP_WIDTH;
+        const height = Math.round(width * BACKDROP_RATIO);
+        const artHeight = Math.min(
+          Math.round(width * this._coverAspect),
+          height,
+        );
+        const art = cover.scale_simple(
+          width,
+          artHeight,
+          GdkPixbuf.InterpType.BILINEAR,
+        );
+
+        const surface = new Cairo.ImageSurface(
+          Cairo.Format.ARGB32,
+          width,
+          height,
+        );
+        const cr = new Cairo.Context(surface);
+
+        const floor = new Cairo.LinearGradient(0, artHeight, 0, height);
+        floor.addColorStopRGBA(0, ...base, 1);
+        floor.addColorStopRGBA(1, ...end, 1);
+        cr.setSource(floor);
+        cr.rectangle(0, artHeight, width, height - artHeight);
+        cr.fill();
+
+        Gdk.cairo_set_source_pixbuf(cr, art, 0, 0);
+        cr.rectangle(0, 0, width, artHeight);
+        cr.fill();
+
+        const fadeTop = artHeight * FADE_START;
+        const fade = new Cairo.LinearGradient(0, fadeTop, 0, artHeight);
+        fade.addColorStopRGBA(0, ...base, 0);
+        fade.addColorStopRGBA(0.55, ...base, 0.5);
+        fade.addColorStopRGBA(1, ...base, 1);
+        cr.setSource(fade);
+        cr.rectangle(0, fadeTop, width, artHeight - fadeTop);
+        cr.fill();
+
+        surface.writeToPNG(out);
+        cr.$dispose();
+        return `file://${out}`;
+      } catch (e) {
+        console.error(`Cover backdrop failed: ${e.message}`);
+        return null;
+      }
     }
 
     _applyPopupWidth() {
@@ -283,7 +463,7 @@ export const MediaControls = GObject.registerClass(
       });
       this.add_child(this._content);
 
-      const headerBox = new St.BoxLayout({
+      this._header = new St.BoxLayout({
         style: "margin-bottom: 20px; spacing: 8px;",
         x_align: Clutter.ActorAlign.CENTER,
         x_expand: true,
@@ -296,20 +476,24 @@ export const MediaControls = GObject.registerClass(
       this._connect(this._playerTabs, "pin-toggled", (_tabs, pinned, name) =>
         this.emit("pin-toggled", pinned, name),
       );
-      headerBox.add_child(this._playerTabs);
-      this._content.add_child(headerBox);
+      this._header.add_child(this._playerTabs);
+      this._content.add_child(this._header);
 
       this._artSlot = new St.Bin({
         x_align: Clutter.ActorAlign.CENTER,
         x_expand: true,
       });
 
+      this._connect(this._artSlot, "notify::allocation", () =>
+        this._refitArtSlot(),
+      );
+
       this._albumArt = new AlbumArt(settings, null, null);
       this._connect(this._albumArt, "single-click", () =>
         this._onAlbumArtTripleClick(),
       );
       this._connect(this._albumArt, "cover-changed", (_art, uri) => {
-        this._coverUri = uri || null;
+        this._setCover(uri);
         if (this._immersive) this._applyRootStyle();
       });
       this._connect(this._albumArt, "immersive-changed", (_art, on) => {
@@ -383,7 +567,7 @@ export const MediaControls = GObject.registerClass(
       });
 
       this._immersive = this._albumArt.immersive;
-      this._coverUri = this._albumArt.coverUri;
+      this._setCover(this._albumArt.coverUri);
       this._applyRootStyle();
     }
 
@@ -669,9 +853,10 @@ export const MediaControls = GObject.registerClass(
         const [, natural] = this._albumArt.get_preferred_height(-1);
         this._artSlot.style = `min-height: ${Math.ceil(natural)}px;`;
       } else {
-        this._artSlot.style = "";
+        this._artSlot.style = this._artSlotStyle();
       }
       this._artSlot.set_child(child);
+      this._syncLyricsBackdrop();
     }
 
     _getPlayerLyricsState(playerName) {

@@ -198,22 +198,35 @@ export const ProgressSlider = GObject.registerClass(
       const timeBox = new St.BoxLayout({ style: "margin: 0 8px;" });
       this._currentTimeLabel = new St.Label({
         text: "0:00",
+        y_align: Clutter.ActorAlign.CENTER,
         style:
           "font-size: 12px; font-weight: 600; color: color-mix(in srgb, currentColor 70%, transparent);",
       });
       this._totalTimeLabel = new St.Label({
         text: "0:00",
+        y_align: Clutter.ActorAlign.CENTER,
         style:
           "font-size: 12px; font-weight: 600; color: color-mix(in srgb, currentColor 50%, transparent);",
-        x_align: Clutter.ActorAlign.END,
+      });
+      this._timeCenter = new St.Bin({
         x_expand: true,
+        x_align: Clutter.ActorAlign.CENTER,
+        y_align: Clutter.ActorAlign.CENTER,
       });
       timeBox.add_child(this._currentTimeLabel);
+      timeBox.add_child(this._timeCenter);
       timeBox.add_child(this._totalTimeLabel);
       this.add_child(timeBox);
 
       this._syncSliderVisibility();
       this._applyBarStyle();
+    }
+
+    setCenterChild(actor) {
+      if (this._timeCenter.get_child() === actor) return;
+      this._timeCenter.set_child(null);
+      actor?.get_parent()?.remove_child(actor);
+      this._timeCenter.set_child(actor);
     }
 
     get _usesCanvas() {

@@ -59,10 +59,18 @@ function _btnOrder(s) {
     const VALID = new Set(DEFAULT);
     const seen = new Set();
     const out = [];
-    for (const id of raw.split(",").map(t => t.trim()).filter(Boolean)) {
-      if (VALID.has(id) && !seen.has(id)) { out.push(id); seen.add(id); }
+    for (const id of raw
+      .split(",")
+      .map((t) => t.trim())
+      .filter(Boolean)) {
+      if (VALID.has(id) && !seen.has(id)) {
+        out.push(id);
+        seen.add(id);
+      }
     }
-    for (const id of DEFAULT) { if (!seen.has(id)) out.push(id); }
+    for (const id of DEFAULT) {
+      if (!seen.has(id)) out.push(id);
+    }
     return out;
   } catch (_e) {
     return DEFAULT;
@@ -156,12 +164,18 @@ export const ControlButtons = GObject.registerClass(
     /** Map a button id string to the corresponding St.Button widget. */
     _btnForId(id) {
       switch (id) {
-        case "shuffle":  return this._shuffleBtn;
-        case "previous": return this._prevBtn;
-        case "play":     return this._playBtn;
-        case "next":     return this._nextBtn;
-        case "repeat":   return this._repeatBtn;
-        default:         return null;
+        case "shuffle":
+          return this._shuffleBtn;
+        case "previous":
+          return this._prevBtn;
+        case "play":
+          return this._playBtn;
+        case "next":
+          return this._nextBtn;
+        case "repeat":
+          return this._repeatBtn;
+        default:
+          return null;
       }
     }
 

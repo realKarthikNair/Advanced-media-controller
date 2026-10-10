@@ -79,6 +79,8 @@ export const AlbumArt = GObject.registerClass(
         () => this._onVinylAppsSettingChanged(),
         "changed::immersive-app-disabled-ids",
         () => this._onVinylAppsSettingChanged(),
+        "changed::cover-cache-version",
+        () => this._onCoverCacheCleared(),
         this,
       );
 
@@ -124,6 +126,12 @@ export const AlbumArt = GObject.registerClass(
       )
         return true;
       return this._settings.get_boolean("immersive-cover");
+    }
+
+    _onCoverCacheCleared() {
+      this._coverCache.clear();
+      if (this._currentArtUrl) this.loadCover(this._currentArtUrl, true);
+      else this.setDefaultCover();
     }
 
     //  Per-app vinyl helpers
@@ -711,6 +719,9 @@ export const AlbumArt = GObject.registerClass(
     }
 
     _updateMode() {
+      const margin = this._immersive ? 0 : 24;
+      this.style = `margin-bottom: ${margin}px;`;
+      this._normalContainer.style = `margin-bottom: ${margin}px;`;
       if (this._vinylMode) {
         this._normalContainer.hide();
         this._vinylContainer.show();

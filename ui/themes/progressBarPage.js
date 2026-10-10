@@ -63,6 +63,12 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     description: _("Drag the slider to preview any playback position"),
   });
   page.add(previewGroup);
+  settings.bind(
+    "progress-use-native-slider",
+    previewGroup,
+    "visible",
+    Gio.SettingsBindFlags.GET | Gio.SettingsBindFlags.INVERT_BOOLEAN,
+  );
 
   const previewSlider = new Gtk.Scale({
     orientation: Gtk.Orientation.HORIZONTAL,

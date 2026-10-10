@@ -2,8 +2,40 @@ import Adw from "gi://Adw";
 import Gtk from "gi://Gtk";
 import Gio from "gi://Gio";
 import Gdk from "gi://Gdk";
+import GLib from "gi://GLib";
 import GObject from "gi://GObject";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
+
+function clearCoverCache() {
+  const wipe = (dir) => {
+    let children;
+    try {
+      children = dir.enumerate_children(
+        "standard::name,standard::type",
+        Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
+        null,
+      );
+    } catch (_e) {
+      return;
+    }
+
+    for (const info of children) {
+      const child = dir.get_child(info.get_name());
+      if (info.get_file_type() === Gio.FileType.DIRECTORY) wipe(child);
+      try {
+        child.delete(null);
+      } catch (e) {
+        console.error(`Cover cache entry not removed: ${e.message}`);
+      }
+    }
+  };
+
+  wipe(
+    Gio.File.new_for_path(
+      GLib.build_filenamev([GLib.get_user_cache_dir(), "mpris-covers"]),
+    ),
+  );
+}
 
 /**
  * Builds and returns the Popup Player preferences page
@@ -224,6 +256,31 @@ export function buildPopupPage(settings) {
   infoBox.append(infoLabel);
   rotationInfoRow.add_row(infoBox);
   albumArtGroup.add(rotationInfoRow);
+
+  const clearCacheRow = new Adw.ActionRow({
+    title: _("Clear Album Art Cache"),
+    subtitle: _(
+      "Delete downloaded covers and generated backdrops, then fetch the current cover again",
+    ),
+  });
+  const clearCacheBtn = new Gtk.Button({
+    label: _("Clear"),
+    valign: Gtk.Align.CENTER,
+    css_classes: ["destructive-action"],
+  });
+  clearCacheBtn.connect("clicked", () => {
+    clearCoverCache();
+    settings.set_int(
+      "cover-cache-version",
+      settings.get_int("cover-cache-version") + 1,
+    );
+    clearCacheBtn
+      .get_root()
+      ?.add_toast?.(new Adw.Toast({ title: _("Album art cache cleared") }));
+  });
+  clearCacheRow.add_suffix(clearCacheBtn);
+  clearCacheRow.activatable_widget = clearCacheBtn;
+  albumArtGroup.add(clearCacheRow);
 
   //  Tonearm Angles
   const tonearmGroup = new Adw.PreferencesGroup({

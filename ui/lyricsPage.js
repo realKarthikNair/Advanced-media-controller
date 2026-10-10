@@ -32,6 +32,27 @@ export function buildLyricsPage(page, settings) {
   );
   enableGroup.add(enableLyricsRow);
 
+  const gradientRow = new Adw.SwitchRow({
+    title: _("Gradient Background"),
+    subtitle: _(
+      "In immersive mode, show a gradient from the cover colours behind the lyrics instead of the cover image",
+    ),
+    icon_name: "preferences-desktop-appearance-symbolic",
+  });
+  settings.bind(
+    "lyrics-gradient-background",
+    gradientRow,
+    "active",
+    Gio.SettingsBindFlags.DEFAULT,
+  );
+  settings.bind(
+    "enable-lyrics",
+    gradientRow,
+    "sensitive",
+    Gio.SettingsBindFlags.GET,
+  );
+  enableGroup.add(gradientRow);
+
   //  How to Use Lyrics
   const howtoGroup = new Adw.PreferencesGroup({
     title: _("How to Use Lyrics"),

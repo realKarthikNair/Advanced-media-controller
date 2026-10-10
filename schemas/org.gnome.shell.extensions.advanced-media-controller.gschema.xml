@@ -270,6 +270,21 @@
             >Use the album art as the full popup background instead of the square or vinyl cover</description>
     </key>
 
+    <key name="lyrics-gradient-background" type="b">
+      <default>true</default>
+      <summary>Gradient background behind lyrics</summary>
+      <description
+            >In immersive mode, show a gradient taken from the cover colours behind the lyrics instead of the cover image</description>
+    </key>
+
+    <key name="cover-cache-version" type="i">
+      <default>0</default>
+      <range min="0" max="1000000" />
+      <summary>Album art cache version</summary>
+      <description
+            >Bumped by the preferences window after the album art cache is cleared, so the popup fetches the current cover again</description>
+    </key>
+
     <key name="immersive-app-ids" type="as">
       <default>[]</default>
       <summary>Apps with immersive cover enabled</summary>

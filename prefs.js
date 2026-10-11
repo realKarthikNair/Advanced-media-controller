@@ -116,7 +116,7 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
     const settings = this.getSettings();
 
     window.set_title(_("Advanced Media Controller"));
-    window.set_default_size(700, 760);
+    window.set_default_size(800, 760);
     window.set_resizable(true);
 
     window.add(buildGeneralPage(settings));

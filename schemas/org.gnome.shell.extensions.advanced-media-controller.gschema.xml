@@ -347,7 +347,7 @@
     </key>
 
     <key name="immersive-click-count" type="i">
-      <default>4</default>
+      <default>3</default>
       <range min="1" max="5" />
       <summary>Clicks to toggle immersive mode</summary>
       <description

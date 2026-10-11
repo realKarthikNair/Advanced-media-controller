@@ -368,7 +368,9 @@ export class ThemeEngine {
         null,
       );
     } catch (e) {
-      console.error(`Could not install theme file: ${e.message}`);
+      console.error(
+          _('Could not install theme file: %s').format(e.message)
+      );
       return null;
     }
     this.reload();
@@ -414,7 +416,9 @@ export class ThemeEngine {
       );
       return dst;
     } catch (e) {
-      console.error(`Could not export theme: ${e.message}`);
+      console.error(
+          _('Could not export theme: %s').format(e.message)
+      );
       return null;
     }
   }
@@ -479,7 +483,7 @@ export class ThemeEngine {
 
       onProgress?.("installing", 0.88, null);
       const themeFolder = scanForThemeFolderRecursive(searchRoot, 4);
-      if (!themeFolder) throw new Error("no_theme_found");
+      if (!themeFolder) throw new Error(_("No theme found"));
 
       const dest = GLib.build_filenamev([
         this._userThemesDir,

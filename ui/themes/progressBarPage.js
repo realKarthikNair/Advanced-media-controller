@@ -165,7 +165,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
   const resetRow = new Adw.ActionRow({
     title: _("Reset to Defaults"),
     subtitle: _(
-      "Revert to Default theme, disable animated thumb, restore GNOME Blue",
+      "Revert to Default theme, disable animated thumb, restore GNOME Blue or you're system accent color",
     ),
     activatable: true,
   });

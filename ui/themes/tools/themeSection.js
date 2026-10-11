@@ -80,7 +80,7 @@ function makeThumb(t, themeEngine, extensionDir) {
           r: size / 2 - 1,
         });
       } catch (e) {
-        console.error(`Theme "${t.id}" failed to draw thumb: ${e.message}`);
+        _('Theme "%s" failed to draw thumb: %s').format(t.id, e.message)
       }
     });
 
@@ -164,7 +164,7 @@ export function buildThemeGroup(
   });
 
   const themeGroup = new Adw.PreferencesGroup({
-    title: _("Theme"),
+    title: _("Themes"),
     description: _("Choose a built-in theme or install a custom one"),
   });
   page.add(themeGroup);

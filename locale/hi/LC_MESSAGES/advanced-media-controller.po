@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.3\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
@@ -208,3 +208,299 @@ msgstr ""
 
 msgid "Font for the artist-name label inside the popup player."
 msgstr "पॉपअप प्लेयर में कलाकार के नाम की लेबल के लिए फ़ॉन्ट"
+
+
+
+msgid "Clear Album Art Cache"
+msgstr "एल्बम आर्ट कैश साफ़ करें"
+
+msgid "Delete downloaded covers and generated backdrops, then fetch the current cover again"
+msgstr "डाउनलोड किए गए कवर और बनाए गए बैकड्रॉप हटाएँ, फिर मौजूदा कवर दोबारा प्राप्त करें"
+
+msgid "Immersive Cover"
+msgstr "इमर्सिव कवर"
+
+msgid "Use the album art as the popup background with every control drawn on top. Replaces the square and vinyl covers."
+msgstr "एल्बम आर्ट को पॉपअप की पृष्ठभूमि के रूप में उपयोग करें, सभी नियंत्रण उसके ऊपर दिखेंगे। यह चौकोर और विनाइल कवर की जगह लेता है।"
+
+msgid "Clicks to toggle immersive mode"
+msgstr "इमर्सिव मोड बदलने के लिए क्लिक"
+
+msgid "Rapidly click the album art this many times to switch the immersive cover on or off for the current app"
+msgstr "मौजूदा ऐप के लिए इमर्सिव कवर चालू या बंद करने हेतु एल्बम आर्ट पर इतनी बार तेज़ी से क्लिक करें"
+
+msgid "Lyrics – Font Family"
+msgstr "गीत के बोल – फ़ॉन्ट परिवार"
+
+msgid "Font used for the synced lyrics. Default uses the system interface font."
+msgstr "सिंक किए गए गीत के बोल के लिए उपयोग किया जाने वाला फ़ॉन्ट। डिफ़ॉल्ट रूप से सिस्टम इंटरफ़ेस फ़ॉन्ट उपयोग होता है।"
+
+msgid "Immersive"
+msgstr "इमर्सिव"
+
+msgid "Per-App Immersive Cover"
+msgstr "प्रति-ऐप इमर्सिव कवर"
+
+msgid "Force the immersive cover on or off for a single app. Apps left on Default follow the global switch in Popup Player. Changes made by clicking the album art in the popup show up here too."
+msgstr "किसी एक ऐप के लिए इमर्सिव कवर को ज़बरदस्ती चालू या बंद करें। डिफ़ॉल्ट पर छोड़े गए ऐप पॉपअप प्लेयर के वैश्विक स्विच का पालन करते हैं। पॉपअप में एल्बम आर्ट पर क्लिक करके किए गए बदलाव भी यहाँ दिखाई देते हैं।"
+
+msgid "Default"
+msgstr "डिफ़ॉल्ट"
+
+msgid "On"
+msgstr "चालू"
+
+msgid "Preview"
+msgstr "पूर्वावलोकन"
+
+msgid "Drag the slider to preview any playback position"
+msgstr "किसी भी प्लेबैक स्थिति का पूर्वावलोकन देखने के लिए स्लाइडर खींचें"
+
+msgid "Slider Style"
+msgstr "स्लाइडर शैली"
+
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr "थीम वाले Cairo रेंडरर और मूल GTK स्लाइडर के बीच बदलें"
+
+msgid "Use Native GTK Slider"
+msgstr "मूल GTK स्लाइडर उपयोग करें"
+
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr "सिस्टम थीम के रंग का स्वचालित रूप से पालन करता है; कस्टम थीम अक्षम करता है"
+
+msgid "Themes"
+msgstr "थीम"
+
+msgid "Choose a built-in theme or install a custom one"
+msgstr "कोई अंतर्निहित थीम चुनें या कस्टम थीम इंस्टॉल करें"
+
+msgid "Export theme"
+msgstr "थीम निर्यात करें"
+
+msgid "Could not export theme: %s"
+msgstr "थीम निर्यात नहीं की जा सकी: %s"
+
+msgid "Cover cache entry not removed: %s"
+msgstr "कवर कैश प्रविष्टि हटाई नहीं गई: %s"
+
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "थीम \"%s\" थंब बनाने में विफल रही: %s"
+
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "थीम \"%s\" बनाने में विफल रही: %s"
+
+msgid "The server returned an empty response. Check the URL."
+msgstr "सर्वर ने खाली प्रतिक्रिया लौटाई। URL जाँचें।"
+
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr "आर्काइव निकाला नहीं जा सका। सुनिश्चित करें कि 'unzip' या 'tar' इंस्टॉल है।"
+
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr "कोई थीम नहीं मिली। फ़ोल्डर में .theme.js फ़ाइल होनी चाहिए।"
+
+msgid "No theme folder found in archive"
+msgstr "आर्काइव में कोई थीम फ़ोल्डर नहीं मिला"
+
+msgid "Default theme install failed: %s"
+msgstr "डिफ़ॉल्ट थीम इंस्टॉल विफल: %s"
+
+msgid "Could not install theme file: %s"
+msgstr "थीम फ़ाइल इंस्टॉल नहीं की जा सकी: %s"
+
+msgid "No theme found"
+msgstr "कोई थीम नहीं मिली"
+
+msgid "Could not extract the archive"
+msgstr "आर्काइव निकाला नहीं जा सका"
+
+msgid "Failed to load theme %s: %s"
+msgstr "थीम %s लोड करने में विफल: %s"
+
+msgid "Cover backdrop failed: %s"
+msgstr "कवर बैकड्रॉप विफल: %s"
+
+msgid "Progress theme failed to draw: %s"
+msgstr "प्रगति थीम बनाने में विफल: %s"
+
+msgid "Remove theme"
+msgstr "थीम हटाएँ"
+
+msgid "Theme info"
+msgstr "थीम की जानकारी"
+
+msgid "Install Themes"
+msgstr "थीम इंस्टॉल करें"
+
+msgid "Install Theme Folder"
+msgstr "थीम फ़ोल्डर इंस्टॉल करें"
+
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr ".theme.js फ़ाइल (और वैकल्पिक metadata.json) वाला फ़ोल्डर"
+
+msgid "Choose a theme folder"
+msgstr "थीम फ़ोल्डर चुनें"
+
+msgid "Install failed"
+msgstr "इंस्टॉल विफल"
+
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "फ़ोल्डर में .theme.js फ़ाइल और metadata.json होना आवश्यक है।"
+
+msgid "Install .theme.js File"
+msgstr ".theme.js फ़ाइल इंस्टॉल करें"
+
+msgid "Single-file theme without metadata"
+msgstr "मेटाडेटा के बिना एकल-फ़ाइल थीम"
+
+msgid "Install from URL"
+msgstr "URL से इंस्टॉल करें"
+
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr "GitHub, Codeberg, GitLab — रिपॉज़िटरी, सबफ़ोल्डर, या सीधी .theme.js"
+
+msgid "Listing files…"
+msgstr "फ़ाइलें सूचीबद्ध की जा रही हैं…"
+
+msgid "Downloading…"
+msgstr "डाउनलोड हो रहा है…"
+
+msgid "Extracting…"
+msgstr "निकाला जा रहा है…"
+
+msgid "Installing…"
+msgstr "इंस्टॉल हो रहा है…"
+
+msgid "Done"
+msgstr "हो गया"
+
+msgid "Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr "GitHub, Codeberg या GitLab रिपॉज़िटरी, सबफ़ोल्डर या सीधा .theme.js URL चिपकाएँ।"
+
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+msgid "Install"
+msgstr "इंस्टॉल करें"
+
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr "अपरिचित URL। GitHub, Codeberg या GitLab लिंक चिपकाएँ।"
+
+msgid "Starting…"
+msgstr "शुरू हो रहा है…"
+
+msgid "Download failed: %s"
+msgstr "डाउनलोड विफल: %s"
+
+msgid "Create New Theme"
+msgstr "नई थीम बनाएँ"
+
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "थीम फ़ोल्डर में एक शुरुआती .theme.js टेम्पलेट सहेजें"
+
+msgid "Could not create the theme"
+msgstr "थीम नहीं बनाई जा सकी"
+
+msgid "Theme file created"
+msgstr "थीम फ़ाइल बनाई गई"
+
+msgid "Edit the file to create your custom theme:\n%s"
+msgstr "अपनी कस्टम थीम बनाने के लिए फ़ाइल संपादित करें:\n%s"
+
+msgid "Open Folder"
+msgstr "फ़ोल्डर खोलें"
+
+msgid "OK"
+msgstr "ठीक है"
+
+msgid "Open Themes Folder"
+msgstr "थीम फ़ोल्डर खोलें"
+
+msgid "Theme Authoring Guide"
+msgstr "थीम निर्माण मार्गदर्शिका"
+
+msgid "How to create and share custom themes"
+msgstr "कस्टम थीम कैसे बनाएँ और साझा करें"
+
+msgid "Theme Installation & Sharing Guide"
+msgstr "थीम इंस्टॉलेशन और साझा करने की मार्गदर्शिका"
+
+msgid "Custom Animation"
+msgstr "कस्टम एनीमेशन"
+
+msgid "Upload GIF / WebP"
+msgstr "GIF / WebP अपलोड करें"
+
+msgid "None selected"
+msgstr "कुछ चुना नहीं गया"
+
+msgid "Clear Animated Thumb"
+msgstr "एनिमेटेड थंब साफ़ करें"
+
+msgid "Revert to the theme’s default thumb ball"
+msgstr "थीम की डिफ़ॉल्ट थंब बॉल पर वापस जाएँ"
+
+msgid "Find More Stickers"
+msgstr "और स्टिकर खोजें"
+
+msgid "Browse animated stickers on GIPHY"
+msgstr "GIPHY पर एनिमेटेड स्टिकर देखें"
+
+msgid "Bar Colour"
+msgstr "बार का रंग"
+
+msgid "Applied by themes that respect the bar colour setting"
+msgstr "उन थीम द्वारा लागू किया जाता है जो बार रंग सेटिंग का सम्मान करती हैं"
+
+msgid "Custom Bar Colour"
+msgstr "कस्टम बार रंग"
+
+msgid "Click the swatch to open the colour picker"
+msgstr "रंग चयनकर्ता खोलने के लिए रंग-नमूने पर क्लिक करें"
+
+msgid "Use System Accent Colour"
+msgstr "सिस्टम एक्सेंट रंग उपयोग करें"
+
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "सेटिंग → दिखावट से GNOME एक्सेंट रंग का पालन करें"
+
+msgid "Reset"
+msgstr "रीसेट"
+
+msgid "Reset to Defaults"
+msgstr "डिफ़ॉल्ट पर रीसेट करें"
+
+msgid "Revert to Default theme, disable animated thumb, restore GNOME Blue or you're system accent color"
+msgstr "डिफ़ॉल्ट थीम पर लौटें, एनिमेटेड थंब अक्षम करें, GNOME नीला या आपके सिस्टम का एक्सेंट रंग पुनर्स्थापित करें"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "डेमन स्लेयर थीम"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "आप यहाँ से डेमन स्लेयर थीम प्राप्त कर सकते हैं"
+
+msgid "Colour Presets"
+msgstr "रंग प्रीसेट"
+
+msgid "Danger Zone"
+msgstr "ख़तरनाक क्षेत्र"
+
+msgid "Reset extension settings to their default values"
+msgstr "एक्सटेंशन सेटिंग्स को उनके डिफ़ॉल्ट मानों पर रीसेट करें"
+
+msgid "Reset All Settings"
+msgstr "सभी सेटिंग्स रीसेट करें"
+
+msgid "This action cannot be undone"
+msgstr "इस क्रिया को पूर्ववत नहीं किया जा सकता"
+
+msgid "Enable for all apps"
+msgstr "सभी ऐप्स के लिए सक्षम करें"
+
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr "इमर्सिव टैब में प्रति-ऐप चयन इस स्विच पर प्राथमिकता रखते हैं"
+
+msgid "Font Size (px)"
+msgstr "फ़ॉन्ट आकार (px)"
+

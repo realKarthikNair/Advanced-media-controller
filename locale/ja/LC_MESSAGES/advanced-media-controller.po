@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
-"POT-Creation-Date: 2026-03-19 18:00+0530\n"
+"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-"
+"controller/issues\n"
+"POT-Creation-Date: 2026-10-11 19:48+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
 "Language-Team: Japanese\n"
@@ -12,89 +13,562 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: ui/aboutPage.js:81
+msgid "About"
+msgstr "このアプリについて"
+
+#: ui/aboutPage.js:91
+msgid "Danger Zone"
+msgstr "危険な操作"
+
+#: ui/aboutPage.js:92
+msgid "Reset extension settings to their default values"
+msgstr "拡張機能の設定をデフォルト値にリセットします"
+
+#: ui/aboutPage.js:96
+msgid "Reset All Settings"
+msgstr "すべての設定をリセット"
+
+#: ui/aboutPage.js:97
+msgid "This action cannot be undone"
+msgstr "この操作は元に戻せません"
+
+#: ui/aboutPage.js:105 ui/aboutPage.js:118 ui/appearancePage.js:534
+#: ui/appearancePage.js:567 ui/themes/progressBarPage.js:162
+msgid "Reset"
+msgstr "リセット"
+
+#: ui/aboutPage.js:110
+msgid "Reset Settings?"
+msgstr "設定をリセットしますか？"
+
+#: ui/aboutPage.js:112
+msgid "Are you sure you want to restore all settings to their default values?"
+msgstr "本当にすべての設定をデフォルト値に戻しますか？"
+
+#: ui/aboutPage.js:117 ui/appearancePage.js:566
+#: ui/themes/tools/themeSection.js:281 ui/themes/tools/themeSection.js:414
+#: prefs.js:350
+msgid "Cancel"
+msgstr "キャンセル"
+
+#: ui/aboutPage.js:134 ui/aboutPage.js:167 prefs.js:118
 msgid "Advanced Media Controller"
 msgstr "高度なメディアコントローラー"
 
+#: ui/aboutPage.js:136
+msgid "Beautiful and modern media controls with multi-instance support"
+msgstr "マルチインスタンス対応の美しい最新メディアコントロール"
+
+#: ui/aboutPage.js:174
+msgid "Version 6.6"
+msgstr "バージョン 6.6"
+
+#: ui/aboutPage.js:181
+msgid "Modern media controls with native GNOME design"
+msgstr "ネイティブGNOMEデザインの最新メディアコントロール"
+
+#: ui/aboutPage.js:195
+msgid "Extension Links"
+msgstr "拡張機能リンク"
+
+#: ui/aboutPage.js:196 ui/aboutPage.js:201
+msgid "Source code, issues, and contributions"
+msgstr "ソースコード、問題報告、貢献"
+
+#: ui/aboutPage.js:200
+msgid "View on codeberg"
+msgstr "codebergで見る"
+
+#: ui/aboutPage.js:219
+msgid "Ko-fi"
+msgstr ""
+
+#: ui/aboutPage.js:220
+msgid "Support development with Ko-fi"
+msgstr "Ko-fi で開発を支援"
+
+#: ui/aboutPage.js:224
+msgid "☕ Support via Ko-fi – scan the QR code!"
+msgstr "☕ Ko-fi で支援する – QR コードをスキャン！"
+
+#: ui/aboutPage.js:225
+msgid "Scan QR code to open Ko-fi"
+msgstr "QR コードをスキャンして Ko-fi を開く"
+
+#: ui/aboutPage.js:228
+msgid "Liberapay"
+msgstr ""
+
+#: ui/aboutPage.js:229
+msgid "Support via Liberapay — recurring donations"
+msgstr "Liberapay で支援する — 継続的な寄付"
+
+#: ui/aboutPage.js:233
+#, fuzzy
+msgid "♥ Support via Liberapay – scan the QR code!"
+msgstr "☕ Liberapay で支援する – QR コードをスキャン！"
+
+#: ui/aboutPage.js:234
+msgid "Scan QR code to open Liberapay"
+msgstr "QR コードをスキャンして Liberapay を開く"
+
+#: ui/aboutPage.js:237
+#, fuzzy
+msgid "Buy Me a Coffee"
+msgstr "☕ コーヒーをご馳走してください"
+
+#: ui/aboutPage.js:238
+msgid "Support development with a small donation"
+msgstr "少額の寄付で開発を支援してください"
+
+#: ui/aboutPage.js:242
+#, fuzzy
+msgid "☕ Support via Buy Me a Coffee – scan the QR code!"
+msgstr "☕ Ko-fi で支援する – QR コードをスキャン！"
+
+#: ui/aboutPage.js:243
+msgid "Scan QR code to open Buy Me a Coffee"
+msgstr "QRコードをスキャンしてBuy Me a Coffeeを開く"
+
+#: ui/aboutPage.js:263
+msgid "Donation Platform"
+msgstr "寄付プラットフォーム"
+
+#: ui/aboutPage.js:264
+msgid "Switch to see the QR code for each platform"
+msgstr "切り替えて各プラットフォームのQRコードを表示"
+
+#: ui/aboutPage.js:302
+msgid "Donation Address"
+msgstr "寄付アドレス"
+
+#: ui/aboutPage.js:316
+msgid "Donation address"
+msgstr "寄付アドレス"
+
+#: ui/aboutPage.js:349
+msgid "Support Development"
+msgstr "開発を支援する"
+
+#: ui/aboutPage.js:350
+msgid "Choose your preferred donation platform"
+msgstr "希望の寄付プラットフォームを選択"
+
+#: ui/aboutPage.js:402
+msgid "License & Credits"
+msgstr "ライセンスとクレジット"
+
+#: ui/aboutPage.js:403
+msgid "Open source software information"
+msgstr "オープンソースソフトウェア情報"
+
+#: ui/aboutPage.js:406
+msgid "Open Source License"
+msgstr "オープンソースライセンス"
+
+#: ui/aboutPage.js:407
+msgid "GPL-3.0 License - Free and open source software"
+msgstr "GPL-3.0ライセンス - 自由でオープンソースのソフトウェア"
+
+#: ui/aboutPage.js:414
+msgid "Media Data Sources"
+msgstr "メディアデータソース"
+
+#: ui/aboutPage.js:416
+msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
+msgstr ""
+"MPRIS D-Busインターフェース - 標準メディアプレーヤーリモートインターフェース"
+
+#: ui/aboutPage.js:424
+msgid "Key Features"
+msgstr "主な機能"
+
+#: ui/aboutPage.js:426
+#, fuzzy
+msgid ""
+"• Multi-instance browser support\n"
+"• Per-app rotating vinyl record album art\n"
+"• Animated tonearm\n"
+"• Smooth animations\n"
+"• Double-click to toggle vinyl per app\n"
+"• Single-click album art to show synced lyrics\n"
+"• Single-click lyrics panel to return to album art\n"
+"• Lyrics synced to playback via lrclib.net\n"
+"• Per-player lyrics toggle (each tab independent)\n"
+"• All seen apps remembered — re-enable any time"
+msgstr ""
+"• マルチインスタンスブラウザー対応\n"
+"• アプリごとの回転する Vinyl レコードアルバムアート\n"
+"• アニメーションするトーンアーム\n"
+"• 滑らかなアニメーション\n"
+"• ダブルクリックでアプリごとに Vinyl を切り替え\n"
+"• アルバムアートをトリプルクリックして同期歌詞を表示\n"
+"• 歌詞パネルをシングルクリックしてアルバムアートへ戻る\n"
+"• lrclib.net を使用した再生同期歌詞\n"
+"• プレーヤーごとの歌詞切り替え（各タブは独立）\n"
+"• 一度認識したすべてのアプリを記憶 — いつでも再有効化可能"
+
+#: ui/appearancePage.js:40
+msgid "When ON the colour is inherited from the Shell theme"
+msgstr ""
+
+#: ui/appearancePage.js:46
+msgid "Pick a custom text colour"
+msgstr ""
+
+#: ui/appearancePage.js:96
+msgid "Inherit"
+msgstr "継承"
+
+#: ui/appearancePage.js:113
+#, fuzzy, javascript-format
+msgid "Default (%s)"
+msgstr "デフォルト"
+
+#: ui/appearancePage.js:124
+msgid "Font Family"
+msgstr "フォントファミリー"
+
+#: ui/appearancePage.js:125
+msgid "Default uses the Shell / GTK theme font"
+msgstr "デフォルトでは Shell / GTK テーマのフォントを使用します"
+
+#: ui/appearancePage.js:158
+#, fuzzy
+msgid "Search fonts…"
+msgstr "アプリを検索"
+
+#: ui/appearancePage.js:318
+msgid "Font Size (px)"
+msgstr "フォントサイズ (px)"
+
+#: ui/appearancePage.js:332
+msgid "Bold"
+msgstr "太字"
+
+#: ui/appearancePage.js:333
+msgid "Use bold font weight"
+msgstr "太字フォントを使用"
+
+#: ui/appearancePage.js:339
+msgid "Text Colour"
+msgstr "テキストカラー"
+
+#: ui/appearancePage.js:340
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "「継承」にすると Shell テーマのカラーを使用します"
+
+#: ui/appearancePage.js:350
+msgid "Appearance"
+msgstr "外観"
+
+#: ui/appearancePage.js:357
+msgid "Panel Label – Font Family"
+msgstr "パネルラベル – フォントファミリー"
+
+#: ui/appearancePage.js:359
+msgid ""
+"Font used for the track / artist text shown in the top panel bar. Changes "
+"apply immediately."
+msgstr ""
+"上部パネルバーに表示されるトラック / アーティストのテキストに使用するフォン"
+"ト。変更は即座に反映されます。"
+
+#: ui/appearancePage.js:372
+msgid "Panel App Icon"
+msgstr "パネルアプリアイコン"
+
+#: ui/appearancePage.js:373
+msgid "Size of the application icon displayed in the top panel."
+msgstr "上部パネルに表示されるアプリアイコンのサイズ。"
+
+#: ui/appearancePage.js:378
+msgid "Icon Size (px)"
+msgstr "アイコンサイズ (px)"
+
+#: ui/appearancePage.js:379
+msgid "12–32 px. Takes effect immediately."
+msgstr "12～32 px。変更は即座に反映されます。"
+
+#: ui/appearancePage.js:399
+msgid "Popup – Track Title Font Family"
+msgstr "ポップアップ – トラック名のフォントファミリー"
+
+#: ui/appearancePage.js:401
+msgid "Font for the large track-title label inside the popup player."
+msgstr "ポップアッププレーヤー内の大きなトラック名ラベルに使用するフォント。"
+
+#: ui/appearancePage.js:415
+msgid "Popup – Artist Name Font Family"
+msgstr "ポップアップ – アーティスト名のフォントファミリー"
+
+#: ui/appearancePage.js:417
+msgid "Font for the artist-name label inside the popup player."
+msgstr "ポップアッププレーヤー内のアーティスト名ラベルのフォント"
+
+#: ui/appearancePage.js:429
+msgid "Lyrics – Font Family"
+msgstr "歌詞 – フォントファミリー"
+
+#: ui/appearancePage.js:431
+msgid ""
+"Font used for the synced lyrics. Default uses the system interface font."
+msgstr ""
+"同期歌詞に使用するフォント。デフォルトではシステムのインターフェースフォント"
+"を使用します。"
+
+#: ui/appearancePage.js:439
+msgid "Player-Tab Icons"
+msgstr "プレーヤータブのアイコン"
+
+#: ui/appearancePage.js:441
+msgid ""
+"Icon sizes and style used in the player-switcher tabs at the top of the "
+"popup. Set sizes to 0 to follow the system / Shell-theme default. Changes "
+"apply immediately."
+msgstr ""
+"ポップアップ上部のプレーヤー切り替えタブで使用されるアイコンのサイズとスタイ"
+"ル。サイズを 0 に設定すると、システム / Shell テーマのデフォルトに従います。"
+"変更は即座に反映されます。"
+
+#: ui/appearancePage.js:449
+msgid "Monochrome Icons"
+msgstr "モノクロアイコン"
+
+#: ui/appearancePage.js:451
+msgid ""
+"Show app icons in monochrome (symbolic style) instead of colour. Symbolic "
+"icons match the panel text colour and adapt to light / dark themes. Apps "
+"without a symbolic variant are desaturated automatically."
+msgstr ""
+"アプリアイコンをカラーではなくモノクロ（シンボリックスタイル）で表示します。"
+"シンボリックアイコンはパネルのテキスト色に合わせられ、ライト / ダークテーマに"
+"適応します。シンボリック版がないアプリは自動的に彩度が下げられます。"
+
+#: ui/appearancePage.js:465
+msgid "System default sizes"
+msgstr "システムのデフォルトサイズ"
+
+#: ui/appearancePage.js:467
+msgid ""
+"Multi-tab icons default to 18 px; the single large icon defaults to 28 px. "
+"Setting 0 restores the system default for that slot."
+msgstr ""
+"マルチタブアイコンのデフォルトは 18 px、単一の大きなアイコンのデフォルトは "
+"28 px です。0 に設定すると、その枠のシステムデフォルトに戻ります。"
+
+#: ui/appearancePage.js:482
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "マルチプレーヤータブのアイコンサイズ (px)"
+
+#: ui/appearancePage.js:483
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = システムのデフォルト (18 px)、範囲は 12～32 px"
+
+#: ui/appearancePage.js:501
+msgid "Single-player Icon Size (px)"
+msgstr "シングルプレーヤーのアイコンサイズ (px)"
+
+#: ui/appearancePage.js:502
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = システムのデフォルト (28 px)、範囲は 16～48 px"
+
+#: ui/appearancePage.js:520
+msgid "Reset Appearance"
+msgstr "外観をリセット"
+
+#: ui/appearancePage.js:522
+msgid ""
+"To restore all appearance defaults, use the Reset All Settings button on the "
+"About page."
+msgstr ""
+"外観をすべてデフォルトに戻すには、「概要」ページの「すべての設定をリセット」"
+"ボタンを使用してください。"
+
+#: ui/appearancePage.js:528
+msgid "Reset appearance defaults"
+msgstr "外観をデフォルトにリセット"
+
+#: ui/appearancePage.js:529
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "フォント、カラー、アイコンサイズの上書き設定をすべてクリアします"
+
+#: ui/appearancePage.js:561
+#, fuzzy
+msgid "Reset Appearance?"
+msgstr "外観をリセット"
+
+#: ui/appearancePage.js:562
+#, fuzzy
+msgid "Restore font, colour and icon-size settings to their defaults?"
+msgstr "拡張機能の設定をデフォルト値にリセットします"
+
+#: ui/generalPage.js:14
 msgid "General"
 msgstr "一般"
 
+#: ui/generalPage.js:20
 msgid "Panel Placement"
 msgstr "パネルの配置"
 
+#: ui/generalPage.js:21
 msgid "Where the indicator sits in the top bar"
 msgstr "インジケーターがトップバーに表示される位置"
 
+#: ui/generalPage.js:25
 msgid "Panel Position"
 msgstr "パネルの位置"
 
+#: ui/generalPage.js:27
 msgid "Left"
 msgstr "左"
 
+#: ui/generalPage.js:27
 msgid "Center"
 msgstr "中央"
 
+#: ui/generalPage.js:27
 msgid "Right"
 msgstr "右"
 
+#: ui/generalPage.js:40
 msgid "Panel Index"
 msgstr "パネルインデックス"
 
+#: ui/generalPage.js:41
 msgid "Position within the panel area (-1 = automatic)"
 msgstr "パネル領域内の位置（-1 = 自動）"
 
+#: ui/generalPage.js:60
 msgid "Panel Label"
 msgstr "パネルラベル"
 
+#: ui/generalPage.js:61
 msgid "Track name shown in the top bar"
 msgstr "トップバーに表示されるトラック名"
 
+#: ui/generalPage.js:66
 msgid "Show Track Name"
 msgstr "トラック名を表示"
 
+#: ui/generalPage.js:67
 msgid "Display the current track title in the panel"
 msgstr "現在のトラックタイトルをパネルに表示する"
 
+#: ui/generalPage.js:78
 msgid "Show Artist Name"
 msgstr "アーティスト名を表示"
 
+#: ui/generalPage.js:79
 msgid "Append the artist name to the track title"
 msgstr "アーティスト名をトラックタイトルに追加する"
 
+#: ui/generalPage.js:90
 msgid "Title / Artist Separator"
 msgstr "タイトル / アーティスト区切り文字"
 
+#: ui/generalPage.js:101
 msgid "Panel Scrolling"
 msgstr "パネルスクロール"
 
+#: ui/generalPage.js:102
 msgid "Marquee scroll of the track label in the top bar"
 msgstr "トップバーのトラックラベルのマーキースクロール"
 
+#: ui/generalPage.js:107
 msgid "Enable Panel Label Scrolling"
 msgstr "パネルラベルのスクロールを有効にする"
 
+#: ui/generalPage.js:109
 msgid ""
 "Scroll the track/artist text one full loop then pause before repeating. When "
 "off, the text is truncated with an ellipsis."
-msgstr "テキストを一周スクロールして一時停止し繰り返します。オフの場合は省略記号で切り捨てられます。"
+msgstr ""
+"テキストを一周スクロールして一時停止し繰り返します。オフの場合は省略記号で切"
+"り捨てられます。"
 
+#: ui/generalPage.js:122
 msgid "Panel Scroll Speed"
 msgstr "パネルスクロール速度"
 
+#: ui/generalPage.js:123 ui/popupPage.js:106 ui/popupPage.js:147
 msgid "1 = slowest, 10 = fastest"
 msgstr "1 = 最遅、10 = 最速"
 
+#: ui/generalPage.js:141
+msgid "Panel Label Width"
+msgstr "パネルラベルの幅"
+
+#: ui/generalPage.js:143
+#, fuzzy
+msgid ""
+"Visible pixel width of the track label in the top bar (60 – 400 px). Takes "
+"effect immediately — no restart needed."
+msgstr "トップバーのトラックラベルの表示ピクセル幅（60 – 400 px）"
+
+#: ui/generalPage.js:164
+msgid "Panel Element Order"
+msgstr "パネル要素の順序"
+
+#: ui/generalPage.js:166
+msgid ""
+"Drag and drop the rows to reorder the icon, label, and controls shown in the "
+"top bar. Changes take effect immediately."
+msgstr ""
+"行をドラッグ＆ドロップして、トップバーに表示されるアイコン、ラベル、コント"
+"ロールの順序を変更します。変更はすぐに反映されます。"
+
+#: ui/generalPage.js:173
+msgid "App Icon"
+msgstr "アプリアイコン"
+
+#: ui/generalPage.js:174
+msgid "Track Label"
+msgstr "トラックラベル"
+
+#: ui/generalPage.js:175
+msgid "Playback Controls"
+msgstr "再生コントロール"
+
+#: ui/generalPage.js:276
+msgid "Popup Player Layout"
+msgstr "ポップアッププレーヤーのレイアウト"
+
+#: ui/generalPage.js:277
+msgid "How the track title and artist are aligned in the popup"
+msgstr "ポップアップ内でのトラック名とアーティスト名の配置方法"
+
+#: ui/generalPage.js:282
+msgid "Centre-align Track Info"
+msgstr "トラック情報を中央揃え"
+
+#: ui/generalPage.js:284
+msgid ""
+"When on, the track title and artist name are centred under the album art. "
+"When off, they are left-aligned. Takes effect immediately."
+msgstr ""
+"オンにすると、トラックタイトルとアーティスト名がアルバムアートの下で中央揃え"
+"になります。オフにすると、左揃えになります。変更はすぐに反映されます。"
+
+#: ui/generalPage.js:298
 msgid "System Integration"
 msgstr "システム統合"
 
+#: ui/generalPage.js:300
 msgid "Controls how this extension interacts with other parts of GNOME Shell."
-msgstr "この拡張機能がGNOME Shellの他の部分とどのように連携するかを制御します。"
+msgstr ""
+"この拡張機能がGNOME Shellの他の部分とどのように連携するかを制御します。"
 
+#: ui/generalPage.js:306
 msgid "Hide Default GNOME Media Player"
 msgstr "デフォルトのGNOMEメディアプレーヤーを非表示"
 
+#: ui/generalPage.js:308
 msgid "Remove the built-in media controls from the system date/time menu"
 msgstr "システムの日付/時刻メニューから組み込みメディアコントロールを削除する"
 
+#: ui/generalPage.js:328
 msgid ""
 "When ON, the extension hides the stock GNOME media controls that\n"
 "normally appear in the calendar / notification panel (the date-time\n"
@@ -105,246 +579,140 @@ msgid ""
 "  • Disable or uninstall this extension."
 msgstr ""
 
-msgid "Popup Player"
-msgstr "ポップアッププレーヤー"
-
-msgid "Title Scrolling"
-msgstr "タイトルスクロール"
-
-msgid "Marquee behaviour for the track title inside the popup"
-msgstr "ポップアップ内のトラックタイトルのマーキー動作"
-
-msgid "Enable Title Scrolling"
-msgstr "タイトルスクロールを有効にする"
-
-msgid ""
-"Scroll long track titles from start to end, pause, then repeat. When off, "
-"the text is truncated with an ellipsis."
-msgstr "長いトラックタイトルを先頭から末尾までスクロールし一時停止後に繰り返します。オフの場合は切り捨てられます。"
-
-msgid "Title Scroll Speed"
-msgstr "タイトルスクロール速度"
-
-msgid "Artist Scrolling"
-msgstr "アーティストスクロール"
-
-msgid "Marquee behaviour for the artist name inside the popup"
-msgstr "ポップアップ内のアーティスト名のマーキー動作"
-
-msgid "Enable Artist Scrolling"
-msgstr "アーティストスクロールを有効にする"
-
-msgid ""
-"Scroll long artist names from start to end, pause, then repeat. When off, "
-"the text is truncated with an ellipsis."
-msgstr "長いアーティスト名をスクロールして一時停止後に繰り返します。オフの場合は切り捨てられます。"
-
-msgid "Artist Scroll Speed"
-msgstr "アーティストスクロール速度"
-
-msgid "Album Art"
-msgstr "アルバムアート"
-
-msgid "Vinyl-record rotation animation"
-msgstr "レコード盤回転アニメーション"
-
-msgid "Enable Vinyl Record Rotation (Global Default)"
-msgstr "レコード盤回転を有効にする（グローバルデフォルト）"
-
-msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
-msgstr "アプリごとの設定がない場合のグローバル既定値です。「Vinyl Apps」セクションのアプリごとの設定が優先されます。"
-
-msgid "Rotation Speed (seconds per revolution)"
-msgstr "回転速度（1回転あたりの秒数）"
-
-msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
-msgstr "5 = 最速、60 = 最遅。推奨：20〜30"
-
-msgid "Vinyl Effect Details"
-msgstr "ビニールエフェクトの詳細"
-
-msgid "How the animated vinyl record works"
-msgstr "アニメーションレコード盤の仕組み"
-
-msgid ""
-"- Album cover appears on a spinning vinyl disc\n"
-"- Black vinyl grooves are visible around the edges\n"
-"- Animated tonearm moves in and out with playback state\n"
-"- Rotation pauses smoothly when music pauses\n"
-"  (disc angle is preserved and resumes from the same position)\n"
-"- Disc resets to 0° only on a genuine Stop\n"
-"- Double-click album art to toggle vinyl for THAT player’s app only\n"
-"- Per-app settings override the global default above\n"
-"- All seen apps are stored; re-enable any time from Vinyl Apps page"
-msgstr ""
-"- アルバムカバーが回転する Vinyl レコード上に表示されます\n"
-"- 黒い Vinyl の溝が縁の周囲に表示されます\n"
-"- アニメーション化されたトーンアームが再生状態に応じて動きます\n"
-"- 音楽が一時停止すると回転も滑らかに停止します\n"
-"  （ディスクの角度は保持され、同じ位置から再開されます）\n"
-"- ディスクは本当の停止時のみ 0° にリセットされます\n"
-"- アルバムアートをダブルクリックすると、そのプレーヤーアプリだけ Vinyl を切り替えます\n"
-"- アプリごとの設定は上記のグローバル設定を上書きします\n"
-"- 検出されたすべてのアプリは保存され、Vinyl Apps ページからいつでも再有効化できます"
-
-msgid "Vinyl Apps"
-msgstr "ビニールアプリ"
-
-msgid "Player Filter"
-msgstr "プレーヤーフィルター"
-
-msgid "Lyrics"
-msgstr "歌詞"
-
-msgid "Filter Mode"
-msgstr "フィルターモード"
-
-msgid "Choose whether the list below acts as a blacklist (block listed apps) or a whitelist (allow only listed apps). Set to Off to disable filtering entirely."
-msgstr "以下のリストをブラックリスト（一覧のアプリをブロック）として使用するか、ホワイトリスト（一覧のアプリのみ許可）として使用するかを選択します。フィルタリングを完全に無効にするには「オフ」に設定してください。"
-
-msgid "Off"
-msgstr "オフ"
-
-msgid "Blacklist"
-msgstr "ブラックリスト"
-
-msgid "Whitelist"
-msgstr "ホワイトリスト"
-
-msgid "Show all media players — filtering is disabled"
-msgstr "すべてのメディアプレーヤーを表示 — フィルタリング無効"
-
-msgid "Hide only the players you add to the list below"
-msgstr "以下のリストに追加したプレーヤーのみ非表示"
-
-msgid "Show only the players you add to the list below"
-msgstr "以下のリストに追加したプレーヤーのみ表示"
-
-msgid "Saved Players"
-msgstr "保存済みプレーヤー"
-
-msgid "Each saved player can be individually enabled or disabled in the filter without removing it. The toggle controls whether the filter rule is active for that app. Use the trash button to remove it from the list entirely."
-msgstr "保存された各プレーヤーは、削除せずにフィルター内で個別に有効または無効にできます。トグルは、そのアプリに対してフィルタールールを有効にするかどうかを制御します。リストから完全に削除するにはゴミ箱ボタンを使用してください。"
-
-msgid "No players saved yet"
-msgstr "まだプレーヤーが保存されていません"
-
-msgid "Detect running players below and click “Add to Filter” to add them here."
-msgstr "以下の実行中プレーヤーを検出し、「フィルターに追加」をクリックしてここに追加してください。"
-
-msgid "Filter rule active for “%s” — click to disable"
-msgstr "「%s」のフィルタールールが有効 — クリックして無効化"
-
-msgid "Filter rule disabled for “%s” — click to enable"
-msgstr "「%s」のフィルタールールが無効 — クリックして有効化"
-
-msgid "Remove “%s” from the filter list"
-msgstr "「%s」をフィルターリストから削除"
-
-msgid "Detected Players"
-msgstr "検出されたプレーヤー"
-
-msgid "Active MPRIS players found on the session D-Bus. Click “Add to Filter” to save a player to the list above."
-msgstr "セッション D-Bus 上でアクティブな MPRIS プレーヤーが見つかりました。「フィルターに追加」をクリックすると、プレーヤーを上のリストに保存できます。"
-
-msgid "Scan for running players"
-msgstr "実行中のプレーヤーをスキャン"
-
-msgid "Detects players currently broadcasting on MPRIS"
-msgstr "MPRISでブロードキャスト中のプレーヤーを検出します"
-
-msgid "Refresh the detected player list"
-msgstr "検出されたプレーヤーリストを更新"
-
-msgid "Could not connect to the session bus"
-msgstr "セッションバスに接続できませんでした"
-
-msgid "No active players detected"
-msgstr "アクティブなプレーヤーが検出されませんでした"
-
-msgid "Open a music app and click Refresh"
-msgstr "音楽アプリを開いて更新をクリックしてください"
-
-msgid "Saved ✓"
-msgstr "保存済み ✓"
-
-msgid "Add to Filter"
-msgstr "フィルターに追加"
-
-msgid "“%s” is already in the filter list"
-msgstr "「%s」はすでにフィルターリストにあります"
-
-msgid "Add “%s” to the filter list (enabled by default)"
-msgstr "「%s」をフィルターリストに追加（デフォルトで有効）"
-
+#: ui/lyricsPage.js:13
 msgid "Synced Lyrics"
 msgstr "同期歌詞"
 
+#: ui/lyricsPage.js:15
 msgid "Time-synced lyrics fetched from lrclib.net — free, no account needed"
 msgstr "lrclib.netから取得した時刻同期歌詞 — 無料、アカウント不要"
 
+#: ui/lyricsPage.js:21
 msgid "Enable Synced Lyrics"
 msgstr "同期歌詞を有効にする"
 
+#: ui/lyricsPage.js:23
 msgid ""
 "Fetch and display scrolling lyrics that follow the current playback position"
 msgstr "現在の再生位置に追従するスクロール歌詞を取得して表示する"
 
+#: ui/lyricsPage.js:36
+msgid "Gradient Background"
+msgstr ""
+
+#: ui/lyricsPage.js:38
+msgid ""
+"In immersive mode, show a gradient from the cover colours behind the lyrics "
+"instead of the cover image"
+msgstr ""
+
+#: ui/lyricsPage.js:58
 msgid "How to Use Lyrics"
 msgstr "歌詞の使い方"
 
-msgid "Lyrics are tied to each player tab independently — Spotify と Firefox はそれぞれ独自の設定を記憶します"
-msgstr "歌詞は各プレーヤータブごとに個別に関連付けられます — Spotify と Firefox はそれぞれ独自の設定を記憶します"
+#: ui/lyricsPage.js:60
+#, fuzzy
+msgid ""
+"Lyrics are tied to each player tab independently — Spotify and Firefox each "
+"remember their own setting"
+msgstr ""
+"歌詞は各プレーヤータブごとに個別に関連付けられます — Spotify と Firefox はそ"
+"れぞれ独自の設定を記憶します"
 
+#: ui/lyricsPage.js:71
+msgid "once"
+msgstr "1回"
+
+#: ui/lyricsPage.js:71
+msgid "twice"
+msgstr "2回"
+
+#: ui/lyricsPage.js:71
+#, javascript-format
+msgid "%d times"
+msgstr "%d回"
+
+#: ui/lyricsPage.js:76
 msgid "Start playing a song"
 msgstr "曲を再生開始する"
 
-msgid "Open any media player or browser tab (Spotify, YouTube Music, VLC, Rhythmbox…) and play a track so it appears in the panel."
-msgstr "任意のメディアプレーヤーまたはブラウザータブ（Spotify、YouTube Music、VLC、Rhythmbox…）を開き、トラックを再生してパネルに表示させてください。"
+#: ui/lyricsPage.js:78
+msgid ""
+"Open any media player or browser tab (Spotify, YouTube Music, VLC, "
+"Rhythmbox…) and play a track so it appears in the panel."
+msgstr ""
+"任意のメディアプレーヤーまたはブラウザータブ（Spotify、YouTube Music、VLC、"
+"Rhythmbox…）を開き、トラックを再生してパネルに表示させてください。"
 
+#: ui/lyricsPage.js:83
 msgid "Open the popup player"
 msgstr "ポップアッププレーヤーを開く"
 
-msgid "Click the media controller icon in the top panel to open the popup. You’ll see the album art, track title, and playback controls."
-msgstr "上部パネルのメディアコントローラーアイコンをクリックしてポップアップを開きます。アルバムアート、曲名、再生コントロールが表示されます。"
-
-msgid "Triple-click the album art to show lyrics"
-msgstr "アルバムアートをトリプルクリックして歌詞を表示"
-
+#: ui/lyricsPage.js:85
 msgid ""
-"Click the album art three times in quick succession. The cover image will be "
-"replaced by the lyrics panel, which scrolls automatically in time with the "
-"music."
+"Click the media controller icon in the top panel to open the popup. You’ll "
+"see the album art, track title, and playback controls."
+msgstr ""
+"上部パネルのメディアコントローラーアイコンをクリックしてポップアップを開きま"
+"す。アルバムアート、曲名、再生コントロールが表示されます。"
+
+#: ui/lyricsPage.js:91
+#, javascript-format
+msgid "Click the album art %s to show lyrics"
+msgstr "アルバムアートを%sクリックして歌詞を表示"
+
+#: ui/lyricsPage.js:95
+msgid ""
+"Click the album art in quick succession. The cover image will be replaced by "
+"the lyrics panel, which scrolls automatically in time with the music."
 msgstr ""
 
+#: ui/lyricsPage.js:100
 msgid "Single-click the lyrics panel to go back"
 msgstr "歌詞パネルをシングルクリックして戻る"
 
-msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art — vinyl or normal cover, whichever that app uses."
-msgstr "歌詞パネルの任意の場所を1回タップすると閉じて、アルバムアートに戻ります — そのアプリで使用されている Vinyl または通常カバーが表示されます。"
+#: ui/lyricsPage.js:102
+msgid ""
+"Tap anywhere on the lyrics panel once to dismiss it and return to the album "
+"art — vinyl or normal cover, whichever that app uses."
+msgstr ""
+"歌詞パネルの任意の場所を1回タップすると閉じて、アルバムアートに戻ります — そ"
+"のアプリで使用されている Vinyl または通常カバーが表示されます。"
 
-msgid "Triple-click again to re-open"
-msgstr "再度トリプルクリックして再開"
+#: ui/lyricsPage.js:107
+msgid "Click again to re-open"
+msgstr "再度クリックして再表示"
 
-msgid "You can toggle the lyrics panel as many times as you like. Each player tab remembers independently whether lyrics are open."
-msgstr "歌詞パネルは何度でも切り替えることができます。各プレーヤータブは、歌詞が開いているかどうかを個別に記憶します。"
+#: ui/lyricsPage.js:109
+msgid ""
+"You can toggle the lyrics panel as many times as you like. Each player tab "
+"remembers independently whether lyrics are open."
+msgstr ""
+"歌詞パネルは何度でも切り替えることができます。各プレーヤータブは、歌詞が開い"
+"ているかどうかを個別に記憶します。"
 
+#: ui/lyricsPage.js:129
 msgid "Lyrics Behaviour"
 msgstr "歌詞の動作"
 
+#: ui/lyricsPage.js:130
 msgid "What happens behind the scenes"
 msgstr "バックグラウンドで起きること"
 
+#: ui/lyricsPage.js:135
 msgid "Lyrics details & edge cases"
 msgstr "歌詞の詳細とエッジケース"
 
+#: ui/lyricsPage.js:136
 msgid "What to expect when the lyrics panel is open"
 msgstr "歌詞パネルが開いているときの動作"
 
+#: ui/lyricsPage.js:142
 msgid ""
 "Source\n"
 "  • Lyrics are fetched from lrclib.net — a free, open public database\n"
-"  • No account or API key is required; the request is made silently in the background\n"
+"  • No account or API key is required; the request is made silently in the "
+"background\n"
 "\n"
 "Display\n"
 "  • The active lyric line is shown larger and centred in the panel\n"
@@ -367,8 +735,10 @@ msgid ""
 "    instantly to the correct position"
 msgstr ""
 "ソース\n"
-"  • 歌詞は lrclib.net から取得されます — 無料で公開されたオープンなデータベースです\n"
-"  • アカウントや API キーは不要で、リクエストはバックグラウンドで静かに実行されます\n"
+"  • 歌詞は lrclib.net から取得されます — 無料で公開されたオープンなデータベー"
+"スです\n"
+"  • アカウントや API キーは不要で、リクエストはバックグラウンドで静かに実行さ"
+"れます\n"
 "\n"
 "表示\n"
 "  • 現在の歌詞行は大きく表示され、パネル中央に配置されます\n"
@@ -390,589 +760,1263 @@ msgstr ""
 "  • 前後にシークすると、ハイライトされた行は\n"
 "    即座に正しい位置へ移動します"
 
+#: ui/lyricsPage.js:182
 msgid "Album Art Click Actions"
 msgstr "アルバムアートのクリック操作"
 
+#: ui/lyricsPage.js:184
 msgid "Summary of what each click pattern does on the album art cover"
 msgstr "アルバムアートの各クリックパターンの操作説明"
 
+#: ui/lyricsPage.js:189
+msgid "1 click"
+msgstr "1回クリック"
+
+#: ui/lyricsPage.js:189
+#, javascript-format
+msgid "%d clicks"
+msgstr "%d回クリック"
+
+#: ui/lyricsPage.js:194
 msgid "Single click"
 msgstr "シングルクリック"
 
+#: ui/lyricsPage.js:196
 msgid ""
 "When lyrics are showing: closes the lyrics panel and returns to the album art"
 msgstr "歌詞表示中：歌詞パネルを閉じてアルバムアートに戻る"
 
-msgid "Double click"
-msgstr "ダブルクリック"
+#: ui/lyricsPage.js:201
+#, javascript-format
+msgid "%s — toggle vinyl effect"
+msgstr "%s — ビニール効果の切り替え"
 
-msgid "Toggles the spinning vinyl record effect for that specific app (remembered independently per app)"
-msgstr "その特定のアプリに対して回転する Vinyl レコード効果を切り替えます（アプリごとに個別に記憶されます）"
+#: ui/lyricsPage.js:203
+msgid ""
+"Toggles the spinning vinyl record effect for that specific app (remembered "
+"independently per app)"
+msgstr ""
+"その特定のアプリに対して回転する Vinyl レコード効果を切り替えます（アプリごと"
+"に個別に記憶されます）"
 
-msgid "Triple click"
-msgstr "トリプルクリック"
+#: ui/lyricsPage.js:208
+#, javascript-format
+msgid "%s — toggle lyrics"
+msgstr "%s — 歌詞の表示/非表示"
 
-msgid "Toggles the synced lyrics panel for the current player tab (remembered independently per player)"
-msgstr "現在のプレーヤータブの同期歌詞パネルを切り替えます（プレーヤーごとに個別に記憶されます）"
+#: ui/lyricsPage.js:210
+msgid ""
+"Toggles the synced lyrics panel for the current player tab (remembered "
+"independently per player)"
+msgstr ""
+"現在のプレーヤータブの同期歌詞パネルを切り替えます（プレーヤーごとに個別に記"
+"憶されます）"
 
+#: ui/lyricsPage.js:259
 msgid "Data Source"
 msgstr "データソース"
 
+#: ui/lyricsPage.js:260
 msgid "Where lyrics come from"
 msgstr "歌詞の取得元"
 
+#: ui/lyricsPage.js:265
 msgid "lrclib.net"
 msgstr "lrclib.net"
 
+#: ui/lyricsPage.js:267
 msgid ""
 "Free, open-source time-synced lyrics database — no sign-up, no tracking, no "
 "ads"
-msgstr "無料のオープンソース時刻同期歌詞データベース — 登録不要、追跡なし、広告なし"
+msgstr ""
+"無料のオープンソース時刻同期歌詞データベース — 登録不要、追跡なし、広告なし"
 
+#: ui/lyricsPage.js:293
 msgid "Privacy note"
 msgstr "プライバシーに関する注記"
 
+#: ui/lyricsPage.js:295
 msgid ""
 "A request containing the track title, artist, album and duration is sent to "
 "lrclib.net when you open the lyrics panel. No personal data or user "
 "identifiers are included."
-msgstr "歌詞パネルを開くと、トラックのタイトル、アーティスト、アルバム、再生時間を含むリクエストが lrclib.net に送信されます。個人データやユーザー識別子は含まれません。"
+msgstr ""
+"歌詞パネルを開くと、トラックのタイトル、アーティスト、アルバム、再生時間を含"
+"むリクエストが lrclib.net に送信されます。個人データやユーザー識別子は含まれ"
+"ません。"
 
+#: ui/playerFilterPage.js:56 ui/playerFilterPage.js:77
+msgid "Filter Mode"
+msgstr "フィルターモード"
+
+#: ui/playerFilterPage.js:58
+msgid ""
+"Choose whether the list below acts as a blacklist (block listed apps) or a "
+"whitelist (allow only listed apps). Set to Off to disable filtering entirely."
+msgstr ""
+"以下のリストをブラックリスト（一覧のアプリをブロック）として使用するか、ホワ"
+"イトリスト（一覧のアプリのみ許可）として使用するかを選択します。フィルタリン"
+"グを完全に無効にするには「オフ」に設定してください。"
+
+#: ui/playerFilterPage.js:66 ui/immersiveAppsPage.js:127
+msgid "Off"
+msgstr "オフ"
+
+#: ui/playerFilterPage.js:66
+msgid "Blacklist"
+msgstr "ブラックリスト"
+
+#: ui/playerFilterPage.js:66
+msgid "Whitelist"
+msgstr "ホワイトリスト"
+
+#: ui/playerFilterPage.js:71
+msgid "Show all media players — filtering is disabled"
+msgstr "すべてのメディアプレーヤーを表示 — フィルタリング無効"
+
+#: ui/playerFilterPage.js:72
+msgid "Hide only the players you add to the list below"
+msgstr "以下のリストに追加したプレーヤーのみ非表示"
+
+#: ui/playerFilterPage.js:73
+msgid "Show only the players you add to the list below"
+msgstr "以下のリストに追加したプレーヤーのみ表示"
+
+#: ui/playerFilterPage.js:102
+msgid "Saved Players"
+msgstr "保存済みプレーヤー"
+
+#: ui/playerFilterPage.js:104
+msgid ""
+"Each saved player can be individually enabled or disabled in the filter "
+"without removing it. The toggle controls whether the filter rule is active "
+"for that app. Use the trash button to remove it from the list entirely."
+msgstr ""
+"保存された各プレーヤーは、削除せずにフィルター内で個別に有効または無効にでき"
+"ます。トグルは、そのアプリに対してフィルタールールを有効にするかどうかを制御"
+"します。リストから完全に削除するにはゴミ箱ボタンを使用してください。"
+
+#: ui/playerFilterPage.js:122
+msgid "No players saved yet"
+msgstr "まだプレーヤーが保存されていません"
+
+#: ui/playerFilterPage.js:124
+msgid ""
+"Detect running players below and click “Add to Filter” to add them here."
+msgstr ""
+"以下の実行中プレーヤーを検出し、「フィルターに追加」をクリックしてここに追加"
+"してください。"
+
+#: ui/playerFilterPage.js:175
+#, javascript-format
+msgid "Filter rule active for “%s” — click to disable"
+msgstr "「%s」のフィルタールールが有効 — クリックして無効化"
+
+#: ui/playerFilterPage.js:178
+#, javascript-format
+msgid "Filter rule disabled for “%s” — click to enable"
+msgstr "「%s」のフィルタールールが無効 — クリックして有効化"
+
+#: ui/playerFilterPage.js:198
+#, javascript-format
+msgid "Remove “%s” from the filter list"
+msgstr "「%s」をフィルターリストから削除"
+
+#: ui/playerFilterPage.js:227
+msgid "Detected Players"
+msgstr "検出されたプレーヤー"
+
+#: ui/playerFilterPage.js:229
+msgid ""
+"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
+"save a player to the list above."
+msgstr ""
+"セッション D-Bus 上でアクティブな MPRIS プレーヤーが見つかりました。「フィル"
+"ターに追加」をクリックすると、プレーヤーを上のリストに保存できます。"
+
+#: ui/playerFilterPage.js:236
+msgid "Scan for running players"
+msgstr "実行中のプレーヤーをスキャン"
+
+#: ui/playerFilterPage.js:237
+msgid "Detects players currently broadcasting on MPRIS"
+msgstr "MPRISでブロードキャスト中のプレーヤーを検出します"
+
+#: ui/playerFilterPage.js:243
+msgid "Refresh the detected player list"
+msgstr "検出されたプレーヤーリストを更新"
+
+#: ui/playerFilterPage.js:264 ui/playerFilterPage.js:350
+msgid "Saved ✓"
+msgstr "保存済み ✓"
+
+#: ui/playerFilterPage.js:264 ui/playerFilterPage.js:350
+msgid "Add to Filter"
+msgstr "フィルターに追加"
+
+#: ui/playerFilterPage.js:296 ui/vinylAppsPage.js:277
+msgid "No active players detected"
+msgstr "アクティブなプレーヤーが検出されませんでした"
+
+#: ui/playerFilterPage.js:297 ui/vinylAppsPage.js:278
+msgid "Open a music app and click Refresh"
+msgstr "音楽アプリを開いて更新をクリックしてください"
+
+#: ui/playerFilterPage.js:354
+#, javascript-format
+msgid "“%s” is already in the filter list"
+msgstr "「%s」はすでにフィルターリストにあります"
+
+#: ui/playerFilterPage.js:358
+#, javascript-format
+msgid "Add “%s” to the filter list (enabled by default)"
+msgstr "「%s」をフィルターリストに追加（デフォルトで有効）"
+
+#: ui/popupPage.js:28
+#, javascript-format
+msgid "Cover cache entry not removed: %s"
+msgstr "カバーキャッシュのエントリを削除できませんでした: %s"
+
+#: ui/popupPage.js:48
+msgid "Popup Player"
+msgstr "ポップアッププレーヤー"
+
+#: ui/popupPage.js:54
+msgid "Popup Size"
+msgstr "ポップアップサイズ"
+
+#: ui/popupPage.js:56
+msgid "Width of the popup media player panel (height scales with album art)"
+msgstr "ポップアッププレーヤーパネルの幅（高さはアルバムアートに合わせて調整）"
+
+#: ui/popupPage.js:62
+msgid "Popup Width"
+msgstr "ポップアップの幅"
+
+#: ui/popupPage.js:64
+msgid ""
+"Width in pixels — album art, labels and lyrics panel all scale with this "
+"value (280 – 600 px)"
+msgstr ""
+"ピクセル幅 — アルバムアート、ラベル、歌詞パネルがこの値に合わせて調整されます"
+"（280 – 600 px）"
+
+#: ui/popupPage.js:84
+msgid "Title Scrolling"
+msgstr "タイトルスクロール"
+
+#: ui/popupPage.js:85
+msgid "Marquee behaviour for the track title inside the popup"
+msgstr "ポップアップ内のトラックタイトルのマーキー動作"
+
+#: ui/popupPage.js:90
+msgid "Enable Title Scrolling"
+msgstr "タイトルスクロールを有効にする"
+
+#: ui/popupPage.js:92
+msgid ""
+"Scroll long track titles from start to end, pause, then repeat. When off, "
+"the text is truncated with an ellipsis."
+msgstr ""
+"長いトラックタイトルを先頭から末尾までスクロールし一時停止後に繰り返します。"
+"オフの場合は切り捨てられます。"
+
+#: ui/popupPage.js:105
+msgid "Title Scroll Speed"
+msgstr "タイトルスクロール速度"
+
+#: ui/popupPage.js:125
+msgid "Artist Scrolling"
+msgstr "アーティストスクロール"
+
+#: ui/popupPage.js:126
+msgid "Marquee behaviour for the artist name inside the popup"
+msgstr "ポップアップ内のアーティスト名のマーキー動作"
+
+#: ui/popupPage.js:131
+msgid "Enable Artist Scrolling"
+msgstr "アーティストスクロールを有効にする"
+
+#: ui/popupPage.js:133
+msgid ""
+"Scroll long artist names from start to end, pause, then repeat. When off, "
+"the text is truncated with an ellipsis."
+msgstr ""
+"長いアーティスト名をスクロールして一時停止後に繰り返します。オフの場合は切り"
+"捨てられます。"
+
+#: ui/popupPage.js:146
+msgid "Artist Scroll Speed"
+msgstr "アーティストスクロール速度"
+
+#: ui/popupPage.js:166
+msgid "Immersive Cover"
+msgstr "没入型カバー"
+
+#: ui/popupPage.js:168
+msgid ""
+"Use the album art as the popup background with every control drawn on top. "
+"Replaces the square and vinyl covers."
+msgstr ""
+"アルバムアートをポップアップの背景にし、すべてのコントロールをその上に描画し"
+"ます。正方形とレコード盤のカバーを置き換えます。"
+
+#: ui/popupPage.js:175
+msgid "Enable for all apps"
+msgstr ""
+
+#: ui/popupPage.js:177
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr "「没入型」タブのアプリ別設定は、このスイッチより優先されます"
+
+#: ui/popupPage.js:190
+msgid "Album Art"
+msgstr "アルバムアート"
+
+#: ui/popupPage.js:191
+msgid "Vinyl-record rotation animation"
+msgstr "レコード盤回転アニメーション"
+
+#: ui/popupPage.js:196
+msgid "Enable Vinyl Record Rotation (Global Default)"
+msgstr "レコード盤回転を有効にする（グローバルデフォルト）"
+
+#: ui/popupPage.js:198
+msgid ""
+"Global default when no per-app setting exists. Per-app overrides in the "
+"‘Vinyl Apps’ section take priority."
+msgstr ""
+"アプリごとの設定がない場合のグローバル既定値です。「Vinyl Apps」セクションの"
+"アプリごとの設定が優先されます。"
+
+#: ui/popupPage.js:212
+msgid "Rotation Speed (seconds per revolution)"
+msgstr "回転速度（1回転あたりの秒数）"
+
+#: ui/popupPage.js:213
+msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
+msgstr "5 = 最速、60 = 最遅。推奨：20〜30"
+
+#: ui/popupPage.js:231
+msgid "Vinyl Effect Details"
+msgstr "ビニールエフェクトの詳細"
+
+#: ui/popupPage.js:232
+msgid "How the animated vinyl record works"
+msgstr "アニメーションレコード盤の仕組み"
+
+#: ui/popupPage.js:237
+msgid ""
+"- Album cover appears on a spinning vinyl disc\n"
+"- Black vinyl grooves are visible around the edges\n"
+"- Animated tonearm moves in and out with playback state\n"
+"- Rotation pauses smoothly when music pauses\n"
+"  (disc angle is preserved and resumes from the same position)\n"
+"- Disc resets to 0° only on a genuine Stop\n"
+"- Double-click album art to toggle vinyl for THAT player’s app only\n"
+"- Per-app settings override the global default above\n"
+"- All seen apps are stored; re-enable any time from Vinyl Apps page"
+msgstr ""
+"- アルバムカバーが回転する Vinyl レコード上に表示されます\n"
+"- 黒い Vinyl の溝が縁の周囲に表示されます\n"
+"- アニメーション化されたトーンアームが再生状態に応じて動きます\n"
+"- 音楽が一時停止すると回転も滑らかに停止します\n"
+"  （ディスクの角度は保持され、同じ位置から再開されます）\n"
+"- ディスクは本当の停止時のみ 0° にリセットされます\n"
+"- アルバムアートをダブルクリックすると、そのプレーヤーアプリだけ Vinyl を切り"
+"替えます\n"
+"- アプリごとの設定は上記のグローバル設定を上書きします\n"
+"- 検出されたすべてのアプリは保存され、Vinyl Apps ページからいつでも再有効化で"
+"きます"
+
+#: ui/popupPage.js:261
+msgid "Clear Album Art Cache"
+msgstr "アルバムアートのキャッシュを消去"
+
+#: ui/popupPage.js:263
+msgid ""
+"Delete downloaded covers and generated backdrops, then fetch the current "
+"cover again"
+msgstr ""
+"ダウンロードしたカバーと生成した背景を削除し、現在のカバーを再取得します"
+
+#: ui/popupPage.js:267
+msgid "Clear"
+msgstr ""
+
+#: ui/popupPage.js:279
+msgid "Album art cache cleared"
+msgstr ""
+
+#: ui/popupPage.js:287
+msgid "Tonearm Angles"
+msgstr "トーンアームの角度"
+
+#: ui/popupPage.js:289
+msgid "Control how far the animated tonearm swings when playing or at rest"
+msgstr ""
+"再生時または休止時にアニメーションのトーンアームがどれだけ揺れるかを制御しま"
+"す"
+
+#: ui/popupPage.js:295
+msgid "Parked (resting) angle"
+msgstr "駐車（休止）角度"
+
+#: ui/popupPage.js:297
+msgid ""
+"Degrees from vertical when music is paused or stopped. Higher moves the arm "
+"further from the disc (10 – 60°)"
+msgstr ""
+"音楽が一時停止または停止しているときの垂直からの角度。大きいほどアームがディ"
+"スクから遠ざかります（10 – 60°）"
+
+#: ui/popupPage.js:316
+msgid "Playing angle"
+msgstr "再生角度"
+
+#: ui/popupPage.js:318
+msgid ""
+"Degrees from vertical when the stylus rests on the groove. Lower brings the "
+"arm closer to the disc centre (0 – 30°)"
+msgstr ""
+"スタイラスが溝に乗っているときの垂直からの角度。小さいほどアームがディスク中"
+"心に近づきます（0 – 30°）"
+
+#: ui/popupPage.js:337
+msgid "Tip: parked angle must be greater than playing angle"
+msgstr "ヒント：駐車角度は再生角度より大きくなければなりません"
+
+#: ui/popupPage.js:339
+msgid ""
+"E.g. parked = 25°, playing = 8°. If they are equal or reversed the arm will "
+"animate incorrectly."
+msgstr ""
+"例：駐車 = 25°、再生 = 8°。等しいか逆の場合、アームは正しくアニメーションしま"
+"せん。"
+
+#: ui/popupPage.js:354
+msgid "Album Art Click Thresholds"
+msgstr "アルバムアートのクリック閾値"
+
+#: ui/popupPage.js:355
+msgid "Set how many rapid clicks trigger each album art action"
+msgstr "各アルバムアートアクションに必要な連続クリック数を設定します"
+
+#: ui/popupPage.js:360
+msgid "Clicks to toggle vinyl effect"
+msgstr "ビニール効果切り替えのクリック数"
+
+#: ui/popupPage.js:362
+msgid ""
+"Rapidly click the album art this many times to enable or disable the vinyl "
+"record style for the current app"
+msgstr ""
+"アルバムアートをこの回数だけ素早くクリックして、現在のアプリのビニールスタイ"
+"ルを有効/無効にします"
+
+#: ui/popupPage.js:381
+msgid "Clicks to toggle lyrics view"
+msgstr "歌詞表示切り替えのクリック数"
+
+#: ui/popupPage.js:383
+msgid ""
+"Rapidly click the album art this many times to open or close the synced "
+"lyrics panel"
+msgstr ""
+"アルバムアートをこの回数だけ素早くクリックして、同期歌詞パネルを開閉します"
+
+#: ui/popupPage.js:402
+msgid "Clicks to toggle immersive mode"
+msgstr "没入モード切り替えのクリック回数"
+
+#: ui/popupPage.js:404
+msgid ""
+"Rapidly click the album art this many times to switch the immersive cover on "
+"or off for the current app"
+msgstr ""
+"アルバムアートをこの回数だけ素早くクリックすると、現在のアプリの没入型カバー"
+"のオン/オフが切り替わります"
+
+#: ui/popupPage.js:423
+msgid "Note: thresholds must be different"
+msgstr "注意：閾値は異なる値にしてください"
+
+#: ui/popupPage.js:425
+#, fuzzy
+msgid "If two thresholds are set to the same number the lyrics action wins, then immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, 4 for immersive) to trigger each independently."
+msgstr "2つのしきい値に同じ数値を設定した場合、歌詞のアクションが優先され、次にイマーシブモード、最後にビニールモードが優先されます。それぞれの機能を個別に実行するには、異なる値（例：ビニールは2、歌詞は3、イマーシブモードは4）を設定してください。"
+
+
+#: ui/popupPage.js:441
+msgid "Control Button Order"
+msgstr "コントロールボタンの順序"
+
+#: ui/popupPage.js:443
+msgid ""
+"Drag and drop the rows to reorder the playback control buttons shown in the "
+"popup player. Changes take effect immediately."
+msgstr ""
+"行をドラッグ＆ドロップして、ポップアッププレーヤーに表示される再生コントロー"
+"ルボタンの順序を変更します。変更は即座に反映されます。"
+
+#: ui/popupPage.js:451
+msgid "Shuffle"
+msgstr "シャッフル"
+
+#: ui/popupPage.js:456
+msgid "Previous"
+msgstr "前へ"
+
+#: ui/popupPage.js:461
+msgid "Play / Pause"
+msgstr "再生 / 一時停止"
+
+#: ui/popupPage.js:464
+msgid "Next"
+msgstr "次へ"
+
+#: ui/popupPage.js:467
+msgid "Repeat"
+msgstr "リピート"
+
+#: ui/vinylAppsPage.js:54
 msgid "How to Enable Vinyl Style for an App"
 msgstr "アプリのビニールスタイルを有効にする方法"
 
+#: ui/vinylAppsPage.js:61
 msgid "Start playing music"
 msgstr "音楽を再生開始する"
 
-msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
-msgstr "任意のメディアプレーヤーまたはブラウザー Web アプリ（YouTube、Spotify Web、SoundCloud など）を開き、トラックを再生してメディアソースとして表示させてください。"
+#: ui/vinylAppsPage.js:63
+msgid ""
+"Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, "
+"etc.) and play a track so it appears as a media source."
+msgstr ""
+"任意のメディアプレーヤーまたはブラウザー Web アプリ（YouTube、Spotify Web、"
+"SoundCloud など）を開き、トラックを再生してメディアソースとして表示させてくだ"
+"さい。"
 
+#: ui/vinylAppsPage.js:68
 msgid "Open the extension popup"
 msgstr "拡張機能のポップアップを開く"
 
+#: ui/vinylAppsPage.js:70
 msgid "Click the media controller in the top panel to open the popup player."
-msgstr "上部パネルのメディアコントローラーをクリックしてポップアッププレーヤーを開く。"
+msgstr ""
+"上部パネルのメディアコントローラーをクリックしてポップアッププレーヤーを開"
+"く。"
 
+#: ui/vinylAppsPage.js:75
 msgid "Double-click the album art"
 msgstr "アルバムアートをダブルクリック"
 
-msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
-msgstr "ポップアップ内のアルバムアート画像をダブルクリックすると、その特定のアプリまたはブラウザーソースの Vinyl レコードスタイルを切り替えられます。ブラウザー（Chrome、Firefox など）の場合、各サイト（YouTube、YouTube Music、Spotify Web）は個別のエントリーとして保存されます。"
+#: ui/vinylAppsPage.js:77
+msgid ""
+"Double-click the album art image in the popup to toggle the vinyl record "
+"style for that specific app or browser source. For browsers (Chrome, "
+"Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as "
+"its own separate entry."
+msgstr ""
+"ポップアップ内のアルバムアート画像をダブルクリックすると、その特定のアプリま"
+"たはブラウザーソースの Vinyl レコードスタイルを切り替えられます。ブラウザー"
+"（Chrome、Firefox など）の場合、各サイト（YouTube、YouTube Music、Spotify "
+"Web）は個別のエントリーとして保存されます。"
 
+#: ui/vinylAppsPage.js:83
 msgid "Manage saved instances below"
 msgstr "保存済みインスタンスを下で管理"
 
-msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. “YouTube Music (Chrome)” and are tracked independently. Toggle them on/off or remove them at any time."
-msgstr "保存されたすべてのインスタンスは以下のセクションに表示されます。ブラウザー Web アプリのソースは、例えば「YouTube Music (Chrome)」のように表示され、個別に管理されます。いつでもオン/オフの切り替えや削除が可能です。"
+#: ui/vinylAppsPage.js:85
+msgid ""
+"All stored instances appear in the section below. Browser web-app sources "
+"appear as e.g. “YouTube Music (Chrome)” and are tracked independently. "
+"Toggle them on/off or remove them at any time."
+msgstr ""
+"保存されたすべてのインスタンスは以下のセクションに表示されます。ブラウザー "
+"Web アプリのソースは、例えば「YouTube Music (Chrome)」のように表示され、個別"
+"に管理されます。いつでもオン/オフの切り替えや削除が可能です。"
 
+#: ui/vinylAppsPage.js:107
 msgid "Saved App Instances"
 msgstr "保存済みアプリインスタンス"
 
+#: ui/vinylAppsPage.js:109
 msgid ""
 "Instances stored by double-clicking the album art in the popup. Icons are "
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
 "remove any entry."
 msgstr ""
-"ポップアップ内のアルバムアートをダブルクリックして保存された "
-"インスタンスです。アイコンはシステムの .desktop データベース "
-"から読み込まれます。Vinyl エフェクトのオン/オフ切り替えや "
-"エントリーの削除ができます。"
+"ポップアップ内のアルバムアートをダブルクリックして保存された インスタンスで"
+"す。アイコンはシステムの .desktop データベース から読み込まれます。Vinyl エ"
+"フェクトのオン/オフ切り替えや エントリーの削除ができます。"
 
+#: ui/vinylAppsPage.js:124
 msgid "Add an App Manually"
 msgstr "アプリを手動で追加"
 
-msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
-msgstr "インストール済みアプリ（ブラウザーを含む）を検索して、Vinyl エントリーを手動で追加します。ダブルクリックでまだ検出されていないブラウザー Web アプリに便利です。"
+#: ui/vinylAppsPage.js:126
+msgid ""
+"Search installed apps — including browsers — to manually add a vinyl entry. "
+"Useful for browser web apps whose instance hasn’t been captured yet via "
+"double-click."
+msgstr ""
+"インストール済みアプリ（ブラウザーを含む）を検索して、Vinyl エントリーを手動"
+"で追加します。ダブルクリックでまだ検出されていないブラウザー Web アプリに便利"
+"です。"
 
-msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+#: ui/vinylAppsPage.js:134
+msgid ""
+"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
 msgstr "ブラウザーソースを個別に追跡（YouTube、YouTube Music、Spotify Web）"
 
-msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
-msgstr "Web アプリの場合は、ブラウザー自体（例: Google Chrome、Firefox）を追加してください。その後、そのブラウザーで音楽を再生中にアルバムアートをダブルクリックすると、拡張機能が正確なインスタンスを自動的に検出します。"
+#: ui/vinylAppsPage.js:137
+msgid ""
+"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
+"double-click the album art when that browser is playing music — the "
+"extension will capture the exact instance automatically."
+msgstr ""
+"Web アプリの場合は、ブラウザー自体（例: Google Chrome、Firefox）を追加してく"
+"ださい。その後、そのブラウザーで音楽を再生中にアルバムアートをダブルクリック"
+"すると、拡張機能が正確なインスタンスを自動的に検出します。"
 
+#: ui/vinylAppsPage.js:153 ui/immersiveAppsPage.js:67
 msgid "Search apps"
 msgstr "アプリを検索"
 
+#: ui/vinylAppsPage.js:157 ui/immersiveAppsPage.js:62
 msgid "Type an app or browser name…"
 msgstr "アプリまたはブラウザ名を入力…"
 
+#: ui/vinylAppsPage.js:221
 msgid "Running Players (Live Detection)"
 msgstr "実行中のプレーヤー（ライブ検出）"
 
-msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
-msgstr "現在アクティブな MPRIS プレーヤーです。「これを使用」をクリックすると、ダブルクリックを待たずにプレーヤーを Vinyl 対応インスタンスとしてすぐに追加できます。"
+#: ui/vinylAppsPage.js:223
+msgid ""
+"MPRIS players active right now. Click “Use This” to immediately add the "
+"player as a vinyl-enabled instance without waiting for a double-click."
+msgstr ""
+"現在アクティブな MPRIS プレーヤーです。「これを使用」をクリックすると、ダブル"
+"クリックを待たずにプレーヤーを Vinyl 対応インスタンスとしてすぐに追加できま"
+"す。"
 
+#: ui/vinylAppsPage.js:230
 msgid "Scan for active players"
 msgstr "アクティブなプレーヤーをスキャン"
 
+#: ui/vinylAppsPage.js:231
 msgid "Detects players currently broadcasting on the MPRIS D-Bus"
 msgstr "MPRIS D-Busでブロードキャスト中のプレーヤーを検出します"
 
+#: ui/vinylAppsPage.js:237
 msgid "Refresh"
 msgstr "更新"
 
+#: ui/vinylAppsPage.js:354
 msgid "Use This"
 msgstr "これを使用"
 
+#: ui/vinylAppsPage.js:358
+#, javascript-format
 msgid "Add “%s” as a vinyl-enabled instance"
 msgstr "「%s」をビニール有効なインスタンスとして追加"
 
+#: ui/vinylAppsPage.js:400
 msgid "All running players are already saved"
 msgstr "実行中のすべてのプレーヤーはすでに保存済みです"
 
+#: ui/vinylAppsPage.js:402
 msgid "Manage them in the Saved App Instances section above"
 msgstr "上の保存済みアプリインスタンスセクションで管理してください"
 
+#: ui/themes/progressBarPage.js:62
+msgid "Preview"
+msgstr "プレビュー"
+
+#: ui/themes/progressBarPage.js:63
+msgid "Drag the slider to preview any playback position"
+msgstr "スライダーをドラッグして任意の再生位置をプレビューします"
+
+#: ui/themes/progressBarPage.js:97
+msgid "Slider Style"
+msgstr "スライダーのスタイル"
+
+#: ui/themes/progressBarPage.js:99
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr "テーマ対応のCairoレンダラーとネイティブGTKスライダーを切り替えます"
+
+#: ui/themes/progressBarPage.js:105
+msgid "Use Native GTK Slider"
+msgstr "ネイティブGTKスライダーを使用"
+
+#: ui/themes/progressBarPage.js:107
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr "システムテーマの色に自動で追従します。カスタムテーマは無効になります"
+
+#: ui/themes/progressBarPage.js:166
+msgid "Reset to Defaults"
+msgstr "デフォルトに戻す"
+
+#: ui/themes/progressBarPage.js:168
+msgid ""
+"Revert to Default theme, disable animated thumb, restore GNOME Blue or "
+"you're system accent color"
+msgstr ""
+"デフォルトテーマに戻し、アニメーションつまみを無効にして、GNOMEブルーまたはシ"
+"ステムのアクセントカラーを復元します"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "Demon Slayer のテーマ"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "こちらからDemon Slayerのテーマを入手できます"
+
+#: ui/themes/themeInfoDialog.js:36 ui/themes/tools/themeSection.js:83
+#, javascript-format
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "テーマ「%s」はつまみの描画に失敗しました: %s"
+
+#: ui/themes/themeInfoDialog.js:128
+msgid "Close"
+msgstr "閉じる"
+
+#: ui/themes/themeInfoDialog.js:132
+msgid "Open Repository"
+msgstr ""
+
+#: ui/themes/tools/colorSection.js:10
+msgid "Bar Colour"
+msgstr "バーの色"
+
+#: ui/themes/tools/colorSection.js:11
+msgid "Applied by themes that respect the bar colour setting"
+msgstr "バーの色設定に対応するテーマに適用されます"
+
+#: ui/themes/tools/colorSection.js:16
+msgid "Use System Accent Colour"
+msgstr "システムのアクセントカラーを使用"
+
+#: ui/themes/tools/colorSection.js:17
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "設定 → 外観のGNOMEアクセントカラーに従います"
+
+#: ui/themes/tools/colorSection.js:38
+msgid "Custom Bar Colour"
+msgstr "カスタムバーカラー"
+
+#: ui/themes/tools/colorSection.js:39
+msgid "Click the swatch to open the colour picker"
+msgstr "色見本をクリックするとカラーピッカーが開きます"
+
+#: ui/themes/tools/colorSection.js:71
+msgid "Colour Presets"
+msgstr "カラープリセット"
+
+#: ui/themes/tools/gifSection.js:12
+msgid "Animated Thumb"
+msgstr "アニメーションつまみをクリア"
+
+#: ui/themes/tools/gifSection.js:13
+msgid ""
+"Replace the thumb ball with a GIF or WebP animation. Auto-applied when a "
+"theme with a bundled thumb is selected."
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:63
+msgid "Live Thumb Preview"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:64
+msgid "Current thumb ball animation"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:70
+#, fuzzy
+msgid "Preset Animations"
+msgstr "カスタムアニメーション"
+
+#: ui/themes/tools/gifSection.js:80
+msgid "Built-in preset"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:81
+#, javascript-format
+msgid "File not found — add %s to the media folder"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:112
+msgid "Apply"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:132
+msgid "Custom Animation"
+msgstr "カスタムアニメーション"
+
+#: ui/themes/tools/gifSection.js:138
+msgid "Upload GIF / WebP"
+msgstr "GIF / WebP をアップロード"
+
+#: ui/themes/tools/gifSection.js:139 ui/themes/tools/gifSection.js:147
+msgid "None selected"
+msgstr "選択されていません"
+
+#: ui/themes/tools/gifSection.js:162
+#, fuzzy
+msgid "Choose a GIF or WebP file"
+msgstr "テーマフォルダーを選択"
+
+#: ui/themes/tools/gifSection.js:164
+msgid "Animated images (GIF, WebP)"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:200
+msgid "Clear Animated Thumb"
+msgstr "アニメーションつまみをクリア"
+
+#: ui/themes/tools/gifSection.js:201
+msgid "Revert to the theme’s default thumb ball"
+msgstr "テーマのデフォルトのつまみに戻す"
+
+#: ui/themes/tools/gifSection.js:220
+msgid "Find More Stickers"
+msgstr "ステッカーをもっと探す"
+
+#: ui/themes/tools/gifSection.js:221
+msgid "Browse animated stickers on GIPHY"
+msgstr "GIPHYでアニメーションステッカーを探す"
+
+#: ui/themes/tools/previewSection.js:109
+#, javascript-format
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "テーマ「%s」は描画に失敗しました: %s"
+
+#: ui/themes/tools/themeSection.js:39
+msgid "Built-in"
+msgstr "組み込み"
+
+#: ui/themes/tools/themeSection.js:43
+#, fuzzy
+msgid "User theme"
+msgstr "テーマをエクスポート"
+
+#: ui/themes/tools/themeSection.js:127
+#, fuzzy
+msgid "Theme files (*.theme.js)"
+msgstr "テーマファイルを作成しました"
+
+#: ui/themes/tools/themeSection.js:134
+#, fuzzy
+msgid "Choose a .theme.js file"
+msgstr "テーマフォルダーを選択"
+
+#: ui/themes/tools/themeSection.js:167
+msgid "Themes"
+msgstr "テーマ"
+
+#: ui/themes/tools/themeSection.js:168
+msgid "Choose a built-in theme or install a custom one"
+msgstr "内蔵テーマを選ぶか、カスタムテーマをインストールします"
+
+#: ui/themes/tools/themeSection.js:234
+msgid "Export theme"
+msgstr "テーマをエクスポート"
+
+#: ui/themes/tools/themeSection.js:235
+#, fuzzy
+msgid "Save theme folder…"
+msgstr "テーマフォルダーを選択"
+
+#: ui/themes/tools/themeSection.js:241
+msgid "Remove theme"
+msgstr "テーマを削除"
+
+#: ui/themes/tools/themeSection.js:248
+msgid "Theme info"
+msgstr "テーマ情報"
+
+#: ui/themes/tools/themeSection.js:278
+#, fuzzy, javascript-format
+msgid "Remove “%s”?"
+msgstr "「%s」の名前変更"
+
+#: ui/themes/tools/themeSection.js:279
+msgid "This will permanently delete the theme files."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:282
+msgid "Delete"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:305
+msgid "Install Themes"
+msgstr "テーマをインストール"
+
+#: ui/themes/tools/themeSection.js:310
+msgid "Install Theme Folder"
+msgstr "テーマフォルダーをインストール"
+
+#: ui/themes/tools/themeSection.js:311
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr ".theme.js ファイル(任意で metadata.json)を含むフォルダー"
+
+#: ui/themes/tools/themeSection.js:314
+msgid "Choose a theme folder"
+msgstr "テーマフォルダーを選択"
+
+#: ui/themes/tools/themeSection.js:318
+msgid "Install failed"
+msgstr "インストールに失敗しました"
+
+#: ui/themes/tools/themeSection.js:320
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "フォルダーには .theme.js ファイルと metadata.json が必要です。"
+
+#: ui/themes/tools/themeSection.js:322 ui/themes/tools/themeSection.js:551
+#: ui/themes/tools/themeSection.js:565
+msgid "OK"
+msgstr "OK"
+
+#: ui/themes/tools/themeSection.js:334
+msgid "Install .theme.js File"
+msgstr ".theme.js ファイルをインストール"
+
+#: ui/themes/tools/themeSection.js:335
+msgid "Single-file theme without metadata"
+msgstr "メタデータなしの単一ファイルテーマ"
+
+#: ui/themes/tools/themeSection.js:348
+msgid "Install from URL"
+msgstr "URLからインストール"
+
+#: ui/themes/tools/themeSection.js:350
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr ""
+"GitHub、Codeberg、GitLab — リポジトリ、サブフォルダー、または生の .theme.js"
+
+#: ui/themes/tools/themeSection.js:359
+msgid "Listing files…"
+msgstr "ファイルを一覧表示中…"
+
+#: ui/themes/tools/themeSection.js:360
+msgid "Downloading…"
+msgstr "ダウンロード中…"
+
+#: ui/themes/tools/themeSection.js:361
+msgid "Extracting…"
+msgstr "展開中…"
+
+#: ui/themes/tools/themeSection.js:362
+msgid "Installing…"
+msgstr "インストール中…"
+
+#: ui/themes/tools/themeSection.js:363
+msgid "Done"
+msgstr "完了"
+
+#: ui/themes/tools/themeSection.js:367
+msgid "The server returned an empty response. Check the URL."
+msgstr "サーバーが空の応答を返しました。URLを確認してください。"
+
+#: ui/themes/tools/themeSection.js:370
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr ""
+"アーカイブを展開できませんでした。「unzip」または「tar」がインストールされて"
+"いるか確認してください。"
+
+#: ui/themes/tools/themeSection.js:373
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr "テーマが見つかりません。フォルダーには .theme.js ファイルが必要です。"
+
+#: ui/themes/tools/themeSection.js:379
+msgid ""
+"Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr ""
+"GitHub、Codeberg、GitLab のリポジトリ、サブフォルダー、または .theme.js への"
+"直接URLを貼り付けてください。"
+
+#: ui/themes/tools/themeSection.js:385
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+#: ui/themes/tools/themeSection.js:416
+msgid "Install"
+msgstr "インストール"
+
+#: ui/themes/tools/themeSection.js:431
+#, fuzzy
+msgid "Install Theme from URL"
+msgstr "URLからインストール"
+
+#: ui/themes/tools/themeSection.js:465
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr ""
+"認識できないURLです。GitHub、Codeberg、GitLab のリンクを貼り付けてください。"
+
+#: ui/themes/tools/themeSection.js:474
+msgid "Starting…"
+msgstr "開始中…"
+
+#: ui/themes/tools/themeSection.js:502
+#, javascript-format
+msgid "Download failed: %s"
+msgstr "ダウンロードに失敗しました: %s"
+
+#: ui/themes/tools/themeSection.js:528
+#, fuzzy
+msgid "Authoring"
+msgstr "テーマ作成ガイド"
+
+#: ui/themes/tools/themeSection.js:533
+msgid "Create New Theme"
+msgstr "新しいテーマを作成"
+
+#: ui/themes/tools/themeSection.js:534
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "スターター用の .theme.js テンプレートをテーマフォルダーに保存します"
+
+#: ui/themes/tools/themeSection.js:549
+msgid "Could not create the theme"
+msgstr "テーマを作成できませんでした"
+
+#: ui/themes/tools/themeSection.js:559
+msgid "Theme file created"
+msgstr "テーマファイルを作成しました"
+
+#: ui/themes/tools/themeSection.js:560
+#, javascript-format
+msgid ""
+"Edit the file to create your custom theme:\n"
+"%s"
+msgstr ""
+"ファイルを編集して独自のテーマを作成してください:\n"
+"%s"
+
+#: ui/themes/tools/themeSection.js:564
+msgid "Open Folder"
+msgstr "フォルダーを開く"
+
+#: ui/themes/tools/themeSection.js:580
+msgid "Open Themes Folder"
+msgstr "テーマフォルダーを開く"
+
+#: ui/themes/tools/themeSection.js:591
+msgid "Theme Authoring Guide"
+msgstr "テーマ作成ガイド"
+
+#: ui/themes/tools/themeSection.js:592
+msgid "How to create and share custom themes"
+msgstr "カスタムテーマの作り方と共有方法"
+
+#: ui/themes/tools/themeSection.js:601
+msgid "Theme Installation & Sharing Guide"
+msgstr "テーマのインストールと共有ガイド"
+
+#: ui/themes/tools/themeSection.js:602
+#, fuzzy
+msgid "Learn how to install and share themes"
+msgstr "カスタムテーマの作り方と共有方法"
+
+#: ui/immersiveAppsPage.js:52
+msgid "Per-App Immersive Cover"
+msgstr "アプリ別の没入型カバー"
+
+#: ui/immersiveAppsPage.js:54
+msgid ""
+"Force the immersive cover on or off for a single app. Apps left on Default "
+"follow the global switch in Popup Player. Changes made by clicking the album "
+"art in the popup show up here too."
+msgstr ""
+"特定のアプリで没入型カバーを強制的にオンまたはオフにします。「デフォルト」の"
+"アプリは、ポップアッププレーヤーのグローバルスイッチに従います。ポップアップ"
+"内でアルバムアートをクリックして行った変更もここに反映されます。"
+
+#: ui/immersiveAppsPage.js:127
+msgid "Default"
+msgstr "デフォルト"
+
+#: ui/immersiveAppsPage.js:127
+msgid "On"
+msgstr "オン"
+
+#: ui/immersiveAppsPage.js:176 prefs.js:634
+msgid "No matching apps found"
+msgstr "一致するアプリが見つかりません"
+
+#: utils/indicator.js:19
+msgid "Media Controls"
+msgstr "メディアコントロール"
+
+#: utils/ui/MediaControls.js:424
+#, javascript-format
+msgid "Cover backdrop failed: %s"
+msgstr "カバー背景の処理に失敗しました: %s"
+
+#: utils/ui/ProgressSlider.js:283
+#, javascript-format
+msgid "Progress theme failed to draw: %s"
+msgstr "プログレステーマの描画に失敗しました: %s"
+
+#: utils/core/ThemeEngine.js:372
+#, javascript-format
+msgid "Could not install theme file: %s"
+msgstr "テーマファイルをインストールできませんでした: %s"
+
+#: utils/core/ThemeEngine.js:420
+#, javascript-format
+msgid "Could not export theme: %s"
+msgstr "テーマをエクスポートできませんでした: %s"
+
+#: utils/core/ThemeEngine.js:486
+msgid "No theme found"
+msgstr "テーマが見つかりません"
+
+#: utils/core/themeUtils.js:17
+msgid "Unrecognised URL"
+msgstr ""
+
+#: utils/core/themeUtils.js:160
+msgid "Could not extract the archive"
+msgstr "アーカイブを展開できませんでした"
+
+#: utils/core/themeUtils.js:264
+#, javascript-format
+msgid "Failed to load theme %s: %s"
+msgstr "テーマ %s の読み込みに失敗しました: %s"
+
+#: utils/DefaultThemeInstaller.js:44
+msgid "No theme folder found in archive"
+msgstr "アーカイブ内にテーマフォルダーが見つかりません"
+
+#: utils/DefaultThemeInstaller.js:64
+#, javascript-format
+msgid "Default theme install failed: %s"
+msgstr "デフォルトテーマのインストールに失敗しました: %s"
+
+#: prefs.js:127
+msgid "Vinyl Apps"
+msgstr "ビニールアプリ"
+
+#: prefs.js:155
+msgid "Immersive"
+msgstr "没入型"
+
+#: prefs.js:162
+msgid "Player Filter"
+msgstr "プレーヤーフィルター"
+
+#: prefs.js:169
+msgid "Lyrics"
+msgstr "歌詞"
+
+#: prefs.js:176
+msgid "Progress Bar"
+msgstr "プログレスバー"
+
+#: prefs.js:195
 msgid "No instances saved yet"
 msgstr "まだインスタンスが保存されていません"
 
+#: prefs.js:197
 msgid ""
 "Double-click the album art in the popup while music is playing to save an "
 "instance here."
 msgstr ""
 
+#: prefs.js:261
+#, javascript-format
 msgid "%s via %s"
 msgstr "%s (%s 経由)"
 
+#: prefs.js:270 prefs.js:572
 msgid "renamed from"
 msgstr "次からの名前変更："
 
+#: prefs.js:281
+#, javascript-format
 msgid "Rename “%s”"
 msgstr "「%s」の名前変更"
 
+#: prefs.js:305
+#, javascript-format
 msgid "Remove %s from saved instances"
 msgstr "%sを保存済みインスタンスから削除"
 
+#: prefs.js:321
+msgid "Display name"
+msgstr "表示名"
+
+#: prefs.js:344
 msgid "Rename Instance"
 msgstr "インスタンス名変更"
 
+#: prefs.js:346
+#, javascript-format
 msgid ""
 "Enter a custom display name for \"%s\".\n"
 "Leave blank to reset to the default."
 msgstr ""
 
-msgid "Cancel"
-msgstr "キャンセル"
-
+#: prefs.js:351
 msgid "Rename"
 msgstr "名前変更"
 
-msgid "Display name"
-msgstr "表示名"
-
+#: prefs.js:551
 msgid "Saved Instances"
 msgstr "保存済みインスタンス"
 
+#: prefs.js:563
+#, javascript-format
 msgid "Browser: %s · Source: %s"
 msgstr "ブラウザ: %s · ソース: %s"
 
+#: prefs.js:599
 msgid "Other Apps"
 msgstr "その他のアプリ"
 
-msgid "No matching apps found"
-msgstr "一致するアプリが見つかりません"
+#~ msgid "Could not connect to the session bus"
+#~ msgstr "セッションバスに接続できませんでした"
 
-msgid "About"
-msgstr "このアプリについて"
+#~ msgid "Triple-click the album art to show lyrics"
+#~ msgstr "アルバムアートをトリプルクリックして歌詞を表示"
 
-msgid "Beautiful and modern media controls with multi-instance support"
-msgstr "マルチインスタンス対応の美しい最新メディアコントロール"
+#~ msgid "Triple-click again to re-open"
+#~ msgstr "再度トリプルクリックして再開"
 
-msgid "Version 6.5"
-msgstr "バージョン 6.5"
+#~ msgid "Double click"
+#~ msgstr "ダブルクリック"
 
-msgid "Modern media controls with native GNOME design"
-msgstr "ネイティブGNOMEデザインの最新メディアコントロール"
+#~ msgid "Triple click"
+#~ msgstr "トリプルクリック"
 
-msgid "Extension Links"
-msgstr "拡張機能リンク"
+#~ msgid "☕ Support by buying me a coffee – just scan the QR code!"
+#~ msgstr ""
+#~ "☕ コーヒーをご馳走して支援してください – QRコードをスキャンするだけ！"
 
-msgid "Source code, issues, and contributions"
-msgstr "ソースコード、問題報告、貢献"
+#~ msgid "Copy to Clipboard"
+#~ msgstr "クリップボードにコピー"
 
-msgid "View on codeberg"
-msgstr "codebergで見る"
+#~ msgid ""
+#~ "Unable to copy automatically. Select the address below and press Ctrl+C:"
+#~ msgstr ""
+#~ "自動コピーできません。以下のアドレスを選択してCtrl+Cを押してください："
 
-msgid "☕ Buy Me a Coffee"
-msgstr "☕ コーヒーをご馳走してください"
+#~ msgid "Report a Bug"
+#~ msgstr "バグを報告する"
 
-msgid "Support development with a small donation"
-msgstr "少額の寄付で開発を支援してください"
+#~ msgid "Request a Feature"
+#~ msgstr "機能をリクエストする"
 
-msgid "☕ Support by buying me a coffee – just scan the QR code!"
-msgstr "☕ コーヒーをご馳走して支援してください – QRコードをスキャンするだけ！"
+#~ msgid "Star on codeberg"
+#~ msgstr "codebergでスターを付ける"
 
-msgid "Scan QR code to open Buy Me a Coffee"
-msgstr "QRコードをスキャンしてBuy Me a Coffeeを開く"
+#~ msgid ""
+#~ "When true the track title and artist are centred under the album art. "
+#~ "When false they are left-aligned. Changes apply immediately."
+#~ msgstr ""
+#~ "有効にすると、トラック名とアーティスト名がアルバムアートの下で中央揃えにな"
+#~ "ります。無効の場合は左揃えになります。変更は即座に反映されます。"
 
-
-
-msgid "Donation Platform"
-msgstr "寄付プラットフォーム"
-
-msgid "Switch to see the QR code for each platform"
-msgstr "切り替えて各プラットフォームのQRコードを表示"
-
-msgid "Donation Address"
-msgstr "寄付アドレス"
-
-msgid "Donation address"
-msgstr "寄付アドレス"
-
-msgid "Support Development"
-msgstr "開発を支援する"
-
-msgid "Choose your preferred donation platform"
-msgstr "希望の寄付プラットフォームを選択"
-
-msgid "License & Credits"
-msgstr "ライセンスとクレジット"
-
-msgid "Open source software information"
-msgstr "オープンソースソフトウェア情報"
-
-msgid "Open Source License"
-msgstr "オープンソースライセンス"
-
-msgid "GPL-3.0 License - Free and open source software"
-msgstr "GPL-3.0ライセンス - 自由でオープンソースのソフトウェア"
-
-msgid "Media Data Sources"
-msgstr "メディアデータソース"
-
-msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
-msgstr "MPRIS D-Busインターフェース - 標準メディアプレーヤーリモートインターフェース"
-
-msgid "Key Features"
-msgstr "主な機能"
-
-msgid ""
-"• Multi-instance browser support\n"
-"• Per-app rotating vinyl record album art\n"
-"• Animated tonearm\n"
-"• Smooth animations\n"
-"• Double-click to toggle vinyl per app\n"
-"• Triple-click album art to show synced lyrics\n"
-"• Single-click lyrics panel to return to album art\n"
-"• Lyrics synced to playback via lrclib.net\n"
-"• Per-player lyrics toggle (each tab independent)\n"
-"• All seen apps remembered — re-enable any time"
-msgstr ""
-"• マルチインスタンスブラウザー対応\n"
-"• アプリごとの回転する Vinyl レコードアルバムアート\n"
-"• アニメーションするトーンアーム\n"
-"• 滑らかなアニメーション\n"
-"• ダブルクリックでアプリごとに Vinyl を切り替え\n"
-"• アルバムアートをトリプルクリックして同期歌詞を表示\n"
-"• 歌詞パネルをシングルクリックしてアルバムアートへ戻る\n"
-"• lrclib.net を使用した再生同期歌詞\n"
-"• プレーヤーごとの歌詞切り替え（各タブは独立）\n"
-"• 一度認識したすべてのアプリを記憶 — いつでも再有効化可能"
-
-msgid "Copy to Clipboard"
-msgstr "クリップボードにコピー"
-
-msgid ""
-"Unable to copy automatically. Select the address below and press Ctrl+C:"
-msgstr "自動コピーできません。以下のアドレスを選択してCtrl+Cを押してください："
-
-msgid "Close"
-msgstr "閉じる"
-
-msgid "Media Controls"
-msgstr "メディアコントロール"
-
-msgid "Panel Label Width"
-msgstr "パネルラベルの幅"
-
-msgid "Visible pixel width of the track label in the top bar (60 – 400 px)"
-msgstr "トップバーのトラックラベルの表示ピクセル幅（60 – 400 px）"
-
-msgid "Popup Size"
-msgstr "ポップアップサイズ"
-
-msgid "Width of the popup media player panel (height scales with album art)"
-msgstr "ポップアッププレーヤーパネルの幅（高さはアルバムアートに合わせて調整）"
-
-msgid "Popup Width"
-msgstr "ポップアップの幅"
-
-msgid "Width in pixels — album art, labels and lyrics panel all scale with this value (280 – 600 px)"
-msgstr "ピクセル幅 — アルバムアート、ラベル、歌詞パネルがこの値に合わせて調整されます（280 – 600 px）"
-
-msgid "Tonearm Angles"
-msgstr "トーンアームの角度"
-
-msgid "Control how far the animated tonearm swings when playing or at rest"
-msgstr "再生時または休止時にアニメーションのトーンアームがどれだけ揺れるかを制御します"
-
-msgid "Parked (resting) angle"
-msgstr "駐車（休止）角度"
-
-msgid "Degrees from vertical when music is paused or stopped. Higher moves the arm further from the disc (10 – 60°)"
-msgstr "音楽が一時停止または停止しているときの垂直からの角度。大きいほどアームがディスクから遠ざかります（10 – 60°）"
-
-msgid "Playing angle"
-msgstr "再生角度"
-
-msgid "Degrees from vertical when the stylus rests on the groove. Lower brings the arm closer to the disc centre (0 – 30°)"
-msgstr "スタイラスが溝に乗っているときの垂直からの角度。小さいほどアームがディスク中心に近づきます（0 – 30°）"
-
-msgid "Tip: parked angle must be greater than playing angle"
-msgstr "ヒント：駐車角度は再生角度より大きくなければなりません"
-
-msgid "E.g. parked = 25°, playing = 8°. If they are equal or reversed the arm will animate incorrectly."
-msgstr "例：駐車 = 25°、再生 = 8°。等しいか逆の場合、アームは正しくアニメーションしません。"
-
-msgid "Report a Bug"
-msgstr "バグを報告する"
-
-msgid "Request a Feature"
-msgstr "機能をリクエストする"
-
-msgid "Star on codeberg"
-msgstr "codebergでスターを付ける"
-
-msgid "%d clicks"
-msgstr "%d回クリック"
-
-msgid "%d times"
-msgstr "%d回"
-
-msgid "1 click"
-msgstr "1回クリック"
-
-msgid "once"
-msgstr "1回"
-
-msgid "twice"
-msgstr "2回"
-
-msgid "%s — toggle lyrics"
-msgstr "%s — 歌詞の表示/非表示"
-
-msgid "%s — toggle vinyl effect"
-msgstr "%s — ビニール効果の切り替え"
-
-msgid "Click the album art %s to show lyrics"
-msgstr "アルバムアートを%sクリックして歌詞を表示"
-
-msgid "Click again to re-open"
-msgstr "再度クリックして再表示"
-
-msgid "Album Art Click Thresholds"
-msgstr "アルバムアートのクリック閾値"
-
-msgid "Set how many rapid clicks trigger each album art action"
-msgstr "各アルバムアートアクションに必要な連続クリック数を設定します"
-
-msgid "Clicks to toggle vinyl effect"
-msgstr "ビニール効果切り替えのクリック数"
-
-msgid "Clicks to toggle lyrics view"
-msgstr "歌詞表示切り替えのクリック数"
-
-msgid "Note: thresholds must be different"
-msgstr "注意：閾値は異なる値にしてください"
-
-msgid "Rapidly click the album art this many times to enable or disable the vinyl record style for the current app"
-msgstr "アルバムアートをこの回数だけ素早くクリックして、現在のアプリのビニールスタイルを有効/無効にします"
-
-msgid "Rapidly click the album art this many times to open or close the synced lyrics panel"
-msgstr "アルバムアートをこの回数だけ素早くクリックして、同期歌詞パネルを開閉します"
-
-msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
-msgstr "両方の閾値が同じ場合、歌詞アクションが優先されます。独立して動作させるには異なる値（例：ビニール2回、歌詞3回）を使用してください。"
-
-msgid "Panel Element Order"
-msgstr "パネル要素の順序"
-
-msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
-msgstr "行をドラッグ＆ドロップして、トップバーに表示されるアイコン、ラベル、コントロールの順序を変更します。変更はすぐに反映されます。"
-
-msgid "App Icon"
-msgstr "アプリアイコン"
-
-msgid "Track Label"
-msgstr "トラックラベル"
-
-msgid "Playback Controls"
-msgstr "再生コントロール"
-
-msgid "Popup Player Layout"
-msgstr "ポップアッププレーヤーのレイアウト"
-
-msgid "How the track title and artist are aligned in the popup"
-msgstr "ポップアップ内でのトラック名とアーティスト名の配置方法"
-
-msgid "Centre-align Track Info"
-msgstr "トラック情報を中央揃え"
-
-msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
-msgstr "オンにすると、トラックタイトルとアーティスト名がアルバムアートの下で中央揃えになります。オフにすると、左揃えになります。変更はすぐに反映されます。"
-
-msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
-msgstr "有効にすると、トラック名とアーティスト名がアルバムアートの下で中央揃えになります。無効の場合は左揃えになります。変更は即座に反映されます。"
-
-msgid "Control Button Order"
-msgstr "コントロールボタンの順序"
-
-msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
-msgstr "行をドラッグ＆ドロップして、ポップアッププレーヤーに表示される再生コントロールボタンの順序を変更します。変更は即座に反映されます。"
-
-msgid "Shuffle"
-msgstr "シャッフル"
-
-msgid "Previous"
-msgstr "前へ"
-
-msgid "Play / Pause"
-msgstr "再生 / 一時停止"
-
-msgid "Next"
-msgstr "次へ"
-
-msgid "Repeat"
-msgstr "リピート"
-
-msgid "Appearance"
-msgstr "外観"
-
-msgid "Panel Label – Font Family"
-msgstr "パネルラベル – フォントファミリー"
-
-msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
-msgstr "上部パネルバーに表示されるトラック / アーティストのテキストに使用するフォント。変更は即座に反映されます。"
-
-msgid "Font Family"
-msgstr "フォントファミリー"
-
-msgid "Default uses the Shell / GTK theme font"
-msgstr "デフォルトでは Shell / GTK テーマのフォントを使用します"
-
-msgid "Panel App Icon"
-msgstr "パネルアプリアイコン"
-
-msgid "Icon Size (px)"
-msgstr "アイコンサイズ (px)"
-
-msgid "Player-Tab Icons"
-msgstr "プレーヤータブのアイコン"
-
-msgid "Size of the application icon displayed in the top panel."
-msgstr "上部パネルに表示されるアプリアイコンのサイズ。"
-
-msgid "12–32 px. Takes effect immediately."
-msgstr "12～32 px。変更は即座に反映されます。"
-
-msgid "Popup – Track Title Font Family"
-msgstr "ポップアップ – トラック名のフォントファミリー"
-
-msgid "Font for the large track-title label inside the popup player."
-msgstr "ポップアッププレーヤー内の大きなトラック名ラベルに使用するフォント。"
-
-msgid "Popup – Artist Name Font Family"
-msgstr "ポップアップ – アーティスト名のフォントファミリー"
-
-msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
-msgstr "ポップアップ上部のプレーヤー切り替えタブで使用されるアイコンのサイズとスタイル。サイズを 0 に設定すると、システム / Shell テーマのデフォルトに従います。変更は即座に反映されます。"
-
-msgid "Monochrome Icons"
-msgstr "モノクロアイコン"
-
-msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
-msgstr "アプリアイコンをカラーではなくモノクロ（シンボリックスタイル）で表示します。シンボリックアイコンはパネルのテキスト色に合わせられ、ライト / ダークテーマに適応します。シンボリック版がないアプリは自動的に彩度が下げられます。"
-
-msgid "System default sizes"
-msgstr "システムのデフォルトサイズ"
-
-msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
-msgstr "マルチタブアイコンのデフォルトは 18 px、単一の大きなアイコンのデフォルトは 28 px です。0 に設定すると、その枠のシステムデフォルトに戻ります。"
-
-msgid "Multi-player Tab Icon Size (px)"
-msgstr "マルチプレーヤータブのアイコンサイズ (px)"
-
-msgid "0 = system default (18 px), range 12–32 px"
-msgstr "0 = システムのデフォルト (18 px)、範囲は 12～32 px"
-
-msgid "Single-player Icon Size (px)"
-msgstr "シングルプレーヤーのアイコンサイズ (px)"
-
-msgid "0 = system default (28 px), range 16–48 px"
-msgstr "0 = システムのデフォルト (28 px)、範囲は 16～48 px"
-
-msgid "Reset Appearance"
-msgstr "外観をリセット"
-
-msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
-msgstr "外観をすべてデフォルトに戻すには、「概要」ページの「すべての設定をリセット」ボタンを使用してください。"
-
-msgid "Reset appearance defaults"
-msgstr "外観をデフォルトにリセット"
-
-msgid "Clears all font, colour and icon-size overrides"
-msgstr "フォント、カラー、アイコンサイズの上書き設定をすべてクリアします"
-
-msgid "Text Colour"
-msgstr "テキストカラー"
-
-msgid "Inherit"
-msgstr "継承"
-
-msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "「継承」にすると Shell テーマのカラーを使用します"
-
-msgid "Bold"
-msgstr "太字"
-
-msgid "Use bold font weight"
-msgstr "太字フォントを使用"
-
-msgid "Font Size (px)"
-msgstr "フォントサイズ (px)"
-
-msgid "%d–%d px"
-msgstr "%d～%d px"
-
-msgid "Danger Zone"
-msgstr "危険な操作"
-
-msgid "Reset extension settings to their default values"
-msgstr "拡張機能の設定をデフォルト値にリセットします"
-
-msgid "Reset All Settings"
-msgstr "すべての設定をリセット"
-
-msgid "This action cannot be undone"
-msgstr "この操作は元に戻せません"
-
-msgid "Reset Settings?"
-msgstr "設定をリセットしますか？"
-
-msgid "Are you sure you want to restore all settings to their default values?"
-msgstr "本当にすべての設定をデフォルト値に戻しますか？"
-
-msgid "Reset"
-msgstr "リセット"
-
-msgid "Support development with Ko-fi"
-msgstr "Ko-fi で開発を支援"
-
-msgid "☕ Support via Ko-fi – scan the QR code!"
-msgstr "☕ Ko-fi で支援する – QR コードをスキャン！"
-
-msgid "Scan QR code to open Ko-fi"
-msgstr "QR コードをスキャンして Ko-fi を開く"
-
-msgid "Support via Liberapay — recurring donations"
-msgstr "Liberapay で支援する — 継続的な寄付"
-
-msgid "☕ Support via Liberapay – scan the QR code!"
-msgstr "☕ Liberapay で支援する – QR コードをスキャン！"
-
-msgid "Scan QR code to open Liberapay"
-msgstr "QR コードをスキャンして Liberapay を開く"
-
-msgid "Font for the artist-name label inside the popup player."
-msgstr "ポップアッププレーヤー内のアーティスト名ラベルのフォント"
-
+#~ msgid "%d–%d px"
+#~ msgstr "%d～%d px"

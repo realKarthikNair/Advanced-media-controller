@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.4\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
@@ -613,8 +613,8 @@ msgstr "เกี่ยวกับ"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "ตัวควบคุมสื่อที่สวยงามและทันสมัยพร้อมรองรับหลายอินสแตนซ์"
 
-msgid "Version 6.5"
-msgstr "เวอร์ชัน 6.5"
+msgid "Version 6.6"
+msgstr "เวอร์ชัน 6.6"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "ตัวควบคุมสื่อทันสมัยพร้อมการออกแบบ GNOME ดั้งเดิม"
@@ -885,3 +885,304 @@ msgstr "ใช้ความหนาของแบบอักษรตัว
 
 msgid "Font for the artist-name label inside the popup player."
 msgstr "แบบอักษรสำหรับป้ายชื่อศิลปินในเครื่องเล่นป๊อปอัป"
+
+
+
+msgid "Clear Album Art Cache"
+msgstr "ล้างแคชปกอัลบั้ม"
+
+msgid "Delete downloaded covers and generated backdrops, then fetch the current cover again"
+msgstr "ลบปกที่ดาวน์โหลดและพื้นหลังที่สร้างขึ้น จากนั้นดึงปกปัจจุบันอีกครั้ง"
+
+msgid "Immersive Cover"
+msgstr "ปกแบบอิมเมอร์ซีฟ"
+
+msgid "Use the album art as the popup background with every control drawn on top. Replaces the square and vinyl covers."
+msgstr "ใช้ปกอัลบั้มเป็นพื้นหลังของป๊อปอัป โดยวาดตัวควบคุมทั้งหมดไว้ด้านบน แทนที่ปกแบบสี่เหลี่ยมและแบบแผ่นเสียง"
+
+msgid "Clicks to toggle immersive mode"
+msgstr "จำนวนการคลิกเพื่อสลับโหมดอิมเมอร์ซีฟ"
+
+msgid "Rapidly click the album art this many times to switch the immersive cover on or off for the current app"
+msgstr "คลิกที่ปกอัลบั้มอย่างรวดเร็วตามจำนวนครั้งนี้ เพื่อเปิดหรือปิดปกแบบอิมเมอร์ซีฟสำหรับแอปปัจจุบัน"
+
+msgid "Lyrics – Font Family"
+msgstr "เนื้อเพลง – ตระกูลฟอนต์"
+
+msgid "Font used for the synced lyrics. Default uses the system interface font."
+msgstr "ฟอนต์ที่ใช้กับเนื้อเพลงที่ซิงก์ ค่าเริ่มต้นจะใช้ฟอนต์อินเทอร์เฟซของระบบ"
+
+msgid "Immersive"
+msgstr "อิมเมอร์ซีฟ"
+
+msgid "Per-App Immersive Cover"
+msgstr "ปกอิมเมอร์ซีฟรายแอป"
+
+msgid "Force the immersive cover on or off for a single app. Apps left on Default follow the global switch in Popup Player. Changes made by clicking the album art in the popup show up here too."
+msgstr "บังคับเปิดหรือปิดปกอิมเมอร์ซีฟสำหรับแอปเดียว แอปที่เป็นค่าเริ่มต้นจะทำตามสวิตช์รวมในป๊อปอัปเพลเยอร์ การเปลี่ยนแปลงที่ทำโดยการคลิกปกอัลบั้มในป๊อปอัปจะแสดงที่นี่ด้วย"
+
+msgid "Default"
+msgstr "ค่าเริ่มต้น"
+
+msgid "On"
+msgstr "เปิด"
+
+msgid "Preview"
+msgstr "ตัวอย่าง"
+
+msgid "Drag the slider to preview any playback position"
+msgstr "ลากแถบเลื่อนเพื่อดูตัวอย่างตำแหน่งการเล่นใดก็ได้"
+
+msgid "Slider Style"
+msgstr "สไตล์แถบเลื่อน"
+
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr "สลับระหว่างตัวเรนเดอร์ Cairo แบบมีธีมกับแถบเลื่อน GTK ดั้งเดิม"
+
+msgid "Use Native GTK Slider"
+msgstr "ใช้แถบเลื่อน GTK ดั้งเดิม"
+
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr "ใช้สีธีมของระบบโดยอัตโนมัติ และปิดใช้งานธีมที่กำหนดเอง"
+
+msgid "Themes"
+msgstr "ธีม"
+
+msgid "Choose a built-in theme or install a custom one"
+msgstr "เลือกธีมในตัวหรือติดตั้งธีมที่กำหนดเอง"
+
+msgid "Built-in"
+msgstr "ในตัว"
+
+msgid "Export theme"
+msgstr "ส่งออกธีม"
+
+msgid "Could not export theme: %s"
+msgstr "ไม่สามารถส่งออกธีมได้: %s"
+
+msgid "Cover cache entry not removed: %s"
+msgstr "ไม่ได้ลบรายการแคชปก: %s"
+
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "ธีม \"%s\" วาดปุ่มเลื่อนไม่สำเร็จ: %s"
+
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "ธีม \"%s\" วาดไม่สำเร็จ: %s"
+
+msgid "The server returned an empty response. Check the URL."
+msgstr "เซิร์ฟเวอร์ส่งการตอบกลับที่ว่างเปล่า โปรดตรวจสอบ URL"
+
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr "ไม่สามารถแตกไฟล์เก็บถาวรได้ โปรดตรวจสอบว่าติดตั้ง 'unzip' หรือ 'tar' แล้ว"
+
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr "ไม่พบธีม โฟลเดอร์ต้องมีไฟล์ .theme.js"
+
+msgid "No theme folder found in archive"
+msgstr "ไม่พบโฟลเดอร์ธีมในไฟล์เก็บถาวร"
+
+msgid "Default theme install failed: %s"
+msgstr "ติดตั้งธีมเริ่มต้นไม่สำเร็จ: %s"
+
+msgid "Could not install theme file: %s"
+msgstr "ไม่สามารถติดตั้งไฟล์ธีมได้: %s"
+
+msgid "No theme found"
+msgstr "ไม่พบธีม"
+
+msgid "Could not extract the archive"
+msgstr "ไม่สามารถแตกไฟล์เก็บถาวรได้"
+
+msgid "Failed to load theme %s: %s"
+msgstr "โหลดธีม %s ไม่สำเร็จ: %s"
+
+msgid "Cover backdrop failed: %s"
+msgstr "พื้นหลังปกล้มเหลว: %s"
+
+msgid "Progress theme failed to draw: %s"
+msgstr "ธีมแถบความคืบหน้าวาดไม่สำเร็จ: %s"
+
+msgid "Remove theme"
+msgstr "ลบธีม"
+
+msgid "Theme info"
+msgstr "ข้อมูลธีม"
+
+msgid "Install Themes"
+msgstr "ติดตั้งธีม"
+
+msgid "Install Theme Folder"
+msgstr "ติดตั้งโฟลเดอร์ธีม"
+
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr "โฟลเดอร์ที่มีไฟล์ .theme.js (และ metadata.json ซึ่งเป็นตัวเลือก)"
+
+msgid "Choose a theme folder"
+msgstr "เลือกโฟลเดอร์ธีม"
+
+msgid "Install failed"
+msgstr "ติดตั้งไม่สำเร็จ"
+
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "โฟลเดอร์ต้องมีไฟล์ .theme.js และ metadata.json"
+
+msgid "Install .theme.js File"
+msgstr "ติดตั้งไฟล์ .theme.js"
+
+msgid "Single-file theme without metadata"
+msgstr "ธีมไฟล์เดียวที่ไม่มีเมทาดาทา"
+
+msgid "Install from URL"
+msgstr "ติดตั้งจาก URL"
+
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr "GitHub, Codeberg, GitLab — รีโพ โฟลเดอร์ย่อย หรือไฟล์ .theme.js ดิบ"
+
+msgid "Listing files…"
+msgstr "กำลังแสดงรายการไฟล์…"
+
+msgid "Downloading…"
+msgstr "กำลังดาวน์โหลด…"
+
+msgid "Extracting…"
+msgstr "กำลังแตกไฟล์…"
+
+msgid "Installing…"
+msgstr "กำลังติดตั้ง…"
+
+msgid "Done"
+msgstr "เสร็จสิ้น"
+
+msgid "Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr "วาง URL ของรีโพ โฟลเดอร์ย่อย หรือไฟล์ .theme.js โดยตรงจาก GitHub, Codeberg หรือ GitLab"
+
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+msgid "Install"
+msgstr "ติดตั้ง"
+
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr "ไม่รู้จัก URL นี้ โปรดวางลิงก์ GitHub, Codeberg หรือ GitLab"
+
+msgid "Starting…"
+msgstr "กำลังเริ่มต้น…"
+
+msgid "Download failed: %s"
+msgstr "ดาวน์โหลดไม่สำเร็จ: %s"
+
+msgid "Create New Theme"
+msgstr "สร้างธีมใหม่"
+
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "บันทึกเทมเพลตเริ่มต้น .theme.js ลงในโฟลเดอร์ธีม"
+
+msgid "Could not create the theme"
+msgstr "ไม่สามารถสร้างธีมได้"
+
+msgid "Theme file created"
+msgstr "สร้างไฟล์ธีมแล้ว"
+
+msgid "Edit the file to create your custom theme:\n%s"
+msgstr "แก้ไขไฟล์เพื่อสร้างธีมที่กำหนดเองของคุณ:\n%s"
+
+msgid "Open Folder"
+msgstr "เปิดโฟลเดอร์"
+
+msgid "OK"
+msgstr "ตกลง"
+
+msgid "Open Themes Folder"
+msgstr "เปิดโฟลเดอร์ธีม"
+
+msgid "Theme Authoring Guide"
+msgstr "คู่มือการสร้างธีม"
+
+msgid "How to create and share custom themes"
+msgstr "วิธีสร้างและแบ่งปันธีมที่กำหนดเอง"
+
+msgid "Theme Installation & Sharing Guide"
+msgstr "คู่มือการติดตั้งและแบ่งปันธีม"
+
+msgid "Custom Animation"
+msgstr "แอนิเมชันที่กำหนดเอง"
+
+msgid "Upload GIF / WebP"
+msgstr "อัปโหลด GIF / WebP"
+
+msgid "None selected"
+msgstr "ไม่ได้เลือก"
+
+msgid "Clear Animated Thumb"
+msgstr "ล้างปุ่มเลื่อนแบบเคลื่อนไหว"
+
+msgid "Revert to the theme’s default thumb ball"
+msgstr "กลับไปใช้ปุ่มเลื่อนเริ่มต้นของธีม"
+
+msgid "Find More Stickers"
+msgstr "ค้นหาสติกเกอร์เพิ่มเติม"
+
+msgid "Browse animated stickers on GIPHY"
+msgstr "เรียกดูสติกเกอร์เคลื่อนไหวบน GIPHY"
+
+msgid "Bar Colour"
+msgstr "สีของแถบ"
+
+msgid "Applied by themes that respect the bar colour setting"
+msgstr "ใช้กับธีมที่รองรับการตั้งค่าสีของแถบ"
+
+msgid "Custom Bar Colour"
+msgstr "สีแถบที่กำหนดเอง"
+
+msgid "Click the swatch to open the colour picker"
+msgstr "คลิกตัวอย่างสีเพื่อเปิดตัวเลือกสี"
+
+msgid "Use System Accent Colour"
+msgstr "ใช้สีเน้นของระบบ"
+
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "ใช้สีเน้นของ GNOME จากการตั้งค่า → ลักษณะที่ปรากฏ"
+
+msgid "Reset"
+msgstr "รีเซ็ต"
+
+msgid "Reset to Defaults"
+msgstr "รีเซ็ตเป็นค่าเริ่มต้น"
+
+msgid "Revert to Default theme, disable animated thumb, restore GNOME Blue or you're system accent color"
+msgstr "กลับไปใช้ธีมเริ่มต้น ปิดปุ่มเลื่อนแบบเคลื่อนไหว และคืนค่าสีน้ำเงิน GNOME หรือสีเน้นของระบบคุณ"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "ธีม Demon Slayer"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "คุณสามารถดาวน์โหลดธีม Demon Slayer ได้ที่นี่"
+
+msgid "Colour Presets"
+msgstr "ค่าสีที่ตั้งไว้ล่วงหน้า"
+
+msgid "Danger Zone"
+msgstr "โซนอันตราย"
+
+msgid "Reset extension settings to their default values"
+msgstr "รีเซ็ตการตั้งค่าส่วนขยายเป็นค่าเริ่มต้น"
+
+msgid "Reset All Settings"
+msgstr "รีเซ็ตการตั้งค่าทั้งหมด"
+
+msgid "This action cannot be undone"
+msgstr "การดำเนินการนี้ไม่สามารถยกเลิกได้"
+
+msgid "Enable for all apps"
+msgstr "เปิดใช้งานสำหรับทุกแอป"
+
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr "ตัวเลือกรายแอปในแท็บอิมเมอร์ซีฟมีความสำคัญกว่าสวิตช์นี้"
+
+msgid "Font Size (px)"
+msgstr "ขนาดฟอนต์ (px)"
+
+msgid "Progress Bar"
+msgstr "แถบความคืบหน้า"

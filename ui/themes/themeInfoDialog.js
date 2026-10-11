@@ -33,7 +33,7 @@ function buildThumbArea(theme, pixbuf) {
           r: THUMB / 2 - 1,
         });
       } catch (e) {
-        console.error(`Theme "${theme.id}" failed to draw thumb: ${e.message}`);
+        _('Theme "%s" failed to draw thumb: %s').format(theme.id, e.message)
       }
     });
 

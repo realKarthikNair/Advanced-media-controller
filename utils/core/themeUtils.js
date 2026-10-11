@@ -14,7 +14,7 @@ const archiveSlug = (repo) => repo.replace("/", "-");
 
 export function normaliseThemeUrl(raw) {
   const s = raw.trim().replace(/\/+$/, "");
-  if (!s) return { ok: false, error: "empty" };
+  if (!s) return { ok: false, error: _("Unrecognised URL") };
 
   let m;
 
@@ -119,7 +119,7 @@ export function normaliseThemeUrl(raw) {
   if (/\.(zip|tar\.gz|tgz)(\?.*)?$/.test(s))
     return { ok: true, url: noQuery(s), single: false };
 
-  return { ok: false, error: "unrecognised_url" };
+  return { ok: false,  };
 }
 
 export async function fetchBytes(url, cancellable, onProgress) {
@@ -157,7 +157,7 @@ export async function extractArchive(archivePath, destDir, isTarGz) {
   const proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.NONE);
 
   if ((await subprocessWaitAsync(proc)) !== 0)
-    throw new Error("extract_failed");
+    throw new Error(_("Could not extract the archive"));
 }
 
 export function listDir(path) {
@@ -260,7 +260,9 @@ export function loadThemeJs(jsPath, Cairo, THEME_API_VERSION) {
       return null;
     return theme;
   } catch (e) {
-    console.error(`Failed to load theme ${jsPath}: ${e.message}`);
+    console.error(
+        _('Failed to load theme %s: %s').format(jsPath, e.message)
+    );
     return null;
   }
 }

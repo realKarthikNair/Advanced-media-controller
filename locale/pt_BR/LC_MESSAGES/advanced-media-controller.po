@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.3\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
@@ -577,8 +577,8 @@ msgstr "Sobre"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Controles de mídia modernos com suporte a múltiplas instâncias"
 
-msgid "Version 6.5"
-msgstr "Versão 6.5"
+msgid "Version 6.6"
+msgstr "Versão 6.6"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "Controles de mídia modernos com design nativo do GNOME"
@@ -928,3 +928,304 @@ msgstr "Usar espessura de fonte em negrito"
 
 msgid "Font for the artist-name label inside the popup player."
 msgstr "Fonte para o rótulo do nome do artista no reprodutor pop-up"
+
+
+
+msgid "Clear Album Art Cache"
+msgstr "Limpar cache de capas de álbum"
+
+msgid "Delete downloaded covers and generated backdrops, then fetch the current cover again"
+msgstr "Exclui as capas baixadas e os fundos gerados e, em seguida, busca a capa atual novamente"
+
+msgid "Immersive Cover"
+msgstr "Capa imersiva"
+
+msgid "Use the album art as the popup background with every control drawn on top. Replaces the square and vinyl covers."
+msgstr "Usa a capa do álbum como fundo do popup, com todos os controles desenhados por cima. Substitui as capas quadrada e de vinil."
+
+msgid "Clicks to toggle immersive mode"
+msgstr "Cliques para alternar o modo imersivo"
+
+msgid "Rapidly click the album art this many times to switch the immersive cover on or off for the current app"
+msgstr "Clique rapidamente na capa do álbum este número de vezes para ativar ou desativar a capa imersiva no aplicativo atual"
+
+msgid "Lyrics – Font Family"
+msgstr "Letras – Família da fonte"
+
+msgid "Font used for the synced lyrics. Default uses the system interface font."
+msgstr "Fonte usada para as letras sincronizadas. Por padrão, usa a fonte da interface do sistema."
+
+msgid "Immersive"
+msgstr "Imersivo"
+
+msgid "Per-App Immersive Cover"
+msgstr "Capa imersiva por aplicativo"
+
+msgid "Force the immersive cover on or off for a single app. Apps left on Default follow the global switch in Popup Player. Changes made by clicking the album art in the popup show up here too."
+msgstr "Força a capa imersiva ligada ou desligada para um único aplicativo. Aplicativos deixados em Padrão seguem a chave global do Player em popup. As alterações feitas ao clicar na capa do álbum no popup também aparecem aqui."
+
+msgid "Default"
+msgstr "Padrão"
+
+msgid "On"
+msgstr "Ligado"
+
+msgid "Preview"
+msgstr "Pré-visualização"
+
+msgid "Drag the slider to preview any playback position"
+msgstr "Arraste o controle deslizante para pré-visualizar qualquer posição de reprodução"
+
+msgid "Slider Style"
+msgstr "Estilo do controle deslizante"
+
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr "Alterna entre o renderizador Cairo com temas e o controle deslizante GTK nativo"
+
+msgid "Use Native GTK Slider"
+msgstr "Usar controle deslizante GTK nativo"
+
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr "Segue automaticamente a cor do tema do sistema; desativa os temas personalizados"
+
+msgid "Themes"
+msgstr "Temas"
+
+msgid "Choose a built-in theme or install a custom one"
+msgstr "Escolha um tema integrado ou instale um personalizado"
+
+msgid "Built-in"
+msgstr "Integrado"
+
+msgid "Export theme"
+msgstr "Exportar tema"
+
+msgid "Could not export theme: %s"
+msgstr "Não foi possível exportar o tema: %s"
+
+msgid "Cover cache entry not removed: %s"
+msgstr "Entrada do cache de capas não removida: %s"
+
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "O tema \"%s\" falhou ao desenhar o marcador: %s"
+
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "O tema \"%s\" falhou ao desenhar: %s"
+
+msgid "The server returned an empty response. Check the URL."
+msgstr "O servidor retornou uma resposta vazia. Verifique a URL."
+
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr "Não foi possível extrair o arquivo. Verifique se «unzip» ou «tar» está instalado."
+
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr "Nenhum tema encontrado. A pasta deve conter um arquivo .theme.js."
+
+msgid "No theme folder found in archive"
+msgstr "Nenhuma pasta de tema encontrada no arquivo compactado"
+
+msgid "Default theme install failed: %s"
+msgstr "Falha ao instalar o tema padrão: %s"
+
+msgid "Could not install theme file: %s"
+msgstr "Não foi possível instalar o arquivo do tema: %s"
+
+msgid "No theme found"
+msgstr "Nenhum tema encontrado"
+
+msgid "Could not extract the archive"
+msgstr "Não foi possível extrair o arquivo"
+
+msgid "Failed to load theme %s: %s"
+msgstr "Falha ao carregar o tema %s: %s"
+
+msgid "Cover backdrop failed: %s"
+msgstr "Falha no fundo da capa: %s"
+
+msgid "Progress theme failed to draw: %s"
+msgstr "O tema de progresso falhou ao desenhar: %s"
+
+msgid "Remove theme"
+msgstr "Remover tema"
+
+msgid "Theme info"
+msgstr "Informações do tema"
+
+msgid "Install Themes"
+msgstr "Instalar temas"
+
+msgid "Install Theme Folder"
+msgstr "Instalar pasta de tema"
+
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr "Pasta com um arquivo .theme.js (e metadata.json opcional)"
+
+msgid "Choose a theme folder"
+msgstr "Escolha uma pasta de tema"
+
+msgid "Install failed"
+msgstr "Falha na instalação"
+
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "A pasta deve conter um arquivo .theme.js e um metadata.json."
+
+msgid "Install .theme.js File"
+msgstr "Instalar arquivo .theme.js"
+
+msgid "Single-file theme without metadata"
+msgstr "Tema de arquivo único sem metadados"
+
+msgid "Install from URL"
+msgstr "Instalar a partir de URL"
+
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr "GitHub, Codeberg, GitLab — repositório, subpasta ou .theme.js bruto"
+
+msgid "Listing files…"
+msgstr "Listando arquivos…"
+
+msgid "Downloading…"
+msgstr "Baixando…"
+
+msgid "Extracting…"
+msgstr "Extraindo…"
+
+msgid "Installing…"
+msgstr "Instalando…"
+
+msgid "Done"
+msgstr "Concluído"
+
+msgid "Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr "Cole a URL de um repositório, subpasta ou arquivo .theme.js direto do GitHub, Codeberg ou GitLab."
+
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+msgid "Install"
+msgstr "Instalar"
+
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr "URL não reconhecida. Cole um link do GitHub, Codeberg ou GitLab."
+
+msgid "Starting…"
+msgstr "Iniciando…"
+
+msgid "Download failed: %s"
+msgstr "Falha no download: %s"
+
+msgid "Create New Theme"
+msgstr "Criar novo tema"
+
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "Salva um modelo inicial .theme.js na pasta de temas"
+
+msgid "Could not create the theme"
+msgstr "Não foi possível criar o tema"
+
+msgid "Theme file created"
+msgstr "Arquivo de tema criado"
+
+msgid "Edit the file to create your custom theme:\n%s"
+msgstr "Edite o arquivo para criar seu tema personalizado:\n%s"
+
+msgid "Open Folder"
+msgstr "Abrir pasta"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open Themes Folder"
+msgstr "Abrir pasta de temas"
+
+msgid "Theme Authoring Guide"
+msgstr "Guia de criação de temas"
+
+msgid "How to create and share custom themes"
+msgstr "Como criar e compartilhar temas personalizados"
+
+msgid "Theme Installation & Sharing Guide"
+msgstr "Guia de instalação e compartilhamento de temas"
+
+msgid "Custom Animation"
+msgstr "Animação personalizada"
+
+msgid "Upload GIF / WebP"
+msgstr "Enviar GIF / WebP"
+
+msgid "None selected"
+msgstr "Nenhum selecionado"
+
+msgid "Clear Animated Thumb"
+msgstr "Limpar marcador animado"
+
+msgid "Revert to the theme’s default thumb ball"
+msgstr "Voltar ao marcador padrão do tema"
+
+msgid "Find More Stickers"
+msgstr "Encontrar mais stickers"
+
+msgid "Browse animated stickers on GIPHY"
+msgstr "Navegue por stickers animados no GIPHY"
+
+msgid "Bar Colour"
+msgstr "Cor da barra"
+
+msgid "Applied by themes that respect the bar colour setting"
+msgstr "Aplicado pelos temas que respeitam a configuração de cor da barra"
+
+msgid "Custom Bar Colour"
+msgstr "Cor personalizada da barra"
+
+msgid "Click the swatch to open the colour picker"
+msgstr "Clique na amostra para abrir o seletor de cores"
+
+msgid "Use System Accent Colour"
+msgstr "Usar cor de destaque do sistema"
+
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "Seguir a cor de destaque do GNOME em Configurações → Aparência"
+
+msgid "Reset"
+msgstr "Redefinir"
+
+msgid "Reset to Defaults"
+msgstr "Redefinir para os padrões"
+
+msgid "Revert to Default theme, disable animated thumb, restore GNOME Blue or you're system accent color"
+msgstr "Volta ao tema padrão, desativa o marcador animado e restaura o azul do GNOME ou a cor de destaque do seu sistema"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "Temas de Demon Slayer"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "Você pode obter temas de Demon Slayer aqui"
+
+msgid "Colour Presets"
+msgstr "Predefinições de cor"
+
+msgid "Danger Zone"
+msgstr "Zona de perigo"
+
+msgid "Reset extension settings to their default values"
+msgstr "Redefine as configurações da extensão para os valores padrão"
+
+msgid "Reset All Settings"
+msgstr "Redefinir todas as configurações"
+
+msgid "This action cannot be undone"
+msgstr "Esta ação não pode ser desfeita"
+
+msgid "Enable for all apps"
+msgstr "Ativar para todos os aplicativos"
+
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr "As escolhas por aplicativo na aba Imersivo têm prioridade sobre esta chave"
+
+msgid "Font Size (px)"
+msgstr "Tamanho da fonte (px)"
+
+msgid "Progress Bar"
+msgstr "Barra de progresso"

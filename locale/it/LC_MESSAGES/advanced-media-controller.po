@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.3\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
@@ -577,8 +577,8 @@ msgstr "Informazioni"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Controlli multimediali moderni con supporto multi-istanza"
 
-msgid "Version 6.5"
-msgstr "Versione 6.5"
+msgid "Version 6.6"
+msgstr "Versione 6.6"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "Controlli multimediali moderni con design GNOME nativo"
@@ -930,3 +930,303 @@ msgstr "Usa il carattere in grassetto"
 
 msgid "Font for the artist-name label inside the popup player."
 msgstr "Carattere per l'etichetta del nome dell'artista nel lettore popup"
+
+
+
+msgid "Clear Album Art Cache"
+msgstr "Svuota la cache delle copertine"
+
+msgid "Delete downloaded covers and generated backdrops, then fetch the current cover again"
+msgstr "Elimina le copertine scaricate e gli sfondi generati, quindi recupera di nuovo la copertina corrente"
+
+msgid "Immersive Cover"
+msgstr "Copertina immersiva"
+
+msgid "Use the album art as the popup background with every control drawn on top. Replaces the square and vinyl covers."
+msgstr "Usa la copertina dell'album come sfondo del popup con tutti i controlli disegnati sopra. Sostituisce le copertine quadrata e a vinile."
+
+msgid "Clicks to toggle immersive mode"
+msgstr "Clic per attivare/disattivare la modalità immersiva"
+
+msgid "Rapidly click the album art this many times to switch the immersive cover on or off for the current app"
+msgstr "Fai clic rapidamente sulla copertina dell'album questo numero di volte per attivare o disattivare la copertina immersiva per l'app corrente"
+
+msgid "Lyrics – Font Family"
+msgstr "Testi – Famiglia di caratteri"
+
+msgid "Font used for the synced lyrics. Default uses the system interface font."
+msgstr "Carattere usato per i testi sincronizzati. Per impostazione predefinita viene usato il carattere dell'interfaccia di sistema."
+
+msgid "Immersive"
+msgstr "Immersivo"
+
+msgid "Per-App Immersive Cover"
+msgstr "Copertina immersiva per app"
+
+msgid "Force the immersive cover on or off for a single app. Apps left on Default follow the global switch in Popup Player. Changes made by clicking the album art in the popup show up here too."
+msgstr "Forza l'attivazione o la disattivazione della copertina immersiva per una singola app. Le app lasciate su Predefinito seguono l'interruttore globale in Popup Player. Anche le modifiche fatte facendo clic sulla copertina nel popup compaiono qui."
+
+msgid "Default"
+msgstr "Predefinito"
+
+msgid "On"
+msgstr "Attivo"
+
+msgid "Preview"
+msgstr "Anteprima"
+
+msgid "Drag the slider to preview any playback position"
+msgstr "Trascina il cursore per visualizzare l'anteprima di qualsiasi posizione di riproduzione"
+
+msgid "Slider Style"
+msgstr "Stile del cursore"
+
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr "Passa dal renderer Cairo a temi al cursore GTK nativo"
+
+msgid "Use Native GTK Slider"
+msgstr "Usa il cursore GTK nativo"
+
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr "Segue automaticamente il colore del tema di sistema; disattiva i temi personalizzati"
+
+msgid "Themes"
+msgstr "Temi"
+
+msgid "Choose a built-in theme or install a custom one"
+msgstr "Scegli un tema integrato o installane uno personalizzato"
+
+msgid "Built-in"
+msgstr "Integrato"
+
+msgid "Export theme"
+msgstr "Esporta tema"
+
+msgid "Could not export theme: %s"
+msgstr "Impossibile esportare il tema: %s"
+
+msgid "Cover cache entry not removed: %s"
+msgstr "Voce della cache delle copertine non rimossa: %s"
+
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "Il tema \"%s\" non è riuscito a disegnare il cursore: %s"
+
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "Il tema \"%s\" non è riuscito a disegnare: %s"
+
+msgid "The server returned an empty response. Check the URL."
+msgstr "Il server ha restituito una risposta vuota. Controlla l'URL."
+
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr "Impossibile estrarre l'archivio. Assicurati che «unzip» o «tar» sia installato."
+
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr "Nessun tema trovato. La cartella deve contenere un file .theme.js."
+
+msgid "No theme folder found in archive"
+msgstr "Nessuna cartella del tema trovata nell'archivio"
+
+msgid "Default theme install failed: %s"
+msgstr "Installazione del tema predefinito non riuscita: %s"
+
+msgid "Could not install theme file: %s"
+msgstr "Impossibile installare il file del tema: %s"
+
+msgid "No theme found"
+msgstr "Nessun tema trovato"
+
+msgid "Could not extract the archive"
+msgstr "Impossibile estrarre l'archivio"
+
+msgid "Failed to load theme %s: %s"
+msgstr "Caricamento del tema %s non riuscito: %s"
+
+msgid "Cover backdrop failed: %s"
+msgstr "Sfondo della copertina non riuscito: %s"
+
+msgid "Progress theme failed to draw: %s"
+msgstr "Il tema di avanzamento non è riuscito a disegnare: %s"
+
+msgid "Remove theme"
+msgstr "Rimuovi tema"
+
+msgid "Theme info"
+msgstr "Informazioni sul tema"
+
+msgid "Install Themes"
+msgstr "Installa temi"
+
+msgid "Install Theme Folder"
+msgstr "Installa cartella del tema"
+
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr "Cartella con un file .theme.js (e metadata.json facoltativo)"
+
+msgid "Choose a theme folder"
+msgstr "Scegli una cartella del tema"
+
+msgid "Install failed"
+msgstr "Installazione non riuscita"
+
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "La cartella deve contenere un file .theme.js e un file metadata.json."
+
+msgid "Install .theme.js File"
+msgstr "Installa file .theme.js"
+
+msgid "Single-file theme without metadata"
+msgstr "Tema in un solo file senza metadati"
+
+msgid "Install from URL"
+msgstr "Installa da URL"
+
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr "GitHub, Codeberg, GitLab — repository, sottocartella o .theme.js grezzo"
+
+msgid "Listing files…"
+msgstr "Elenco dei file…"
+
+msgid "Downloading…"
+msgstr "Download in corso…"
+
+msgid "Extracting…"
+msgstr "Estrazione in corso…"
+
+msgid "Installing…"
+msgstr "Installazione in corso…"
+
+msgid "Done"
+msgstr "Fatto"
+
+msgid "Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr "Incolla l'URL di un repository, di una sottocartella o di un file .theme.js diretto di GitHub, Codeberg o GitLab."
+
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+msgid "Install"
+msgstr "Installa"
+
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr "URL non riconosciuto. Incolla un link di GitHub, Codeberg o GitLab."
+
+msgid "Starting…"
+msgstr "Avvio…"
+
+msgid "Download failed: %s"
+msgstr "Download non riuscito: %s"
+
+msgid "Create New Theme"
+msgstr "Crea nuovo tema"
+
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "Salva un modello iniziale .theme.js nella cartella dei temi"
+
+msgid "Could not create the theme"
+msgstr "Impossibile creare il tema"
+
+msgid "Theme file created"
+msgstr "File del tema creato"
+
+msgid "Edit the file to create your custom theme:\n%s"
+msgstr "Modifica il file per creare il tuo tema personalizzato:\n%s"
+
+msgid "Open Folder"
+msgstr "Apri cartella"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open Themes Folder"
+msgstr "Apri cartella dei temi"
+
+msgid "Theme Authoring Guide"
+msgstr "Guida alla creazione dei temi"
+
+msgid "How to create and share custom themes"
+msgstr "Come creare e condividere temi personalizzati"
+
+msgid "Theme Installation & Sharing Guide"
+msgstr "Guida all'installazione e alla condivisione dei temi"
+
+msgid "Custom Animation"
+msgstr "Animazione personalizzata"
+
+msgid "Upload GIF / WebP"
+msgstr "Carica GIF / WebP"
+
+msgid "None selected"
+msgstr "Nessuna selezione"
+
+msgid "Clear Animated Thumb"
+msgstr "Cancella cursore animato"
+
+msgid "Revert to the theme’s default thumb ball"
+msgstr "Torna al cursore predefinito del tema"
+
+msgid "Find More Stickers"
+msgstr "Trova altri sticker"
+
+msgid "Browse animated stickers on GIPHY"
+msgstr "Sfoglia gli sticker animati su GIPHY"
+
+msgid "Bar Colour"
+msgstr "Colore della barra"
+
+msgid "Applied by themes that respect the bar colour setting"
+msgstr "Applicato dai temi che rispettano l'impostazione del colore della barra"
+
+msgid "Custom Bar Colour"
+msgstr "Colore della barra personalizzato"
+
+msgid "Click the swatch to open the colour picker"
+msgstr "Fai clic sul campione per aprire il selettore colore"
+
+msgid "Use System Accent Colour"
+msgstr "Usa il colore d'accento del sistema"
+
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "Segui il colore d'accento di GNOME da Impostazioni → Aspetto"
+
+msgid "Reset"
+msgstr "Reimposta"
+
+msgid "Reset to Defaults"
+msgstr "Ripristina predefiniti"
+
+msgid "Revert to Default theme, disable animated thumb, restore GNOME Blue or you're system accent color"
+msgstr "Torna al tema predefinito, disattiva il cursore animato, ripristina il blu GNOME o il colore d'accento del tuo sistema"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "Temi di Demon Slayer"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "Puoi trovare qui i temi di Demon Slayer"
+
+msgid "Colour Presets"
+msgstr "Preimpostazioni colore"
+
+msgid "Danger Zone"
+msgstr "Zona pericolosa"
+
+msgid "Reset extension settings to their default values"
+msgstr "Ripristina le impostazioni dell'estensione ai valori predefiniti"
+
+msgid "Reset All Settings"
+msgstr "Reimposta tutte le impostazioni"
+
+msgid "This action cannot be undone"
+msgstr "Questa azione non può essere annullata"
+
+msgid "Enable for all apps"
+msgstr "Abilita per tutte le app"
+
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr "Le scelte per app nella scheda Immersivo hanno la priorità su questo interruttore"
+
+msgid "Font Size (px)"
+msgstr "Dimensione del carattere (px)"
+
+

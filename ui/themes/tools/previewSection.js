@@ -106,7 +106,7 @@ export function buildPreview(
         cr.restore();
       }
     } catch (e) {
-      console.error(`Theme "${theme.id}" failed to draw: ${e.message}`);
+      _('Theme "%s" failed to draw: %s').format(theme.id, e.message)
     }
   };
 

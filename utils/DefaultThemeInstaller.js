@@ -41,7 +41,7 @@ async function installMatrixTheme(cancellable) {
     await extractArchive(archivePath, extractDir, false);
 
     const themeFolder = scanForThemeFolderRecursive(extractDir, 4);
-    if (!themeFolder) throw new Error("no theme folder found in archive");
+    if (!themeFolder) throw new Error(_("No theme folder found in archive"));
 
     copyDirRecursive(
       themeFolder,
@@ -61,7 +61,7 @@ export function installDefaultThemesIfNeeded() {
   if (!GLib.file_test(SENTINEL, GLib.FileTest.EXISTS)) {
     installMatrixTheme(cancellable).catch((e) => {
       if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
-        console.error(`Default theme install failed: ${e.message}`);
+        console.error( _('Default theme install failed: %s').format(e.message));
     });
   }
   return cancellable;

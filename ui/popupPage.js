@@ -25,7 +25,7 @@ function clearCoverCache() {
       try {
         child.delete(null);
       } catch (e) {
-        console.error(`Cover cache entry not removed: ${e.message}`);
+         _('Cover cache entry not removed: %s').format(e.message)
       }
     }
   };

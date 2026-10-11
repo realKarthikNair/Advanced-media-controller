@@ -420,7 +420,9 @@ export const MediaControls = GObject.registerClass(
         cr.$dispose();
         return `file://${out}`;
       } catch (e) {
-        console.error(`Cover backdrop failed: ${e.message}`);
+        console.error(
+            _('Cover backdrop failed: %s').format(e.message)
+        );
         return null;
       }
     }

@@ -279,7 +279,9 @@ export const ProgressSlider = GObject.registerClass(
         const theme = this._themeEngine.getActiveTheme();
         if (theme) this._paintTheme(cr, area, theme);
       } catch (e) {
-        console.error(`Progress theme failed to draw: ${e.message}`);
+        console.error(
+            _('Progress theme failed to draw: %s').format(e.message)
+        );
       } finally {
         cr.$dispose();
       }

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: advanced-media-controller 5.3\n"
 "Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-"
 "controller/issues\n"
-"POT-Creation-Date: 2026-10-11 19:48+0530\n"
+"POT-Creation-Date: 2026-10-12 09:41+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
 "Language-Team: Japanese\n"
@@ -105,7 +105,6 @@ msgid "Support via Liberapay — recurring donations"
 msgstr "Liberapay で支援する — 継続的な寄付"
 
 #: ui/aboutPage.js:233
-#, fuzzy
 msgid "♥ Support via Liberapay – scan the QR code!"
 msgstr "☕ Liberapay で支援する – QR コードをスキャン！"
 
@@ -114,7 +113,6 @@ msgid "Scan QR code to open Liberapay"
 msgstr "QR コードをスキャンして Liberapay を開く"
 
 #: ui/aboutPage.js:237
-#, fuzzy
 msgid "Buy Me a Coffee"
 msgstr "☕ コーヒーをご馳走してください"
 
@@ -123,7 +121,6 @@ msgid "Support development with a small donation"
 msgstr "少額の寄付で開発を支援してください"
 
 #: ui/aboutPage.js:242
-#, fuzzy
 msgid "☕ Support via Buy Me a Coffee – scan the QR code!"
 msgstr "☕ Ko-fi で支援する – QR コードをスキャン！"
 
@@ -185,7 +182,6 @@ msgid "Key Features"
 msgstr "主な機能"
 
 #: ui/aboutPage.js:426
-#, fuzzy
 msgid ""
 "• Multi-instance browser support\n"
 "• Per-app rotating vinyl record album art\n"
@@ -235,7 +231,6 @@ msgid "Default uses the Shell / GTK theme font"
 msgstr "デフォルトでは Shell / GTK テーマのフォントを使用します"
 
 #: ui/appearancePage.js:158
-#, fuzzy
 msgid "Search fonts…"
 msgstr "アプリを検索"
 
@@ -395,12 +390,10 @@ msgid "Clears all font, colour and icon-size overrides"
 msgstr "フォント、カラー、アイコンサイズの上書き設定をすべてクリアします"
 
 #: ui/appearancePage.js:561
-#, fuzzy
 msgid "Reset Appearance?"
 msgstr "外観をリセット"
 
 #: ui/appearancePage.js:562
-#, fuzzy
 msgid "Restore font, colour and icon-size settings to their defaults?"
 msgstr "拡張機能の設定をデフォルト値にリセットします"
 
@@ -501,7 +494,6 @@ msgid "Panel Label Width"
 msgstr "パネルラベルの幅"
 
 #: ui/generalPage.js:143
-#, fuzzy
 msgid ""
 "Visible pixel width of the track label in the top bar (60 – 400 px). Takes "
 "effect immediately — no restart needed."
@@ -611,7 +603,6 @@ msgid "How to Use Lyrics"
 msgstr "歌詞の使い方"
 
 #: ui/lyricsPage.js:60
-#, fuzzy
 msgid ""
 "Lyrics are tied to each player tab independently — Spotify and Firefox each "
 "remember their own setting"
@@ -627,6 +618,7 @@ msgstr "1回"
 msgid "twice"
 msgstr "2回"
 
+#
 #: ui/lyricsPage.js:71
 #, javascript-format
 msgid "%d times"
@@ -656,6 +648,7 @@ msgstr ""
 "上部パネルのメディアコントローラーアイコンをクリックしてポップアップを開きま"
 "す。アルバムアート、曲名、再生コントロールが表示されます。"
 
+#
 #: ui/lyricsPage.js:91
 #, javascript-format
 msgid "Click the album art %s to show lyrics"
@@ -772,6 +765,7 @@ msgstr "アルバムアートの各クリックパターンの操作説明"
 msgid "1 click"
 msgstr "1回クリック"
 
+#
 #: ui/lyricsPage.js:189
 #, javascript-format
 msgid "%d clicks"
@@ -786,6 +780,7 @@ msgid ""
 "When lyrics are showing: closes the lyrics panel and returns to the album art"
 msgstr "歌詞表示中：歌詞パネルを閉じてアルバムアートに戻る"
 
+#
 #: ui/lyricsPage.js:201
 #, javascript-format
 msgid "%s — toggle vinyl effect"
@@ -799,6 +794,7 @@ msgstr ""
 "その特定のアプリに対して回転する Vinyl レコード効果を切り替えます（アプリごと"
 "に個別に記憶されます）"
 
+#
 #: ui/lyricsPage.js:208
 #, javascript-format
 msgid "%s — toggle lyrics"
@@ -907,16 +903,19 @@ msgstr ""
 "以下の実行中プレーヤーを検出し、「フィルターに追加」をクリックしてここに追加"
 "してください。"
 
+#
 #: ui/playerFilterPage.js:175
 #, javascript-format
 msgid "Filter rule active for “%s” — click to disable"
 msgstr "「%s」のフィルタールールが有効 — クリックして無効化"
 
+#
 #: ui/playerFilterPage.js:178
 #, javascript-format
 msgid "Filter rule disabled for “%s” — click to enable"
 msgstr "「%s」のフィルタールールが無効 — クリックして有効化"
 
+#
 #: ui/playerFilterPage.js:198
 #, javascript-format
 msgid "Remove “%s” from the filter list"
@@ -962,20 +961,17 @@ msgstr "アクティブなプレーヤーが検出されませんでした"
 msgid "Open a music app and click Refresh"
 msgstr "音楽アプリを開いて更新をクリックしてください"
 
+#
 #: ui/playerFilterPage.js:354
 #, javascript-format
 msgid "“%s” is already in the filter list"
 msgstr "「%s」はすでにフィルターリストにあります"
 
+#
 #: ui/playerFilterPage.js:358
 #, javascript-format
 msgid "Add “%s” to the filter list (enabled by default)"
 msgstr "「%s」をフィルターリストに追加（デフォルトで有効）"
-
-#: ui/popupPage.js:28
-#, javascript-format
-msgid "Cover cache entry not removed: %s"
-msgstr "カバーキャッシュのエントリを削除できませんでした: %s"
 
 #: ui/popupPage.js:48
 msgid "Popup Player"
@@ -1242,10 +1238,15 @@ msgid "Note: thresholds must be different"
 msgstr "注意：閾値は異なる値にしてください"
 
 #: ui/popupPage.js:425
-#, fuzzy
-msgid "If two thresholds are set to the same number the lyrics action wins, then immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, 4 for immersive) to trigger each independently."
-msgstr "2つのしきい値に同じ数値を設定した場合、歌詞のアクションが優先され、次にイマーシブモード、最後にビニールモードが優先されます。それぞれの機能を個別に実行するには、異なる値（例：ビニールは2、歌詞は3、イマーシブモードは4）を設定してください。"
-
+msgid ""
+"If two thresholds are set to the same number the lyrics action wins, then "
+"immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, "
+"4 for immersive) to trigger each independently."
+msgstr ""
+"2つのしきい値に同じ数値を設定した場合、歌詞のアクションが優先され、次にイマー"
+"シブモード、最後にビニールモードが優先されます。それぞれの機能を個別に実行す"
+"るには、異なる値（例：ビニールは2、歌詞は3、イマーシブモードは4）を設定してく"
+"ださい。"
 
 #: ui/popupPage.js:441
 msgid "Control Button Order"
@@ -1416,6 +1417,7 @@ msgstr "更新"
 msgid "Use This"
 msgstr "これを使用"
 
+#
 #: ui/vinylAppsPage.js:358
 #, javascript-format
 msgid "Add “%s” as a vinyl-enabled instance"
@@ -1473,6 +1475,7 @@ msgstr "Demon Slayer のテーマ"
 msgid "You can get Demons Slayer themes from here"
 msgstr "こちらからDemon Slayerのテーマを入手できます"
 
+#
 #: ui/themes/themeInfoDialog.js:36 ui/themes/tools/themeSection.js:83
 #, javascript-format
 msgid "Theme \"%s\" failed to draw thumb: %s"
@@ -1519,28 +1522,26 @@ msgid "Animated Thumb"
 msgstr "アニメーションつまみをクリア"
 
 #: ui/themes/tools/gifSection.js:13
-msgid ""
-"Replace the thumb ball with a GIF or WebP animation. Auto-applied when a "
-"theme with a bundled thumb is selected."
-msgstr ""
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "つまみのボールを GIF または WebP アニメーションに置き換えます。つまみが同梱されたテーマを選択すると自動的に適用されます。"
 
 #: ui/themes/tools/gifSection.js:63
 msgid "Live Thumb Preview"
-msgstr ""
+msgstr "つまみのライブプレビュー"
 
 #: ui/themes/tools/gifSection.js:64
 msgid "Current thumb ball animation"
 msgstr ""
 
 #: ui/themes/tools/gifSection.js:70
-#, fuzzy
 msgid "Preset Animations"
 msgstr "カスタムアニメーション"
 
 #: ui/themes/tools/gifSection.js:80
 msgid "Built-in preset"
-msgstr ""
+msgstr "組み込みプリセット"
 
+#
 #: ui/themes/tools/gifSection.js:81
 #, javascript-format
 msgid "File not found — add %s to the media folder"
@@ -1563,7 +1564,6 @@ msgid "None selected"
 msgstr "選択されていません"
 
 #: ui/themes/tools/gifSection.js:162
-#, fuzzy
 msgid "Choose a GIF or WebP file"
 msgstr "テーマフォルダーを選択"
 
@@ -1587,6 +1587,7 @@ msgstr "ステッカーをもっと探す"
 msgid "Browse animated stickers on GIPHY"
 msgstr "GIPHYでアニメーションステッカーを探す"
 
+#
 #: ui/themes/tools/previewSection.js:109
 #, javascript-format
 msgid "Theme \"%s\" failed to draw: %s"
@@ -1597,17 +1598,14 @@ msgid "Built-in"
 msgstr "組み込み"
 
 #: ui/themes/tools/themeSection.js:43
-#, fuzzy
 msgid "User theme"
 msgstr "テーマをエクスポート"
 
 #: ui/themes/tools/themeSection.js:127
-#, fuzzy
 msgid "Theme files (*.theme.js)"
 msgstr "テーマファイルを作成しました"
 
 #: ui/themes/tools/themeSection.js:134
-#, fuzzy
 msgid "Choose a .theme.js file"
 msgstr "テーマフォルダーを選択"
 
@@ -1624,7 +1622,6 @@ msgid "Export theme"
 msgstr "テーマをエクスポート"
 
 #: ui/themes/tools/themeSection.js:235
-#, fuzzy
 msgid "Save theme folder…"
 msgstr "テーマフォルダーを選択"
 
@@ -1637,7 +1634,7 @@ msgid "Theme info"
 msgstr "テーマ情報"
 
 #: ui/themes/tools/themeSection.js:278
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Remove “%s”?"
 msgstr "「%s」の名前変更"
 
@@ -1745,7 +1742,6 @@ msgid "Install"
 msgstr "インストール"
 
 #: ui/themes/tools/themeSection.js:431
-#, fuzzy
 msgid "Install Theme from URL"
 msgstr "URLからインストール"
 
@@ -1758,13 +1754,13 @@ msgstr ""
 msgid "Starting…"
 msgstr "開始中…"
 
+#
 #: ui/themes/tools/themeSection.js:502
 #, javascript-format
 msgid "Download failed: %s"
 msgstr "ダウンロードに失敗しました: %s"
 
 #: ui/themes/tools/themeSection.js:528
-#, fuzzy
 msgid "Authoring"
 msgstr "テーマ作成ガイド"
 
@@ -1784,6 +1780,7 @@ msgstr "テーマを作成できませんでした"
 msgid "Theme file created"
 msgstr "テーマファイルを作成しました"
 
+#
 #: ui/themes/tools/themeSection.js:560
 #, javascript-format
 msgid ""
@@ -1814,7 +1811,6 @@ msgid "Theme Installation & Sharing Guide"
 msgstr "テーマのインストールと共有ガイド"
 
 #: ui/themes/tools/themeSection.js:602
-#, fuzzy
 msgid "Learn how to install and share themes"
 msgstr "カスタムテーマの作り方と共有方法"
 
@@ -1848,21 +1844,25 @@ msgstr "一致するアプリが見つかりません"
 msgid "Media Controls"
 msgstr "メディアコントロール"
 
+#
 #: utils/ui/MediaControls.js:424
 #, javascript-format
 msgid "Cover backdrop failed: %s"
 msgstr "カバー背景の処理に失敗しました: %s"
 
+#
 #: utils/ui/ProgressSlider.js:283
 #, javascript-format
 msgid "Progress theme failed to draw: %s"
 msgstr "プログレステーマの描画に失敗しました: %s"
 
+#
 #: utils/core/ThemeEngine.js:372
 #, javascript-format
 msgid "Could not install theme file: %s"
 msgstr "テーマファイルをインストールできませんでした: %s"
 
+#
 #: utils/core/ThemeEngine.js:420
 #, javascript-format
 msgid "Could not export theme: %s"
@@ -1880,6 +1880,7 @@ msgstr ""
 msgid "Could not extract the archive"
 msgstr "アーカイブを展開できませんでした"
 
+#
 #: utils/core/themeUtils.js:264
 #, javascript-format
 msgid "Failed to load theme %s: %s"
@@ -1889,6 +1890,7 @@ msgstr "テーマ %s の読み込みに失敗しました: %s"
 msgid "No theme folder found in archive"
 msgstr "アーカイブ内にテーマフォルダーが見つかりません"
 
+#
 #: utils/DefaultThemeInstaller.js:64
 #, javascript-format
 msgid "Default theme install failed: %s"
@@ -1924,6 +1926,7 @@ msgid ""
 "instance here."
 msgstr ""
 
+#
 #: prefs.js:261
 #, javascript-format
 msgid "%s via %s"
@@ -1933,11 +1936,13 @@ msgstr "%s (%s 経由)"
 msgid "renamed from"
 msgstr "次からの名前変更："
 
+#
 #: prefs.js:281
 #, javascript-format
 msgid "Rename “%s”"
 msgstr "「%s」の名前変更"
 
+#
 #: prefs.js:305
 #, javascript-format
 msgid "Remove %s from saved instances"
@@ -1951,6 +1956,7 @@ msgstr "表示名"
 msgid "Rename Instance"
 msgstr "インスタンス名変更"
 
+#
 #: prefs.js:346
 #, javascript-format
 msgid ""
@@ -1966,6 +1972,7 @@ msgstr "名前変更"
 msgid "Saved Instances"
 msgstr "保存済みインスタンス"
 
+#
 #: prefs.js:563
 #, javascript-format
 msgid "Browser: %s · Source: %s"
@@ -1974,6 +1981,10 @@ msgstr "ブラウザ: %s · ソース: %s"
 #: prefs.js:599
 msgid "Other Apps"
 msgstr "その他のアプリ"
+
+#
+#~ msgid "Cover cache entry not removed: %s"
+#~ msgstr "カバーキャッシュのエントリを削除できませんでした: %s"
 
 #~ msgid "Could not connect to the session bus"
 #~ msgstr "セッションバスに接続できませんでした"

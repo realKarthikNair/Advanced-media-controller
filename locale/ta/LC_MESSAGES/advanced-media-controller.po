@@ -1230,3 +1230,12 @@ msgstr "எழுத்துரு அளவு (px)"
 
 msgid "Progress Bar"
 msgstr "முன்னேற்றப் பட்டை"
+
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "தம்ப் பந்துக்குப் பதிலாக GIF அல்லது WebP அனிமேஷனைப் பயன்படுத்தவும். தம்ப் இணைக்கப்பட்டுள்ள தீமைத் தேர்ந்தெடுக்கும்போது தானாகவே பயன்படுத்தப்படும்."
+
+msgid "Live Thumb Preview"
+msgstr "தம்பின் நேரடி முன்னோட்டம்"
+
+msgid "Built-in preset"
+msgstr "உள்ளமைக்கப்பட்ட முன்னமைவு"

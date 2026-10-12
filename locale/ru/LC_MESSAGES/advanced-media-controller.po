@@ -1232,3 +1232,12 @@ msgstr "Размер шрифта (px)"
 
 msgid "Progress Bar"
 msgstr "Индикатор выполнения"
+
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "Замените шарик ползунка анимацией GIF или WebP. Применяется автоматически при выборе темы со встроенным шариком."
+
+msgid "Live Thumb Preview"
+msgstr "Предпросмотр ползунка в реальном времени"
+
+msgid "Built-in preset"
+msgstr "Встроенный пресет"

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: advanced-media-controller 5.2\n"
 "Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-"
 "controller/issues\n"
-"POT-Creation-Date: 2026-10-11 19:48+0530\n"
+"POT-Creation-Date: 2026-10-12 09:41+0530\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -881,11 +881,6 @@ msgstr ""
 #: ui/playerFilterPage.js:358
 #, javascript-format
 msgid "Add “%s” to the filter list (enabled by default)"
-msgstr ""
-
-#: ui/popupPage.js:28
-#, javascript-format
-msgid "Cover cache entry not removed: %s"
 msgstr ""
 
 #: ui/popupPage.js:48

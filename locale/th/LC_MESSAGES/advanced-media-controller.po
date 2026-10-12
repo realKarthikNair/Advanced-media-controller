@@ -1186,3 +1186,9 @@ msgstr "ขนาดฟอนต์ (px)"
 
 msgid "Progress Bar"
 msgstr "แถบความคืบหน้า"
+
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "แทนที่ลูกบอลบนตัวเลื่อนด้วยภาพเคลื่อนไหว GIF หรือ WebP โดยจะใช้โดยอัตโนมัติเมื่อเลือกธีมที่มีไฟล์ลูกบอลรวมอยู่ด้วย"
+
+msgid "Built-in preset"
+msgstr "ค่าที่ตั้งไว้ในตัว"

@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-"
 "controller/issues\n"
-"POT-Creation-Date: 2026-10-11 19:48+0530\n"
+"POT-Creation-Date: 2026-10-12 09:41+0530\n"
 "PO-Revision-Date: 2026-03-19 00:00+0000\n"
 "Last-Translator: Sanjai Shaarugesh <sanjai.shaarugesh@gmail.com>\n"
 "Language-Team: Traditional Chinese\n"
@@ -85,17 +85,14 @@ msgid "Ko-fi"
 msgstr ""
 
 #: ui/aboutPage.js:220
-#, fuzzy
 msgid "Support development with Ko-fi"
 msgstr "透過小額捐贈支援開發"
 
 #: ui/aboutPage.js:224
-#, fuzzy
 msgid "☕ Support via Ko-fi – scan the QR code!"
 msgstr "☕ 請我喝杯咖啡來支持 - 掃描 QR 碼！"
 
 #: ui/aboutPage.js:225
-#, fuzzy
 msgid "Scan QR code to open Ko-fi"
 msgstr "援描 QR 碼開啟「請我喝和咖啡」頁面"
 
@@ -108,17 +105,14 @@ msgid "Support via Liberapay — recurring donations"
 msgstr ""
 
 #: ui/aboutPage.js:233
-#, fuzzy
 msgid "♥ Support via Liberapay – scan the QR code!"
 msgstr "☕ 請我喝杯咖啡來支持 - 掃描 QR 碼！"
 
 #: ui/aboutPage.js:234
-#, fuzzy
 msgid "Scan QR code to open Liberapay"
 msgstr "援描 QR 碼開啟「請我喝和咖啡」頁面"
 
 #: ui/aboutPage.js:237
-#, fuzzy
 msgid "Buy Me a Coffee"
 msgstr "☕ 請我喝一杯咋咖啡"
 
@@ -127,7 +121,6 @@ msgid "Support development with a small donation"
 msgstr "透過小額捐贈支援開發"
 
 #: ui/aboutPage.js:242
-#, fuzzy
 msgid "☕ Support via Buy Me a Coffee – scan the QR code!"
 msgstr "☕ 請我喝杯咖啡來支持 - 掃描 QR 碼！"
 
@@ -213,6 +206,7 @@ msgstr ""
 msgid "Inherit"
 msgstr "繼承"
 
+#
 #: ui/appearancePage.js:113
 #, javascript-format
 msgid "Default (%s)"
@@ -227,12 +221,10 @@ msgid "Default uses the Shell / GTK theme font"
 msgstr "預設使用 Shell / GTK 主題字型"
 
 #: ui/appearancePage.js:158
-#, fuzzy
 msgid "Search fonts…"
 msgstr "搜尋應用程式"
 
 #: ui/appearancePage.js:318
-#, fuzzy
 msgid "Font Size (px)"
 msgstr "圖示大小 (px)"
 
@@ -299,7 +291,6 @@ msgid "Font for the artist-name label inside the popup player."
 msgstr "彈出播放器中藝術家名稱標籤的字體"
 
 #: ui/appearancePage.js:429
-#, fuzzy
 msgid "Lyrics – Font Family"
 msgstr "面板標籤 – 字型家族"
 
@@ -381,12 +372,10 @@ msgid "Clears all font, colour and icon-size overrides"
 msgstr "清除所有字型、顏色與圖示大小覆寫設定"
 
 #: ui/appearancePage.js:561
-#, fuzzy
 msgid "Reset Appearance?"
 msgstr "重設外觀"
 
 #: ui/appearancePage.js:562
-#, fuzzy
 msgid "Restore font, colour and icon-size settings to their defaults?"
 msgstr "清除所有字型、顏色與圖示大小覆寫設定"
 
@@ -481,7 +470,6 @@ msgid "1 = slowest, 10 = fastest"
 msgstr "1 = 最慢，10 = 最快"
 
 #: ui/generalPage.js:141
-#, fuzzy
 msgid "Panel Label Width"
 msgstr "面板標籤"
 
@@ -612,6 +600,7 @@ msgstr ""
 msgid "twice"
 msgstr ""
 
+#
 #: ui/lyricsPage.js:71
 #, javascript-format
 msgid "%d times"
@@ -667,7 +656,6 @@ msgstr ""
 "於該應用程式使用哪種。"
 
 #: ui/lyricsPage.js:107
-#, fuzzy
 msgid "Click again to re-open"
 msgstr "再次三下點擊以重新開啟"
 
@@ -754,10 +742,10 @@ msgid "Summary of what each click pattern does on the album art cover"
 msgstr "各點擊方式在專輯封面上的操作說明"
 
 #: ui/lyricsPage.js:189
-#, fuzzy
 msgid "1 click"
 msgstr "單擊"
 
+#
 #: ui/lyricsPage.js:189
 #, javascript-format
 msgid "%d clicks"
@@ -772,6 +760,7 @@ msgid ""
 "When lyrics are showing: closes the lyrics panel and returns to the album art"
 msgstr "顯示歌詞時：關閉歌詞面板並返回專輯封面"
 
+#
 #: ui/lyricsPage.js:201
 #, javascript-format
 msgid "%s — toggle vinyl effect"
@@ -783,6 +772,7 @@ msgid ""
 "independently per app)"
 msgstr "切換該特定應用程式的旋轉 Vinyl 唱片效果（每個應用程式都會獨立記住）"
 
+#
 #: ui/lyricsPage.js:208
 #, javascript-format
 msgid "%s — toggle lyrics"
@@ -883,16 +873,19 @@ msgid ""
 "Detect running players below and click “Add to Filter” to add them here."
 msgstr "偵測下方正在執行的播放器，並點擊「新增到過濾器」將其新增到這裡。"
 
+#
 #: ui/playerFilterPage.js:175
 #, javascript-format
 msgid "Filter rule active for “%s” — click to disable"
 msgstr "「%s」的篩選規則已啟用 — 點擊停用"
 
+#
 #: ui/playerFilterPage.js:178
 #, javascript-format
 msgid "Filter rule disabled for “%s” — click to enable"
 msgstr "「%s」的篩選規則已停用 — 點擊啟用"
 
+#
 #: ui/playerFilterPage.js:198
 #, javascript-format
 msgid "Remove “%s” from the filter list"
@@ -936,27 +929,23 @@ msgstr "未偵測到活躍的播放器"
 msgid "Open a music app and click Refresh"
 msgstr "打開一個音樂應用程式並點擊刷新"
 
+#
 #: ui/playerFilterPage.js:354
 #, javascript-format
 msgid "“%s” is already in the filter list"
 msgstr "「%s」已在篩選器清單中"
 
+#
 #: ui/playerFilterPage.js:358
 #, javascript-format
 msgid "Add “%s” to the filter list (enabled by default)"
 msgstr "將「%s」添加到篩選器清單（預設啟用）"
-
-#: ui/popupPage.js:28
-#, javascript-format
-msgid "Cover cache entry not removed: %s"
-msgstr ""
 
 #: ui/popupPage.js:48
 msgid "Popup Player"
 msgstr "彈出播放器"
 
 #: ui/popupPage.js:54
-#, fuzzy
 msgid "Popup Size"
 msgstr "彈出播放器"
 
@@ -1096,7 +1085,6 @@ msgstr ""
 "- 所有偵測到的應用程式都會被儲存；可隨時從 Vinyl Apps 頁面重新啟用"
 
 #: ui/popupPage.js:261
-#, fuzzy
 msgid "Clear Album Art Cache"
 msgstr "專輯封面"
 
@@ -1133,7 +1121,6 @@ msgid ""
 msgstr ""
 
 #: ui/popupPage.js:316
-#, fuzzy
 msgid "Playing angle"
 msgstr "開始播放一首歌曲"
 
@@ -1154,7 +1141,6 @@ msgid ""
 msgstr ""
 
 #: ui/popupPage.js:354
-#, fuzzy
 msgid "Album Art Click Thresholds"
 msgstr "專輯封面點擊操作"
 
@@ -1163,7 +1149,6 @@ msgid "Set how many rapid clicks trigger each album art action"
 msgstr ""
 
 #: ui/popupPage.js:360
-#, fuzzy
 msgid "Clicks to toggle vinyl effect"
 msgstr "%s — 切換黑膠效果"
 
@@ -1174,7 +1159,6 @@ msgid ""
 msgstr ""
 
 #: ui/popupPage.js:381
-#, fuzzy
 msgid "Clicks to toggle lyrics view"
 msgstr "%s — 顯示/隱藏歌詞"
 
@@ -1199,8 +1183,14 @@ msgid "Note: thresholds must be different"
 msgstr ""
 
 #: ui/popupPage.js:425
-msgid "If two thresholds are set to the same number the lyrics action wins, then immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, 4 for immersive) to trigger each independently."
-msgstr "如果兩個閾值設定為相同的數值，則優先執行歌詞操作，其次是沉浸模式，最後是黑膠模式。請使用不同的數值（例如：黑膠模式設為 2、歌詞設為 3、沉浸模式設為 4），以便分別觸發各項功能。"
+msgid ""
+"If two thresholds are set to the same number the lyrics action wins, then "
+"immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, "
+"4 for immersive) to trigger each independently."
+msgstr ""
+"如果兩個閾值設定為相同的數值，則優先執行歌詞操作，其次是沉浸模式，最後是黑膠"
+"模式。請使用不同的數值（例如：黑膠模式設為 2、歌詞設為 3、沉浸模式設為 4），"
+"以便分別觸發各項功能。"
 
 #: ui/popupPage.js:441
 msgid "Control Button Order"
@@ -1360,6 +1350,7 @@ msgstr "重新整理"
 msgid "Use This"
 msgstr "使用此項"
 
+#
 #: ui/vinylAppsPage.js:358
 #, javascript-format
 msgid "Add “%s” as a vinyl-enabled instance"
@@ -1374,7 +1365,6 @@ msgid "Manage them in the Saved App Instances section above"
 msgstr "在上方的「已儲存的應用程式實例」部分中管理它們"
 
 #: ui/themes/progressBarPage.js:62
-#, fuzzy
 msgid "Preview"
 msgstr "上一首"
 
@@ -1399,7 +1389,6 @@ msgid "Follows your system theme colour automatically; disables custom themes"
 msgstr ""
 
 #: ui/themes/progressBarPage.js:166
-#, fuzzy
 msgid "Reset to Defaults"
 msgstr "重設外觀預設值"
 
@@ -1416,6 +1405,8 @@ msgstr "鬼滅之刃主題"
 #: ui/themes/progressBarPage.js:201
 msgid "You can get Demons Slayer themes from here"
 msgstr "您可以在此取得鬼滅之刃主題"
+
+#
 #: ui/themes/themeInfoDialog.js:36 ui/themes/tools/themeSection.js:83
 #, javascript-format
 msgid "Theme \"%s\" failed to draw thumb: %s"
@@ -1430,7 +1421,6 @@ msgid "Open Repository"
 msgstr ""
 
 #: ui/themes/tools/colorSection.js:10
-#, fuzzy
 msgid "Bar Colour"
 msgstr "文字顏色"
 
@@ -1463,14 +1453,12 @@ msgid "Animated Thumb"
 msgstr ""
 
 #: ui/themes/tools/gifSection.js:13
-msgid ""
-"Replace the thumb ball with a GIF or WebP animation. Auto-applied when a "
-"theme with a bundled thumb is selected."
-msgstr ""
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "將滑桿圓球替換為 GIF 或 WebP 動畫。選取包含圓球資源的主題時會自動套用。"
 
 #: ui/themes/tools/gifSection.js:63
 msgid "Live Thumb Preview"
-msgstr ""
+msgstr "滑桿即時預覽"
 
 #: ui/themes/tools/gifSection.js:64
 msgid "Current thumb ball animation"
@@ -1482,8 +1470,9 @@ msgstr ""
 
 #: ui/themes/tools/gifSection.js:80
 msgid "Built-in preset"
-msgstr ""
+msgstr "內建預設"
 
+#
 #: ui/themes/tools/gifSection.js:81
 #, javascript-format
 msgid "File not found — add %s to the media folder"
@@ -1529,6 +1518,7 @@ msgstr ""
 msgid "Browse animated stickers on GIPHY"
 msgstr ""
 
+#
 #: ui/themes/tools/previewSection.js:109
 #, javascript-format
 msgid "Theme \"%s\" failed to draw: %s"
@@ -1575,7 +1565,7 @@ msgid "Theme info"
 msgstr ""
 
 #: ui/themes/tools/themeSection.js:278
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Remove “%s”?"
 msgstr "重命名「%s」"
 
@@ -1689,6 +1679,7 @@ msgstr ""
 msgid "Starting…"
 msgstr ""
 
+#
 #: ui/themes/tools/themeSection.js:502
 #, javascript-format
 msgid "Download failed: %s"
@@ -1707,7 +1698,6 @@ msgid "Save a starter .theme.js template to the themes folder"
 msgstr ""
 
 #: ui/themes/tools/themeSection.js:549
-#, fuzzy
 msgid "Could not create the theme"
 msgstr "無法連接到工作階段匯流排"
 
@@ -1715,6 +1705,7 @@ msgstr "無法連接到工作階段匯流排"
 msgid "Theme file created"
 msgstr ""
 
+#
 #: ui/themes/tools/themeSection.js:560
 #, javascript-format
 msgid ""
@@ -1727,7 +1718,6 @@ msgid "Open Folder"
 msgstr ""
 
 #: ui/themes/tools/themeSection.js:580
-#, fuzzy
 msgid "Open Themes Folder"
 msgstr "開啟彈出播放器"
 
@@ -1774,16 +1764,19 @@ msgstr "找不到匹配的應用程式"
 msgid "Media Controls"
 msgstr "媒體控制"
 
+#
 #: utils/ui/MediaControls.js:424
 #, javascript-format
 msgid "Cover backdrop failed: %s"
 msgstr ""
 
+#
 #: utils/ui/ProgressSlider.js:283
 #, javascript-format
 msgid "Progress theme failed to draw: %s"
 msgstr ""
 
+#
 #: utils/core/ThemeEngine.js:372
 #, javascript-format
 msgid "Could not install theme file: %s"
@@ -1795,7 +1788,6 @@ msgid "Could not export theme: %s"
 msgstr "無法連接到工作階段匯流排"
 
 #: utils/core/ThemeEngine.js:486
-#, fuzzy
 msgid "No theme found"
 msgstr "找不到匹配的應用程式"
 
@@ -1807,6 +1799,7 @@ msgstr ""
 msgid "Could not extract the archive"
 msgstr ""
 
+#
 #: utils/core/themeUtils.js:264
 #, javascript-format
 msgid "Failed to load theme %s: %s"
@@ -1816,6 +1809,7 @@ msgstr ""
 msgid "No theme folder found in archive"
 msgstr ""
 
+#
 #: utils/DefaultThemeInstaller.js:64
 #, javascript-format
 msgid "Default theme install failed: %s"
@@ -1851,6 +1845,7 @@ msgid ""
 "instance here."
 msgstr "在播放音樂時雙擊彈出視窗的專輯封面，在此儲存一個實例。"
 
+#
 #: prefs.js:261
 #, javascript-format
 msgid "%s via %s"
@@ -1860,11 +1855,13 @@ msgstr "%s 透過 %s"
 msgid "renamed from"
 msgstr "從以下重命名"
 
+#
 #: prefs.js:281
 #, javascript-format
 msgid "Rename “%s”"
 msgstr "重命名「%s」"
 
+#
 #: prefs.js:305
 #, javascript-format
 msgid "Remove %s from saved instances"
@@ -1878,6 +1875,7 @@ msgstr "顯示名稱"
 msgid "Rename Instance"
 msgstr "重命名實例"
 
+#
 #: prefs.js:346
 #, javascript-format
 msgid ""
@@ -1895,6 +1893,7 @@ msgstr "重命名"
 msgid "Saved Instances"
 msgstr "已儲存的實例"
 
+#
 #: prefs.js:563
 #, javascript-format
 msgid "Browser: %s · Source: %s"

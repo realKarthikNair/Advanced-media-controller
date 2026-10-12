@@ -3,7 +3,7 @@ msgstr ""
 "Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-"
 "controller/issues\n"
-"POT-Creation-Date: 2026-10-11 19:48+0530\n"
+"POT-Creation-Date: 2026-10-12 09:41+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
 "Language-Team: Simplified Chinese\n"
@@ -39,12 +39,10 @@ msgid "Reset"
 msgstr "重置"
 
 #: ui/aboutPage.js:110
-#, fuzzy
 msgid "Reset Settings?"
 msgstr "重置所有设置"
 
 #: ui/aboutPage.js:112
-#, fuzzy
 msgid "Are you sure you want to restore all settings to their default values?"
 msgstr "将扩展设置重置为默认值"
 
@@ -87,17 +85,14 @@ msgid "Ko-fi"
 msgstr ""
 
 #: ui/aboutPage.js:220
-#, fuzzy
 msgid "Support development with Ko-fi"
 msgstr "通过小额捐款支持开发"
 
 #: ui/aboutPage.js:224
-#, fuzzy
 msgid "☕ Support via Ko-fi – scan the QR code!"
 msgstr "☕ 请我喝杯咖啡来支持 - 扫描二维码！"
 
 #: ui/aboutPage.js:225
-#, fuzzy
 msgid "Scan QR code to open Ko-fi"
 msgstr "扫描二维码打开「请我喝咖啡」页面"
 
@@ -110,17 +105,14 @@ msgid "Support via Liberapay — recurring donations"
 msgstr ""
 
 #: ui/aboutPage.js:233
-#, fuzzy
 msgid "♥ Support via Liberapay – scan the QR code!"
 msgstr "☕ 请我喝杯咖啡来支持 - 扫描二维码！"
 
 #: ui/aboutPage.js:234
-#, fuzzy
 msgid "Scan QR code to open Liberapay"
 msgstr "扫描二维码打开「请我喝咖啡」页面"
 
 #: ui/aboutPage.js:237
-#, fuzzy
 msgid "Buy Me a Coffee"
 msgstr "☕ 请我喝杯咖啡"
 
@@ -129,7 +121,6 @@ msgid "Support development with a small donation"
 msgstr "通过小额捐款支持开发"
 
 #: ui/aboutPage.js:242
-#, fuzzy
 msgid "☕ Support via Buy Me a Coffee – scan the QR code!"
 msgstr "☕ 请我喝杯咖啡来支持 - 扫描二维码！"
 
@@ -190,7 +181,6 @@ msgid "Key Features"
 msgstr "主要功能"
 
 #: ui/aboutPage.js:426
-#, fuzzy
 msgid ""
 "• Multi-instance browser support\n"
 "• Per-app rotating vinyl record album art\n"
@@ -240,7 +230,6 @@ msgid "Default uses the Shell / GTK theme font"
 msgstr "默认使用 Shell / GTK 主题字体"
 
 #: ui/appearancePage.js:158
-#, fuzzy
 msgid "Search fonts…"
 msgstr "搜索应用"
 
@@ -392,12 +381,10 @@ msgid "Clears all font, colour and icon-size overrides"
 msgstr "清除所有字体、颜色和图标大小覆盖设置"
 
 #: ui/appearancePage.js:561
-#, fuzzy
 msgid "Reset Appearance?"
 msgstr "重置外观"
 
 #: ui/appearancePage.js:562
-#, fuzzy
 msgid "Restore font, colour and icon-size settings to their defaults?"
 msgstr "将扩展设置重置为默认值"
 
@@ -497,7 +484,6 @@ msgid "Panel Label Width"
 msgstr "面板标签宽度"
 
 #: ui/generalPage.js:143
-#, fuzzy
 msgid ""
 "Visible pixel width of the track label in the top bar (60 – 400 px). Takes "
 "effect immediately — no restart needed."
@@ -618,6 +604,7 @@ msgstr "一次"
 msgid "twice"
 msgstr "两次"
 
+#
 #: ui/lyricsPage.js:71
 #, javascript-format
 msgid "%d times"
@@ -647,6 +634,7 @@ msgstr ""
 "点击顶部面板中的媒体控制器图标以打开弹出窗口。您将看到专辑封面、歌曲标题和播"
 "放控制。"
 
+#
 #: ui/lyricsPage.js:91
 #, javascript-format
 msgid "Click the album art %s to show lyrics"
@@ -761,6 +749,7 @@ msgstr "各点击方式在专辑封面上的操作说明"
 msgid "1 click"
 msgstr "1 次点击"
 
+#
 #: ui/lyricsPage.js:189
 #, javascript-format
 msgid "%d clicks"
@@ -775,6 +764,7 @@ msgid ""
 "When lyrics are showing: closes the lyrics panel and returns to the album art"
 msgstr "显示歌词时：关闭歌词面板并返回专辑封面"
 
+#
 #: ui/lyricsPage.js:201
 #, javascript-format
 msgid "%s — toggle vinyl effect"
@@ -786,6 +776,7 @@ msgid ""
 "independently per app)"
 msgstr "切换该特定应用的旋转 Vinyl 唱片效果（每个应用都会独立记忆）"
 
+#
 #: ui/lyricsPage.js:208
 #, javascript-format
 msgid "%s — toggle lyrics"
@@ -886,16 +877,19 @@ msgid ""
 "Detect running players below and click “Add to Filter” to add them here."
 msgstr "检测下方正在运行的播放器，并点击“添加到过滤器”将其添加到这里。"
 
+#
 #: ui/playerFilterPage.js:175
 #, javascript-format
 msgid "Filter rule active for “%s” — click to disable"
 msgstr "「%s」的过滤规则已启用 — 点击停用"
 
+#
 #: ui/playerFilterPage.js:178
 #, javascript-format
 msgid "Filter rule disabled for “%s” — click to enable"
 msgstr "「%s」的过滤规则已停用 — 点击启用"
 
+#
 #: ui/playerFilterPage.js:198
 #, javascript-format
 msgid "Remove “%s” from the filter list"
@@ -941,20 +935,17 @@ msgstr "未检测到活动播放器"
 msgid "Open a music app and click Refresh"
 msgstr "打开音乐应用并点击刷新"
 
+#
 #: ui/playerFilterPage.js:354
 #, javascript-format
 msgid "“%s” is already in the filter list"
 msgstr "「%s」已在过滤器列表中"
 
+#
 #: ui/playerFilterPage.js:358
 #, javascript-format
 msgid "Add “%s” to the filter list (enabled by default)"
 msgstr "将「%s」添加到过滤器列表（默认启用）"
-
-#: ui/popupPage.js:28
-#, javascript-format
-msgid "Cover cache entry not removed: %s"
-msgstr "未能移除封面缓存条目：%s"
 
 #: ui/popupPage.js:48
 msgid "Popup Player"
@@ -1198,9 +1189,14 @@ msgid "Note: thresholds must be different"
 msgstr "注意：阈值必须不同"
 
 #: ui/popupPage.js:425
-#, fuzzy
-msgid "If two thresholds are set to the same number the lyrics action wins, then immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, 4 for immersive) to trigger each independently."
-msgstr "如果两个阈值设置为相同的数值，则优先执行歌词操作，其次是沉浸模式，最后是黑胶模式。请使用不同的数值（例如：黑胶模式设为 2，歌词设为 3，沉浸模式设为 4），以便分别触发各项功能。"
+msgid ""
+"If two thresholds are set to the same number the lyrics action wins, then "
+"immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, "
+"4 for immersive) to trigger each independently."
+msgstr ""
+"如果两个阈值设置为相同的数值，则优先执行歌词操作，其次是沉浸模式，最后是黑胶"
+"模式。请使用不同的数值（例如：黑胶模式设为 2，歌词设为 3，沉浸模式设为 4），"
+"以便分别触发各项功能。"
 
 #: ui/popupPage.js:441
 msgid "Control Button Order"
@@ -1360,6 +1356,7 @@ msgstr "刷新"
 msgid "Use This"
 msgstr "使用此"
 
+#
 #: ui/vinylAppsPage.js:358
 #, javascript-format
 msgid "Add “%s” as a vinyl-enabled instance"
@@ -1415,6 +1412,7 @@ msgstr "鬼灭之刃主题"
 msgid "You can get Demons Slayer themes from here"
 msgstr "你可以在这里获取鬼灭之刃主题"
 
+#
 #: ui/themes/themeInfoDialog.js:36 ui/themes/tools/themeSection.js:83
 #, javascript-format
 msgid "Theme \"%s\" failed to draw thumb: %s"
@@ -1457,33 +1455,30 @@ msgid "Colour Presets"
 msgstr "颜色预设"
 
 #: ui/themes/tools/gifSection.js:12
-#, fuzzy
 msgid "Animated Thumb"
 msgstr "清除动画滑块按钮"
 
 #: ui/themes/tools/gifSection.js:13
-msgid ""
-"Replace the thumb ball with a GIF or WebP animation. Auto-applied when a "
-"theme with a bundled thumb is selected."
-msgstr ""
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "将滑块圆球替换为 GIF 或 WebP 动画。选择包含圆球资源的主题时会自动应用。"
 
 #: ui/themes/tools/gifSection.js:63
 msgid "Live Thumb Preview"
-msgstr ""
+msgstr "滑块实时预览"
 
 #: ui/themes/tools/gifSection.js:64
 msgid "Current thumb ball animation"
 msgstr ""
 
 #: ui/themes/tools/gifSection.js:70
-#, fuzzy
 msgid "Preset Animations"
 msgstr "自定义动画"
 
 #: ui/themes/tools/gifSection.js:80
 msgid "Built-in preset"
-msgstr ""
+msgstr "内置预设"
 
+#
 #: ui/themes/tools/gifSection.js:81
 #, javascript-format
 msgid "File not found — add %s to the media folder"
@@ -1506,7 +1501,6 @@ msgid "None selected"
 msgstr "未选择"
 
 #: ui/themes/tools/gifSection.js:162
-#, fuzzy
 msgid "Choose a GIF or WebP file"
 msgstr "选择主题文件夹"
 
@@ -1530,6 +1524,7 @@ msgstr "查找更多贴纸"
 msgid "Browse animated stickers on GIPHY"
 msgstr "在 GIPHY 上浏览动画贴纸"
 
+#
 #: ui/themes/tools/previewSection.js:109
 #, javascript-format
 msgid "Theme \"%s\" failed to draw: %s"
@@ -1540,17 +1535,14 @@ msgid "Built-in"
 msgstr "内置"
 
 #: ui/themes/tools/themeSection.js:43
-#, fuzzy
 msgid "User theme"
 msgstr "导出主题"
 
 #: ui/themes/tools/themeSection.js:127
-#, fuzzy
 msgid "Theme files (*.theme.js)"
 msgstr "主题文件已创建"
 
 #: ui/themes/tools/themeSection.js:134
-#, fuzzy
 msgid "Choose a .theme.js file"
 msgstr "选择主题文件夹"
 
@@ -1567,7 +1559,6 @@ msgid "Export theme"
 msgstr "导出主题"
 
 #: ui/themes/tools/themeSection.js:235
-#, fuzzy
 msgid "Save theme folder…"
 msgstr "选择主题文件夹"
 
@@ -1580,7 +1571,7 @@ msgid "Theme info"
 msgstr "主题信息"
 
 #: ui/themes/tools/themeSection.js:278
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Remove “%s”?"
 msgstr "重命名「%s」"
 
@@ -1684,7 +1675,6 @@ msgid "Install"
 msgstr "安装"
 
 #: ui/themes/tools/themeSection.js:431
-#, fuzzy
 msgid "Install Theme from URL"
 msgstr "从 URL 安装"
 
@@ -1696,13 +1686,13 @@ msgstr "无法识别的 URL。请粘贴 GitHub、Codeberg 或 GitLab 链接。"
 msgid "Starting…"
 msgstr "正在启动…"
 
+#
 #: ui/themes/tools/themeSection.js:502
 #, javascript-format
 msgid "Download failed: %s"
 msgstr "下载失败：%s"
 
 #: ui/themes/tools/themeSection.js:528
-#, fuzzy
 msgid "Authoring"
 msgstr "主题创作指南"
 
@@ -1722,6 +1712,7 @@ msgstr "无法创建主题"
 msgid "Theme file created"
 msgstr "主题文件已创建"
 
+#
 #: ui/themes/tools/themeSection.js:560
 #, javascript-format
 msgid ""
@@ -1752,7 +1743,6 @@ msgid "Theme Installation & Sharing Guide"
 msgstr "主题安装与分享指南"
 
 #: ui/themes/tools/themeSection.js:602
-#, fuzzy
 msgid "Learn how to install and share themes"
 msgstr "如何创建和分享自定义主题"
 
@@ -1785,21 +1775,25 @@ msgstr "未找到匹配的应用"
 msgid "Media Controls"
 msgstr "媒体控件"
 
+#
 #: utils/ui/MediaControls.js:424
 #, javascript-format
 msgid "Cover backdrop failed: %s"
 msgstr "封面背景失败：%s"
 
+#
 #: utils/ui/ProgressSlider.js:283
 #, javascript-format
 msgid "Progress theme failed to draw: %s"
 msgstr "进度主题绘制失败：%s"
 
+#
 #: utils/core/ThemeEngine.js:372
 #, javascript-format
 msgid "Could not install theme file: %s"
 msgstr "无法安装主题文件：%s"
 
+#
 #: utils/core/ThemeEngine.js:420
 #, javascript-format
 msgid "Could not export theme: %s"
@@ -1817,6 +1811,7 @@ msgstr ""
 msgid "Could not extract the archive"
 msgstr "无法解压压缩包"
 
+#
 #: utils/core/themeUtils.js:264
 #, javascript-format
 msgid "Failed to load theme %s: %s"
@@ -1826,6 +1821,7 @@ msgstr "加载主题 %s 失败：%s"
 msgid "No theme folder found in archive"
 msgstr "压缩包中未找到主题文件夹"
 
+#
 #: utils/DefaultThemeInstaller.js:64
 #, javascript-format
 msgid "Default theme install failed: %s"
@@ -1861,6 +1857,7 @@ msgid ""
 "instance here."
 msgstr ""
 
+#
 #: prefs.js:261
 #, javascript-format
 msgid "%s via %s"
@@ -1870,11 +1867,13 @@ msgstr "%s（通过 %s）"
 msgid "renamed from"
 msgstr "从以下重命名"
 
+#
 #: prefs.js:281
 #, javascript-format
 msgid "Rename “%s”"
 msgstr "重命名「%s」"
 
+#
 #: prefs.js:305
 #, javascript-format
 msgid "Remove %s from saved instances"
@@ -1888,6 +1887,7 @@ msgstr "显示名称"
 msgid "Rename Instance"
 msgstr "重命名实例"
 
+#
 #: prefs.js:346
 #, javascript-format
 msgid ""
@@ -1903,6 +1903,7 @@ msgstr "重命名"
 msgid "Saved Instances"
 msgstr "已保存的实例"
 
+#
 #: prefs.js:563
 #, javascript-format
 msgid "Browser: %s · Source: %s"
@@ -1911,6 +1912,10 @@ msgstr "浏览器：%s · 来源：%s"
 #: prefs.js:599
 msgid "Other Apps"
 msgstr "其他应用"
+
+#
+#~ msgid "Cover cache entry not removed: %s"
+#~ msgstr "未能移除封面缓存条目：%s"
 
 #~ msgid "Could not connect to the session bus"
 #~ msgstr "无法连接到会话总线"

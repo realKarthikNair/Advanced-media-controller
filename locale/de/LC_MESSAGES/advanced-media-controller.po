@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-"
 "controller/issues\n"
-"POT-Creation-Date: 2026-10-11 19:48+0530\n"
+"POT-Creation-Date: 2026-10-12 09:41+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
 "Language-Team: German\n"
@@ -40,12 +40,10 @@ msgid "Reset"
 msgstr "Zurücksetzen"
 
 #: ui/aboutPage.js:110
-#, fuzzy
 msgid "Reset Settings?"
 msgstr "Alle Einstellungen zurücksetzen"
 
 #: ui/aboutPage.js:112
-#, fuzzy
 msgid "Are you sure you want to restore all settings to their default values?"
 msgstr "Erweiterungseinstellungen auf die Standardwerte zurücksetzen"
 
@@ -88,17 +86,14 @@ msgid "Ko-fi"
 msgstr ""
 
 #: ui/aboutPage.js:220
-#, fuzzy
 msgid "Support development with Ko-fi"
 msgstr "Entwicklung mit einer kleinen Spende unterstuetzen"
 
 #: ui/aboutPage.js:224
-#, fuzzy
 msgid "☕ Support via Ko-fi – scan the QR code!"
 msgstr "☕ Unterstuetze mich mit einem Kaffee – scanne einfach den QR-Code!"
 
 #: ui/aboutPage.js:225
-#, fuzzy
 msgid "Scan QR code to open Ko-fi"
 msgstr "QR-Code scannen um Kauf mir einen Kaffee zu oeffnen"
 
@@ -111,17 +106,14 @@ msgid "Support via Liberapay — recurring donations"
 msgstr ""
 
 #: ui/aboutPage.js:233
-#, fuzzy
 msgid "♥ Support via Liberapay – scan the QR code!"
 msgstr "❤ Ueber codeberg Sponsors unterstuetzen – QR-Code scannen!"
 
 #: ui/aboutPage.js:234
-#, fuzzy
 msgid "Scan QR code to open Liberapay"
 msgstr "QR-Code scannen um codeberg Sponsors zu oeffnen"
 
 #: ui/aboutPage.js:237
-#, fuzzy
 msgid "Buy Me a Coffee"
 msgstr "☕ Kauf mir einen Kaffee"
 
@@ -130,7 +122,6 @@ msgid "Support development with a small donation"
 msgstr "Entwicklung mit einer kleinen Spende unterstuetzen"
 
 #: ui/aboutPage.js:242
-#, fuzzy
 msgid "☕ Support via Buy Me a Coffee – scan the QR code!"
 msgstr "☕ Unterstuetze mich mit einem Kaffee – scanne einfach den QR-Code!"
 
@@ -193,7 +184,6 @@ msgid "Key Features"
 msgstr "Hauptfunktionen"
 
 #: ui/aboutPage.js:426
-#, fuzzy
 msgid ""
 "• Multi-instance browser support\n"
 "• Per-app rotating vinyl record album art\n"
@@ -243,7 +233,6 @@ msgid "Default uses the Shell / GTK theme font"
 msgstr "Standardmaessig wird die Schriftart des Shell-/GTK-Themas verwendet"
 
 #: ui/appearancePage.js:158
-#, fuzzy
 msgid "Search fonts…"
 msgstr "Apps suchen"
 
@@ -296,7 +285,6 @@ msgid "Icon Size (px)"
 msgstr "Symbolgroesse (px)"
 
 #: ui/appearancePage.js:379
-#, fuzzy
 msgid "12–32 px. Takes effect immediately."
 msgstr "122 px. Aenderungen werden sofort uebernommen."
 
@@ -374,7 +362,6 @@ msgid "Multi-player Tab Icon Size (px)"
 msgstr "Symbolgroesse fuer Multi-Player-Tabs (px)"
 
 #: ui/appearancePage.js:483
-#, fuzzy
 msgid "0 = system default (18 px), range 12–32 px"
 msgstr "0 = Systemstandard (18 px), Bereich 122 px"
 
@@ -383,7 +370,6 @@ msgid "Single-player Icon Size (px)"
 msgstr "Symbolgroesse fuer Einzel-Player (px)"
 
 #: ui/appearancePage.js:502
-#, fuzzy
 msgid "0 = system default (28 px), range 16–48 px"
 msgstr "0 = Systemstandard (28 px), Bereich 16H px"
 
@@ -408,12 +394,10 @@ msgid "Clears all font, colour and icon-size overrides"
 msgstr "Entfernt alle Schrift-, Farb- und Symbolgroessen-Anpassungen"
 
 #: ui/appearancePage.js:561
-#, fuzzy
 msgid "Reset Appearance?"
 msgstr "Darstellung zuruecksetzen"
 
 #: ui/appearancePage.js:562
-#, fuzzy
 msgid "Restore font, colour and icon-size settings to their defaults?"
 msgstr "Erweiterungseinstellungen auf die Standardwerte zurücksetzen"
 
@@ -514,7 +498,6 @@ msgid "Panel Label Width"
 msgstr "Breite der Panel-Beschriftung"
 
 #: ui/generalPage.js:143
-#, fuzzy
 msgid ""
 "Visible pixel width of the track label in the top bar (60 – 400 px). Takes "
 "effect immediately — no restart needed."
@@ -653,6 +636,7 @@ msgstr "einmal"
 msgid "twice"
 msgstr "zweimal"
 
+#
 #: ui/lyricsPage.js:71
 #, javascript-format
 msgid "%d times"
@@ -663,7 +647,6 @@ msgid "Start playing a song"
 msgstr "Einen Song abspielen"
 
 #: ui/lyricsPage.js:78
-#, fuzzy
 msgid ""
 "Open any media player or browser tab (Spotify, YouTube Music, VLC, "
 "Rhythmbox…) and play a track so it appears in the panel."
@@ -677,7 +660,6 @@ msgid "Open the popup player"
 msgstr "Popup-Player oeffnen"
 
 #: ui/lyricsPage.js:85
-#, fuzzy
 msgid ""
 "Click the media controller icon in the top panel to open the popup. You’ll "
 "see the album art, track title, and playback controls."
@@ -686,13 +668,13 @@ msgstr ""
 "oeffnen. Dort sehen Sie das Albumcover, den Titelnamen und die "
 "Wiedergabesteuerung."
 
+#
 #: ui/lyricsPage.js:91
 #, javascript-format
 msgid "Click the album art %s to show lyrics"
 msgstr "Album-Artwork %s klicken um Liedtexte anzuzeigen"
 
 #: ui/lyricsPage.js:95
-#, fuzzy
 msgid ""
 "Click the album art in quick succession. The cover image will be replaced by "
 "the lyrics panel, which scrolls automatically in time with the music."
@@ -812,6 +794,7 @@ msgstr "Uebersicht der Klick-Aktionen auf dem Album-Artwork"
 msgid "1 click"
 msgstr "1 Klick"
 
+#
 #: ui/lyricsPage.js:189
 #, javascript-format
 msgid "%d clicks"
@@ -827,6 +810,7 @@ msgid ""
 msgstr ""
 "Bei angezeigten Liedtexten: Panel schliessen und zum Artwork zurueckkehren"
 
+#
 #: ui/lyricsPage.js:201
 #, javascript-format
 msgid "%s — toggle vinyl effect"
@@ -840,6 +824,7 @@ msgstr ""
 "Schaltet den rotierenden Vinylplatten-Effekt fuer diese bestimmte App um "
 "(wird fuer jede App separat gespeichert)"
 
+#
 #: ui/lyricsPage.js:208
 #, javascript-format
 msgid "%s — toggle lyrics"
@@ -945,23 +930,25 @@ msgid "No players saved yet"
 msgstr "Noch keine Player gespeichert"
 
 #: ui/playerFilterPage.js:124
-#, fuzzy
 msgid ""
 "Detect running players below and click “Add to Filter” to add them here."
 msgstr ""
 "Erkennen Sie unten laufende Player und klicken Sie auf Zum Filter "
 "hinzufuegen, um sie hier hinzuzufuegen."
 
+#
 #: ui/playerFilterPage.js:175
 #, javascript-format
 msgid "Filter rule active for “%s” — click to disable"
 msgstr "Filterregel fuer %s aktiv — klicken zum Deaktivieren"
 
+#
 #: ui/playerFilterPage.js:178
 #, javascript-format
 msgid "Filter rule disabled for “%s” — click to enable"
 msgstr "Filterregel fuer %s deaktiviert — klicken zum Aktivieren"
 
+#
 #: ui/playerFilterPage.js:198
 #, javascript-format
 msgid "Remove “%s” from the filter list"
@@ -972,7 +959,6 @@ msgid "Detected Players"
 msgstr "Erkannte Player"
 
 #: ui/playerFilterPage.js:229
-
 msgid ""
 "Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
 "save a player to the list above."
@@ -1008,20 +994,17 @@ msgstr "Keine aktiven Player erkannt"
 msgid "Open a music app and click Refresh"
 msgstr "Musik-App oeffnen und Aktualisieren klicken"
 
+#
 #: ui/playerFilterPage.js:354
 #, javascript-format
 msgid "“%s” is already in the filter list"
 msgstr "%s ist bereits in der Filterliste"
 
+#
 #: ui/playerFilterPage.js:358
 #, javascript-format
 msgid "Add “%s” to the filter list (enabled by default)"
 msgstr "%s zur Filterliste hinzufuegen (standardmaessig aktiviert)"
-
-#: ui/popupPage.js:28
-#, javascript-format
-msgid "Cover cache entry not removed: %s"
-msgstr "Cover-Cache-Eintrag nicht entfernt: %s"
 
 #: ui/popupPage.js:48
 msgid "Popup Player"
@@ -1145,7 +1128,6 @@ msgid "Rotation Speed (seconds per revolution)"
 msgstr "Rotationsgeschwindigkeit (Sekunden pro Umdrehung)"
 
 #: ui/popupPage.js:213
-#, fuzzy
 msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
 msgstr "5 = schnellste, 60 = langsamste. Empfohlen: 200"
 
@@ -1158,7 +1140,6 @@ msgid "How the animated vinyl record works"
 msgstr "Wie die animierte Schallplatte funktioniert"
 
 #: ui/popupPage.js:237
-#, fuzzy
 msgid ""
 "- Album cover appears on a spinning vinyl disc\n"
 "- Black vinyl grooves are visible around the edges\n"
@@ -1299,10 +1280,15 @@ msgid "Note: thresholds must be different"
 msgstr "Hinweis: Schwellenwerte muessen unterschiedlich sein"
 
 #: ui/popupPage.js:425
-#, fuzzy
-msgid "If two thresholds are set to the same number the lyrics action wins, then immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, 4 for immersive) to trigger each independently."
-msgstr "Wenn zwei Schwellenwerte auf dieselbe Zahl gesetzt werden, hat die Liedtext-Aktion Vorrang, gefolgt vom immersiven Modus und dann vom Vinyl-Modus. Verwende unterschiedliche Werte (z. B. 2 für Vinyl, 3 für Liedtexte, 4 für den immersiven Modus), um jede Funktion unabhängig auszulösen."
-
+msgid ""
+"If two thresholds are set to the same number the lyrics action wins, then "
+"immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, "
+"4 for immersive) to trigger each independently."
+msgstr ""
+"Wenn zwei Schwellenwerte auf dieselbe Zahl gesetzt werden, hat die Liedtext-"
+"Aktion Vorrang, gefolgt vom immersiven Modus und dann vom Vinyl-Modus. "
+"Verwende unterschiedliche Werte (z. B. 2 für Vinyl, 3 für Liedtexte, 4 für "
+"den immersiven Modus), um jede Funktion unabhängig auszulösen."
 
 #: ui/popupPage.js:441
 msgid "Control Button Order"
@@ -1415,7 +1401,6 @@ msgid "Add an App Manually"
 msgstr "App manuell hinzufuegen"
 
 #: ui/vinylAppsPage.js:126
-#, fuzzy
 msgid ""
 "Search installed apps — including browsers — to manually add a vinyl entry. "
 "Useful for browser web apps whose instance hasn’t been captured yet via "
@@ -1478,6 +1463,7 @@ msgstr "Aktualisieren"
 msgid "Use This"
 msgstr "Diesen verwenden"
 
+#
 #: ui/vinylAppsPage.js:358
 #, javascript-format
 msgid "Add “%s” as a vinyl-enabled instance"
@@ -1541,6 +1527,7 @@ msgstr "Demons-Slayer-Themes"
 msgid "You can get Demons Slayer themes from here"
 msgstr "Hier kannst du Demons-Slayer-Themes herunterladen"
 
+#
 #: ui/themes/themeInfoDialog.js:36 ui/themes/tools/themeSection.js:83
 #, javascript-format
 msgid "Theme \"%s\" failed to draw thumb: %s"
@@ -1589,28 +1576,26 @@ msgid "Animated Thumb"
 msgstr "Transparentes animiertes Miniaturbild"
 
 #: ui/themes/tools/gifSection.js:13
-msgid ""
-"Replace the thumb ball with a GIF or WebP animation. Auto-applied when a "
-"theme with a bundled thumb is selected."
-msgstr ""
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "Ersetze den Thumb-Ball durch eine GIF- oder WebP-Animation. Wird automatisch angewendet, wenn ein Theme mit enthaltenem Thumb ausgewählt wird."
 
 #: ui/themes/tools/gifSection.js:63
 msgid "Live Thumb Preview"
-msgstr ""
+msgstr "Live-Vorschau des Thumb-Balls"
 
 #: ui/themes/tools/gifSection.js:64
 msgid "Current thumb ball animation"
 msgstr ""
 
 #: ui/themes/tools/gifSection.js:70
-#, fuzzy
 msgid "Preset Animations"
 msgstr "Benutzerdefinierte Animation"
 
 #: ui/themes/tools/gifSection.js:80
 msgid "Built-in preset"
-msgstr ""
+msgstr "Integrierte Voreinstellung"
 
+#
 #: ui/themes/tools/gifSection.js:81
 #, javascript-format
 msgid "File not found — add %s to the media folder"
@@ -1633,7 +1618,6 @@ msgid "None selected"
 msgstr "Keine Auswahl getroffen"
 
 #: ui/themes/tools/gifSection.js:162
-#, fuzzy
 msgid "Choose a GIF or WebP file"
 msgstr "Wählen Sie einen Theme-Ordner aus"
 
@@ -1657,6 +1641,7 @@ msgstr "Weitere Sticker finden"
 msgid "Browse animated stickers on GIPHY"
 msgstr "Durchstöbere animierte Sticker auf GIPHY"
 
+#
 #: ui/themes/tools/previewSection.js:109
 #, javascript-format
 msgid "Theme \"%s\" failed to draw: %s"
@@ -1665,18 +1650,16 @@ msgstr "Design \"%s\" konnte nicht gezeichnet werden: %s"
 #: ui/themes/tools/themeSection.js:39
 msgid "Built-in"
 msgstr "Integriert"
+
 #: ui/themes/tools/themeSection.js:43
-#, fuzzy
 msgid "User theme"
 msgstr "Theme exportieren"
 
 #: ui/themes/tools/themeSection.js:127
-#, fuzzy
 msgid "Theme files (*.theme.js)"
 msgstr "Theme-Datei erstellt"
 
 #: ui/themes/tools/themeSection.js:134
-#, fuzzy
 msgid "Choose a .theme.js file"
 msgstr "Wählen Sie einen Theme-Ordner aus"
 
@@ -1695,7 +1678,6 @@ msgid "Export theme"
 msgstr "Theme exportieren"
 
 #: ui/themes/tools/themeSection.js:235
-#, fuzzy
 msgid "Save theme folder…"
 msgstr "Wählen Sie einen Theme-Ordner aus"
 
@@ -1708,7 +1690,7 @@ msgid "Theme info"
 msgstr "Theme-Informationen"
 
 #: ui/themes/tools/themeSection.js:278
-#, fuzzy, javascript-format
+#, javascript-format
 msgid "Remove “%s”?"
 msgstr "%s umbenennen"
 
@@ -1818,7 +1800,6 @@ msgid "Install"
 msgstr "Installieren"
 
 #: ui/themes/tools/themeSection.js:431
-#, fuzzy
 msgid "Install Theme from URL"
 msgstr "Von URL installieren"
 
@@ -1831,13 +1812,13 @@ msgstr ""
 msgid "Starting…"
 msgstr "Wird gestartet…"
 
+#
 #: ui/themes/tools/themeSection.js:502
 #, javascript-format
 msgid "Download failed: %s"
 msgstr "Download fehlgeschlagen: %s"
 
 #: ui/themes/tools/themeSection.js:528
-#, fuzzy
 msgid "Authoring"
 msgstr "Leitfaden zur Theme-Erstellung"
 
@@ -1857,6 +1838,7 @@ msgstr "Das Theme konnte nicht erstellt werden"
 msgid "Theme file created"
 msgstr "Theme-Datei erstellt"
 
+#
 #: ui/themes/tools/themeSection.js:560
 #, javascript-format
 msgid ""
@@ -1887,7 +1869,6 @@ msgid "Theme Installation & Sharing Guide"
 msgstr "Anleitung zur Installation und Weitergabe von Themes"
 
 #: ui/themes/tools/themeSection.js:602
-#, fuzzy
 msgid "Learn how to install and share themes"
 msgstr "So erstellen und teilen Sie benutzerdefinierte Designs"
 
@@ -1922,21 +1903,25 @@ msgstr "Keine passenden Apps gefunden"
 msgid "Media Controls"
 msgstr "Mediensteuerung"
 
+#
 #: utils/ui/MediaControls.js:424
 #, javascript-format
 msgid "Cover backdrop failed: %s"
 msgstr "Cover-Hintergrund fehlgeschlagen: %s"
 
+#
 #: utils/ui/ProgressSlider.js:283
 #, javascript-format
 msgid "Progress theme failed to draw: %s"
 msgstr "Fortschrittsdesign konnte nicht gezeichnet werden: %s"
 
+#
 #: utils/core/ThemeEngine.js:372
 #, javascript-format
 msgid "Could not install theme file: %s"
 msgstr "Designdatei konnte nicht installiert werden: %s"
 
+#
 #: utils/core/ThemeEngine.js:420
 #, javascript-format
 msgid "Could not export theme: %s"
@@ -1954,6 +1939,7 @@ msgstr ""
 msgid "Could not extract the archive"
 msgstr "Das Archiv konnte nicht entpackt werden"
 
+#
 #: utils/core/themeUtils.js:264
 #, javascript-format
 msgid "Failed to load theme %s: %s"
@@ -1963,6 +1949,7 @@ msgstr "Design %s konnte nicht geladen werden: %s"
 msgid "No theme folder found in archive"
 msgstr "Kein Designordner im Archiv gefunden"
 
+#
 #: utils/DefaultThemeInstaller.js:64
 #, javascript-format
 msgid "Default theme install failed: %s"
@@ -2000,6 +1987,7 @@ msgstr ""
 "Doppelklicken Sie auf das Albumcover im Popup, waehrend Musik abgespielt "
 "wird, um eine Instanz hier zu speichern."
 
+#
 #: prefs.js:261
 #, javascript-format
 msgid "%s via %s"
@@ -2009,11 +1997,13 @@ msgstr "%s ueber %s"
 msgid "renamed from"
 msgstr "umbenannt von"
 
+#
 #: prefs.js:281
 #, javascript-format
 msgid "Rename “%s”"
 msgstr "%s umbenennen"
 
+#
 #: prefs.js:305
 #, javascript-format
 msgid "Remove %s from saved instances"
@@ -2027,6 +2017,7 @@ msgstr "Anzeigename"
 msgid "Rename Instance"
 msgstr "Instanz umbenennen"
 
+#
 #: prefs.js:346
 #, javascript-format
 msgid ""
@@ -2044,6 +2035,7 @@ msgstr "Umbenennen"
 msgid "Saved Instances"
 msgstr "Gespeicherte Instanzen"
 
+#
 #: prefs.js:563
 #, javascript-format
 msgid "Browser: %s · Source: %s"
@@ -2052,6 +2044,10 @@ msgstr "Browser: %s · Quelle: %s"
 #: prefs.js:599
 msgid "Other Apps"
 msgstr "Andere Apps"
+
+#
+#~ msgid "Cover cache entry not removed: %s"
+#~ msgstr "Cover-Cache-Eintrag nicht entfernt: %s"
 
 #~ msgid "Could not connect to the session bus"
 #~ msgstr "Verbindung zum Sitzungs-Bus fehlgeschlagen"

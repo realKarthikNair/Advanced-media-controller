@@ -1230,3 +1230,11 @@ msgid "Font Size (px)"
 msgstr "Dimensione del carattere (px)"
 
 
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "Sostituisci la pallina del cursore con un'animazione GIF o WebP. Si applica automaticamente quando si seleziona un tema che include la propria pallina."
+
+msgid "Live Thumb Preview"
+msgstr "Anteprima in tempo reale del cursore"
+
+msgid "Built-in preset"
+msgstr "Preimpostazione integrata"

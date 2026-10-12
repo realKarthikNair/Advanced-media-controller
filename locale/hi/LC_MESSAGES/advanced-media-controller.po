@@ -504,3 +504,11 @@ msgstr "इमर्सिव टैब में प्रति-ऐप चय�
 msgid "Font Size (px)"
 msgstr "फ़ॉन्ट आकार (px)"
 
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "थंब बॉल को GIF या WebP ऐनिमेशन से बदलें। थंब के साथ आने वाली थीम चुनने पर यह अपने आप लागू हो जाता है।"
+
+msgid "Live Thumb Preview"
+msgstr "थंब का लाइव पूर्वावलोकन"
+
+msgid "Built-in preset"
+msgstr "अंतर्निहित प्रीसेट"

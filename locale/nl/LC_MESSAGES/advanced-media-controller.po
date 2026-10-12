@@ -1229,3 +1229,12 @@ msgstr "Lettergrootte (px)"
 
 msgid "Progress Bar"
 msgstr "Voortgangsbalk"
+
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "Vervang de schuifknop door een GIF- of WebP-animatie. Wordt automatisch toegepast wanneer een thema met een meegeleverde schuifknop wordt geselecteerd."
+
+msgid "Live Thumb Preview"
+msgstr "Livevoorbeeld van de schuifknop"
+
+msgid "Built-in preset"
+msgstr "Ingebouwde voorinstelling"

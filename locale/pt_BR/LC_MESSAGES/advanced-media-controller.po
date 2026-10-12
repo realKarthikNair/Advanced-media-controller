@@ -1229,3 +1229,12 @@ msgstr "Tamanho da fonte (px)"
 
 msgid "Progress Bar"
 msgstr "Barra de progresso"
+
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "Substitua a bolinha do controle deslizante por uma animação GIF ou WebP. Aplicado automaticamente ao selecionar um tema que inclua sua própria bolinha."
+
+msgid "Live Thumb Preview"
+msgstr "Pré-visualização ao vivo do controle deslizante"
+
+msgid "Built-in preset"
+msgstr "Predefinição integrada"

@@ -27,9 +27,9 @@ import {
 } from "../constants.js";
 
 const DOCS_URL =
-  "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEME_SYSTEM.md";
+  "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/main/THEME_SYSTEM.md";
 const SHARING_URL =
-  "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/alpha/THEMES.md";
+  "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/main/THEMES.md";
 
 const PRESET_MEDIA = Object.fromEntries(
   PRESET_GIFS.map((p) => [p.themeId, p.file]),

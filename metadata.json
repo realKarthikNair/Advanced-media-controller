@@ -9,26 +9,9 @@
   "gettext-domain": "advanced-media-controller",
   "name": "Advanced Media Controller",
   "settings-schema": "org.gnome.shell.extensions.advanced-media-controller",
-<<<<<<< HEAD
-  "shell-version": [
-    "45",
-    "46",
-    "47",
-    "48",
-    "49",
-    "50"
-  ],
-  "url": "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller",
-  "uuid": "advanced-media-controller@sanjai.com",
-  "version": 23,
-  "version-name": "6.5"
-}
-=======
   "shell-version": ["45", "46", "47", "48", "49", "50", "51"],
   "url": "https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller",
   "uuid": "advanced-media-controller@sanjai.com",
   "version": 31,
   "version-name": "6.6"
 }
-
->>>>>>> beta

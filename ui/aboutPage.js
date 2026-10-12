@@ -171,7 +171,7 @@ export function createAboutPage(extensionDirPath, settings) {
   );
   infoBox.append(
     new Gtk.Label({
-      label: _("Version 6.5"),
+      label: _("Version 6.6"),
       halign: Gtk.Align.START,
       css_classes: ["caption"],
     }),
@@ -425,7 +425,7 @@ export function createAboutPage(extensionDirPath, settings) {
     subtitle: _(
       "\u2022 Multi-instance browser support\n\u2022 Per-app rotating vinyl record album art\n" +
         "\u2022 Animated tonearm\n\u2022 Smooth animations\n\u2022 Double-click to toggle vinyl per app\n" +
-        "\u2022 Triple-click album art to show synced lyrics\n" +
+        "\u2022 Single-click album art to show synced lyrics\n" +
         "\u2022 Single-click lyrics panel to return to album art\n" +
         "\u2022 Lyrics synced to playback via lrclib.net\n" +
         "\u2022 Per-player lyrics toggle (each tab independent)\n" +

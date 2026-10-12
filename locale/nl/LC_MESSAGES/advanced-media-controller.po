@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.3\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
@@ -577,8 +577,8 @@ msgstr "Over"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Mooie moderne mediabediening met ondersteuning voor meerdere exemplaren"
 
-msgid "Version 6.5"
-msgstr "Versie 6.5"
+msgid "Version 6.6"
+msgstr "Versie 6.6"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "Moderne mediabediening met native GNOME-ontwerp"
@@ -929,3 +929,312 @@ msgstr "Gebruik een vet lettertype"
 
 msgid "Font for the artist-name label inside the popup player."
 msgstr "Lettertype voor het artiestnaametiket in de pop-upspeler"
+
+
+
+msgid "Clear Album Art Cache"
+msgstr "Albumhoescache wissen"
+
+msgid "Delete downloaded covers and generated backdrops, then fetch the current cover again"
+msgstr "Verwijdert gedownloade hoezen en gegenereerde achtergronden en haalt daarna de huidige hoes opnieuw op"
+
+msgid "Immersive Cover"
+msgstr "Immersieve hoes"
+
+msgid "Use the album art as the popup background with every control drawn on top. Replaces the square and vinyl covers."
+msgstr "Gebruik de albumhoes als achtergrond van de pop-up, met alle bedieningselementen erbovenop. Vervangt de vierkante hoes en de vinylhoes."
+
+msgid "Clicks to toggle immersive mode"
+msgstr "Klikken om immersieve modus te wisselen"
+
+msgid "Rapidly click the album art this many times to switch the immersive cover on or off for the current app"
+msgstr "Klik zo vaak snel op de albumhoes om de immersieve hoes voor de huidige app in of uit te schakelen"
+
+msgid "Lyrics – Font Family"
+msgstr "Songteksten – Lettertypefamilie"
+
+msgid "Font used for the synced lyrics. Default uses the system interface font."
+msgstr "Lettertype voor de gesynchroniseerde songteksten. Standaard wordt het systeemlettertype gebruikt."
+
+msgid "Immersive"
+msgstr "Immersief"
+
+msgid "Per-App Immersive Cover"
+msgstr "Immersieve hoes per app"
+
+msgid "Force the immersive cover on or off for a single app. Apps left on Default follow the global switch in Popup Player. Changes made by clicking the album art in the popup show up here too."
+msgstr "Forceer de immersieve hoes aan of uit voor één app. Apps die op Standaard staan, volgen de globale schakelaar in de Pop-upspeler. Wijzigingen die je maakt door in de pop-up op de albumhoes te klikken, verschijnen hier ook."
+
+msgid "Default"
+msgstr "Standaard"
+
+msgid "On"
+msgstr "Aan"
+
+msgid "Preview"
+msgstr "Voorbeeld"
+
+msgid "Drag the slider to preview any playback position"
+msgstr "Sleep de schuifregelaar om een voorbeeld van elke afspeelpositie te bekijken"
+
+msgid "Slider Style"
+msgstr "Stijl van schuifregelaar"
+
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr "Wissel tussen de Cairo-renderer met thema's en de standaard GTK-schuifregelaar"
+
+msgid "Use Native GTK Slider"
+msgstr "Standaard GTK-schuifregelaar gebruiken"
+
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr "Volgt automatisch de kleur van het systeemthema; schakelt aangepaste thema's uit"
+
+msgid "Themes"
+msgstr "Thema's"
+
+msgid "Choose a built-in theme or install a custom one"
+msgstr "Kies een ingebouwd thema of installeer een aangepast thema"
+
+msgid "Built-in"
+msgstr "Ingebouwd"
+
+msgid "Export theme"
+msgstr "Thema exporteren"
+
+msgid "Could not export theme: %s"
+msgstr "Kan thema niet exporteren: %s"
+
+msgid "Cover cache entry not removed: %s"
+msgstr "Item in hoescache niet verwijderd: %s"
+
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "Thema \"%s\" kon de knop niet tekenen: %s"
+
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "Thema \"%s\" kon niet tekenen: %s"
+
+msgid "The server returned an empty response. Check the URL."
+msgstr "De server gaf een leeg antwoord. Controleer de URL."
+
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr "Kan het archief niet uitpakken. Controleer of ‘unzip’ of ‘tar’ is geïnstalleerd."
+
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr "Geen thema gevonden. De map moet een .theme.js-bestand bevatten."
+
+msgid "No theme folder found in archive"
+msgstr "Geen thema-map gevonden in archief"
+
+msgid "Default theme install failed: %s"
+msgstr "Installatie van standaardthema mislukt: %s"
+
+msgid "Could not install theme file: %s"
+msgstr "Kan themabestand niet installeren: %s"
+
+msgid "No theme found"
+msgstr "Geen thema gevonden"
+
+msgid "Could not extract the archive"
+msgstr "Kan het archief niet uitpakken"
+
+msgid "Failed to load theme %s: %s"
+msgstr "Laden van thema %s mislukt: %s"
+
+msgid "Cover backdrop failed: %s"
+msgstr "Hoesachtergrond mislukt: %s"
+
+msgid "Progress theme failed to draw: %s"
+msgstr "Voortgangsthema kon niet tekenen: %s"
+
+msgid "Remove theme"
+msgstr "Thema verwijderen"
+
+msgid "Theme info"
+msgstr "Thema-informatie"
+
+msgid "Install Themes"
+msgstr "Thema's installeren"
+
+msgid "Install Theme Folder"
+msgstr "Thema-map installeren"
+
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr "Map met een .theme.js-bestand (en optioneel metadata.json)"
+
+msgid "Choose a theme folder"
+msgstr "Kies een thema-map"
+
+msgid "Install failed"
+msgstr "Installatie mislukt"
+
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "De map moet een .theme.js-bestand en een metadata.json bevatten."
+
+msgid "Install .theme.js File"
+msgstr ".theme.js-bestand installeren"
+
+msgid "Single-file theme without metadata"
+msgstr "Thema uit één bestand zonder metadata"
+
+msgid "Install from URL"
+msgstr "Installeren vanaf URL"
+
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr "GitHub, Codeberg, GitLab — repo, submap of ruwe .theme.js"
+
+msgid "Listing files…"
+msgstr "Bestanden worden weergegeven…"
+
+msgid "Downloading…"
+msgstr "Downloaden…"
+
+msgid "Extracting…"
+msgstr "Uitpakken…"
+
+msgid "Installing…"
+msgstr "Installeren…"
+
+msgid "Done"
+msgstr "Klaar"
+
+msgid "Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr "Plak de URL van een GitHub-, Codeberg- of GitLab-repo, submap of direct .theme.js-bestand."
+
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+msgid "Install"
+msgstr "Installeren"
+
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr "URL niet herkend. Plak een GitHub-, Codeberg- of GitLab-link."
+
+msgid "Starting…"
+msgstr "Starten…"
+
+msgid "Download failed: %s"
+msgstr "Downloaden mislukt: %s"
+
+msgid "Create New Theme"
+msgstr "Nieuw thema maken"
+
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "Sla een .theme.js-startsjabloon op in de themamap"
+
+msgid "Could not create the theme"
+msgstr "Kan het thema niet maken"
+
+msgid "Theme file created"
+msgstr "Themabestand gemaakt"
+
+msgid "Edit the file to create your custom theme:\n%s"
+msgstr "Bewerk het bestand om je eigen thema te maken:\n%s"
+
+msgid "Open Folder"
+msgstr "Map openen"
+
+msgid "OK"
+msgstr "OK"
+
+msgid "Open Themes Folder"
+msgstr "Themamap openen"
+
+msgid "Theme Authoring Guide"
+msgstr "Handleiding voor thema's maken"
+
+msgid "How to create and share custom themes"
+msgstr "Zo maak en deel je aangepaste thema's"
+
+msgid "Theme Installation & Sharing Guide"
+msgstr "Handleiding voor installeren en delen van thema's"
+
+msgid "Custom Animation"
+msgstr "Aangepaste animatie"
+
+msgid "Upload GIF / WebP"
+msgstr "GIF / WebP uploaden"
+
+msgid "None selected"
+msgstr "Niets geselecteerd"
+
+msgid "Clear Animated Thumb"
+msgstr "Geanimeerde knop wissen"
+
+msgid "Revert to the theme’s default thumb ball"
+msgstr "Terug naar de standaardknop van het thema"
+
+msgid "Find More Stickers"
+msgstr "Meer stickers zoeken"
+
+msgid "Browse animated stickers on GIPHY"
+msgstr "Bekijk geanimeerde stickers op GIPHY"
+
+msgid "Bar Colour"
+msgstr "Balkkleur"
+
+msgid "Applied by themes that respect the bar colour setting"
+msgstr "Toegepast door thema's die de balkkleurinstelling respecteren"
+
+msgid "Custom Bar Colour"
+msgstr "Aangepaste balkkleur"
+
+msgid "Click the swatch to open the colour picker"
+msgstr "Klik op het kleurvlak om de kleurkiezer te openen"
+
+msgid "Use System Accent Colour"
+msgstr "Systeemaccentkleur gebruiken"
+
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "Volg de GNOME-accentkleur uit Instellingen → Uiterlijk"
+
+msgid "Reset"
+msgstr "Resetten"
+
+msgid "Reset to Defaults"
+msgstr "Standaardwaarden herstellen"
+
+msgid "Revert to Default theme, disable animated thumb, restore GNOME Blue or you're system accent color"
+msgstr "Terug naar het standaardthema, schakelt de geanimeerde knop uit en herstelt GNOME-blauw of je systeemaccentkleur"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "Demon Slayer-thema's"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "Je kunt hier Demon Slayer-thema's downloaden"
+msgid "Colour Presets"
+msgstr "Kleurvoorinstellingen"
+
+msgid "Danger Zone"
+msgstr "Gevarenzone"
+
+msgid "Reset extension settings to their default values"
+msgstr "Zet de extensie-instellingen terug naar hun standaardwaarden"
+
+msgid "Reset All Settings"
+msgstr "Alle instellingen resetten"
+
+msgid "This action cannot be undone"
+msgstr "Deze actie kan niet ongedaan worden gemaakt"
+
+msgid "Enable for all apps"
+msgstr "Voor alle apps inschakelen"
+
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr "Keuzes per app op het tabblad Immersief hebben voorrang op deze schakelaar"
+
+msgid "Font Size (px)"
+msgstr "Lettergrootte (px)"
+
+msgid "Progress Bar"
+msgstr "Voortgangsbalk"
+
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "Vervang de schuifknop door een GIF- of WebP-animatie. Wordt automatisch toegepast wanneer een thema met een meegeleverde schuifknop wordt geselecteerd."
+
+msgid "Live Thumb Preview"
+msgstr "Livevoorbeeld van de schuifknop"
+
+msgid "Built-in preset"
+msgstr "Ingebouwde voorinstelling"

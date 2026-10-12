@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.3\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
@@ -577,8 +577,8 @@ msgstr "பற்றி"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "பல நிகழ்வு ஆதரவுடன் அழகான நவீன மீடியா கட்டுப்பாடுகள்"
 
-msgid "Version 6.5"
-msgstr "பதிப்பு 6.5"
+msgid "Version 6.6"
+msgstr "பதிப்பு 6.6"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "நேட்டிவ் GNOME வடிவமைப்புடன் நவீன மீடியா கட்டுப்பாடுகள்"
@@ -929,3 +929,313 @@ msgstr "தடித்த எழுத்துருவைப் பயன்�
 
 msgid "Font for the artist-name label inside the popup player."
 msgstr "பாப்அப் பிளேயரில் கலைஞர் பெயர் லேபலுக்கான எழுத்துரு"
+
+
+
+msgid "Clear Album Art Cache"
+msgstr "ஆல்பம் கவர் தற்காலிகச் சேமிப்பை அழி"
+
+msgid "Delete downloaded covers and generated backdrops, then fetch the current cover again"
+msgstr "பதிவிறக்கிய கவர்களையும் உருவாக்கிய பின்னணிகளையும் நீக்கி, தற்போதைய கவரை மீண்டும் பெறு"
+
+msgid "Immersive Cover"
+msgstr "முழுக்கவர் (இமர்சிவ்)"
+
+msgid "Use the album art as the popup background with every control drawn on top. Replaces the square and vinyl covers."
+msgstr "ஆல்பம் கவரை பாப்அப் பின்னணியாகப் பயன்படுத்தி, அனைத்து கட்டுப்பாடுகளையும் அதன் மேல் காட்டும். சதுர மற்றும் வினைல் கவர்களுக்குப் பதிலாக அமையும்."
+
+msgid "Clicks to toggle immersive mode"
+msgstr "இமர்சிவ் பயன்முறையை மாற்ற கிளிக்குகள்"
+
+msgid "Rapidly click the album art this many times to switch the immersive cover on or off for the current app"
+msgstr "தற்போதைய செயலிக்கு இமர்சிவ் கவரை இயக்க அல்லது நிறுத்த, ஆல்பம் கவரை இத்தனை முறை விரைவாகக் கிளிக் செய்யவும்"
+
+msgid "Lyrics – Font Family"
+msgstr "பாடல் வரிகள் – எழுத்துரு குடும்பம்"
+
+msgid "Font used for the synced lyrics. Default uses the system interface font."
+msgstr "ஒத்திசைந்த பாடல் வரிகளுக்கான எழுத்துரு. இயல்பாக கணினி இடைமுக எழுத்துருவைப் பயன்படுத்தும்."
+
+msgid "Immersive"
+msgstr "இமர்சிவ்"
+
+msgid "Per-App Immersive Cover"
+msgstr "செயலி வாரியான இமர்சிவ் கவர்"
+
+msgid "Force the immersive cover on or off for a single app. Apps left on Default follow the global switch in Popup Player. Changes made by clicking the album art in the popup show up here too."
+msgstr "ஒரு செயலிக்கு இமர்சிவ் கவரை கட்டாயமாக இயக்கு அல்லது நிறுத்து. இயல்புநிலையில் விடப்பட்ட செயலிகள் பாப்அப் பிளேயரில் உள்ள பொது சுவிட்சைப் பின்பற்றும். பாப்அப்பில் ஆல்பம் கவரைக் கிளிக் செய்து செய்யும் மாற்றங்களும் இங்கே தோன்றும்."
+
+msgid "Default"
+msgstr "இயல்புநிலை"
+
+msgid "On"
+msgstr "இயக்கம்"
+
+msgid "Preview"
+msgstr "முன்னோட்டம்"
+
+msgid "Drag the slider to preview any playback position"
+msgstr "எந்தவொரு இயக்க நிலையையும் முன்னோட்டமிட ஸ்லைடரை இழுக்கவும்"
+
+msgid "Slider Style"
+msgstr "ஸ்லைடர் பாணி"
+
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr "தீம் செய்யப்பட்ட Cairo ரெண்டரருக்கும் இயல்பான GTK ஸ்லைடருக்கும் இடையே மாறவும்"
+
+msgid "Use Native GTK Slider"
+msgstr "இயல்பான GTK ஸ்லைடரைப் பயன்படுத்து"
+
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr "கணினி தீம் நிறத்தை தானாகப் பின்பற்றும்; தனிப்பயன் தீம்களை முடக்கும்"
+
+msgid "Themes"
+msgstr "தீம்கள்"
+
+msgid "Choose a built-in theme or install a custom one"
+msgstr "உள்ளமைந்த தீமைத் தேர்ந்தெடுக்கவும் அல்லது தனிப்பயன் தீமை நிறுவவும்"
+
+msgid "Built-in"
+msgstr "உள்ளமைந்த"
+
+msgid "Export theme"
+msgstr "தீமை ஏற்றுமதி செய்"
+
+msgid "Could not export theme: %s"
+msgstr "தீமை ஏற்றுமதி செய்ய இயலவில்லை: %s"
+
+msgid "Cover cache entry not removed: %s"
+msgstr "கவர் தற்காலிகச் சேமிப்பு உள்ளீடு நீக்கப்படவில்லை: %s"
+
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "\"%s\" தீம் தம்பை வரைவதில் தோல்வியடைந்தது: %s"
+
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "\"%s\" தீம் வரைவதில் தோல்வியடைந்தது: %s"
+
+msgid "The server returned an empty response. Check the URL."
+msgstr "சர்வர் வெற்று பதிலை அளித்தது. URL ஐச் சரிபார்க்கவும்."
+
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr "காப்பகத்தைப் பிரித்தெடுக்க இயலவில்லை. 'unzip' அல்லது 'tar' நிறுவப்பட்டுள்ளதா எனச் சரிபார்க்கவும்."
+
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr "தீம் எதுவும் கிடைக்கவில்லை. கோப்புறையில் .theme.js கோப்பு இருக்க வேண்டும்."
+
+msgid "No theme folder found in archive"
+msgstr "காப்பகத்தில் தீம் கோப்புறை எதுவும் கிடைக்கவில்லை"
+
+msgid "Default theme install failed: %s"
+msgstr "இயல்புநிலை தீம் நிறுவல் தோல்வியடைந்தது: %s"
+
+msgid "Could not install theme file: %s"
+msgstr "தீம் கோப்பை நிறுவ இயலவில்லை: %s"
+
+msgid "No theme found"
+msgstr "தீம் எதுவும் கிடைக்கவில்லை"
+
+msgid "Could not extract the archive"
+msgstr "காப்பகத்தைப் பிரித்தெடுக்க இயலவில்லை"
+
+msgid "Failed to load theme %s: %s"
+msgstr "தீம் %s ஐ ஏற்றுவதில் தோல்வி: %s"
+
+msgid "Cover backdrop failed: %s"
+msgstr "கவர் பின்னணி தோல்வியடைந்தது: %s"
+
+msgid "Progress theme failed to draw: %s"
+msgstr "முன்னேற்ற தீம் வரைவதில் தோல்வியடைந்தது: %s"
+
+msgid "Remove theme"
+msgstr "தீமை அகற்று"
+
+msgid "Theme info"
+msgstr "தீம் தகவல்"
+
+msgid "Install Themes"
+msgstr "தீம்களை நிறுவு"
+
+msgid "Install Theme Folder"
+msgstr "தீம் கோப்புறையை நிறுவு"
+
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr ".theme.js கோப்பு (மற்றும் விருப்பமான metadata.json) உள்ள கோப்புறை"
+
+msgid "Choose a theme folder"
+msgstr "தீம் கோப்புறையைத் தேர்ந்தெடுக்கவும்"
+
+msgid "Install failed"
+msgstr "நிறுவல் தோல்வியடைந்தது"
+
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "கோப்புறையில் .theme.js கோப்பும் metadata.json கோப்பும் இருக்க வேண்டும்."
+
+msgid "Install .theme.js File"
+msgstr ".theme.js கோப்பை நிறுவு"
+
+msgid "Single-file theme without metadata"
+msgstr "மெட்டாடேட்டா இல்லாத ஒற்றைக் கோப்பு தீம்"
+
+msgid "Install from URL"
+msgstr "URL இலிருந்து நிறுவு"
+
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr "GitHub, Codeberg, GitLab — ரெபோ, துணைக் கோப்புறை, அல்லது raw .theme.js"
+
+msgid "Listing files…"
+msgstr "கோப்புகள் பட்டியலிடப்படுகின்றன…"
+
+msgid "Downloading…"
+msgstr "பதிவிறக்குகிறது…"
+
+msgid "Extracting…"
+msgstr "பிரித்தெடுக்கிறது…"
+
+msgid "Installing…"
+msgstr "நிறுவுகிறது…"
+
+msgid "Done"
+msgstr "முடிந்தது"
+
+msgid "Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr "GitHub, Codeberg அல்லது GitLab ரெபோ, துணைக் கோப்புறை அல்லது நேரடி .theme.js URL ஐ ஒட்டவும்."
+
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+msgid "Install"
+msgstr "நிறுவு"
+
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr "அடையாளம் தெரியாத URL. GitHub, Codeberg அல்லது GitLab இணைப்பை ஒட்டவும்."
+
+msgid "Starting…"
+msgstr "தொடங்குகிறது…"
+
+msgid "Download failed: %s"
+msgstr "பதிவிறக்கம் தோல்வியடைந்தது: %s"
+
+msgid "Create New Theme"
+msgstr "புதிய தீமை உருவாக்கு"
+
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "தொடக்க .theme.js டெம்ப்ளேட்டை தீம்கள் கோப்புறையில் சேமி"
+
+msgid "Could not create the theme"
+msgstr "தீமை உருவாக்க இயலவில்லை"
+
+msgid "Theme file created"
+msgstr "தீம் கோப்பு உருவாக்கப்பட்டது"
+
+msgid "Edit the file to create your custom theme:\n%s"
+msgstr "உங்கள் தனிப்பயன் தீமை உருவாக்க கோப்பைத் திருத்தவும்:\n%s"
+
+msgid "Open Folder"
+msgstr "கோப்புறையைத் திற"
+
+msgid "OK"
+msgstr "சரி"
+
+msgid "Open Themes Folder"
+msgstr "தீம்கள் கோப்புறையைத் திற"
+
+msgid "Theme Authoring Guide"
+msgstr "தீம் உருவாக்க வழிகாட்டி"
+
+msgid "How to create and share custom themes"
+msgstr "தனிப்பயன் தீம்களை உருவாக்கிப் பகிர்வது எப்படி"
+
+msgid "Theme Installation & Sharing Guide"
+msgstr "தீம் நிறுவல் மற்றும் பகிர்வு வழிகாட்டி"
+
+msgid "Custom Animation"
+msgstr "தனிப்பயன் அனிமேஷன்"
+
+msgid "Upload GIF / WebP"
+msgstr "GIF / WebP பதிவேற்று"
+
+msgid "None selected"
+msgstr "எதுவும் தேர்ந்தெடுக்கப்படவில்லை"
+
+msgid "Clear Animated Thumb"
+msgstr "அனிமேட்டட் தம்பை அழி"
+
+msgid "Revert to the theme’s default thumb ball"
+msgstr "தீமின் இயல்புநிலை தம்ப் பந்துக்குத் திரும்பு"
+
+msgid "Find More Stickers"
+msgstr "மேலும் ஸ்டிக்கர்களைக் கண்டறி"
+
+msgid "Browse animated stickers on GIPHY"
+msgstr "GIPHY இல் அனிமேட்டட் ஸ்டிக்கர்களை உலாவு"
+
+msgid "Bar Colour"
+msgstr "பட்டை நிறம்"
+
+msgid "Applied by themes that respect the bar colour setting"
+msgstr "பட்டை நிற அமைப்பை மதிக்கும் தீம்களால் பயன்படுத்தப்படும்"
+
+msgid "Custom Bar Colour"
+msgstr "தனிப்பயன் பட்டை நிறம்"
+
+msgid "Click the swatch to open the colour picker"
+msgstr "நிறத் தேர்வியைத் திறக்க நிற மாதிரியைக் கிளிக் செய்யவும்"
+
+msgid "Use System Accent Colour"
+msgstr "கணினி அழுத்த நிறத்தைப் பயன்படுத்து"
+
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "அமைப்புகள் → தோற்றம் என்பதிலுள்ள GNOME அழுத்த நிறத்தைப் பின்பற்று"
+
+msgid "Reset"
+msgstr "மீட்டமை"
+
+msgid "Reset to Defaults"
+msgstr "இயல்புநிலைகளுக்கு மீட்டமை"
+
+msgid "Revert to Default theme, disable animated thumb, restore GNOME Blue or you're system accent color"
+msgstr "இயல்புநிலை தீமுக்குத் திரும்பி, அனிமேட்டட் தம்பை முடக்கி, GNOME நீலம் அல்லது உங்கள் கணினி அழுத்த நிறத்தை மீட்டெடு"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "டெமன் ஸ்லேயர் தீம்கள்"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "டெமன் ஸ்லேயர் தீம்களை இங்கிருந்து பெறலாம்"
+
+msgid "Colour Presets"
+msgstr "நிற முன்னமைவுகள்"
+
+msgid "Danger Zone"
+msgstr "ஆபத்து மண்டலம்"
+
+msgid "Reset extension settings to their default values"
+msgstr "நீட்சி அமைப்புகளை அவற்றின் இயல்புநிலை மதிப்புகளுக்கு மீட்டமை"
+
+msgid "Reset All Settings"
+msgstr "அனைத்து அமைப்புகளையும் மீட்டமை"
+
+msgid "This action cannot be undone"
+msgstr "இந்தச் செயலைச் செயல்தவிர்க்க முடியாது"
+
+msgid "Enable for all apps"
+msgstr "அனைத்து செயலிகளுக்கும் இயக்கு"
+
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr "இமர்சிவ் தாவலில் உள்ள செயலி வாரியான தேர்வுகள் இந்த சுவிட்சை விட முன்னுரிமை பெறும்"
+
+msgid "Font Size (px)"
+msgstr "எழுத்துரு அளவு (px)"
+
+msgid "Progress Bar"
+msgstr "முன்னேற்றப் பட்டை"
+
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "தம்ப் பந்துக்குப் பதிலாக GIF அல்லது WebP அனிமேஷனைப் பயன்படுத்தவும். தம்ப் இணைக்கப்பட்டுள்ள தீமைத் தேர்ந்தெடுக்கும்போது தானாகவே பயன்படுத்தப்படும்."
+
+msgid "Live Thumb Preview"
+msgstr "தம்பின் நேரடி முன்னோட்டம்"
+
+msgid "Built-in preset"
+msgstr "உள்ளமைக்கப்பட்ட முன்னமைவு"

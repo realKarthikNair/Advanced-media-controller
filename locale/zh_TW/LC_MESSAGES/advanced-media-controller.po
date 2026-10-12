@@ -1,8 +1,9 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.2\n"
-"Report-Msgid-Bugs-To: https://codeberg.org/Sanjai-Shaarugesh/Advance-media-controller/issues\n"
-"POT-Creation-Date: 2026-03-12 20:33+0530\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
+"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-"
+"controller/issues\n"
+"POT-Creation-Date: 2026-10-12 09:41+0530\n"
 "PO-Revision-Date: 2026-03-19 00:00+0000\n"
 "Last-Translator: Sanjai Shaarugesh <sanjai.shaarugesh@gmail.com>\n"
 "Language-Team: Traditional Chinese\n"
@@ -12,89 +13,531 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
 
+#: ui/aboutPage.js:81
+msgid "About"
+msgstr "關於"
+
+#: ui/aboutPage.js:91
+msgid "Danger Zone"
+msgstr ""
+
+#: ui/aboutPage.js:92
+msgid "Reset extension settings to their default values"
+msgstr ""
+
+#: ui/aboutPage.js:96
+msgid "Reset All Settings"
+msgstr ""
+
+#: ui/aboutPage.js:97
+msgid "This action cannot be undone"
+msgstr ""
+
+#: ui/aboutPage.js:105 ui/aboutPage.js:118 ui/appearancePage.js:534
+#: ui/appearancePage.js:567 ui/themes/progressBarPage.js:162
+msgid "Reset"
+msgstr ""
+
+#: ui/aboutPage.js:110
+msgid "Reset Settings?"
+msgstr ""
+
+#: ui/aboutPage.js:112
+msgid "Are you sure you want to restore all settings to their default values?"
+msgstr ""
+
+#: ui/aboutPage.js:117 ui/appearancePage.js:566
+#: ui/themes/tools/themeSection.js:281 ui/themes/tools/themeSection.js:414
+#: prefs.js:350
+msgid "Cancel"
+msgstr "取消"
+
+#: ui/aboutPage.js:134 ui/aboutPage.js:167 prefs.js:118
 msgid "Advanced Media Controller"
 msgstr "進階媒體控制器"
 
+#: ui/aboutPage.js:136
+msgid "Beautiful and modern media controls with multi-instance support"
+msgstr "支援多重實例的美觀現代媒體控制"
+
+#: ui/aboutPage.js:174
+msgid "Version 6.6"
+msgstr "版本 6.6"
+
+#: ui/aboutPage.js:181
+msgid "Modern media controls with native GNOME design"
+msgstr "採用原生GNOME設計的現代媒體控制"
+
+#: ui/aboutPage.js:195
+msgid "Extension Links"
+msgstr "擴充功能連結"
+
+#: ui/aboutPage.js:196 ui/aboutPage.js:201
+msgid "Source code, issues, and contributions"
+msgstr "原始碼、問題和貢獻"
+
+#: ui/aboutPage.js:200
+msgid "View on codeberg"
+msgstr "在codeberg上檢視"
+
+#: ui/aboutPage.js:219
+msgid "Ko-fi"
+msgstr ""
+
+#: ui/aboutPage.js:220
+msgid "Support development with Ko-fi"
+msgstr "透過小額捐贈支援開發"
+
+#: ui/aboutPage.js:224
+msgid "☕ Support via Ko-fi – scan the QR code!"
+msgstr "☕ 請我喝杯咖啡來支持 - 掃描 QR 碼！"
+
+#: ui/aboutPage.js:225
+msgid "Scan QR code to open Ko-fi"
+msgstr "援描 QR 碼開啟「請我喝和咖啡」頁面"
+
+#: ui/aboutPage.js:228
+msgid "Liberapay"
+msgstr ""
+
+#: ui/aboutPage.js:229
+msgid "Support via Liberapay — recurring donations"
+msgstr ""
+
+#: ui/aboutPage.js:233
+msgid "♥ Support via Liberapay – scan the QR code!"
+msgstr "☕ 請我喝杯咖啡來支持 - 掃描 QR 碼！"
+
+#: ui/aboutPage.js:234
+msgid "Scan QR code to open Liberapay"
+msgstr "援描 QR 碼開啟「請我喝和咖啡」頁面"
+
+#: ui/aboutPage.js:237
+msgid "Buy Me a Coffee"
+msgstr "☕ 請我喝一杯咋咖啡"
+
+#: ui/aboutPage.js:238
+msgid "Support development with a small donation"
+msgstr "透過小額捐贈支援開發"
+
+#: ui/aboutPage.js:242
+msgid "☕ Support via Buy Me a Coffee – scan the QR code!"
+msgstr "☕ 請我喝杯咖啡來支持 - 掃描 QR 碼！"
+
+#: ui/aboutPage.js:243
+msgid "Scan QR code to open Buy Me a Coffee"
+msgstr "援描 QR 碼開啟「請我喝和咖啡」頁面"
+
+#: ui/aboutPage.js:263
+msgid "Donation Platform"
+msgstr "捐款平台"
+
+#: ui/aboutPage.js:264
+msgid "Switch to see the QR code for each platform"
+msgstr "切換以查看每個平台的QR碼"
+
+#: ui/aboutPage.js:302
+msgid "Donation Address"
+msgstr "捐贈地址"
+
+#: ui/aboutPage.js:316
+msgid "Donation address"
+msgstr "捐贈地址"
+
+#: ui/aboutPage.js:349
+msgid "Support Development"
+msgstr "支持開發"
+
+#: ui/aboutPage.js:350
+msgid "Choose your preferred donation platform"
+msgstr "選擇您首選的捐款平台"
+
+#: ui/aboutPage.js:402
+msgid "License & Credits"
+msgstr "授權與致謝"
+
+#: ui/aboutPage.js:403
+msgid "Open source software information"
+msgstr "開放原始碼軟體資訊"
+
+#: ui/aboutPage.js:406
+msgid "Open Source License"
+msgstr "開放原始碼授權"
+
+#: ui/aboutPage.js:407
+msgid "GPL-3.0 License - Free and open source software"
+msgstr "GPL-3.0授權 - 自由開放原始碼軟體"
+
+#: ui/aboutPage.js:414
+msgid "Media Data Sources"
+msgstr "媒體資料來源"
+
+#: ui/aboutPage.js:416
+msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
+msgstr "MPRIS D-Bus介面 - 標準媒體播放器遠端介面"
+
+#: ui/aboutPage.js:424
+msgid "Key Features"
+msgstr "主要功能"
+
+#: ui/aboutPage.js:426
+msgid ""
+"• Multi-instance browser support\n"
+"• Per-app rotating vinyl record album art\n"
+"• Animated tonearm\n"
+"• Smooth animations\n"
+"• Double-click to toggle vinyl per app\n"
+"• Single-click album art to show synced lyrics\n"
+"• Single-click lyrics panel to return to album art\n"
+"• Lyrics synced to playback via lrclib.net\n"
+"• Per-player lyrics toggle (each tab independent)\n"
+"• All seen apps remembered — re-enable any time"
+msgstr ""
+
+#: ui/appearancePage.js:40
+msgid "When ON the colour is inherited from the Shell theme"
+msgstr ""
+
+#: ui/appearancePage.js:46
+msgid "Pick a custom text colour"
+msgstr ""
+
+#: ui/appearancePage.js:96
+msgid "Inherit"
+msgstr "繼承"
+
+#
+#: ui/appearancePage.js:113
+#, javascript-format
+msgid "Default (%s)"
+msgstr ""
+
+#: ui/appearancePage.js:124
+msgid "Font Family"
+msgstr "字型家族"
+
+#: ui/appearancePage.js:125
+msgid "Default uses the Shell / GTK theme font"
+msgstr "預設使用 Shell / GTK 主題字型"
+
+#: ui/appearancePage.js:158
+msgid "Search fonts…"
+msgstr "搜尋應用程式"
+
+#: ui/appearancePage.js:318
+msgid "Font Size (px)"
+msgstr "圖示大小 (px)"
+
+#: ui/appearancePage.js:332
+msgid "Bold"
+msgstr "粗體"
+
+#: ui/appearancePage.js:333
+msgid "Use bold font weight"
+msgstr "使用粗體字重"
+
+#: ui/appearancePage.js:339
+msgid "Text Colour"
+msgstr "文字顏色"
+
+#: ui/appearancePage.js:340
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "「繼承」會使用 Shell 主題顏色"
+
+#: ui/appearancePage.js:350
+msgid "Appearance"
+msgstr "外觀"
+
+#: ui/appearancePage.js:357
+msgid "Panel Label – Font Family"
+msgstr "面板標籤 – 字型家族"
+
+#: ui/appearancePage.js:359
+msgid ""
+"Font used for the track / artist text shown in the top panel bar. Changes "
+"apply immediately."
+msgstr "用於頂部面板列中曲目 / 藝人文字的字型。變更會立即生效。"
+
+#: ui/appearancePage.js:372
+msgid "Panel App Icon"
+msgstr "面板應用程式圖示"
+
+#: ui/appearancePage.js:373
+msgid "Size of the application icon displayed in the top panel."
+msgstr "顯示於頂部面板中的應用程式圖示大小。"
+
+#: ui/appearancePage.js:378
+msgid "Icon Size (px)"
+msgstr "圖示大小 (px)"
+
+#: ui/appearancePage.js:379
+msgid "12–32 px. Takes effect immediately."
+msgstr "12–32 px。變更會立即生效。"
+
+#: ui/appearancePage.js:399
+msgid "Popup – Track Title Font Family"
+msgstr "彈出視窗 – 曲目標題字型家族"
+
+#: ui/appearancePage.js:401
+msgid "Font for the large track-title label inside the popup player."
+msgstr "用於彈出播放器中大型曲目標題標籤的字型。"
+
+#: ui/appearancePage.js:415
+msgid "Popup – Artist Name Font Family"
+msgstr "彈出視窗 – 藝人名稱字型家族"
+
+#: ui/appearancePage.js:417
+msgid "Font for the artist-name label inside the popup player."
+msgstr "彈出播放器中藝術家名稱標籤的字體"
+
+#: ui/appearancePage.js:429
+msgid "Lyrics – Font Family"
+msgstr "面板標籤 – 字型家族"
+
+#: ui/appearancePage.js:431
+msgid ""
+"Font used for the synced lyrics. Default uses the system interface font."
+msgstr ""
+
+#: ui/appearancePage.js:439
+msgid "Player-Tab Icons"
+msgstr "播放器分頁圖示"
+
+#: ui/appearancePage.js:441
+msgid ""
+"Icon sizes and style used in the player-switcher tabs at the top of the "
+"popup. Set sizes to 0 to follow the system / Shell-theme default. Changes "
+"apply immediately."
+msgstr ""
+"用於彈出視窗頂部播放器切換分頁的圖示大小與樣式。將大小設為 0 可使用系統 / "
+"Shell 主題預設值。變更會立即生效。"
+
+#: ui/appearancePage.js:449
+msgid "Monochrome Icons"
+msgstr "單色圖示"
+
+#: ui/appearancePage.js:451
+msgid ""
+"Show app icons in monochrome (symbolic style) instead of colour. Symbolic "
+"icons match the panel text colour and adapt to light / dark themes. Apps "
+"without a symbolic variant are desaturated automatically."
+msgstr ""
+"以單色（符號樣式）而非彩色顯示應用程式圖示。符號圖示會符合面板文字顏色，並適"
+"應淺色 / 深色主題。沒有符號版本的應用程式會自動降低飽和度。"
+
+#: ui/appearancePage.js:465
+msgid "System default sizes"
+msgstr "系統預設大小"
+
+#: ui/appearancePage.js:467
+msgid ""
+"Multi-tab icons default to 18 px; the single large icon defaults to 28 px. "
+"Setting 0 restores the system default for that slot."
+msgstr ""
+"多分頁圖示預設為 18 px；單一大型圖示預設為 28 px。設為 0 可還原該位置的系統預"
+"設值。"
+
+#: ui/appearancePage.js:482
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "多播放器分頁圖示大小 (px)"
+
+#: ui/appearancePage.js:483
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = 系統預設值 (18 px)，範圍 12–32 px"
+
+#: ui/appearancePage.js:501
+msgid "Single-player Icon Size (px)"
+msgstr "單一播放器圖示大小 (px)"
+
+#: ui/appearancePage.js:502
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = 系統預設值 (28 px)，範圍 16–48 px"
+
+#: ui/appearancePage.js:520
+msgid "Reset Appearance"
+msgstr "重設外觀"
+
+#: ui/appearancePage.js:522
+msgid ""
+"To restore all appearance defaults, use the Reset All Settings button on the "
+"About page."
+msgstr "若要還原所有外觀預設值，請使用「關於」頁面中的「重設所有設定」按鈕。"
+
+#: ui/appearancePage.js:528
+msgid "Reset appearance defaults"
+msgstr "重設外觀預設值"
+
+#: ui/appearancePage.js:529
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "清除所有字型、顏色與圖示大小覆寫設定"
+
+#: ui/appearancePage.js:561
+msgid "Reset Appearance?"
+msgstr "重設外觀"
+
+#: ui/appearancePage.js:562
+msgid "Restore font, colour and icon-size settings to their defaults?"
+msgstr "清除所有字型、顏色與圖示大小覆寫設定"
+
+#: ui/generalPage.js:14
 msgid "General"
 msgstr "一般"
 
+#: ui/generalPage.js:20
 msgid "Panel Placement"
 msgstr "面板位置"
 
+#: ui/generalPage.js:21
 msgid "Where the indicator sits in the top bar"
 msgstr "指示器在頂部列中的位置"
 
+#: ui/generalPage.js:25
 msgid "Panel Position"
 msgstr "面板位置"
 
+#: ui/generalPage.js:27
 msgid "Left"
 msgstr "左側"
 
+#: ui/generalPage.js:27
 msgid "Center"
 msgstr "中央"
 
+#: ui/generalPage.js:27
 msgid "Right"
 msgstr "右側"
 
+#: ui/generalPage.js:40
 msgid "Panel Index"
 msgstr "面板索引"
 
+#: ui/generalPage.js:41
 msgid "Position within the panel area (-1 = automatic)"
 msgstr "面板區域內的位置（-1 = 自動）"
 
+#: ui/generalPage.js:60
 msgid "Panel Label"
 msgstr "面板標籤"
 
+#: ui/generalPage.js:61
 msgid "Track name shown in the top bar"
 msgstr "頂部列中顯示的曲目名稱"
 
+#: ui/generalPage.js:66
 msgid "Show Track Name"
 msgstr "顯示曲目名稱"
 
+#: ui/generalPage.js:67
 msgid "Display the current track title in the panel"
 msgstr "在面板中顯示當前曲目標題"
 
+#: ui/generalPage.js:78
 msgid "Show Artist Name"
 msgstr "顯示藝人名稱"
 
+#: ui/generalPage.js:79
 msgid "Append the artist name to the track title"
 msgstr "在曲目標題中附加藝人名稱"
 
+#: ui/generalPage.js:90
 msgid "Title / Artist Separator"
 msgstr "標題 / 藝人分隔符號"
 
+#: ui/generalPage.js:101
 msgid "Panel Scrolling"
 msgstr "面板捲動"
 
+#: ui/generalPage.js:102
 msgid "Marquee scroll of the track label in the top bar"
 msgstr "頂部列中曲目標籤的跑馬燈捲動"
 
+#: ui/generalPage.js:107
 msgid "Enable Panel Label Scrolling"
 msgstr "啟用面板標籤捲動"
 
+#: ui/generalPage.js:109
 msgid ""
 "Scroll the track/artist text one full loop then pause before repeating. When "
 "off, the text is truncated with an ellipsis."
 msgstr "將曲目/藝人文字捲動一個完整循環後暫停，然後重複。關閉時以「…」截斷。"
 
+#: ui/generalPage.js:122
 msgid "Panel Scroll Speed"
 msgstr "面板捲動速度"
 
+#: ui/generalPage.js:123 ui/popupPage.js:106 ui/popupPage.js:147
 msgid "1 = slowest, 10 = fastest"
 msgstr "1 = 最慢，10 = 最快"
 
+#: ui/generalPage.js:141
+msgid "Panel Label Width"
+msgstr "面板標籤"
+
+#: ui/generalPage.js:143
+msgid ""
+"Visible pixel width of the track label in the top bar (60 – 400 px). Takes "
+"effect immediately — no restart needed."
+msgstr ""
+
+#: ui/generalPage.js:164
+msgid "Panel Element Order"
+msgstr "面板元素順序"
+
+#: ui/generalPage.js:166
+msgid ""
+"Drag and drop the rows to reorder the icon, label, and controls shown in the "
+"top bar. Changes take effect immediately."
+msgstr "拖曳各列以重新排列頂部列中顯示的圖示、標籤與控制項。變更會立即生效。"
+
+#: ui/generalPage.js:173
+msgid "App Icon"
+msgstr "應用程式圖示"
+
+#: ui/generalPage.js:174
+msgid "Track Label"
+msgstr "曲目標籤"
+
+#: ui/generalPage.js:175
+msgid "Playback Controls"
+msgstr "播放控制"
+
+#: ui/generalPage.js:276
+msgid "Popup Player Layout"
+msgstr "彈出播放器版面配置"
+
+#: ui/generalPage.js:277
+msgid "How the track title and artist are aligned in the popup"
+msgstr "曲目標題與藝人名稱在彈出視窗中的對齊方式"
+
+#: ui/generalPage.js:282
+msgid "Centre-align Track Info"
+msgstr "將曲目資訊置中對齊"
+
+#: ui/generalPage.js:284
+msgid ""
+"When on, the track title and artist name are centred under the album art. "
+"When off, they are left-aligned. Takes effect immediately."
+msgstr ""
+"啟用時，曲目標題與藝人名稱會置中顯示於專輯封面下方。停用時，則會靠左對齊。變"
+"更會立即生效。"
+
+#: ui/generalPage.js:298
 msgid "System Integration"
 msgstr "系統整合"
 
+#: ui/generalPage.js:300
 msgid "Controls how this extension interacts with other parts of GNOME Shell."
 msgstr "控制此擴充功能與GNOME Shell其他部分的互動方式。"
 
+#: ui/generalPage.js:306
 msgid "Hide Default GNOME Media Player"
 msgstr "隱藏預設GNOME媒體播放器"
 
+#: ui/generalPage.js:308
 msgid "Remove the built-in media controls from the system date/time menu"
 msgstr "從系統日期/時間選單中移除內建媒體控制項"
 
+#: ui/generalPage.js:328
 msgid ""
 "When ON, the extension hides the stock GNOME media controls that\n"
 "normally appear in the calendar / notification panel (the date-time\n"
@@ -111,244 +554,140 @@ msgstr ""
 "  • 關閉此開關，或\n"
 "  • 停用或解除安裝此擴充功能。"
 
-msgid "Popup Player"
-msgstr "彈出播放器"
-
-msgid "Title Scrolling"
-msgstr "標題捲動"
-
-msgid "Marquee behaviour for the track title inside the popup"
-msgstr "彈出視窗中曲目標題的跑馬燈行為"
-
-msgid "Enable Title Scrolling"
-msgstr "啟用標題捲動"
-
-msgid ""
-"Scroll long track titles from start to end, pause, then repeat. When off, "
-"the text is truncated with an ellipsis."
-msgstr "從頭到尾捲動長曲目標題，暫停後重複。關閉時以「…」截斷。"
-
-msgid "Title Scroll Speed"
-msgstr "標題捲動速度"
-
-msgid "Artist Scrolling"
-msgstr "藝人捲動"
-
-msgid "Marquee behaviour for the artist name inside the popup"
-msgstr "彈出視窗中藝人名稱的跑馬燈行為"
-
-msgid "Enable Artist Scrolling"
-msgstr "啟用藝人捲動"
-
-msgid ""
-"Scroll long artist names from start to end, pause, then repeat. When off, "
-"the text is truncated with an ellipsis."
-msgstr "從頭到尾捲動長藝人名稱，暫停後重複。"
-
-msgid "Artist Scroll Speed"
-msgstr "藝人捲動速度"
-
-msgid "Album Art"
-msgstr "專輯封面"
-
-msgid "Vinyl-record rotation animation"
-msgstr "黑膠唱片旋轉動畫"
-
-msgid "Enable Vinyl Record Rotation (Global Default)"
-msgstr "啟用黑膠唱片旋轉（全域預設）"
-
-msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
-msgstr "當沒有應用程式設定時的全域預設值。「Vinyl Apps」區段中的應用程式覆寫設定具有優先權。"
-"當沒有每個應用程式設定時的全域預設値。「黑膠應用程式」部分中的每個應用程式"
-"覆寫優先。"
-
-msgid "Rotation Speed (seconds per revolution)"
-msgstr "旋轉速度（每圈秒数）"
-
-msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
-msgstr "5 = 最快，60 = 最慢。建議：20–30"
-
-msgid "Vinyl Effect Details"
-msgstr "黑膠效果詳情"
-
-msgid "How the animated vinyl record works"
-msgstr "動態黑膠唱片的運作方式"
-
-msgid ""
-"- Album cover appears on a spinning vinyl disc\n"
-"- Black vinyl grooves are visible around the edges\n"
-"- Animated tonearm moves in and out with playback state\n"
-"- Rotation pauses smoothly when music pauses\n"
-"  (disc angle is preserved and resumes from the same position)\n"
-"- Disc resets to 0° only on a genuine Stop\n"
-"- Double-click album art to toggle vinyl for THAT player’s app only\n"
-"- Per-app settings override the global default above\n"
-"- All seen apps are stored; re-enable any time from Vinyl Apps page"
-msgstr ""
-"- 專輯封面會顯示在旋轉中的 Vinyl 唱片上\n"
-"- 邊緣周圍可看到黑色 Vinyl 紋路\n"
-"- 動畫唱臂會依照播放狀態移動\n"
-"- 音樂暫停時，旋轉也會平滑地暫停\n"
-"  （唱片角度會被保留，並從相同位置繼續）\n"
-"- 唱片僅會在真正停止時重設為 0°\n"
-"- 雙擊專輯封面即可只切換該播放器應用程式的 Vinyl 效果\n"
-"- 每個應用程式的設定會覆蓋上方的全域預設值\n"
-"- 所有偵測到的應用程式都會被儲存；可隨時從 Vinyl Apps 頁面重新啟用"
-
-msgid "Vinyl Apps"
-msgstr "黑膠應用程式"
-
-msgid "Player Filter"
-msgstr "播放器篩選器"
-
-msgid "Lyrics"
-msgstr "歌詞"
-
-msgid "Filter Mode"
-msgstr "篩選模式"
-
-msgid "Choose whether the list below acts as a blacklist (block listed apps) or a whitelist (allow only listed apps). Set to Off to disable filtering entirely."
-msgstr "選擇下方清單作為黑名單（封鎖列出的應用程式）或白名單（僅允許列出的應用程式）。設定為「關閉」即可完全停用過濾功能。"
-
-msgid "Off"
-msgstr "關閉"
-
-msgid "Blacklist"
-msgstr "黑名單"
-
-msgid "Whitelist"
-msgstr "白名單"
-
-msgid "Show all media players — filtering is disabled"
-msgstr "顯示所有媒體播放器 — 篩選已停用"
-
-msgid "Hide only the players you add to the list below"
-msgstr "僅隱藏您添加到以下清單中的播放器"
-
-msgid "Show only the players you add to the list below"
-msgstr "僅顯示您添加到以下清單中的播放器"
-
-msgid "Saved Players"
-msgstr "已儲存的播放器"
-
-msgid "Each saved player can be individually enabled or disabled in the filter without removing it. The toggle controls whether the filter rule is active for that app. Use the trash button to remove it from the list entirely."
-msgstr "每個已儲存的播放器都可以在過濾器中個別啟用或停用，而無需移除它。切換按鈕可控制該應用程式的過濾規則是否啟用。使用垃圾桶按鈕可將其從清單中完全移除。"
-
-msgid "No players saved yet"
-msgstr "尚未儲存任何播放器"
-
-msgid "Detect running players below and click “Add to Filter” to add them here."
-msgstr "偵測下方正在執行的播放器，並點擊「新增到過濾器」將其新增到這裡。"
-
-msgid "Filter rule active for “%s” — click to disable"
-msgstr "「%s」的篩選規則已啟用 — 點擊停用"
-
-msgid "Filter rule disabled for “%s” — click to enable"
-msgstr "「%s」的篩選規則已停用 — 點擊啟用"
-
-msgid "Remove “%s” from the filter list"
-msgstr "從篩選器清單中移除「%s」"
-
-msgid "Detected Players"
-msgstr "偵測到的播放器"
-
-msgid "MPRIS players active right now. Click “Use This” to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
-msgstr "目前正在使用中的 MPRIS 播放器。點擊「使用此項」即可立即將播放器新增為支援 Vinyl 的實例，而無需等待雙擊。"
-
-msgid "Scan for running players"
-msgstr "掃描執行中的播放器"
-
-msgid "Detects players currently broadcasting on MPRIS"
-msgstr "偵測目前在MPRIS上廣播的播放器"
-
-msgid "Refresh the detected player list"
-msgstr "重新整理偵測到的播放器清單"
-
-msgid "Could not connect to the session bus"
-msgstr "無法連接到工作階段匯流排"
-
-msgid "No active players detected"
-msgstr "未偵測到活躍的播放器"
-
-msgid "Open a music app and click Refresh"
-msgstr "打開一個音樂應用程式並點擊刷新"
-
-msgid "Saved ✓"
-msgstr "已儲存 ✓"
-
-msgid "Add to Filter"
-msgstr "添加到篩選器"
-
-msgid "“%s” is already in the filter list"
-msgstr "「%s」已在篩選器清單中"
-
-msgid "Add “%s” to the filter list (enabled by default)"
-msgstr "將「%s」添加到篩選器清單（預設啟用）"
-
+#: ui/lyricsPage.js:13
 msgid "Synced Lyrics"
 msgstr "同步歌詞"
 
+#: ui/lyricsPage.js:15
 msgid "Time-synced lyrics fetched from lrclib.net — free, no account needed"
 msgstr "從 lrclib.net 取得的時間同步歌詞 — 免費，無需帳號"
 
+#: ui/lyricsPage.js:21
 msgid "Enable Synced Lyrics"
 msgstr "啟用同步歌詞"
 
-msgid "Fetch and display scrolling lyrics that follow the current playback position"
+#: ui/lyricsPage.js:23
+msgid ""
+"Fetch and display scrolling lyrics that follow the current playback position"
 msgstr "取得並顯示跟隨目前播放位置捲動的歌詞"
 
+#: ui/lyricsPage.js:36
+msgid "Gradient Background"
+msgstr ""
+
+#: ui/lyricsPage.js:38
+msgid ""
+"In immersive mode, show a gradient from the cover colours behind the lyrics "
+"instead of the cover image"
+msgstr ""
+
+#: ui/lyricsPage.js:58
 msgid "How to Use Lyrics"
 msgstr "如何使用歌詞"
 
-msgid "Lyrics are tied to each player tab independently — Spotify and Firefox each remember their own setting"
-msgstr "歌詞會獨立綁定到每個播放器分頁 — Spotify 和 Firefox 會各自記住自己的設定"
+#: ui/lyricsPage.js:60
+msgid ""
+"Lyrics are tied to each player tab independently — Spotify and Firefox each "
+"remember their own setting"
+msgstr ""
+"歌詞會獨立綁定到每個播放器分頁 — Spotify 和 Firefox 會各自記住自己的設定"
 
+#: ui/lyricsPage.js:71
+msgid "once"
+msgstr ""
+
+#: ui/lyricsPage.js:71
+msgid "twice"
+msgstr ""
+
+#
+#: ui/lyricsPage.js:71
+#, javascript-format
+msgid "%d times"
+msgstr ""
+
+#: ui/lyricsPage.js:76
 msgid "Start playing a song"
 msgstr "開始播放一首歌曲"
 
-msgid "Open any media player or browser tab (Spotify, YouTube Music, VLC, Rhythmbox…) and play a track so it appears in the panel."
-msgstr "開啟任意媒體播放器或瀏覽器分頁（Spotify、YouTube Music、VLC、Rhythmbox…），播放一首曲目使其顯示在面板中。"
+#: ui/lyricsPage.js:78
+msgid ""
+"Open any media player or browser tab (Spotify, YouTube Music, VLC, "
+"Rhythmbox…) and play a track so it appears in the panel."
+msgstr ""
+"開啟任意媒體播放器或瀏覽器分頁（Spotify、YouTube Music、VLC、Rhythmbox…），播"
+"放一首曲目使其顯示在面板中。"
 
+#: ui/lyricsPage.js:83
 msgid "Open the popup player"
 msgstr "開啟彈出播放器"
 
-msgid "Click the media controller icon in the top panel to open the popup. You’ll see the album art, track title, and playback controls."
-msgstr "點擊頂部面板的媒體控制器圖示以開啟彈出視窗。您將看到專輯封面、曲目標題和播放控制項。"
+#: ui/lyricsPage.js:85
+msgid ""
+"Click the media controller icon in the top panel to open the popup. You’ll "
+"see the album art, track title, and playback controls."
+msgstr ""
+"點擊頂部面板的媒體控制器圖示以開啟彈出視窗。您將看到專輯封面、曲目標題和播放"
+"控制項。"
 
-msgid "Triple-click the album art to show lyrics"
+#: ui/lyricsPage.js:91
+#, fuzzy, javascript-format
+msgid "Click the album art %s to show lyrics"
 msgstr "三下點擊專輯封面以顯示歌詞"
 
-msgid "Click the album art in quick succession. The cover image will be replaced by the lyrics panel, which scrolls automatically in time with the music."
-msgstr "快速連續點擊專輯封面三次。封面圖片將被歌詞面板取代，歌詞面板會隨音樂自動捲動。"
+#: ui/lyricsPage.js:95
+msgid ""
+"Click the album art in quick succession. The cover image will be replaced by "
+"the lyrics panel, which scrolls automatically in time with the music."
+msgstr ""
+"快速連續點擊專輯封面三次。封面圖片將被歌詞面板取代，歌詞面板會隨音樂自動捲"
+"動。"
 
+#: ui/lyricsPage.js:100
 msgid "Single-click the lyrics panel to go back"
 msgstr "單擊歌詞面板以返回"
 
-msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art — vinyl or normal cover, whichever that app uses."
-msgstr "在歌詞面板上任意位置單擊一次即可關閉並返回專輯封面 — 黑膠唱片或一般封面，取決於該應用程式使用哪種。"
+#: ui/lyricsPage.js:102
+msgid ""
+"Tap anywhere on the lyrics panel once to dismiss it and return to the album "
+"art — vinyl or normal cover, whichever that app uses."
+msgstr ""
+"在歌詞面板上任意位置單擊一次即可關閉並返回專輯封面 — 黑膠唱片或一般封面，取決"
+"於該應用程式使用哪種。"
 
-msgid "Triple-click again to re-open"
+#: ui/lyricsPage.js:107
+msgid "Click again to re-open"
 msgstr "再次三下點擊以重新開啟"
 
-msgid "You can toggle the lyrics panel as many times as you like. Each player tab remembers independently whether lyrics are open."
-msgstr "您可以隨意多次切換歌詞面板。每個播放器分頁會獨立記住歌詞是否處於開啟狀態。"
+#: ui/lyricsPage.js:109
+msgid ""
+"You can toggle the lyrics panel as many times as you like. Each player tab "
+"remembers independently whether lyrics are open."
+msgstr ""
+"您可以隨意多次切換歌詞面板。每個播放器分頁會獨立記住歌詞是否處於開啟狀態。"
 
+#: ui/lyricsPage.js:129
 msgid "Lyrics Behaviour"
 msgstr "歌詞行為"
 
+#: ui/lyricsPage.js:130
 msgid "What happens behind the scenes"
 msgstr "背景中發生的事情"
 
+#: ui/lyricsPage.js:135
 msgid "Lyrics details & edge cases"
 msgstr "歌詞詳情與邊緣情況"
 
+#: ui/lyricsPage.js:136
 msgid "What to expect when the lyrics panel is open"
 msgstr "歌詞面板開啟時的預期效果"
 
+#: ui/lyricsPage.js:142
 msgid ""
 "Source\n"
 "  • Lyrics are fetched from lrclib.net — a free, open public database\n"
-"  • No account or API key is required; the request is made silently in the background\n"
+"  • No account or API key is required; the request is made silently in the "
+"background\n"
 "\n"
 "Display\n"
 "  • The active lyric line is shown larger and centred in the panel\n"
@@ -394,405 +733,1192 @@ msgstr ""
 "  • 當您向前或向後跳轉時，反白的歌詞行會立即\n"
 "    跳到正確的位置"
 
+#: ui/lyricsPage.js:182
 msgid "Album Art Click Actions"
 msgstr "專輯封面點擊操作"
 
+#: ui/lyricsPage.js:184
 msgid "Summary of what each click pattern does on the album art cover"
 msgstr "各點擊方式在專輯封面上的操作說明"
 
+#: ui/lyricsPage.js:189
+msgid "1 click"
+msgstr "單擊"
+
+#
+#: ui/lyricsPage.js:189
+#, javascript-format
+msgid "%d clicks"
+msgstr ""
+
+#: ui/lyricsPage.js:194
 msgid "Single click"
 msgstr "單擊"
 
-msgid "When lyrics are showing: closes the lyrics panel and returns to the album art"
+#: ui/lyricsPage.js:196
+msgid ""
+"When lyrics are showing: closes the lyrics panel and returns to the album art"
 msgstr "顯示歌詞時：關閉歌詞面板並返回專輯封面"
 
-msgid "Double click"
-msgstr "雙擊"
-
-msgid "Triple click"
-msgstr "三擊"
-
+#
+#: ui/lyricsPage.js:201
+#, javascript-format
 msgid "%s — toggle vinyl effect"
 msgstr "%s — 切換黑膠效果"
 
-msgid "Toggles the spinning vinyl record effect for that specific app (remembered independently per app)"
+#: ui/lyricsPage.js:203
+msgid ""
+"Toggles the spinning vinyl record effect for that specific app (remembered "
+"independently per app)"
 msgstr "切換該特定應用程式的旋轉 Vinyl 唱片效果（每個應用程式都會獨立記住）"
 
+#
+#: ui/lyricsPage.js:208
+#, javascript-format
 msgid "%s — toggle lyrics"
 msgstr "%s — 顯示/隱藏歌詞"
 
-msgid "Toggles the synced lyrics panel for the current player tab (remembered independently per player)"
+#: ui/lyricsPage.js:210
+msgid ""
+"Toggles the synced lyrics panel for the current player tab (remembered "
+"independently per player)"
 msgstr "切換目前播放器分頁的同步歌詞面板（每個播放器都會獨立記住）"
 
+#: ui/lyricsPage.js:259
 msgid "Data Source"
 msgstr "資料來源"
 
+#: ui/lyricsPage.js:260
 msgid "Where lyrics come from"
 msgstr "歌詞來自何處"
 
+#: ui/lyricsPage.js:265
 msgid "lrclib.net"
 msgstr "lrclib.net"
 
-msgid "Free, open-source time-synced lyrics database — no sign-up, no tracking, no ads"
+#: ui/lyricsPage.js:267
+msgid ""
+"Free, open-source time-synced lyrics database — no sign-up, no tracking, no "
+"ads"
 msgstr "免費開源的時間同步歌詞資料庫 — 無需註冊，不追蹤，無廣告"
 
+#: ui/lyricsPage.js:293
 msgid "Privacy note"
 msgstr "隱私說明"
 
-msgid "A request containing the track title, artist, album and duration is sent to lrclib.net when you open the lyrics panel. No personal data or user identifiers are included."
-msgstr "開啟歌詞面板時，會向 lrclib.net 傳送包含曲目標題、藝術家、專輯和時長的請求。不包含任何個人資料或使用者識別碼。"
-
-msgid "How to Enable Vinyl Style for an App"
-msgstr "如何為應用程式啟用黑膠樣式"
-
-msgid "Start playing music"
-msgstr "開始播放音樂"
-
-msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
-msgstr "開啟任意媒體播放器或瀏覽器 Web 應用程式（YouTube、Spotify Web、SoundCloud 等），並播放一首歌曲，使其顯示為媒體來源。"
-
-msgid "Open the extension popup"
-msgstr "開啟擴充功能彈出視窗"
-
-msgid "Click the media controller in the top panel to open the popup player."
-msgstr "點擊頂部面板中的媒體控制器以開啟彈出播放器。"
-
-msgid "Double-click the album art"
-msgstr "雙擊專輯封面"
-
-msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
-msgstr "在彈出視窗中雙擊專輯封面圖片，即可切換該特定應用程式或瀏覽器來源的 Vinyl 唱片樣式。對於瀏覽器（Chrome、Firefox 等），每個網站（YouTube、YouTube Music、Spotify Web）都會作為獨立項目單獨儲存。"
-
-msgid "Manage saved instances below"
-msgstr "在下方管理已儲存的實例"
-
-msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. “YouTube Music (Chrome)” and are tracked independently. Toggle them on/off or remove them at any time."
-msgstr "所有已儲存的實例都會顯示在下方區域。瀏覽器 Web 應用程式來源會顯示為例如「YouTube Music (Chrome)」，並獨立追蹤。您可以隨時啟用、停用或移除它們。"
-
-msgid "Saved App Instances"
-msgstr "已儲存的應用程式實例"
-
-msgid "Instances stored by double-clicking the album art in the popup. Icons are loaded from the system .desktop database. Toggle the vinyl effect on/off or remove any entry."
-msgstr "透過在彈出視窗中雙擊專輯封面所儲存的實例。圖示會從系統 .desktop 資料庫載入。您可以啟用/停用 Vinyl 效果或移除任何項目。"
-
-msgid "Add an App Manually"
-msgstr "手動新增應用程式"
-
-msgid "Search installed apps — including browsers — to manually add a vinyl entry. Useful for browser web apps whose instance hasn’t been captured yet via double-click."
-msgstr "搜尋已安裝的應用程式（包括瀏覽器）以手動新增 Vinyl 項目。適用於尚未透過雙擊偵測到實例的瀏覽器 Web 應用程式。"
-
-msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr "瀏覽器來源分別追蹤（YouTube、YouTube Music、Spotify Web）"
-
-msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music — the extension will capture the exact instance automatically."
-msgstr "對於 Web 應用程式，請新增瀏覽器本身（例如 Google Chrome、Firefox）。然後在該瀏覽器播放音樂時雙擊專輯封面——擴充功能將自動擷取正確的實例。"
-
-msgid "Search apps"
-msgstr "搜尋應用程式"
-
-msgid "Type an app or browser name…"
-msgstr "輸入應用程式或瀏覽器名稱…"
-
-msgid "Running Players (Live Detection)"
-msgstr "執行中的播放器（即時偵測）"
-
-
-
-msgid "Scan for active players"
-msgstr "掃描活躍播放器"
-
-msgid "Detects players currently broadcasting on the MPRIS D-Bus"
-msgstr "偵測目前在MPRIS D-Bus上廣播的播放器"
-
-msgid "Refresh"
-msgstr "重新整理"
-
-msgid "Use This"
-msgstr "使用此項"
-
-msgid "Add “%s” as a vinyl-enabled instance"
-msgstr "將「%s」新增為已啟用黑膠的實例"
-
-msgid "All running players are already saved"
-msgstr "所有執行中的播放器均已儲存"
-
-msgid "Manage them in the Saved App Instances section above"
-msgstr "在上方的「已儲存的應用程式實例」部分中管理它們"
-
-msgid "No instances saved yet"
-msgstr "尚未儲存任何實例"
-
-msgid "Double-click the album art in the popup while music is playing to save an instance here."
-msgstr "在播放音樂時雙擊彈出視窗的專輯封面，在此儲存一個實例。"
-
-msgid "%s via %s"
-msgstr "%s 透過 %s"
-
-msgid "renamed from"
-msgstr "從以下重命名"
-
-msgid "Rename “%s”"
-msgstr "重命名「%s」"
-
-msgid "Remove %s from saved instances"
-msgstr "從已儲存實例中移除%s"
-
-msgid "Rename Instance"
-msgstr "重命名實例"
-
-msgid "Enter a custom display name for \"%s\".\nLeave blank to reset to the default."
-msgstr "輸入\"%s\"的自訂顯示名稱。\n留空以重置為預設名稱。"
-
-msgid "Cancel"
-msgstr "取消"
-
-msgid "Rename"
-msgstr "重命名"
-
-msgid "Display name"
-msgstr "顯示名稱"
-
-msgid "Saved Instances"
-msgstr "已儲存的實例"
-
-msgid "Browser: %s · Source: %s"
-msgstr "瀏覽器：%s · 來源：%s"
-
-msgid "Other Apps"
-msgstr "其他應用程式"
-
-msgid "No matching apps found"
-msgstr "找不到匹配的應用程式"
-
-msgid "About"
-msgstr "關於"
-
-msgid "Beautiful and modern media controls with multi-instance support"
-msgstr "支援多重實例的美觀現代媒體控制"
-
-msgid "Version 6.5"
-msgstr "版本 6.5"
-
-msgid "Modern media controls with native GNOME design"
-msgstr "採用原生GNOME設計的現代媒體控制"
-
-msgid "Extension Links"
-msgstr "擴充功能連結"
-
-msgid "Source code, issues, and contributions"
-msgstr "原始碼、問題和貢獻"
-
-msgid "View on codeberg"
-msgstr "在codeberg上檢視"
-
-msgid "☕ Buy Me a Coffee"
-msgstr "☕ 請我喝一杯咋咖啡"
-
-msgid "Support development with a small donation"
-msgstr "透過小額捐贈支援開發"
-
-msgid "☕ Support by buying me a coffee – just scan the QR code!"
-msgstr "☕ 請我喝杯咖啡來支持 - 掃描 QR 碼！"
-
-msgid "Scan QR code to open Buy Me a Coffee"
-msgstr "援描 QR 碼開啟「請我喝和咖啡」頁面"
-
-
-
-msgid "Donation Platform"
-msgstr "捐款平台"
-
-msgid "Switch to see the QR code for each platform"
-msgstr "切換以查看每個平台的QR碼"
-
-msgid "Donation Address"
-msgstr "捐贈地址"
-
-msgid "Donation address"
-msgstr "捐贈地址"
-
-msgid "Support Development"
-msgstr "支持開發"
-
-msgid "Choose your preferred donation platform"
-msgstr "選擇您首選的捐款平台"
-
-msgid "License & Credits"
-msgstr "授權與致謝"
-
-msgid "Open source software information"
-msgstr "開放原始碼軟體資訊"
-
-msgid "Open Source License"
-msgstr "開放原始碼授權"
-
-msgid "GPL-3.0 License - Free and open source software"
-msgstr "GPL-3.0授權 - 自由開放原始碼軟體"
-
-msgid "Media Data Sources"
-msgstr "媒體資料來源"
-
-msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
-msgstr "MPRIS D-Bus介面 - 標準媒體播放器遠端介面"
-
-msgid "Key Features"
-msgstr "主要功能"
-
-msgid "Copy to Clipboard"
-msgstr "複製到剪貼簿"
-
-msgid "Unable to copy automatically. Select the address below and press Ctrl+C:"
-msgstr "無法自動複製。請選取以下地址並按Ctrl+C："
-
-msgid "Close"
+#: ui/lyricsPage.js:295
+msgid ""
+"A request containing the track title, artist, album and duration is sent to "
+"lrclib.net when you open the lyrics panel. No personal data or user "
+"identifiers are included."
+msgstr ""
+"開啟歌詞面板時，會向 lrclib.net 傳送包含曲目標題、藝術家、專輯和時長的請求。"
+"不包含任何個人資料或使用者識別碼。"
+
+#: ui/playerFilterPage.js:56 ui/playerFilterPage.js:77
+msgid "Filter Mode"
+msgstr "篩選模式"
+
+#: ui/playerFilterPage.js:58
+msgid ""
+"Choose whether the list below acts as a blacklist (block listed apps) or a "
+"whitelist (allow only listed apps). Set to Off to disable filtering entirely."
+msgstr ""
+"選擇下方清單作為黑名單（封鎖列出的應用程式）或白名單（僅允許列出的應用程"
+"式）。設定為「關閉」即可完全停用過濾功能。"
+
+#: ui/playerFilterPage.js:66 ui/immersiveAppsPage.js:127
+msgid "Off"
 msgstr "關閉"
 
-msgid "Media Controls"
-msgstr "媒體控制"
+#: ui/playerFilterPage.js:66
+msgid "Blacklist"
+msgstr "黑名單"
 
-msgid "Panel Element Order"
-msgstr "面板元素順序"
+#: ui/playerFilterPage.js:66
+msgid "Whitelist"
+msgstr "白名單"
 
-msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
-msgstr "拖曳各列以重新排列頂部列中顯示的圖示、標籤與控制項。變更會立即生效。"
+#: ui/playerFilterPage.js:71
+msgid "Show all media players — filtering is disabled"
+msgstr "顯示所有媒體播放器 — 篩選已停用"
 
-msgid "App Icon"
-msgstr "應用程式圖示"
+#: ui/playerFilterPage.js:72
+msgid "Hide only the players you add to the list below"
+msgstr "僅隱藏您添加到以下清單中的播放器"
 
-msgid "Track Label"
-msgstr "曲目標籤"
+#: ui/playerFilterPage.js:73
+msgid "Show only the players you add to the list below"
+msgstr "僅顯示您添加到以下清單中的播放器"
 
-msgid "Playback Controls"
-msgstr "播放控制"
+#: ui/playerFilterPage.js:102
+msgid "Saved Players"
+msgstr "已儲存的播放器"
 
-msgid "Popup Player Layout"
-msgstr "彈出播放器版面配置"
+#: ui/playerFilterPage.js:104
+msgid ""
+"Each saved player can be individually enabled or disabled in the filter "
+"without removing it. The toggle controls whether the filter rule is active "
+"for that app. Use the trash button to remove it from the list entirely."
+msgstr ""
+"每個已儲存的播放器都可以在過濾器中個別啟用或停用，而無需移除它。切換按鈕可控"
+"制該應用程式的過濾規則是否啟用。使用垃圾桶按鈕可將其從清單中完全移除。"
 
-msgid "How the track title and artist are aligned in the popup"
-msgstr "曲目標題與藝人名稱在彈出視窗中的對齊方式"
+#: ui/playerFilterPage.js:122
+msgid "No players saved yet"
+msgstr "尚未儲存任何播放器"
 
-msgid "Centre-align Track Info"
-msgstr "將曲目資訊置中對齊"
+#: ui/playerFilterPage.js:124
+msgid ""
+"Detect running players below and click “Add to Filter” to add them here."
+msgstr "偵測下方正在執行的播放器，並點擊「新增到過濾器」將其新增到這裡。"
 
-msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
-msgstr "啟用時，曲目標題與藝人名稱會置中顯示於專輯封面下方。停用時，則會靠左對齊。變更會立即生效。"
+#
+#: ui/playerFilterPage.js:175
+#, javascript-format
+msgid "Filter rule active for “%s” — click to disable"
+msgstr "「%s」的篩選規則已啟用 — 點擊停用"
 
-msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
-msgstr "啟用時，曲目標題與藝人名稱會置中顯示於專輯封面下方。停用時，則會靠左對齊。變更會立即生效。"
+#
+#: ui/playerFilterPage.js:178
+#, javascript-format
+msgid "Filter rule disabled for “%s” — click to enable"
+msgstr "「%s」的篩選規則已停用 — 點擊啟用"
 
+#
+#: ui/playerFilterPage.js:198
+#, javascript-format
+msgid "Remove “%s” from the filter list"
+msgstr "從篩選器清單中移除「%s」"
+
+#: ui/playerFilterPage.js:227
+msgid "Detected Players"
+msgstr "偵測到的播放器"
+
+#: ui/playerFilterPage.js:229
+msgid ""
+"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
+"save a player to the list above."
+msgstr ""
+
+#: ui/playerFilterPage.js:236
+msgid "Scan for running players"
+msgstr "掃描執行中的播放器"
+
+#: ui/playerFilterPage.js:237
+msgid "Detects players currently broadcasting on MPRIS"
+msgstr "偵測目前在MPRIS上廣播的播放器"
+
+#: ui/playerFilterPage.js:243
+msgid "Refresh the detected player list"
+msgstr "重新整理偵測到的播放器清單"
+
+#: ui/playerFilterPage.js:264 ui/playerFilterPage.js:350
+msgid "Saved ✓"
+msgstr "已儲存 ✓"
+
+#: ui/playerFilterPage.js:264 ui/playerFilterPage.js:350
+msgid "Add to Filter"
+msgstr "添加到篩選器"
+
+#: ui/playerFilterPage.js:296 ui/vinylAppsPage.js:277
+msgid "No active players detected"
+msgstr "未偵測到活躍的播放器"
+
+#: ui/playerFilterPage.js:297 ui/vinylAppsPage.js:278
+msgid "Open a music app and click Refresh"
+msgstr "打開一個音樂應用程式並點擊刷新"
+
+#
+#: ui/playerFilterPage.js:354
+#, javascript-format
+msgid "“%s” is already in the filter list"
+msgstr "「%s」已在篩選器清單中"
+
+#
+#: ui/playerFilterPage.js:358
+#, javascript-format
+msgid "Add “%s” to the filter list (enabled by default)"
+msgstr "將「%s」添加到篩選器清單（預設啟用）"
+
+#: ui/popupPage.js:48
+msgid "Popup Player"
+msgstr "彈出播放器"
+
+#: ui/popupPage.js:54
+msgid "Popup Size"
+msgstr "彈出播放器"
+
+#: ui/popupPage.js:56
+msgid "Width of the popup media player panel (height scales with album art)"
+msgstr ""
+
+#: ui/popupPage.js:62
+msgid "Popup Width"
+msgstr ""
+
+#: ui/popupPage.js:64
+msgid ""
+"Width in pixels — album art, labels and lyrics panel all scale with this "
+"value (280 – 600 px)"
+msgstr ""
+
+#: ui/popupPage.js:84
+msgid "Title Scrolling"
+msgstr "標題捲動"
+
+#: ui/popupPage.js:85
+msgid "Marquee behaviour for the track title inside the popup"
+msgstr "彈出視窗中曲目標題的跑馬燈行為"
+
+#: ui/popupPage.js:90
+msgid "Enable Title Scrolling"
+msgstr "啟用標題捲動"
+
+#: ui/popupPage.js:92
+msgid ""
+"Scroll long track titles from start to end, pause, then repeat. When off, "
+"the text is truncated with an ellipsis."
+msgstr "從頭到尾捲動長曲目標題，暫停後重複。關閉時以「…」截斷。"
+
+#: ui/popupPage.js:105
+msgid "Title Scroll Speed"
+msgstr "標題捲動速度"
+
+#: ui/popupPage.js:125
+msgid "Artist Scrolling"
+msgstr "藝人捲動"
+
+#: ui/popupPage.js:126
+msgid "Marquee behaviour for the artist name inside the popup"
+msgstr "彈出視窗中藝人名稱的跑馬燈行為"
+
+#: ui/popupPage.js:131
+msgid "Enable Artist Scrolling"
+msgstr "啟用藝人捲動"
+
+#: ui/popupPage.js:133
+msgid ""
+"Scroll long artist names from start to end, pause, then repeat. When off, "
+"the text is truncated with an ellipsis."
+msgstr "從頭到尾捲動長藝人名稱，暫停後重複。"
+
+#: ui/popupPage.js:146
+msgid "Artist Scroll Speed"
+msgstr "藝人捲動速度"
+
+#: ui/popupPage.js:166
+msgid "Immersive Cover"
+msgstr ""
+
+#: ui/popupPage.js:168
+msgid ""
+"Use the album art as the popup background with every control drawn on top. "
+"Replaces the square and vinyl covers."
+msgstr ""
+
+#: ui/popupPage.js:175
+msgid "Enable for all apps"
+msgstr ""
+
+#: ui/popupPage.js:177
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr ""
+
+#: ui/popupPage.js:190
+msgid "Album Art"
+msgstr "專輯封面"
+
+#: ui/popupPage.js:191
+msgid "Vinyl-record rotation animation"
+msgstr "黑膠唱片旋轉動畫"
+
+#: ui/popupPage.js:196
+msgid "Enable Vinyl Record Rotation (Global Default)"
+msgstr "啟用黑膠唱片旋轉（全域預設）"
+
+#: ui/popupPage.js:198
+msgid ""
+"Global default when no per-app setting exists. Per-app overrides in the "
+"‘Vinyl Apps’ section take priority."
+msgstr ""
+"當沒有應用程式設定時的全域預設值。「Vinyl Apps」區段中的應用程式覆寫設定具有"
+"優先權。當沒有每個應用程式設定時的全域預設値。「黑膠應用程式」部分中的每個應"
+"用程式覆寫優先。"
+
+#: ui/popupPage.js:212
+msgid "Rotation Speed (seconds per revolution)"
+msgstr "旋轉速度（每圈秒数）"
+
+#: ui/popupPage.js:213
+msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
+msgstr "5 = 最快，60 = 最慢。建議：20–30"
+
+#: ui/popupPage.js:231
+msgid "Vinyl Effect Details"
+msgstr "黑膠效果詳情"
+
+#: ui/popupPage.js:232
+msgid "How the animated vinyl record works"
+msgstr "動態黑膠唱片的運作方式"
+
+#: ui/popupPage.js:237
+msgid ""
+"- Album cover appears on a spinning vinyl disc\n"
+"- Black vinyl grooves are visible around the edges\n"
+"- Animated tonearm moves in and out with playback state\n"
+"- Rotation pauses smoothly when music pauses\n"
+"  (disc angle is preserved and resumes from the same position)\n"
+"- Disc resets to 0° only on a genuine Stop\n"
+"- Double-click album art to toggle vinyl for THAT player’s app only\n"
+"- Per-app settings override the global default above\n"
+"- All seen apps are stored; re-enable any time from Vinyl Apps page"
+msgstr ""
+"- 專輯封面會顯示在旋轉中的 Vinyl 唱片上\n"
+"- 邊緣周圍可看到黑色 Vinyl 紋路\n"
+"- 動畫唱臂會依照播放狀態移動\n"
+"- 音樂暫停時，旋轉也會平滑地暫停\n"
+"  （唱片角度會被保留，並從相同位置繼續）\n"
+"- 唱片僅會在真正停止時重設為 0°\n"
+"- 雙擊專輯封面即可只切換該播放器應用程式的 Vinyl 效果\n"
+"- 每個應用程式的設定會覆蓋上方的全域預設值\n"
+"- 所有偵測到的應用程式都會被儲存；可隨時從 Vinyl Apps 頁面重新啟用"
+
+#: ui/popupPage.js:261
+msgid "Clear Album Art Cache"
+msgstr "專輯封面"
+
+#: ui/popupPage.js:263
+msgid ""
+"Delete downloaded covers and generated backdrops, then fetch the current "
+"cover again"
+msgstr ""
+
+#: ui/popupPage.js:267
+msgid "Clear"
+msgstr ""
+
+#: ui/popupPage.js:279
+msgid "Album art cache cleared"
+msgstr ""
+
+#: ui/popupPage.js:287
+msgid "Tonearm Angles"
+msgstr ""
+
+#: ui/popupPage.js:289
+msgid "Control how far the animated tonearm swings when playing or at rest"
+msgstr ""
+
+#: ui/popupPage.js:295
+msgid "Parked (resting) angle"
+msgstr ""
+
+#: ui/popupPage.js:297
+msgid ""
+"Degrees from vertical when music is paused or stopped. Higher moves the arm "
+"further from the disc (10 – 60°)"
+msgstr ""
+
+#: ui/popupPage.js:316
+msgid "Playing angle"
+msgstr "開始播放一首歌曲"
+
+#: ui/popupPage.js:318
+msgid ""
+"Degrees from vertical when the stylus rests on the groove. Lower brings the "
+"arm closer to the disc centre (0 – 30°)"
+msgstr ""
+
+#: ui/popupPage.js:337
+msgid "Tip: parked angle must be greater than playing angle"
+msgstr ""
+
+#: ui/popupPage.js:339
+msgid ""
+"E.g. parked = 25°, playing = 8°. If they are equal or reversed the arm will "
+"animate incorrectly."
+msgstr ""
+
+#: ui/popupPage.js:354
+msgid "Album Art Click Thresholds"
+msgstr "專輯封面點擊操作"
+
+#: ui/popupPage.js:355
+msgid "Set how many rapid clicks trigger each album art action"
+msgstr ""
+
+#: ui/popupPage.js:360
+msgid "Clicks to toggle vinyl effect"
+msgstr "%s — 切換黑膠效果"
+
+#: ui/popupPage.js:362
+msgid ""
+"Rapidly click the album art this many times to enable or disable the vinyl "
+"record style for the current app"
+msgstr ""
+
+#: ui/popupPage.js:381
+msgid "Clicks to toggle lyrics view"
+msgstr "%s — 顯示/隱藏歌詞"
+
+#: ui/popupPage.js:383
+msgid ""
+"Rapidly click the album art this many times to open or close the synced "
+"lyrics panel"
+msgstr ""
+
+#: ui/popupPage.js:402
+msgid "Clicks to toggle immersive mode"
+msgstr ""
+
+#: ui/popupPage.js:404
+msgid ""
+"Rapidly click the album art this many times to switch the immersive cover on "
+"or off for the current app"
+msgstr ""
+
+#: ui/popupPage.js:423
+msgid "Note: thresholds must be different"
+msgstr ""
+
+#: ui/popupPage.js:425
+msgid ""
+"If two thresholds are set to the same number the lyrics action wins, then "
+"immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, "
+"4 for immersive) to trigger each independently."
+msgstr ""
+"如果兩個閾值設定為相同的數值，則優先執行歌詞操作，其次是沉浸模式，最後是黑膠"
+"模式。請使用不同的數值（例如：黑膠模式設為 2、歌詞設為 3、沉浸模式設為 4），"
+"以便分別觸發各項功能。"
+
+#: ui/popupPage.js:441
 msgid "Control Button Order"
 msgstr "控制按鈕順序"
 
-msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
+#: ui/popupPage.js:443
+msgid ""
+"Drag and drop the rows to reorder the playback control buttons shown in the "
+"popup player. Changes take effect immediately."
 msgstr "拖曳各列以重新排列彈出播放器中顯示的播放控制按鈕。變更會立即生效。"
 
+#: ui/popupPage.js:451
 msgid "Shuffle"
 msgstr "隨機播放"
 
+#: ui/popupPage.js:456
 msgid "Previous"
 msgstr "上一首"
 
+#: ui/popupPage.js:461
 msgid "Play / Pause"
 msgstr "播放 / 暫停"
 
+#: ui/popupPage.js:464
 msgid "Next"
 msgstr "下一首"
 
+#: ui/popupPage.js:467
 msgid "Repeat"
 msgstr "重複播放"
 
-msgid "Appearance"
-msgstr "外觀"
+#: ui/vinylAppsPage.js:54
+msgid "How to Enable Vinyl Style for an App"
+msgstr "如何為應用程式啟用黑膠樣式"
 
-msgid "Panel Label – Font Family"
-msgstr "面板標籤 – 字型家族"
+#: ui/vinylAppsPage.js:61
+msgid "Start playing music"
+msgstr "開始播放音樂"
 
-msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
-msgstr "用於頂部面板列中曲目 / 藝人文字的字型。變更會立即生效。"
+#: ui/vinylAppsPage.js:63
+msgid ""
+"Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, "
+"etc.) and play a track so it appears as a media source."
+msgstr ""
+"開啟任意媒體播放器或瀏覽器 Web 應用程式（YouTube、Spotify Web、SoundCloud "
+"等），並播放一首歌曲，使其顯示為媒體來源。"
 
-msgid "Font Family"
-msgstr "字型家族"
+#: ui/vinylAppsPage.js:68
+msgid "Open the extension popup"
+msgstr "開啟擴充功能彈出視窗"
 
-msgid "Default uses the Shell / GTK theme font"
-msgstr "預設使用 Shell / GTK 主題字型"
+#: ui/vinylAppsPage.js:70
+msgid "Click the media controller in the top panel to open the popup player."
+msgstr "點擊頂部面板中的媒體控制器以開啟彈出播放器。"
 
-msgid "Panel App Icon"
-msgstr "面板應用程式圖示"
+#: ui/vinylAppsPage.js:75
+msgid "Double-click the album art"
+msgstr "雙擊專輯封面"
 
-msgid "Icon Size (px)"
-msgstr "圖示大小 (px)"
+#: ui/vinylAppsPage.js:77
+msgid ""
+"Double-click the album art image in the popup to toggle the vinyl record "
+"style for that specific app or browser source. For browsers (Chrome, "
+"Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as "
+"its own separate entry."
+msgstr ""
+"在彈出視窗中雙擊專輯封面圖片，即可切換該特定應用程式或瀏覽器來源的 Vinyl 唱片"
+"樣式。對於瀏覽器（Chrome、Firefox 等），每個網站（YouTube、YouTube Music、"
+"Spotify Web）都會作為獨立項目單獨儲存。"
 
-msgid "Player-Tab Icons"
-msgstr "播放器分頁圖示"
+#: ui/vinylAppsPage.js:83
+msgid "Manage saved instances below"
+msgstr "在下方管理已儲存的實例"
 
-msgid "Size of the application icon displayed in the top panel."
-msgstr "顯示於頂部面板中的應用程式圖示大小。"
+#: ui/vinylAppsPage.js:85
+msgid ""
+"All stored instances appear in the section below. Browser web-app sources "
+"appear as e.g. “YouTube Music (Chrome)” and are tracked independently. "
+"Toggle them on/off or remove them at any time."
+msgstr ""
+"所有已儲存的實例都會顯示在下方區域。瀏覽器 Web 應用程式來源會顯示為例如"
+"「YouTube Music (Chrome)」，並獨立追蹤。您可以隨時啟用、停用或移除它們。"
 
-msgid "12–32 px. Takes effect immediately."
-msgstr "12–32 px。變更會立即生效。"
+#: ui/vinylAppsPage.js:107
+msgid "Saved App Instances"
+msgstr "已儲存的應用程式實例"
 
-msgid "Popup – Track Title Font Family"
-msgstr "彈出視窗 – 曲目標題字型家族"
+#: ui/vinylAppsPage.js:109
+msgid ""
+"Instances stored by double-clicking the album art in the popup. Icons are "
+"loaded from the system .desktop database. Toggle the vinyl effect on/off or "
+"remove any entry."
+msgstr ""
+"透過在彈出視窗中雙擊專輯封面所儲存的實例。圖示會從系統 .desktop 資料庫載入。"
+"您可以啟用/停用 Vinyl 效果或移除任何項目。"
 
-msgid "Font for the large track-title label inside the popup player."
-msgstr "用於彈出播放器中大型曲目標題標籤的字型。"
+#: ui/vinylAppsPage.js:124
+msgid "Add an App Manually"
+msgstr "手動新增應用程式"
 
-msgid "Popup – Artist Name Font Family"
-msgstr "彈出視窗 – 藝人名稱字型家族"
+#: ui/vinylAppsPage.js:126
+msgid ""
+"Search installed apps — including browsers — to manually add a vinyl entry. "
+"Useful for browser web apps whose instance hasn’t been captured yet via "
+"double-click."
+msgstr ""
+"搜尋已安裝的應用程式（包括瀏覽器）以手動新增 Vinyl 項目。適用於尚未透過雙擊偵"
+"測到實例的瀏覽器 Web 應用程式。"
 
-msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
-msgstr "用於彈出視窗頂部播放器切換分頁的圖示大小與樣式。將大小設為 0 可使用系統 / Shell 主題預設值。變更會立即生效。"
+#: ui/vinylAppsPage.js:134
+msgid ""
+"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+msgstr "瀏覽器來源分別追蹤（YouTube、YouTube Music、Spotify Web）"
 
-msgid "Monochrome Icons"
-msgstr "單色圖示"
+#: ui/vinylAppsPage.js:137
+msgid ""
+"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
+"double-click the album art when that browser is playing music — the "
+"extension will capture the exact instance automatically."
+msgstr ""
+"對於 Web 應用程式，請新增瀏覽器本身（例如 Google Chrome、Firefox）。然後在該"
+"瀏覽器播放音樂時雙擊專輯封面——擴充功能將自動擷取正確的實例。"
 
-msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
-msgstr "以單色（符號樣式）而非彩色顯示應用程式圖示。符號圖示會符合面板文字顏色，並適應淺色 / 深色主題。沒有符號版本的應用程式會自動降低飽和度。"
+#: ui/vinylAppsPage.js:153 ui/immersiveAppsPage.js:67
+msgid "Search apps"
+msgstr "搜尋應用程式"
 
-msgid "System default sizes"
-msgstr "系統預設大小"
+#: ui/vinylAppsPage.js:157 ui/immersiveAppsPage.js:62
+msgid "Type an app or browser name…"
+msgstr "輸入應用程式或瀏覽器名稱…"
 
-msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
-msgstr "多分頁圖示預設為 18 px；單一大型圖示預設為 28 px。設為 0 可還原該位置的系統預設值。"
+#: ui/vinylAppsPage.js:221
+msgid "Running Players (Live Detection)"
+msgstr "執行中的播放器（即時偵測）"
 
-msgid "Multi-player Tab Icon Size (px)"
-msgstr "多播放器分頁圖示大小 (px)"
+#: ui/vinylAppsPage.js:223
+msgid ""
+"MPRIS players active right now. Click “Use This” to immediately add the "
+"player as a vinyl-enabled instance without waiting for a double-click."
+msgstr ""
+"目前正在使用中的 MPRIS 播放器。點擊「使用此項」即可立即將播放器新增為支援 "
+"Vinyl 的實例，而無需等待雙擊。"
 
-msgid "0 = system default (18 px), range 12–32 px"
-msgstr "0 = 系統預設值 (18 px)，範圍 12–32 px"
+#: ui/vinylAppsPage.js:230
+msgid "Scan for active players"
+msgstr "掃描活躍播放器"
 
-msgid "Single-player Icon Size (px)"
-msgstr "單一播放器圖示大小 (px)"
+#: ui/vinylAppsPage.js:231
+msgid "Detects players currently broadcasting on the MPRIS D-Bus"
+msgstr "偵測目前在MPRIS D-Bus上廣播的播放器"
 
-msgid "0 = system default (28 px), range 16–48 px"
-msgstr "0 = 系統預設值 (28 px)，範圍 16–48 px"
+#: ui/vinylAppsPage.js:237
+msgid "Refresh"
+msgstr "重新整理"
 
-msgid "Reset Appearance"
-msgstr "重設外觀"
+#: ui/vinylAppsPage.js:354
+msgid "Use This"
+msgstr "使用此項"
 
-msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
-msgstr "若要還原所有外觀預設值，請使用「關於」頁面中的「重設所有設定」按鈕。"
+#
+#: ui/vinylAppsPage.js:358
+#, javascript-format
+msgid "Add “%s” as a vinyl-enabled instance"
+msgstr "將「%s」新增為已啟用黑膠的實例"
 
-msgid "Reset appearance defaults"
+#: ui/vinylAppsPage.js:400
+msgid "All running players are already saved"
+msgstr "所有執行中的播放器均已儲存"
+
+#: ui/vinylAppsPage.js:402
+msgid "Manage them in the Saved App Instances section above"
+msgstr "在上方的「已儲存的應用程式實例」部分中管理它們"
+
+#: ui/themes/progressBarPage.js:62
+msgid "Preview"
+msgstr "上一首"
+
+#: ui/themes/progressBarPage.js:63
+msgid "Drag the slider to preview any playback position"
+msgstr ""
+
+#: ui/themes/progressBarPage.js:97
+msgid "Slider Style"
+msgstr ""
+
+#: ui/themes/progressBarPage.js:99
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr ""
+
+#: ui/themes/progressBarPage.js:105
+msgid "Use Native GTK Slider"
+msgstr ""
+
+#: ui/themes/progressBarPage.js:107
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr ""
+
+#: ui/themes/progressBarPage.js:166
+msgid "Reset to Defaults"
 msgstr "重設外觀預設值"
 
-msgid "Clears all font, colour and icon-size overrides"
-msgstr "清除所有字型、顏色與圖示大小覆寫設定"
+#: ui/themes/progressBarPage.js:168
+msgid ""
+"Revert to Default theme, disable animated thumb, restore GNOME Blue or "
+"you're system accent color"
+msgstr ""
 
-msgid "Text Colour"
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "鬼滅之刃主題"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "您可以在此取得鬼滅之刃主題"
+
+#
+#: ui/themes/themeInfoDialog.js:36 ui/themes/tools/themeSection.js:83
+#, javascript-format
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr ""
+
+#: ui/themes/themeInfoDialog.js:128
+msgid "Close"
+msgstr "關閉"
+
+#: ui/themes/themeInfoDialog.js:132
+msgid "Open Repository"
+msgstr ""
+
+#: ui/themes/tools/colorSection.js:10
+msgid "Bar Colour"
 msgstr "文字顏色"
 
-msgid "Inherit"
-msgstr "繼承"
+#: ui/themes/tools/colorSection.js:11
+msgid "Applied by themes that respect the bar colour setting"
+msgstr ""
 
-msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "「繼承」會使用 Shell 主題顏色"
+#: ui/themes/tools/colorSection.js:16
+msgid "Use System Accent Colour"
+msgstr ""
 
-msgid "Bold"
-msgstr "粗體"
+#: ui/themes/tools/colorSection.js:17
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr ""
 
-msgid "Use bold font weight"
-msgstr "使用粗體字重"
+#: ui/themes/tools/colorSection.js:38
+msgid "Custom Bar Colour"
+msgstr ""
 
-msgid "Font for the artist-name label inside the popup player."
-msgstr "彈出播放器中藝術家名稱標籤的字體"
+#: ui/themes/tools/colorSection.js:39
+msgid "Click the swatch to open the colour picker"
+msgstr ""
+
+#: ui/themes/tools/colorSection.js:71
+msgid "Colour Presets"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:12
+msgid "Animated Thumb"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:13
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "將滑桿圓球替換為 GIF 或 WebP 動畫。選取包含圓球資源的主題時會自動套用。"
+
+#: ui/themes/tools/gifSection.js:63
+msgid "Live Thumb Preview"
+msgstr "滑桿即時預覽"
+
+#: ui/themes/tools/gifSection.js:64
+msgid "Current thumb ball animation"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:70
+msgid "Preset Animations"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:80
+msgid "Built-in preset"
+msgstr "內建預設"
+
+#
+#: ui/themes/tools/gifSection.js:81
+#, javascript-format
+msgid "File not found — add %s to the media folder"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:112
+msgid "Apply"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:132
+msgid "Custom Animation"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:138
+msgid "Upload GIF / WebP"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:139 ui/themes/tools/gifSection.js:147
+msgid "None selected"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:162
+msgid "Choose a GIF or WebP file"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:164
+msgid "Animated images (GIF, WebP)"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:200
+msgid "Clear Animated Thumb"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:201
+msgid "Revert to the theme’s default thumb ball"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:220
+msgid "Find More Stickers"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:221
+msgid "Browse animated stickers on GIPHY"
+msgstr ""
+
+#
+#: ui/themes/tools/previewSection.js:109
+#, javascript-format
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:39
+msgid "Built-in"
+msgstr "內建"
+
+#: ui/themes/tools/themeSection.js:43
+msgid "User theme"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:127
+msgid "Theme files (*.theme.js)"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:134
+msgid "Choose a .theme.js file"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:167
+msgid "Themes"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:168
+msgid "Choose a built-in theme or install a custom one"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:234
+msgid "Export theme"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:235
+msgid "Save theme folder…"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:241
+msgid "Remove theme"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:248
+msgid "Theme info"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:278
+#, javascript-format
+msgid "Remove “%s”?"
+msgstr "重命名「%s」"
+
+#: ui/themes/tools/themeSection.js:279
+msgid "This will permanently delete the theme files."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:282
+msgid "Delete"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:305
+msgid "Install Themes"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:310
+msgid "Install Theme Folder"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:311
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:314
+msgid "Choose a theme folder"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:318
+msgid "Install failed"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:320
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:322 ui/themes/tools/themeSection.js:551
+#: ui/themes/tools/themeSection.js:565
+msgid "OK"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:334
+msgid "Install .theme.js File"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:335
+msgid "Single-file theme without metadata"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:348
+msgid "Install from URL"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:350
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:359
+msgid "Listing files…"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:360
+msgid "Downloading…"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:361
+msgid "Extracting…"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:362
+msgid "Installing…"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:363
+msgid "Done"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:367
+msgid "The server returned an empty response. Check the URL."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:370
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:373
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:379
+msgid ""
+"Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:385
+msgid "https://codeberg.org/user/repo"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:416
+msgid "Install"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:431
+msgid "Install Theme from URL"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:465
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:474
+msgid "Starting…"
+msgstr ""
+
+#
+#: ui/themes/tools/themeSection.js:502
+#, javascript-format
+msgid "Download failed: %s"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:528
+msgid "Authoring"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:533
+msgid "Create New Theme"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:534
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:549
+msgid "Could not create the theme"
+msgstr "無法連接到工作階段匯流排"
+
+#: ui/themes/tools/themeSection.js:559
+msgid "Theme file created"
+msgstr ""
+
+#
+#: ui/themes/tools/themeSection.js:560
+#, javascript-format
+msgid ""
+"Edit the file to create your custom theme:\n"
+"%s"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:564
+msgid "Open Folder"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:580
+msgid "Open Themes Folder"
+msgstr "開啟彈出播放器"
+
+#: ui/themes/tools/themeSection.js:591
+msgid "Theme Authoring Guide"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:592
+msgid "How to create and share custom themes"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:601
+msgid "Theme Installation & Sharing Guide"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:602
+msgid "Learn how to install and share themes"
+msgstr ""
+
+#: ui/immersiveAppsPage.js:52
+msgid "Per-App Immersive Cover"
+msgstr ""
+
+#: ui/immersiveAppsPage.js:54
+msgid ""
+"Force the immersive cover on or off for a single app. Apps left on Default "
+"follow the global switch in Popup Player. Changes made by clicking the album "
+"art in the popup show up here too."
+msgstr ""
+
+#: ui/immersiveAppsPage.js:127
+msgid "Default"
+msgstr ""
+
+#: ui/immersiveAppsPage.js:127
+msgid "On"
+msgstr ""
+
+#: ui/immersiveAppsPage.js:176 prefs.js:634
+msgid "No matching apps found"
+msgstr "找不到匹配的應用程式"
+
+#: utils/indicator.js:19
+msgid "Media Controls"
+msgstr "媒體控制"
+
+#
+#: utils/ui/MediaControls.js:424
+#, javascript-format
+msgid "Cover backdrop failed: %s"
+msgstr ""
+
+#
+#: utils/ui/ProgressSlider.js:283
+#, javascript-format
+msgid "Progress theme failed to draw: %s"
+msgstr ""
+
+#
+#: utils/core/ThemeEngine.js:372
+#, javascript-format
+msgid "Could not install theme file: %s"
+msgstr ""
+
+#: utils/core/ThemeEngine.js:420
+#, fuzzy, javascript-format
+msgid "Could not export theme: %s"
+msgstr "無法連接到工作階段匯流排"
+
+#: utils/core/ThemeEngine.js:486
+msgid "No theme found"
+msgstr "找不到匹配的應用程式"
+
+#: utils/core/themeUtils.js:17
+msgid "Unrecognised URL"
+msgstr ""
+
+#: utils/core/themeUtils.js:160
+msgid "Could not extract the archive"
+msgstr ""
+
+#
+#: utils/core/themeUtils.js:264
+#, javascript-format
+msgid "Failed to load theme %s: %s"
+msgstr ""
+
+#: utils/DefaultThemeInstaller.js:44
+msgid "No theme folder found in archive"
+msgstr ""
+
+#
+#: utils/DefaultThemeInstaller.js:64
+#, javascript-format
+msgid "Default theme install failed: %s"
+msgstr ""
+
+#: prefs.js:127
+msgid "Vinyl Apps"
+msgstr "黑膠應用程式"
+
+#: prefs.js:155
+msgid "Immersive"
+msgstr ""
+
+#: prefs.js:162
+msgid "Player Filter"
+msgstr "播放器篩選器"
+
+#: prefs.js:169
+msgid "Lyrics"
+msgstr "歌詞"
+
+#: prefs.js:176
+msgid "Progress Bar"
+msgstr "進度條"
+
+#: prefs.js:195
+msgid "No instances saved yet"
+msgstr "尚未儲存任何實例"
+
+#: prefs.js:197
+msgid ""
+"Double-click the album art in the popup while music is playing to save an "
+"instance here."
+msgstr "在播放音樂時雙擊彈出視窗的專輯封面，在此儲存一個實例。"
+
+#
+#: prefs.js:261
+#, javascript-format
+msgid "%s via %s"
+msgstr "%s 透過 %s"
+
+#: prefs.js:270 prefs.js:572
+msgid "renamed from"
+msgstr "從以下重命名"
+
+#
+#: prefs.js:281
+#, javascript-format
+msgid "Rename “%s”"
+msgstr "重命名「%s」"
+
+#
+#: prefs.js:305
+#, javascript-format
+msgid "Remove %s from saved instances"
+msgstr "從已儲存實例中移除%s"
+
+#: prefs.js:321
+msgid "Display name"
+msgstr "顯示名稱"
+
+#: prefs.js:344
+msgid "Rename Instance"
+msgstr "重命名實例"
+
+#
+#: prefs.js:346
+#, javascript-format
+msgid ""
+"Enter a custom display name for \"%s\".\n"
+"Leave blank to reset to the default."
+msgstr ""
+"輸入\"%s\"的自訂顯示名稱。\n"
+"留空以重置為預設名稱。"
+
+#: prefs.js:351
+msgid "Rename"
+msgstr "重命名"
+
+#: prefs.js:551
+msgid "Saved Instances"
+msgstr "已儲存的實例"
+
+#
+#: prefs.js:563
+#, javascript-format
+msgid "Browser: %s · Source: %s"
+msgstr "瀏覽器：%s · 來源：%s"
+
+#: prefs.js:599
+msgid "Other Apps"
+msgstr "其他應用程式"
+
+#~ msgid "Double click"
+#~ msgstr "雙擊"
+
+#~ msgid "Triple click"
+#~ msgstr "三擊"
+
+#~ msgid "Copy to Clipboard"
+#~ msgstr "複製到剪貼簿"
+
+#~ msgid ""
+#~ "Unable to copy automatically. Select the address below and press Ctrl+C:"
+#~ msgstr "無法自動複製。請選取以下地址並按Ctrl+C："
+
+#~ msgid ""
+#~ "When true the track title and artist are centred under the album art. "
+#~ "When false they are left-aligned. Changes apply immediately."
+#~ msgstr ""
+#~ "啟用時，曲目標題與藝人名稱會置中顯示於專輯封面下方。停用時，則會靠左對齊。"
+#~ "變更會立即生效。"

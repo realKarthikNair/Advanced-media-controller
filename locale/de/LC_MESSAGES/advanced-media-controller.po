@@ -1,9 +1,10 @@
 # German translation for advanced-media-controller
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.3\n"
-"Report-Msgid-Bugs-To: codeberghttps://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/issues\n"
-"POT-Creation-Date: 2026-03-19 18:00+0530\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
+"Report-Msgid-Bugs-To: https://github.com/Sanjai-Shaarugesh/Advance-media-"
+"controller/issues\n"
+"POT-Creation-Date: 2026-10-12 09:41+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
 "Last-Translator: Sanjai Shaarugesh\n"
 "Language-Team: German\n"
@@ -13,66 +14,470 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
 
+#: ui/aboutPage.js:81
+msgid "About"
+msgstr "Ueber"
+
+#: ui/aboutPage.js:91
+msgid "Danger Zone"
+msgstr "Gefahrenzone"
+
+#: ui/aboutPage.js:92
+msgid "Reset extension settings to their default values"
+msgstr "Erweiterungseinstellungen auf die Standardwerte zurücksetzen"
+
+#: ui/aboutPage.js:96
+msgid "Reset All Settings"
+msgstr "Alle Einstellungen zurücksetzen"
+
+#: ui/aboutPage.js:97
+msgid "This action cannot be undone"
+msgstr "Diese Aktion kann nicht rückgängig gemacht werden"
+
+#: ui/aboutPage.js:105 ui/aboutPage.js:118 ui/appearancePage.js:534
+#: ui/appearancePage.js:567 ui/themes/progressBarPage.js:162
+msgid "Reset"
+msgstr "Zurücksetzen"
+
+#: ui/aboutPage.js:110
+msgid "Reset Settings?"
+msgstr "Alle Einstellungen zurücksetzen"
+
+#: ui/aboutPage.js:112
+msgid "Are you sure you want to restore all settings to their default values?"
+msgstr "Erweiterungseinstellungen auf die Standardwerte zurücksetzen"
+
+#: ui/aboutPage.js:117 ui/appearancePage.js:566
+#: ui/themes/tools/themeSection.js:281 ui/themes/tools/themeSection.js:414
+#: prefs.js:350
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: ui/aboutPage.js:134 ui/aboutPage.js:167 prefs.js:118
 msgid "Advanced Media Controller"
 msgstr "Erweiterter Mediencontroller"
 
+#: ui/aboutPage.js:136
+msgid "Beautiful and modern media controls with multi-instance support"
+msgstr "Schoene und moderne Mediensteuerung mit Multi-Instanz-Unterstuetzung"
+
+#: ui/aboutPage.js:174
+msgid "Version 6.6"
+msgstr "Version 6.6"
+
+#: ui/aboutPage.js:181
+msgid "Modern media controls with native GNOME design"
+msgstr "Moderne Mediensteuerung mit nativem GNOME-Design"
+
+#: ui/aboutPage.js:195
+msgid "Extension Links"
+msgstr "Erweiterungs-Links"
+
+#: ui/aboutPage.js:196 ui/aboutPage.js:201
+msgid "Source code, issues, and contributions"
+msgstr "Quellcode, Probleme und Beitraege"
+
+#: ui/aboutPage.js:200
+msgid "View on codeberg"
+msgstr "Auf codeberg ansehen"
+
+#: ui/aboutPage.js:219
+msgid "Ko-fi"
+msgstr ""
+
+#: ui/aboutPage.js:220
+msgid "Support development with Ko-fi"
+msgstr "Entwicklung mit einer kleinen Spende unterstuetzen"
+
+#: ui/aboutPage.js:224
+msgid "☕ Support via Ko-fi – scan the QR code!"
+msgstr "☕ Unterstuetze mich mit einem Kaffee – scanne einfach den QR-Code!"
+
+#: ui/aboutPage.js:225
+msgid "Scan QR code to open Ko-fi"
+msgstr "QR-Code scannen um Kauf mir einen Kaffee zu oeffnen"
+
+#: ui/aboutPage.js:228
+msgid "Liberapay"
+msgstr ""
+
+#: ui/aboutPage.js:229
+msgid "Support via Liberapay — recurring donations"
+msgstr ""
+
+#: ui/aboutPage.js:233
+msgid "♥ Support via Liberapay – scan the QR code!"
+msgstr "❤ Ueber codeberg Sponsors unterstuetzen – QR-Code scannen!"
+
+#: ui/aboutPage.js:234
+msgid "Scan QR code to open Liberapay"
+msgstr "QR-Code scannen um codeberg Sponsors zu oeffnen"
+
+#: ui/aboutPage.js:237
+msgid "Buy Me a Coffee"
+msgstr "☕ Kauf mir einen Kaffee"
+
+#: ui/aboutPage.js:238
+msgid "Support development with a small donation"
+msgstr "Entwicklung mit einer kleinen Spende unterstuetzen"
+
+#: ui/aboutPage.js:242
+msgid "☕ Support via Buy Me a Coffee – scan the QR code!"
+msgstr "☕ Unterstuetze mich mit einem Kaffee – scanne einfach den QR-Code!"
+
+#: ui/aboutPage.js:243
+msgid "Scan QR code to open Buy Me a Coffee"
+msgstr "QR-Code scannen um Kauf mir einen Kaffee zu oeffnen"
+
+#: ui/aboutPage.js:263
+msgid "Donation Platform"
+msgstr "Spendenplattform"
+
+#: ui/aboutPage.js:264
+msgid "Switch to see the QR code for each platform"
+msgstr "Wechseln um den QR-Code fuer jede Plattform zu sehen"
+
+#: ui/aboutPage.js:302
+msgid "Donation Address"
+msgstr "Spendenadresse"
+
+#: ui/aboutPage.js:316
+msgid "Donation address"
+msgstr "Spendenadresse"
+
+#: ui/aboutPage.js:349
+msgid "Support Development"
+msgstr "Entwicklung unterstuetzen"
+
+#: ui/aboutPage.js:350
+msgid "Choose your preferred donation platform"
+msgstr "Bevorzugte Spendenplattform auswaehlen"
+
+#: ui/aboutPage.js:402
+msgid "License & Credits"
+msgstr "Lizenz & Danksagungen"
+
+#: ui/aboutPage.js:403
+msgid "Open source software information"
+msgstr "Open-Source-Software-Informationen"
+
+#: ui/aboutPage.js:406
+msgid "Open Source License"
+msgstr "Open-Source-Lizenz"
+
+#: ui/aboutPage.js:407
+msgid "GPL-3.0 License - Free and open source software"
+msgstr "GPL-3.0-Lizenz - Freie Open-Source-Software"
+
+#: ui/aboutPage.js:414
+msgid "Media Data Sources"
+msgstr "Mediendatenquellen"
+
+#: ui/aboutPage.js:416
+msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
+msgstr ""
+"MPRIS D-Bus-Schnittstelle - Standard-Fernsteuerungsschnittstelle fuer "
+"Mediaplayer"
+
+#: ui/aboutPage.js:424
+msgid "Key Features"
+msgstr "Hauptfunktionen"
+
+#: ui/aboutPage.js:426
+msgid ""
+"• Multi-instance browser support\n"
+"• Per-app rotating vinyl record album art\n"
+"• Animated tonearm\n"
+"• Smooth animations\n"
+"• Double-click to toggle vinyl per app\n"
+"• Single-click album art to show synced lyrics\n"
+"• Single-click lyrics panel to return to album art\n"
+"• Lyrics synced to playback via lrclib.net\n"
+"• Per-player lyrics toggle (each tab independent)\n"
+"• All seen apps remembered — re-enable any time"
+msgstr ""
+"• Unterstuetzung fuer mehrere Browser-Instanzen\n"
+"• Rotierende Vinyl-Schallplatten-Albumcover pro App\n"
+"• Animierter Tonarm\n"
+"• Sanfte Animationen\n"
+"• Doppelklick zum Umschalten von Vinyl pro App\n"
+"• Dreifachklick auf das Albumcover zum Anzeigen synchronisierter Liedtexte\n"
+"• Einfachklick auf das Liedtext-Panel, um zum Albumcover zurueckzukehren\n"
+"• Liedtexte werden ueber lrclib.net mit der Wiedergabe synchronisiert\n"
+"• Liedtext-Umschaltung pro Player (jede Registerkarte unabhaengig)\n"
+"• Alle erkannten Apps werden gespeichert — jederzeit wieder aktivierbar"
+
+#: ui/appearancePage.js:40
+msgid "When ON the colour is inherited from the Shell theme"
+msgstr ""
+
+#: ui/appearancePage.js:46
+msgid "Pick a custom text colour"
+msgstr ""
+
+#: ui/appearancePage.js:96
+msgid "Inherit"
+msgstr "Vererben"
+
+#: ui/appearancePage.js:113
+#, fuzzy, javascript-format
+msgid "Default (%s)"
+msgstr "Standard"
+
+#: ui/appearancePage.js:124
+msgid "Font Family"
+msgstr "Schriftfamilie"
+
+#: ui/appearancePage.js:125
+msgid "Default uses the Shell / GTK theme font"
+msgstr "Standardmaessig wird die Schriftart des Shell-/GTK-Themas verwendet"
+
+#: ui/appearancePage.js:158
+msgid "Search fonts…"
+msgstr "Apps suchen"
+
+#: ui/appearancePage.js:318
+msgid "Font Size (px)"
+msgstr "Schriftgröße (px)"
+
+#: ui/appearancePage.js:332
+msgid "Bold"
+msgstr "Fett"
+
+#: ui/appearancePage.js:333
+msgid "Use bold font weight"
+msgstr "Fette Schriftstaerke verwenden"
+
+#: ui/appearancePage.js:339
+msgid "Text Colour"
+msgstr "Textfarbe"
+
+#: ui/appearancePage.js:340
+msgid "\"Inherit\" uses the Shell theme colour"
+msgstr "Vererben verwendet die Farbe des Shell-Themas"
+
+#: ui/appearancePage.js:350
+msgid "Appearance"
+msgstr "Darstellung"
+
+#: ui/appearancePage.js:357
+msgid "Panel Label – Font Family"
+msgstr "Panel-Beschriftung – Schriftfamilie"
+
+#: ui/appearancePage.js:359
+msgid ""
+"Font used for the track / artist text shown in the top panel bar. Changes "
+"apply immediately."
+msgstr ""
+"Schriftart fuer den Titel-/Kuenstlertext in der oberen Panelleiste. "
+"Aenderungen werden sofort uebernommen."
+
+#: ui/appearancePage.js:372
+msgid "Panel App Icon"
+msgstr "Panel-App-Symbol"
+
+#: ui/appearancePage.js:373
+msgid "Size of the application icon displayed in the top panel."
+msgstr "Groesse des Anwendungssymbols im oberen Panel."
+
+#: ui/appearancePage.js:378
+msgid "Icon Size (px)"
+msgstr "Symbolgroesse (px)"
+
+#: ui/appearancePage.js:379
+msgid "12–32 px. Takes effect immediately."
+msgstr "122 px. Aenderungen werden sofort uebernommen."
+
+#: ui/appearancePage.js:399
+msgid "Popup – Track Title Font Family"
+msgstr "Popup – Schriftfamilie des Titels"
+
+#: ui/appearancePage.js:401
+msgid "Font for the large track-title label inside the popup player."
+msgstr "Schriftart fuer die grosse Titelanzeige im Popup-Player."
+
+#: ui/appearancePage.js:415
+msgid "Popup – Artist Name Font Family"
+msgstr "Popup – Schriftfamilie des Kuenstlernamens"
+
+#: ui/appearancePage.js:417
+msgid "Font for the artist-name label inside the popup player."
+msgstr "Schriftart für die Künstlernamen-Beschriftung im Popup-Player"
+
+#: ui/appearancePage.js:429
+msgid "Lyrics – Font Family"
+msgstr "Liedtexte – Schriftfamilie"
+
+#: ui/appearancePage.js:431
+msgid ""
+"Font used for the synced lyrics. Default uses the system interface font."
+msgstr ""
+"Für die synchronisierten Liedtexte verwendete Schriftart. Standardmäßig wird "
+"die Schriftart der Systemoberfläche verwendet."
+
+#: ui/appearancePage.js:439
+msgid "Player-Tab Icons"
+msgstr "Player-Tab-Symbole"
+
+#: ui/appearancePage.js:441
+msgid ""
+"Icon sizes and style used in the player-switcher tabs at the top of the "
+"popup. Set sizes to 0 to follow the system / Shell-theme default. Changes "
+"apply immediately."
+msgstr ""
+"Symbolgroessen und Stil der Player-Wechsel-Tabs oben im Popup. Setzen Sie "
+"die Groesse auf 0, um die System-/Shell-Standardeinstellungen zu verwenden. "
+"Aenderungen werden sofort uebernommen."
+
+#: ui/appearancePage.js:449
+msgid "Monochrome Icons"
+msgstr "Monochrome Symbole"
+
+#: ui/appearancePage.js:451
+msgid ""
+"Show app icons in monochrome (symbolic style) instead of colour. Symbolic "
+"icons match the panel text colour and adapt to light / dark themes. Apps "
+"without a symbolic variant are desaturated automatically."
+msgstr ""
+"Anwendungssymbole monochrom (symbolischer Stil) statt farbig anzeigen. "
+"Symbolische Symbole passen sich der Textfarbe des Panels sowie hellen/"
+"dunklen Themen an. Apps ohne symbolische Variante werden automatisch "
+"entsaettigt."
+
+#: ui/appearancePage.js:465
+msgid "System default sizes"
+msgstr "Systemstandardgroessen"
+
+#: ui/appearancePage.js:467
+msgid ""
+"Multi-tab icons default to 18 px; the single large icon defaults to 28 px. "
+"Setting 0 restores the system default for that slot."
+msgstr ""
+"Mehrfach-Tab-Symbole verwenden standardmaessig 18 px; das einzelne grosse "
+"Symbol verwendet 28 px. Mit 0 wird die jeweilige Systemstandardgroesse "
+"wiederhergestellt."
+
+#: ui/appearancePage.js:482
+msgid "Multi-player Tab Icon Size (px)"
+msgstr "Symbolgroesse fuer Multi-Player-Tabs (px)"
+
+#: ui/appearancePage.js:483
+msgid "0 = system default (18 px), range 12–32 px"
+msgstr "0 = Systemstandard (18 px), Bereich 122 px"
+
+#: ui/appearancePage.js:501
+msgid "Single-player Icon Size (px)"
+msgstr "Symbolgroesse fuer Einzel-Player (px)"
+
+#: ui/appearancePage.js:502
+msgid "0 = system default (28 px), range 16–48 px"
+msgstr "0 = Systemstandard (28 px), Bereich 16H px"
+
+#: ui/appearancePage.js:520
+msgid "Reset Appearance"
+msgstr "Darstellung zuruecksetzen"
+
+#: ui/appearancePage.js:522
+msgid ""
+"To restore all appearance defaults, use the Reset All Settings button on the "
+"About page."
+msgstr ""
+"Um alle Darstellungseinstellungen zurueckzusetzen, verwenden Sie die "
+"Schaltflaeche Alle Einstellungen zuruecksetzen auf der Info-Seite."
+
+#: ui/appearancePage.js:528
+msgid "Reset appearance defaults"
+msgstr "Darstellung auf Standard zuruecksetzen"
+
+#: ui/appearancePage.js:529
+msgid "Clears all font, colour and icon-size overrides"
+msgstr "Entfernt alle Schrift-, Farb- und Symbolgroessen-Anpassungen"
+
+#: ui/appearancePage.js:561
+msgid "Reset Appearance?"
+msgstr "Darstellung zuruecksetzen"
+
+#: ui/appearancePage.js:562
+msgid "Restore font, colour and icon-size settings to their defaults?"
+msgstr "Erweiterungseinstellungen auf die Standardwerte zurücksetzen"
+
+#: ui/generalPage.js:14
 msgid "General"
 msgstr "Allgemein"
 
+#: ui/generalPage.js:20
 msgid "Panel Placement"
 msgstr "Panel-Position"
 
+#: ui/generalPage.js:21
 msgid "Where the indicator sits in the top bar"
 msgstr "Wo sich der Indikator in der oberen Leiste befindet"
 
+#: ui/generalPage.js:25
 msgid "Panel Position"
 msgstr "Panel-Position"
 
+#: ui/generalPage.js:27
 msgid "Left"
 msgstr "Links"
 
+#: ui/generalPage.js:27
 msgid "Center"
 msgstr "Mitte"
 
+#: ui/generalPage.js:27
 msgid "Right"
 msgstr "Rechts"
 
+#: ui/generalPage.js:40
 msgid "Panel Index"
 msgstr "Panel-Index"
 
+#: ui/generalPage.js:41
 msgid "Position within the panel area (-1 = automatic)"
 msgstr "Position im Panel-Bereich (-1 = automatisch)"
 
+#: ui/generalPage.js:60
 msgid "Panel Label"
 msgstr "Panel-Beschriftung"
 
+#: ui/generalPage.js:61
 msgid "Track name shown in the top bar"
 msgstr "In der oberen Leiste angezeigter Titelname"
 
+#: ui/generalPage.js:66
 msgid "Show Track Name"
 msgstr "Titelname anzeigen"
 
+#: ui/generalPage.js:67
 msgid "Display the current track title in the panel"
 msgstr "Aktuellen Titel im Panel anzeigen"
 
+#: ui/generalPage.js:78
 msgid "Show Artist Name"
 msgstr "Künstlername anzeigen"
 
+#: ui/generalPage.js:79
 msgid "Append the artist name to the track title"
 msgstr "Künstlername zum Titel hinzufügen"
 
+#: ui/generalPage.js:90
 msgid "Title / Artist Separator"
 msgstr "Titel / Künstler-Trennzeichen"
 
+#: ui/generalPage.js:101
 msgid "Panel Scrolling"
 msgstr "Panel-Scrollen"
 
+#: ui/generalPage.js:102
 msgid "Marquee scroll of the track label in the top bar"
 msgstr "Laufschrift des Titeletiketts in der oberen Leiste"
 
+#: ui/generalPage.js:107
 msgid "Enable Panel Label Scrolling"
 msgstr "Panel-Beschriftungs-Scrollen aktivieren"
 
+#: ui/generalPage.js:109
 msgid ""
 "Scroll the track/artist text one full loop then pause before repeating. When "
 "off, the text is truncated with an ellipsis."
@@ -80,406 +485,384 @@ msgstr ""
 "Text eine vollständige Schleife scrollen, dann pausieren. Bei Aus wird mit "
 "Auslassungspunkten abgeschnitten."
 
+#: ui/generalPage.js:122
 msgid "Panel Scroll Speed"
 msgstr "Panel-Scrollgeschwindigkeit"
 
+#: ui/generalPage.js:123 ui/popupPage.js:106 ui/popupPage.js:147
 msgid "1 = slowest, 10 = fastest"
 msgstr "1 = langsamste, 10 = schnellste"
 
+#: ui/generalPage.js:141
+msgid "Panel Label Width"
+msgstr "Breite der Panel-Beschriftung"
+
+#: ui/generalPage.js:143
+msgid ""
+"Visible pixel width of the track label in the top bar (60 – 400 px). Takes "
+"effect immediately — no restart needed."
+msgstr ""
+"Sichtbare Pixelbreite der Titelbeschriftung in der oberen Leiste (60 – 400 "
+"px)"
+
+#: ui/generalPage.js:164
+msgid "Panel Element Order"
+msgstr "Reihenfolge der Panel-Elemente"
+
+#: ui/generalPage.js:166
+msgid ""
+"Drag and drop the rows to reorder the icon, label, and controls shown in the "
+"top bar. Changes take effect immediately."
+msgstr ""
+"Ziehen Sie die Zeilen per Drag-and-drop, um die Reihenfolge von Symbol, "
+"Beschriftung und Steuerungen in der oberen Leiste zu aendern. Aenderungen "
+"werden sofort uebernommen."
+
+#: ui/generalPage.js:173
+msgid "App Icon"
+msgstr "App-Symbol"
+
+#: ui/generalPage.js:174
+msgid "Track Label"
+msgstr "Titelleiste"
+
+#: ui/generalPage.js:175
+msgid "Playback Controls"
+msgstr "Wiedergabesteuerung"
+
+#: ui/generalPage.js:276
+msgid "Popup Player Layout"
+msgstr "Layout des Popup-Players"
+
+#: ui/generalPage.js:277
+msgid "How the track title and artist are aligned in the popup"
+msgstr "Wie Titel und Kuenstler im Popup ausgerichtet werden"
+
+#: ui/generalPage.js:282
+msgid "Centre-align Track Info"
+msgstr "Titelinformationen zentrieren"
+
+#: ui/generalPage.js:284
+msgid ""
+"When on, the track title and artist name are centred under the album art. "
+"When off, they are left-aligned. Takes effect immediately."
+msgstr ""
+"Wenn aktiviert, werden Titel und Kuenstlername unter dem Albumcover "
+"zentriert angezeigt. Wenn deaktiviert, werden sie linksbuendig ausgerichtet. "
+"Aenderungen werden sofort uebernommen."
+
+#: ui/generalPage.js:298
 msgid "System Integration"
 msgstr "Systemintegration"
 
+#: ui/generalPage.js:300
 msgid "Controls how this extension interacts with other parts of GNOME Shell."
-msgstr "Steuert, wie diese Erweiterung mit anderen Teilen der GNOME Shell interagiert."
+msgstr ""
+"Steuert, wie diese Erweiterung mit anderen Teilen der GNOME Shell "
+"interagiert."
 
+#: ui/generalPage.js:306
 msgid "Hide Default GNOME Media Player"
 msgstr "Standard-GNOME-Mediaplayer ausblenden"
 
+#: ui/generalPage.js:308
 msgid "Remove the built-in media controls from the system date/time menu"
 msgstr "Eingebaute Mediensteuerung aus dem Datum/Uhrzeit-Menü entfernen"
 
+#: ui/generalPage.js:328
 msgid ""
 "When ON, the extension hides the stock GNOME media controls that\n"
 "normally appear in the calendar / notification panel (the date-time\n"
 "menu). This prevents a duplicate 'now playing' widget.\n"
 "\n"
 "The built-in controls are fully restored the moment you:\n"
-"  \xe2\x80\xa2 Turn this switch off, or\n"
-"  \xe2\x80\xa2 Disable or uninstall this extension."
+"  • Turn this switch off, or\n"
+"  • Disable or uninstall this extension."
 msgstr ""
 "Wenn EIN, blendet die Erweiterung die Standard-GNOME-Mediensteuerung aus,\n"
 "die normalerweise im Kalender-/Benachrichtigungspanel (dem Datum-Uhrzeit-\n"
 "Menü) erscheint. Dies verhindert ein doppeltes Jetzt-laeuft-Widget.\n"
 "\n"
 "Die eingebauten Steuerelemente werden sofort wiederhergestellt, wenn Sie:\n"
-"  \xe2\x80\xa2 Diesen Schalter ausschalten, oder\n"
-"  \xe2\x80\xa2 Diese Erweiterung deaktivieren oder deinstallieren."
+"  • Diesen Schalter ausschalten, oder\n"
+"  • Diese Erweiterung deaktivieren oder deinstallieren."
 
-msgid "Popup Player"
-msgstr "Popup-Player"
-
-msgid "Title Scrolling"
-msgstr "Titel-Scrollen"
-
-msgid "Marquee behaviour for the track title inside the popup"
-msgstr "Laufschrift-Verhalten fuer den Titel im Popup"
-
-msgid "Enable Title Scrolling"
-msgstr "Titel-Scrollen aktivieren"
-
-msgid ""
-"Scroll long track titles from start to end, pause, then repeat. When off, "
-"the text is truncated with an ellipsis."
-msgstr ""
-"Lange Titel von Anfang bis Ende scrollen, pausieren, wiederholen. Bei Aus "
-"wird abgeschnitten."
-
-msgid "Title Scroll Speed"
-msgstr "Titel-Scrollgeschwindigkeit"
-
-msgid "Artist Scrolling"
-msgstr "Kuenstler-Scrollen"
-
-msgid "Marquee behaviour for the artist name inside the popup"
-msgstr "Laufschrift-Verhalten fuer den Kuenstlernamen im Popup"
-
-msgid "Enable Artist Scrolling"
-msgstr "Kuenstler-Scrollen aktivieren"
-
-msgid ""
-"Scroll long artist names from start to end, pause, then repeat. When off, "
-"the text is truncated with an ellipsis."
-msgstr ""
-"Lange Kuenstlernamen scrollen, pausieren, wiederholen. Bei Aus wird "
-"abgeschnitten."
-
-msgid "Artist Scroll Speed"
-msgstr "Kuenstler-Scrollgeschwindigkeit"
-
-msgid "Album Art"
-msgstr "Album-Artwork"
-
-msgid "Vinyl-record rotation animation"
-msgstr "Schallplatten-Rotationsanimation"
-
-msgid "Enable Vinyl Record Rotation (Global Default)"
-msgstr "Schallplatten-Rotation aktivieren (globaler Standard)"
-
-msgid "Global default when no per-app setting exists. Per-app overrides in the ‘Vinyl Apps’ section take priority."
-msgstr "Globale Standardeinstellung, wenn keine app-spezifische Einstellung existiert. App-spezifische Überschreibungen im Abschnitt „Vinyl Apps“ haben Vorrang."
-"Globaler Standard, wenn keine App-spezifische Einstellung vorhanden ist. "
-"App-spezifische Ueberschreibungen im Abschnitt Vinyl-Apps haben Vorrang."
-
-msgid "Rotation Speed (seconds per revolution)"
-msgstr "Rotationsgeschwindigkeit (Sekunden pro Umdrehung)"
-
-msgid "5 = fastest, 60 = slowest. Recommended: 20\xe2\x80\x9330"
-msgstr "5 = schnellste, 60 = langsamste. Empfohlen: 20\xe2\x80\x9330"
-
-msgid "Vinyl Effect Details"
-msgstr "Vinyl-Effekt Details"
-
-msgid "How the animated vinyl record works"
-msgstr "Wie die animierte Schallplatte funktioniert"
-
-msgid ""
-"- Album cover appears on a spinning vinyl disc\n"
-"- Black vinyl grooves are visible around the edges\n"
-"- Animated tonearm moves in and out with playback state\n"
-"- Rotation pauses smoothly when music pauses\n"
-"  (disc angle is preserved and resumes from the same position)\n"
-"- Disc resets to 0\xc2\xb0 only on a genuine Stop\n"
-"- Double-click album art to toggle vinyl for THAT player's app only\n"
-"- Per-app settings override the global default above\n"
-"- All seen apps are stored; re-enable any time from Vinyl Apps page"
-msgstr ""
-"- Das Albumcover erscheint auf einer rotierenden Vinylplatte\n"
-"- Schwarze Vinylrillen sind an den Raendern sichtbar\n"
-"- Der animierte Tonarm bewegt sich je nach Wiedergabestatus hinein und heraus\n"
-"- Die Rotation pausiert sanft, wenn die Musik pausiert\n"
-"  (der Winkel der Platte bleibt erhalten und wird an derselben Position fortgesetzt)\n"
-"- Die Platte wird nur bei einem echten Stopp auf 0\xc2\xb0 zurueckgesetzt\n"
-"- Doppelklicken Sie auf das Albumcover, um Vinyl nur fuer DIESE App des Players umzuschalten\n"
-"- App-spezifische Einstellungen ueberschreiben den globalen Standard oben\n"
-"- Alle erkannten Apps werden gespeichert; jederzeit ueber die Vinyl-Apps-Seite wieder aktivierbar"
-
-msgid "Vinyl Apps"
-msgstr "Vinyl-Apps"
-
-msgid "Player Filter"
-msgstr "Spieler-Filter"
-
-msgid "Lyrics"
-msgstr "Liedtexte"
-
-msgid "Filter Mode"
-msgstr "Filtermodus"
-
-msgid "Choose whether the list below acts as a blacklist (block listed apps) or a whitelist (allow only listed apps). Set to Off to disable filtering entirely."
-msgstr ""
-"Waehlen Sie, ob die folgende Liste als Blacklist (aufgelistete Apps blockieren) "
-"oder als Whitelist (nur aufgelistete Apps erlauben) verwendet wird. Stellen Sie "
-"die Option auf Aus, um die Filterung vollstaendig zu deaktivieren."
-
-msgid "Off"
-msgstr "Aus"
-
-msgid "Blacklist"
-msgstr "Schwarzliste"
-
-msgid "Whitelist"
-msgstr "Whitelist"
-
-msgid "Show all media players \xe2\x80\x94 filtering is disabled"
-msgstr "Alle Mediaplayer anzeigen \xe2\x80\x94 Filterung deaktiviert"
-
-msgid "Hide only the players you add to the list below"
-msgstr "Nur die in der Liste hinzugefuegten Player ausblenden"
-
-msgid "Show only the players you add to the list below"
-msgstr "Nur die in der Liste hinzugefuegten Player anzeigen"
-
-msgid "Saved Players"
-msgstr "Gespeicherte Player"
-
-msgid "Each saved player can be individually enabled or disabled in the filter without removing it. The toggle controls whether the filter rule is active for that app. Use the trash button to remove it from the list entirely."
-msgstr ""
-"Jeder gespeicherte Player kann im Filter einzeln aktiviert oder deaktiviert "
-"werden, ohne ihn zu entfernen. Der Schalter steuert, ob die Filterregel fuer "
-"diese App aktiv ist. Verwenden Sie die Papierkorb-Schaltflaeche, um ihn "
-"vollstaendig aus der Liste zu entfernen."
-
-msgid "No players saved yet"
-msgstr "Noch keine Player gespeichert"
-
-msgid "Detect running players below and click \xe2\x80\x9cAdd to Filter\xe2\x80\x9d to add them here."
-msgstr ""
-"Erkennen Sie unten laufende Player und klicken Sie auf Zum Filter "
-"hinzufuegen, um sie hier hinzuzufuegen."
-
-msgid "Filter rule active for \xe2\x80\x9c%s\xe2\x80\x9d \xe2\x80\x94 click to disable"
-msgstr "Filterregel fuer %s aktiv \xe2\x80\x94 klicken zum Deaktivieren"
-
-msgid "Filter rule disabled for \xe2\x80\x9c%s\xe2\x80\x9d \xe2\x80\x94 click to enable"
-msgstr "Filterregel fuer %s deaktiviert \xe2\x80\x94 klicken zum Aktivieren"
-
-msgid "Remove \xe2\x80\x9c%s\xe2\x80\x9d from the filter list"
-msgstr "%s aus der Filterliste entfernen"
-
-msgid "Detected Players"
-msgstr "Erkannte Player"
-
-msgid "Active MPRIS players found on the session D-Bus. Click \xe2\x80\x9cAdd to Filter\xe2\x80\x9d to save a player to the list above."
-msgstr ""
-"Aktive MPRIS-Player wurden auf dem Sitzungs-D-Bus gefunden. Klicken Sie auf "
-"Zum Filter hinzufuegen, um einen Player in der obigen Liste zu speichern."
-
-msgid "Scan for running players"
-msgstr "Laufende Player suchen"
-
-msgid "Detects players currently broadcasting on MPRIS"
-msgstr "Erkennt aktuell ueber MPRIS sendende Player"
-
-msgid "Refresh the detected player list"
-msgstr "Erkannte Player-Liste aktualisieren"
-
-msgid "Could not connect to the session bus"
-msgstr "Verbindung zum Sitzungs-Bus fehlgeschlagen"
-
-msgid "No active players detected"
-msgstr "Keine aktiven Player erkannt"
-
-msgid "Open a music app and click Refresh"
-msgstr "Musik-App oeffnen und Aktualisieren klicken"
-
-msgid "Saved \xe2\x9c\x93"
-msgstr "Gespeichert \xe2\x9c\x93"
-
-msgid "Add to Filter"
-msgstr "Zum Filter hinzufuegen"
-
-msgid "\xe2\x80\x9c%s\xe2\x80\x9d is already in the filter list"
-msgstr "%s ist bereits in der Filterliste"
-
-msgid "Add \xe2\x80\x9c%s\xe2\x80\x9d to the filter list (enabled by default)"
-msgstr "%s zur Filterliste hinzufuegen (standardmaessig aktiviert)"
-
+#: ui/lyricsPage.js:13
 msgid "Synced Lyrics"
 msgstr "Synchronisierte Liedtexte"
 
-msgid "Time-synced lyrics fetched from lrclib.net \xe2\x80\x94 free, no account needed"
-msgstr "Zeitsynchronisierte Liedtexte von lrclib.net \xe2\x80\x94 kostenlos, kein Konto erforderlich"
+#: ui/lyricsPage.js:15
+msgid "Time-synced lyrics fetched from lrclib.net — free, no account needed"
+msgstr ""
+"Zeitsynchronisierte Liedtexte von lrclib.net — kostenlos, kein Konto "
+"erforderlich"
 
+#: ui/lyricsPage.js:21
 msgid "Enable Synced Lyrics"
 msgstr "Synchronisierte Liedtexte aktivieren"
 
+#: ui/lyricsPage.js:23
 msgid ""
 "Fetch and display scrolling lyrics that follow the current playback position"
 msgstr "Scrollende Liedtexte abrufen und anzeigen"
 
+#: ui/lyricsPage.js:36
+msgid "Gradient Background"
+msgstr ""
+
+#: ui/lyricsPage.js:38
+msgid ""
+"In immersive mode, show a gradient from the cover colours behind the lyrics "
+"instead of the cover image"
+msgstr ""
+
+#: ui/lyricsPage.js:58
 msgid "How to Use Lyrics"
 msgstr "Liedtexte verwenden"
 
-msgid "Lyrics are tied to each player tab independently \xe2\x80\x94 Spotify and Firefox each remember their own setting"
+#: ui/lyricsPage.js:60
+msgid ""
+"Lyrics are tied to each player tab independently — Spotify and Firefox each "
+"remember their own setting"
 msgstr ""
-"Songtexte sind unabhaengig an jede Player-Registerkarte gebunden \xe2\x80\x94 Spotify "
+"Songtexte sind unabhaengig an jede Player-Registerkarte gebunden — Spotify "
 "und Firefox merken sich jeweils ihre eigene Einstellung"
 
+#: ui/lyricsPage.js:71
+msgid "once"
+msgstr "einmal"
+
+#: ui/lyricsPage.js:71
+msgid "twice"
+msgstr "zweimal"
+
+#
+#: ui/lyricsPage.js:71
+#, javascript-format
+msgid "%d times"
+msgstr "%d Mal"
+
+#: ui/lyricsPage.js:76
 msgid "Start playing a song"
 msgstr "Einen Song abspielen"
 
-msgid "Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, etc.) and play a track so it appears as a media source."
+#: ui/lyricsPage.js:78
+msgid ""
+"Open any media player or browser tab (Spotify, YouTube Music, VLC, "
+"Rhythmbox…) and play a track so it appears in the panel."
 msgstr ""
 "Oeffnen Sie einen beliebigen Mediaplayer oder eine Browser-Web-App (YouTube, "
 "Spotify Web, SoundCloud usw.) und spielen Sie einen Titel ab, damit er als "
 "Medienquelle erscheint."
 
+#: ui/lyricsPage.js:83
 msgid "Open the popup player"
 msgstr "Popup-Player oeffnen"
 
-msgid "Click the media controller icon in the top panel to open the popup. You'll see the album art, track title, and playback controls."
+#: ui/lyricsPage.js:85
+msgid ""
+"Click the media controller icon in the top panel to open the popup. You’ll "
+"see the album art, track title, and playback controls."
 msgstr ""
-"Klicken Sie auf das Media-Controller-Symbol im oberen Panel, um das Popup "
-"zu oeffnen. Dort sehen Sie das Albumcover, den Titelnamen und die "
+"Klicken Sie auf das Media-Controller-Symbol im oberen Panel, um das Popup zu "
+"oeffnen. Dort sehen Sie das Albumcover, den Titelnamen und die "
 "Wiedergabesteuerung."
 
-msgid "Triple-click the album art to show lyrics"
-msgstr "Album-Artwork dreifach klicken um Liedtexte anzuzeigen"
+#
+#: ui/lyricsPage.js:91
+#, javascript-format
+msgid "Click the album art %s to show lyrics"
+msgstr "Album-Artwork %s klicken um Liedtexte anzuzeigen"
 
+#: ui/lyricsPage.js:95
 msgid ""
-"Click the album art three times in quick succession. The cover image will be "
-"replaced by the lyrics panel, which scrolls automatically in time with the "
-"music."
+"Click the album art in quick succession. The cover image will be replaced by "
+"the lyrics panel, which scrolls automatically in time with the music."
 msgstr ""
 "Klicken Sie dreimal schnell hintereinander auf das Albumcover. Das Cover "
 "wird durch das Liedtext-Panel ersetzt, das automatisch zur Musik scrollt."
 
+#: ui/lyricsPage.js:100
 msgid "Single-click the lyrics panel to go back"
 msgstr "Liedtext-Panel einmal klicken um zurueckzugehen"
 
-msgid "Tap anywhere on the lyrics panel once to dismiss it and return to the album art \xe2\x80\x94 vinyl or normal cover, whichever that app uses."
+#: ui/lyricsPage.js:102
+msgid ""
+"Tap anywhere on the lyrics panel once to dismiss it and return to the album "
+"art — vinyl or normal cover, whichever that app uses."
 msgstr ""
 "Tippen Sie einmal irgendwo auf das Liedtext-Panel, um es zu schliessen und "
-"zum Albumcover zurueckzukehren \xe2\x80\x94 Vinyl- oder normales Cover, je nachdem, "
-"was die App verwendet."
+"zum Albumcover zurueckzukehren — Vinyl- oder normales Cover, je nachdem, was "
+"die App verwendet."
 
-msgid "Triple-click again to re-open"
-msgstr "Dreifach klicken um erneut zu oeffnen"
+#: ui/lyricsPage.js:107
+msgid "Click again to re-open"
+msgstr "Erneut klicken um wieder zu oeffnen"
 
-msgid "You can toggle the lyrics panel as many times as you like. Each player tab remembers independently whether lyrics are open."
+#: ui/lyricsPage.js:109
+msgid ""
+"You can toggle the lyrics panel as many times as you like. Each player tab "
+"remembers independently whether lyrics are open."
 msgstr ""
 "Sie koennen das Liedtext-Panel beliebig oft ein- oder ausblenden. Jede "
 "Player-Registerkarte merkt sich unabhaengig, ob die Liedtexte geoeffnet sind."
 
+#: ui/lyricsPage.js:129
 msgid "Lyrics Behaviour"
 msgstr "Liedtext-Verhalten"
 
+#: ui/lyricsPage.js:130
 msgid "What happens behind the scenes"
 msgstr "Was im Hintergrund passiert"
 
+#: ui/lyricsPage.js:135
 msgid "Lyrics details & edge cases"
 msgstr "Liedtext-Details und Randfaelle"
 
+#: ui/lyricsPage.js:136
 msgid "What to expect when the lyrics panel is open"
 msgstr "Was zu erwarten ist wenn das Liedtext-Panel geoeffnet ist"
 
+#: ui/lyricsPage.js:142
 msgid ""
 "Source\n"
-"  \xe2\x80\xa2 Lyrics are fetched from lrclib.net \xe2\x80\x94 a free, open public database\n"
-"  \xe2\x80\xa2 No account or API key is required; the request is made silently in the background\n"
+"  • Lyrics are fetched from lrclib.net — a free, open public database\n"
+"  • No account or API key is required; the request is made silently in the "
+"background\n"
 "\n"
 "Display\n"
-"  \xe2\x80\xa2 The active lyric line is shown larger and centred in the panel\n"
-"  \xe2\x80\xa2 The line above and below are shown at medium size; all others fade out\n"
-"  \xe2\x80\xa2 The panel scrolls smoothly so the active line is always in view\n"
+"  • The active lyric line is shown larger and centred in the panel\n"
+"  • The line above and below are shown at medium size; all others fade out\n"
+"  • The panel scrolls smoothly so the active line is always in view\n"
 "\n"
 "Track changes\n"
-"  \xe2\x80\xa2 When a new song starts while the lyrics panel is open, the view clears\n"
+"  • When a new song starts while the lyrics panel is open, the view clears\n"
 "    and new lyrics are fetched automatically\n"
-"  \xe2\x80\xa2 If no lyrics are found, a \xe2\x80\x9cNo lyrics found\xe2\x80\x9d message is shown\n"
+"  • If no lyrics are found, a “No lyrics found” message is shown\n"
 "\n"
 "Multiple players\n"
-"  \xe2\x80\xa2 Each player tab (Spotify, YouTube, VLC\xe2\x80\xa6) has its own independent\n"
-"    lyrics toggle \xe2\x80\x94 opening lyrics for one player does not affect any other\n"
-"  \xe2\x80\xa2 Switching tabs restores the correct view (lyrics or album art) for\n"
+"  • Each player tab (Spotify, YouTube, VLC…) has its own independent\n"
+"    lyrics toggle — opening lyrics for one player does not affect any other\n"
+"  • Switching tabs restores the correct view (lyrics or album art) for\n"
 "    the player you switch to\n"
 "\n"
 "Seeking\n"
-"  \xe2\x80\xa2 When you seek forward or backward, the highlighted line jumps\n"
+"  • When you seek forward or backward, the highlighted line jumps\n"
 "    instantly to the correct position"
 msgstr ""
 "Quelle\n"
-"  \xe2\x80\xa2 Liedtexte werden von lrclib.net geladen \xe2\x80\x94 einer freien, offenen oeffentlichen Datenbank\n"
-"  \xe2\x80\xa2 Es ist kein Konto oder API-Schluessel erforderlich; die Anfrage erfolgt unauffaellig im Hintergrund\n"
+"  • Liedtexte werden von lrclib.net geladen — einer freien, offenen "
+"oeffentlichen Datenbank\n"
+"  • Es ist kein Konto oder API-Schluessel erforderlich; die Anfrage erfolgt "
+"unauffaellig im Hintergrund\n"
 "\n"
 "Anzeige\n"
-"  \xe2\x80\xa2 Die aktive Liedzeile wird groesser und zentriert im Panel angezeigt\n"
-"  \xe2\x80\xa2 Die Zeilen darueber und darunter werden mittelgross angezeigt; alle anderen verblassen\n"
-"  \xe2\x80\xa2 Das Panel scrollt sanft, sodass die aktive Zeile immer sichtbar bleibt\n"
+"  • Die aktive Liedzeile wird groesser und zentriert im Panel angezeigt\n"
+"  • Die Zeilen darueber und darunter werden mittelgross angezeigt; alle "
+"anderen verblassen\n"
+"  • Das Panel scrollt sanft, sodass die aktive Zeile immer sichtbar bleibt\n"
 "\n"
 "Titelwechsel\n"
-"  \xe2\x80\xa2 Wenn ein neuer Song startet, waehrend das Liedtext-Panel geoeffnet ist, wird die Ansicht geleert\n"
+"  • Wenn ein neuer Song startet, waehrend das Liedtext-Panel geoeffnet ist, "
+"wird die Ansicht geleert\n"
 "    und neue Liedtexte werden automatisch geladen\n"
-"  \xe2\x80\xa2 Falls keine Liedtexte gefunden werden, wird die Meldung Keine Liedtexte gefunden angezeigt\n"
+"  • Falls keine Liedtexte gefunden werden, wird die Meldung Keine Liedtexte "
+"gefunden angezeigt\n"
 "\n"
 "Mehrere Player\n"
-"  \xe2\x80\xa2 Jede Player-Registerkarte (Spotify, YouTube, VLC\xe2\x80\xa6) besitzt ihren eigenen\n"
-"    Liedtext-Schalter \xe2\x80\x94 das Oeffnen der Liedtexte eines Players beeinflusst keine anderen\n"
-"  \xe2\x80\xa2 Beim Wechseln der Registerkarten wird die korrekte Ansicht (Liedtexte oder Albumcover)\n"
+"  • Jede Player-Registerkarte (Spotify, YouTube, VLC…) besitzt ihren "
+"eigenen\n"
+"    Liedtext-Schalter — das Oeffnen der Liedtexte eines Players beeinflusst "
+"keine anderen\n"
+"  • Beim Wechseln der Registerkarten wird die korrekte Ansicht (Liedtexte "
+"oder Albumcover)\n"
 "    fuer den gewaehlten Player wiederhergestellt\n"
 "\n"
 "Springen\n"
-"  \xe2\x80\xa2 Beim Vor- oder Zurueckspringen springt die hervorgehobene Zeile\n"
+"  • Beim Vor- oder Zurueckspringen springt die hervorgehobene Zeile\n"
 "    sofort zur richtigen Position"
 
+#: ui/lyricsPage.js:182
 msgid "Album Art Click Actions"
 msgstr "Album-Artwork Klick-Aktionen"
 
+#: ui/lyricsPage.js:184
 msgid "Summary of what each click pattern does on the album art cover"
 msgstr "Uebersicht der Klick-Aktionen auf dem Album-Artwork"
 
+#: ui/lyricsPage.js:189
+msgid "1 click"
+msgstr "1 Klick"
+
+#
+#: ui/lyricsPage.js:189
+#, javascript-format
+msgid "%d clicks"
+msgstr "%d Klicks"
+
+#: ui/lyricsPage.js:194
 msgid "Single click"
 msgstr "Einfacher Klick"
 
+#: ui/lyricsPage.js:196
 msgid ""
 "When lyrics are showing: closes the lyrics panel and returns to the album art"
-msgstr "Bei angezeigten Liedtexten: Panel schliessen und zum Artwork zurueckkehren"
+msgstr ""
+"Bei angezeigten Liedtexten: Panel schliessen und zum Artwork zurueckkehren"
 
-msgid "Double click"
-msgstr "Doppelklick"
+#
+#: ui/lyricsPage.js:201
+#, javascript-format
+msgid "%s — toggle vinyl effect"
+msgstr "%s — Vinyl-Effekt umschalten"
 
-msgid "Toggles the spinning vinyl record effect for that specific app (remembered independently per app)"
+#: ui/lyricsPage.js:203
+msgid ""
+"Toggles the spinning vinyl record effect for that specific app (remembered "
+"independently per app)"
 msgstr ""
 "Schaltet den rotierenden Vinylplatten-Effekt fuer diese bestimmte App um "
 "(wird fuer jede App separat gespeichert)"
 
-msgid "Triple click"
-msgstr "Dreifachklick"
+#
+#: ui/lyricsPage.js:208
+#, javascript-format
+msgid "%s — toggle lyrics"
+msgstr "%s — Liedtexte ein/ausblenden"
 
-msgid "Toggles the synced lyrics panel for the current player tab (remembered independently per player)"
+#: ui/lyricsPage.js:210
+msgid ""
+"Toggles the synced lyrics panel for the current player tab (remembered "
+"independently per player)"
 msgstr ""
-"Schaltet das synchronisierte Liedtext-Panel fuer die aktuelle "
-"Player-Registerkarte um (wird fuer jeden Player separat gespeichert)"
+"Schaltet das synchronisierte Liedtext-Panel fuer die aktuelle Player-"
+"Registerkarte um (wird fuer jeden Player separat gespeichert)"
 
+#: ui/lyricsPage.js:259
 msgid "Data Source"
 msgstr "Datenquelle"
 
+#: ui/lyricsPage.js:260
 msgid "Where lyrics come from"
 msgstr "Woher die Liedtexte kommen"
 
+#: ui/lyricsPage.js:265
 msgid "lrclib.net"
 msgstr "lrclib.net"
 
+#: ui/lyricsPage.js:267
 msgid ""
-"Free, open-source time-synced lyrics database \xe2\x80\x94 no sign-up, no tracking, no "
+"Free, open-source time-synced lyrics database — no sign-up, no tracking, no "
 "ads"
 msgstr ""
-"Kostenlose Open-Source-Liedtextdatenbank \xe2\x80\x94 keine Anmeldung, kein Tracking, "
+"Kostenlose Open-Source-Liedtextdatenbank — keine Anmeldung, kein Tracking, "
 "keine Werbung"
 
+#: ui/lyricsPage.js:293
 msgid "Privacy note"
 msgstr "Datenschutzhinweis"
 
+#: ui/lyricsPage.js:295
 msgid ""
 "A request containing the track title, artist, album and duration is sent to "
 "lrclib.net when you open the lyrics panel. No personal data or user "
@@ -489,41 +872,520 @@ msgstr ""
 "Album und Laenge an lrclib.net gesendet. Keine persoenlichen Daten oder "
 "Nutzerkenner werden uebermittelt."
 
+#: ui/playerFilterPage.js:56 ui/playerFilterPage.js:77
+msgid "Filter Mode"
+msgstr "Filtermodus"
+
+#: ui/playerFilterPage.js:58
+msgid ""
+"Choose whether the list below acts as a blacklist (block listed apps) or a "
+"whitelist (allow only listed apps). Set to Off to disable filtering entirely."
+msgstr ""
+"Waehlen Sie, ob die folgende Liste als Blacklist (aufgelistete Apps "
+"blockieren) oder als Whitelist (nur aufgelistete Apps erlauben) verwendet "
+"wird. Stellen Sie die Option auf Aus, um die Filterung vollstaendig zu "
+"deaktivieren."
+
+#: ui/playerFilterPage.js:66 ui/immersiveAppsPage.js:127
+msgid "Off"
+msgstr "Aus"
+
+#: ui/playerFilterPage.js:66
+msgid "Blacklist"
+msgstr "Schwarzliste"
+
+#: ui/playerFilterPage.js:66
+msgid "Whitelist"
+msgstr "Whitelist"
+
+#: ui/playerFilterPage.js:71
+msgid "Show all media players — filtering is disabled"
+msgstr "Alle Mediaplayer anzeigen — Filterung deaktiviert"
+
+#: ui/playerFilterPage.js:72
+msgid "Hide only the players you add to the list below"
+msgstr "Nur die in der Liste hinzugefuegten Player ausblenden"
+
+#: ui/playerFilterPage.js:73
+msgid "Show only the players you add to the list below"
+msgstr "Nur die in der Liste hinzugefuegten Player anzeigen"
+
+#: ui/playerFilterPage.js:102
+msgid "Saved Players"
+msgstr "Gespeicherte Player"
+
+#: ui/playerFilterPage.js:104
+msgid ""
+"Each saved player can be individually enabled or disabled in the filter "
+"without removing it. The toggle controls whether the filter rule is active "
+"for that app. Use the trash button to remove it from the list entirely."
+msgstr ""
+"Jeder gespeicherte Player kann im Filter einzeln aktiviert oder deaktiviert "
+"werden, ohne ihn zu entfernen. Der Schalter steuert, ob die Filterregel fuer "
+"diese App aktiv ist. Verwenden Sie die Papierkorb-Schaltflaeche, um ihn "
+"vollstaendig aus der Liste zu entfernen."
+
+#: ui/playerFilterPage.js:122
+msgid "No players saved yet"
+msgstr "Noch keine Player gespeichert"
+
+#: ui/playerFilterPage.js:124
+msgid ""
+"Detect running players below and click “Add to Filter” to add them here."
+msgstr ""
+"Erkennen Sie unten laufende Player und klicken Sie auf Zum Filter "
+"hinzufuegen, um sie hier hinzuzufuegen."
+
+#
+#: ui/playerFilterPage.js:175
+#, javascript-format
+msgid "Filter rule active for “%s” — click to disable"
+msgstr "Filterregel fuer %s aktiv — klicken zum Deaktivieren"
+
+#
+#: ui/playerFilterPage.js:178
+#, javascript-format
+msgid "Filter rule disabled for “%s” — click to enable"
+msgstr "Filterregel fuer %s deaktiviert — klicken zum Aktivieren"
+
+#
+#: ui/playerFilterPage.js:198
+#, javascript-format
+msgid "Remove “%s” from the filter list"
+msgstr "%s aus der Filterliste entfernen"
+
+#: ui/playerFilterPage.js:227
+msgid "Detected Players"
+msgstr "Erkannte Player"
+
+#: ui/playerFilterPage.js:229
+msgid ""
+"Active MPRIS players found on the session D-Bus. Click “Add to Filter” to "
+"save a player to the list above."
+msgstr ""
+"Aktive MPRIS-Player wurden auf dem Sitzungs-D-Bus gefunden. Klicken Sie auf "
+"Zum Filter hinzufuegen, um einen Player in der obigen Liste zu speichern."
+
+#: ui/playerFilterPage.js:236
+msgid "Scan for running players"
+msgstr "Laufende Player suchen"
+
+#: ui/playerFilterPage.js:237
+msgid "Detects players currently broadcasting on MPRIS"
+msgstr "Erkennt aktuell ueber MPRIS sendende Player"
+
+#: ui/playerFilterPage.js:243
+msgid "Refresh the detected player list"
+msgstr "Erkannte Player-Liste aktualisieren"
+
+#: ui/playerFilterPage.js:264 ui/playerFilterPage.js:350
+msgid "Saved ✓"
+msgstr "Gespeichert ✓"
+
+#: ui/playerFilterPage.js:264 ui/playerFilterPage.js:350
+msgid "Add to Filter"
+msgstr "Zum Filter hinzufuegen"
+
+#: ui/playerFilterPage.js:296 ui/vinylAppsPage.js:277
+msgid "No active players detected"
+msgstr "Keine aktiven Player erkannt"
+
+#: ui/playerFilterPage.js:297 ui/vinylAppsPage.js:278
+msgid "Open a music app and click Refresh"
+msgstr "Musik-App oeffnen und Aktualisieren klicken"
+
+#
+#: ui/playerFilterPage.js:354
+#, javascript-format
+msgid "“%s” is already in the filter list"
+msgstr "%s ist bereits in der Filterliste"
+
+#
+#: ui/playerFilterPage.js:358
+#, javascript-format
+msgid "Add “%s” to the filter list (enabled by default)"
+msgstr "%s zur Filterliste hinzufuegen (standardmaessig aktiviert)"
+
+#: ui/popupPage.js:48
+msgid "Popup Player"
+msgstr "Popup-Player"
+
+#: ui/popupPage.js:54
+msgid "Popup Size"
+msgstr "Popup-Groesse"
+
+#: ui/popupPage.js:56
+msgid "Width of the popup media player panel (height scales with album art)"
+msgstr "Breite des Popup-Mediaplayer-Panels (Hoehe skaliert mit Album-Artwork)"
+
+#: ui/popupPage.js:62
+msgid "Popup Width"
+msgstr "Popup-Breite"
+
+#: ui/popupPage.js:64
+msgid ""
+"Width in pixels — album art, labels and lyrics panel all scale with this "
+"value (280 – 600 px)"
+msgstr ""
+"Breite in Pixeln — Album-Artwork, Beschriftungen und Liedtext-Panel "
+"skalieren mit diesem Wert (280 – 600 px)"
+
+#: ui/popupPage.js:84
+msgid "Title Scrolling"
+msgstr "Titel-Scrollen"
+
+#: ui/popupPage.js:85
+msgid "Marquee behaviour for the track title inside the popup"
+msgstr "Laufschrift-Verhalten fuer den Titel im Popup"
+
+#: ui/popupPage.js:90
+msgid "Enable Title Scrolling"
+msgstr "Titel-Scrollen aktivieren"
+
+#: ui/popupPage.js:92
+msgid ""
+"Scroll long track titles from start to end, pause, then repeat. When off, "
+"the text is truncated with an ellipsis."
+msgstr ""
+"Lange Titel von Anfang bis Ende scrollen, pausieren, wiederholen. Bei Aus "
+"wird abgeschnitten."
+
+#: ui/popupPage.js:105
+msgid "Title Scroll Speed"
+msgstr "Titel-Scrollgeschwindigkeit"
+
+#: ui/popupPage.js:125
+msgid "Artist Scrolling"
+msgstr "Kuenstler-Scrollen"
+
+#: ui/popupPage.js:126
+msgid "Marquee behaviour for the artist name inside the popup"
+msgstr "Laufschrift-Verhalten fuer den Kuenstlernamen im Popup"
+
+#: ui/popupPage.js:131
+msgid "Enable Artist Scrolling"
+msgstr "Kuenstler-Scrollen aktivieren"
+
+#: ui/popupPage.js:133
+msgid ""
+"Scroll long artist names from start to end, pause, then repeat. When off, "
+"the text is truncated with an ellipsis."
+msgstr ""
+"Lange Kuenstlernamen scrollen, pausieren, wiederholen. Bei Aus wird "
+"abgeschnitten."
+
+#: ui/popupPage.js:146
+msgid "Artist Scroll Speed"
+msgstr "Kuenstler-Scrollgeschwindigkeit"
+
+#: ui/popupPage.js:166
+msgid "Immersive Cover"
+msgstr "Immersive Abdeckung"
+
+#: ui/popupPage.js:168
+msgid ""
+"Use the album art as the popup background with every control drawn on top. "
+"Replaces the square and vinyl covers."
+msgstr ""
+"Verwenden Sie das Albumcover als Hintergrund für das Popup, wobei alle "
+"Bedienelemente darüber gezeichnet werden. Dies ersetzt die quadratischen "
+"Cover und die Vinyl-Cover."
+
+#: ui/popupPage.js:175
+msgid "Enable for all apps"
+msgstr "Für alle Apps aktivieren"
+
+#: ui/popupPage.js:177
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr ""
+"App-spezifische Einstellungen auf der Registerkarte „Immersiv“ haben Vorrang "
+"vor diesem Schalter"
+
+#: ui/popupPage.js:190
+msgid "Album Art"
+msgstr "Album-Artwork"
+
+#: ui/popupPage.js:191
+msgid "Vinyl-record rotation animation"
+msgstr "Schallplatten-Rotationsanimation"
+
+#: ui/popupPage.js:196
+msgid "Enable Vinyl Record Rotation (Global Default)"
+msgstr "Schallplatten-Rotation aktivieren (globaler Standard)"
+
+#: ui/popupPage.js:198
+msgid ""
+"Global default when no per-app setting exists. Per-app overrides in the "
+"‘Vinyl Apps’ section take priority."
+msgstr ""
+"Globale Standardeinstellung, wenn keine app-spezifische Einstellung "
+"existiert. App-spezifische Überschreibungen im Abschnitt „Vinyl Apps“ haben "
+"Vorrang.Globaler Standard, wenn keine App-spezifische Einstellung vorhanden "
+"ist. App-spezifische Ueberschreibungen im Abschnitt Vinyl-Apps haben Vorrang."
+
+#: ui/popupPage.js:212
+msgid "Rotation Speed (seconds per revolution)"
+msgstr "Rotationsgeschwindigkeit (Sekunden pro Umdrehung)"
+
+#: ui/popupPage.js:213
+msgid "5 = fastest, 60 = slowest. Recommended: 20–30"
+msgstr "5 = schnellste, 60 = langsamste. Empfohlen: 200"
+
+#: ui/popupPage.js:231
+msgid "Vinyl Effect Details"
+msgstr "Vinyl-Effekt Details"
+
+#: ui/popupPage.js:232
+msgid "How the animated vinyl record works"
+msgstr "Wie die animierte Schallplatte funktioniert"
+
+#: ui/popupPage.js:237
+msgid ""
+"- Album cover appears on a spinning vinyl disc\n"
+"- Black vinyl grooves are visible around the edges\n"
+"- Animated tonearm moves in and out with playback state\n"
+"- Rotation pauses smoothly when music pauses\n"
+"  (disc angle is preserved and resumes from the same position)\n"
+"- Disc resets to 0° only on a genuine Stop\n"
+"- Double-click album art to toggle vinyl for THAT player’s app only\n"
+"- Per-app settings override the global default above\n"
+"- All seen apps are stored; re-enable any time from Vinyl Apps page"
+msgstr ""
+"- Das Albumcover erscheint auf einer rotierenden Vinylplatte\n"
+"- Schwarze Vinylrillen sind an den Raendern sichtbar\n"
+"- Der animierte Tonarm bewegt sich je nach Wiedergabestatus hinein und "
+"heraus\n"
+"- Die Rotation pausiert sanft, wenn die Musik pausiert\n"
+"  (der Winkel der Platte bleibt erhalten und wird an derselben Position "
+"fortgesetzt)\n"
+"- Die Platte wird nur bei einem echten Stopp auf 0° zurueckgesetzt\n"
+"- Doppelklicken Sie auf das Albumcover, um Vinyl nur fuer DIESE App des "
+"Players umzuschalten\n"
+"- App-spezifische Einstellungen ueberschreiben den globalen Standard oben\n"
+"- Alle erkannten Apps werden gespeichert; jederzeit ueber die Vinyl-Apps-"
+"Seite wieder aktivierbar"
+
+#: ui/popupPage.js:261
+msgid "Clear Album Art Cache"
+msgstr "Album-Cover-Cache leeren"
+
+#: ui/popupPage.js:263
+msgid ""
+"Delete downloaded covers and generated backdrops, then fetch the current "
+"cover again"
+msgstr ""
+"Lösche heruntergeladene Cover und generierte Hintergrundbilder und rufe dann "
+"das aktuelle Cover erneut ab"
+
+#: ui/popupPage.js:267
+msgid "Clear"
+msgstr ""
+
+#: ui/popupPage.js:279
+msgid "Album art cache cleared"
+msgstr ""
+
+#: ui/popupPage.js:287
+msgid "Tonearm Angles"
+msgstr "Tonarm-Winkel"
+
+#: ui/popupPage.js:289
+msgid "Control how far the animated tonearm swings when playing or at rest"
+msgstr ""
+"Steuert wie weit der animierte Tonarm beim Abspielen oder in Ruhe schwingt"
+
+#: ui/popupPage.js:295
+msgid "Parked (resting) angle"
+msgstr "Ruhender (geparkter) Winkel"
+
+#: ui/popupPage.js:297
+msgid ""
+"Degrees from vertical when music is paused or stopped. Higher moves the arm "
+"further from the disc (10 – 60°)"
+msgstr ""
+"Grad von der Vertikalen wenn Musik pausiert oder gestoppt. Hoeher bewegt den "
+"Arm weiter von der Platte weg (10 – 60°)"
+
+#: ui/popupPage.js:316
+msgid "Playing angle"
+msgstr "Spielwinkel"
+
+#: ui/popupPage.js:318
+msgid ""
+"Degrees from vertical when the stylus rests on the groove. Lower brings the "
+"arm closer to the disc centre (0 – 30°)"
+msgstr ""
+"Grad von der Vertikalen wenn die Nadel auf der Rille ruht. Niedriger bringt "
+"den Arm naeher zur Plattenmitte (0 – 30°)"
+
+#: ui/popupPage.js:337
+msgid "Tip: parked angle must be greater than playing angle"
+msgstr "Tipp: Ruhender Winkel muss groesser sein als Spielwinkel"
+
+#: ui/popupPage.js:339
+msgid ""
+"E.g. parked = 25°, playing = 8°. If they are equal or reversed the arm will "
+"animate incorrectly."
+msgstr ""
+"Z.B. ruhend = 25°, spielend = 8°. Bei Gleichheit oder Umkehrung animiert der "
+"Arm falsch."
+
+#: ui/popupPage.js:354
+msgid "Album Art Click Thresholds"
+msgstr "Klick-Schwellenwerte fuer Album-Artwork"
+
+#: ui/popupPage.js:355
+msgid "Set how many rapid clicks trigger each album art action"
+msgstr ""
+"Legt fest wie viele schnelle Klicks jede Album-Artwork-Aktion ausloesen"
+
+#: ui/popupPage.js:360
+msgid "Clicks to toggle vinyl effect"
+msgstr "Klicks zum Umschalten des Vinyl-Effekts"
+
+#: ui/popupPage.js:362
+msgid ""
+"Rapidly click the album art this many times to enable or disable the vinyl "
+"record style for the current app"
+msgstr ""
+"Album-Artwork so oft schnell klicken um den Vinyl-Stil fuer die aktuelle App "
+"zu aktivieren oder deaktivieren"
+
+#: ui/popupPage.js:381
+msgid "Clicks to toggle lyrics view"
+msgstr "Klicks zum Umschalten der Liedtextansicht"
+
+#: ui/popupPage.js:383
+msgid ""
+"Rapidly click the album art this many times to open or close the synced "
+"lyrics panel"
+msgstr ""
+"Album-Artwork so oft schnell klicken um das synchronisierte Liedtext-Panel "
+"zu oeffnen oder schliessen"
+
+#: ui/popupPage.js:402
+msgid "Clicks to toggle immersive mode"
+msgstr "Klicken, um den Immersionsmodus umzuschalten"
+
+#: ui/popupPage.js:404
+msgid ""
+"Rapidly click the album art this many times to switch the immersive cover on "
+"or off for the current app"
+msgstr ""
+"Klicke so oft schnell auf das Albumcover, um das immersive Cover für die "
+"aktuelle App zu aktivieren oder zu deaktivieren"
+
+#: ui/popupPage.js:423
+msgid "Note: thresholds must be different"
+msgstr "Hinweis: Schwellenwerte muessen unterschiedlich sein"
+
+#: ui/popupPage.js:425
+msgid ""
+"If two thresholds are set to the same number the lyrics action wins, then "
+"immersive, then vinyl. Use distinct values (e.g. 2 for vinyl, 3 for lyrics, "
+"4 for immersive) to trigger each independently."
+msgstr ""
+"Wenn zwei Schwellenwerte auf dieselbe Zahl gesetzt werden, hat die Liedtext-"
+"Aktion Vorrang, gefolgt vom immersiven Modus und dann vom Vinyl-Modus. "
+"Verwende unterschiedliche Werte (z. B. 2 für Vinyl, 3 für Liedtexte, 4 für "
+"den immersiven Modus), um jede Funktion unabhängig auszulösen."
+
+#: ui/popupPage.js:441
+msgid "Control Button Order"
+msgstr "Reihenfolge der Steuerungsschaltflaechen"
+
+#: ui/popupPage.js:443
+msgid ""
+"Drag and drop the rows to reorder the playback control buttons shown in the "
+"popup player. Changes take effect immediately."
+msgstr ""
+"Ziehen Sie die Zeilen per Drag-and-drop, um die Reihenfolge der "
+"Wiedergabesteuerungen im Popup-Player zu aendern. Aenderungen werden sofort "
+"uebernommen."
+
+#: ui/popupPage.js:451
+msgid "Shuffle"
+msgstr "Zufallswiedergabe"
+
+#: ui/popupPage.js:456
+msgid "Previous"
+msgstr "Zurueck"
+
+#: ui/popupPage.js:461
+msgid "Play / Pause"
+msgstr "Wiedergabe / Pause"
+
+#: ui/popupPage.js:464
+msgid "Next"
+msgstr "Weiter"
+
+#: ui/popupPage.js:467
+msgid "Repeat"
+msgstr "Wiederholen"
+
+#: ui/vinylAppsPage.js:54
 msgid "How to Enable Vinyl Style for an App"
 msgstr "Vinyl-Stil fuer eine App aktivieren"
 
+#: ui/vinylAppsPage.js:61
 msgid "Start playing music"
 msgstr "Musik abspielen"
 
+#: ui/vinylAppsPage.js:63
+msgid ""
+"Open any media player or browser web app (YouTube, Spotify Web, SoundCloud, "
+"etc.) and play a track so it appears as a media source."
+msgstr ""
+"Oeffnen Sie einen beliebigen Mediaplayer oder eine Browser-Web-App (YouTube, "
+"Spotify Web, SoundCloud usw.) und spielen Sie einen Titel ab, damit er als "
+"Medienquelle erscheint."
+
+#: ui/vinylAppsPage.js:68
 msgid "Open the extension popup"
 msgstr "Erweiterungs-Popup oeffnen"
 
+#: ui/vinylAppsPage.js:70
 msgid "Click the media controller in the top panel to open the popup player."
-msgstr "Auf den Mediencontroller in der oberen Leiste klicken um den Popup-Player zu oeffnen."
+msgstr ""
+"Auf den Mediencontroller in der oberen Leiste klicken um den Popup-Player zu "
+"oeffnen."
 
+#: ui/vinylAppsPage.js:75
 msgid "Double-click the album art"
 msgstr "Album-Artwork doppelklicken"
 
-msgid "Double-click the album art image in the popup to toggle the vinyl record style for that specific app or browser source. For browsers (Chrome, Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as its own separate entry."
+#: ui/vinylAppsPage.js:77
+msgid ""
+"Double-click the album art image in the popup to toggle the vinyl record "
+"style for that specific app or browser source. For browsers (Chrome, "
+"Firefox, etc.) each site (YouTube, YouTube Music, Spotify Web) is stored as "
+"its own separate entry."
 msgstr ""
-"Doppelklicken Sie im Popup auf das Albumcover, um den Vinyl-Schallplattenstil "
-"fuer diese bestimmte App oder Browserquelle umzuschalten. Bei Browsern (Chrome, "
-"Firefox usw.) wird jede Website (YouTube, YouTube Music, Spotify Web) als "
-"eigener separater Eintrag gespeichert."
+"Doppelklicken Sie im Popup auf das Albumcover, um den Vinyl-"
+"Schallplattenstil fuer diese bestimmte App oder Browserquelle umzuschalten. "
+"Bei Browsern (Chrome, Firefox usw.) wird jede Website (YouTube, YouTube "
+"Music, Spotify Web) als eigener separater Eintrag gespeichert."
 
+#: ui/vinylAppsPage.js:83
 msgid "Manage saved instances below"
 msgstr "Gespeicherte Instanzen unten verwalten"
 
-msgid "All stored instances appear in the section below. Browser web-app sources appear as e.g. \xe2\x80\x9cYouTube Music (Chrome)\xe2\x80\x9d and are tracked independently. Toggle them on/off or remove them at any time."
+#: ui/vinylAppsPage.js:85
+msgid ""
+"All stored instances appear in the section below. Browser web-app sources "
+"appear as e.g. “YouTube Music (Chrome)” and are tracked independently. "
+"Toggle them on/off or remove them at any time."
 msgstr ""
-"Alle gespeicherten Instanzen erscheinen im unteren Abschnitt. "
-"Browser-Web-App-Quellen werden z. B. als YouTube Music (Chrome) angezeigt "
-"und unabhaengig verfolgt. Sie koennen sie jederzeit aktivieren, deaktivieren "
+"Alle gespeicherten Instanzen erscheinen im unteren Abschnitt. Browser-Web-"
+"App-Quellen werden z. B. als YouTube Music (Chrome) angezeigt und "
+"unabhaengig verfolgt. Sie koennen sie jederzeit aktivieren, deaktivieren "
 "oder entfernen."
 
+#: ui/vinylAppsPage.js:107
 msgid "Saved App Instances"
 msgstr "Gespeicherte App-Instanzen"
 
+#: ui/vinylAppsPage.js:109
 msgid ""
 "Instances stored by double-clicking the album art in the popup. Icons are "
 "loaded from the system .desktop database. Toggle the vinyl effect on/off or "
@@ -534,63 +1396,590 @@ msgstr ""
 "Schalten Sie den Vinyl-Effekt ein oder aus oder entfernen Sie beliebige "
 "Eintraege."
 
+#: ui/vinylAppsPage.js:124
 msgid "Add an App Manually"
 msgstr "App manuell hinzufuegen"
 
-msgid "Search installed apps \xe2\x80\x94 including browsers \xe2\x80\x94 to manually add a vinyl entry. Useful for browser web apps whose instance hasn't been captured yet via double-click."
+#: ui/vinylAppsPage.js:126
+msgid ""
+"Search installed apps — including browsers — to manually add a vinyl entry. "
+"Useful for browser web apps whose instance hasn’t been captured yet via "
+"double-click."
 msgstr ""
-"Durchsuchen Sie installierte Anwendungen \xe2\x80\x94 einschliesslich Browser \xe2\x80\x94, um "
+"Durchsuchen Sie installierte Anwendungen — einschliesslich Browser —, um "
 "manuell einen Vinyl-Eintrag hinzuzufuegen. Nuetzlich fuer Browser-Web-Apps, "
 "deren Instanz noch nicht per Doppelklick erkannt wurde."
 
-msgid "Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
-msgstr "Browser-Quellen separat verfolgen (YouTube, YouTube Music, Spotify Web)"
+#: ui/vinylAppsPage.js:134
+msgid ""
+"Browser sources tracked separately (YouTube, YouTube Music, Spotify Web)"
+msgstr ""
+"Browser-Quellen separat verfolgen (YouTube, YouTube Music, Spotify Web)"
 
-msgid "For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then double-click the album art when that browser is playing music \xe2\x80\x94 the extension will capture the exact instance automatically."
+#: ui/vinylAppsPage.js:137
+msgid ""
+"For web apps, add the browser itself (e.g. Google Chrome, Firefox). Then "
+"double-click the album art when that browser is playing music — the "
+"extension will capture the exact instance automatically."
 msgstr ""
 "Fuegen Sie fuer Web-Apps den Browser selbst hinzu (z. B. Google Chrome oder "
 "Firefox). Doppelklicken Sie dann auf das Albumcover, waehrend der Browser "
-"Musik abspielt \xe2\x80\x94 die Erweiterung erkennt die genaue Instanz automatisch."
+"Musik abspielt — die Erweiterung erkennt die genaue Instanz automatisch."
 
+#: ui/vinylAppsPage.js:153 ui/immersiveAppsPage.js:67
 msgid "Search apps"
 msgstr "Apps suchen"
 
-msgid "Type an app or browser name\xe2\x80\xa6"
-msgstr "App- oder Browsernamen eingeben\xe2\x80\xa6"
+#: ui/vinylAppsPage.js:157 ui/immersiveAppsPage.js:62
+msgid "Type an app or browser name…"
+msgstr "App- oder Browsernamen eingeben…"
 
+#: ui/vinylAppsPage.js:221
 msgid "Running Players (Live Detection)"
 msgstr "Laufende Player (Live-Erkennung)"
 
-msgid "MPRIS players active right now. Click \xe2\x80\x9cUse This\xe2\x80\x9d to immediately add the player as a vinyl-enabled instance without waiting for a double-click."
+#: ui/vinylAppsPage.js:223
+msgid ""
+"MPRIS players active right now. Click “Use This” to immediately add the "
+"player as a vinyl-enabled instance without waiting for a double-click."
 msgstr ""
 "Derzeit aktive MPRIS-Player. Klicken Sie auf Dies verwenden, um den Player "
 "sofort als Vinyl-faehige Instanz hinzuzufuegen, ohne auf einen Doppelklick "
 "zu warten."
 
+#: ui/vinylAppsPage.js:230
 msgid "Scan for active players"
 msgstr "Aktive Player suchen"
 
+#: ui/vinylAppsPage.js:231
 msgid "Detects players currently broadcasting on the MPRIS D-Bus"
 msgstr "Erkennt aktuell ueber MPRIS D-Bus sendende Player"
 
+#: ui/vinylAppsPage.js:237
 msgid "Refresh"
 msgstr "Aktualisieren"
 
+#: ui/vinylAppsPage.js:354
 msgid "Use This"
 msgstr "Diesen verwenden"
 
-msgid "Add \xe2\x80\x9c%s\xe2\x80\x9d as a vinyl-enabled instance"
+#
+#: ui/vinylAppsPage.js:358
+#, javascript-format
+msgid "Add “%s” as a vinyl-enabled instance"
 msgstr "%s als Vinyl-aktivierte Instanz hinzufuegen"
 
+#: ui/vinylAppsPage.js:400
 msgid "All running players are already saved"
 msgstr "Alle laufenden Player sind bereits gespeichert"
 
+#: ui/vinylAppsPage.js:402
 msgid "Manage them in the Saved App Instances section above"
 msgstr "Im Abschnitt Gespeicherte App-Instanzen oben verwalten"
 
+#: ui/themes/progressBarPage.js:62
+msgid "Preview"
+msgstr "Vorschau"
+
+#: ui/themes/progressBarPage.js:63
+msgid "Drag the slider to preview any playback position"
+msgstr ""
+"Ziehen Sie den Schieberegler, um eine Vorschau einer beliebigen "
+"Wiedergabeposition zu erhalten"
+
+#: ui/themes/progressBarPage.js:97
+msgid "Slider Style"
+msgstr "Slider-Stil"
+
+#: ui/themes/progressBarPage.js:99
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr ""
+"Wechseln Sie zwischen dem themenbasierten Cairo-Renderer und dem nativen GTK-"
+"Schieberegler"
+
+#: ui/themes/progressBarPage.js:105
+msgid "Use Native GTK Slider"
+msgstr "Nativen GTK-Schieberegler verwenden"
+
+#: ui/themes/progressBarPage.js:107
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr ""
+"Übernimmt automatisch die Farbe des System-Designs; deaktiviert "
+"benutzerdefinierte Designs"
+
+#: ui/themes/progressBarPage.js:166
+msgid "Reset to Defaults"
+msgstr "Auf Standardeinstellungen zurücksetzen"
+
+#: ui/themes/progressBarPage.js:168
+msgid ""
+"Revert to Default theme, disable animated thumb, restore GNOME Blue or "
+"you're system accent color"
+msgstr ""
+"Kehren Sie zum Standarddesign zurück, deaktivieren Sie den animierten "
+"Daumen, stellen Sie GNOME Blue oder Ihre Systemakzentfarbe wieder her"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "Demons-Slayer-Themes"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "Hier kannst du Demons-Slayer-Themes herunterladen"
+
+#
+#: ui/themes/themeInfoDialog.js:36 ui/themes/tools/themeSection.js:83
+#, javascript-format
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "Miniaturansicht für Design \"%s\" konnte nicht erstellt werden: %s"
+
+#: ui/themes/themeInfoDialog.js:128
+msgid "Close"
+msgstr "Schliessen"
+
+#: ui/themes/themeInfoDialog.js:132
+msgid "Open Repository"
+msgstr ""
+
+#: ui/themes/tools/colorSection.js:10
+msgid "Bar Colour"
+msgstr "Balkenfarbe"
+
+#: ui/themes/tools/colorSection.js:11
+msgid "Applied by themes that respect the bar colour setting"
+msgstr ""
+"Wird von Designs angewendet, die die Einstellung der Leistenfarbe "
+"berücksichtigen"
+
+#: ui/themes/tools/colorSection.js:16
+msgid "Use System Accent Colour"
+msgstr "System-Akzentfarbe verwenden"
+
+#: ui/themes/tools/colorSection.js:17
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "Die GNOME-Akzentfarbe aus Einstellungen → Erscheinungsbild übernehmen"
+
+#: ui/themes/tools/colorSection.js:38
+msgid "Custom Bar Colour"
+msgstr "Benutzerdefinierte Balkenfarbe"
+
+#: ui/themes/tools/colorSection.js:39
+msgid "Click the swatch to open the colour picker"
+msgstr "Klicken Sie auf das Farbfeld, um die Farbauswahl zu öffnen"
+
+#: ui/themes/tools/colorSection.js:71
+msgid "Colour Presets"
+msgstr "Farb-Presets"
+
+#: ui/themes/tools/gifSection.js:12
+msgid "Animated Thumb"
+msgstr "Transparentes animiertes Miniaturbild"
+
+#: ui/themes/tools/gifSection.js:13
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "Ersetze den Thumb-Ball durch eine GIF- oder WebP-Animation. Wird automatisch angewendet, wenn ein Theme mit enthaltenem Thumb ausgewählt wird."
+
+#: ui/themes/tools/gifSection.js:63
+msgid "Live Thumb Preview"
+msgstr "Live-Vorschau des Thumb-Balls"
+
+#: ui/themes/tools/gifSection.js:64
+msgid "Current thumb ball animation"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:70
+msgid "Preset Animations"
+msgstr "Benutzerdefinierte Animation"
+
+#: ui/themes/tools/gifSection.js:80
+msgid "Built-in preset"
+msgstr "Integrierte Voreinstellung"
+
+#
+#: ui/themes/tools/gifSection.js:81
+#, javascript-format
+msgid "File not found — add %s to the media folder"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:112
+msgid "Apply"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:132
+msgid "Custom Animation"
+msgstr "Benutzerdefinierte Animation"
+
+#: ui/themes/tools/gifSection.js:138
+msgid "Upload GIF / WebP"
+msgstr "GIF / WebP hochladen"
+
+#: ui/themes/tools/gifSection.js:139 ui/themes/tools/gifSection.js:147
+msgid "None selected"
+msgstr "Keine Auswahl getroffen"
+
+#: ui/themes/tools/gifSection.js:162
+msgid "Choose a GIF or WebP file"
+msgstr "Wählen Sie einen Theme-Ordner aus"
+
+#: ui/themes/tools/gifSection.js:164
+msgid "Animated images (GIF, WebP)"
+msgstr ""
+
+#: ui/themes/tools/gifSection.js:200
+msgid "Clear Animated Thumb"
+msgstr "Transparentes animiertes Miniaturbild"
+
+#: ui/themes/tools/gifSection.js:201
+msgid "Revert to the theme’s default thumb ball"
+msgstr "Zum standardmäßigen Reglerknopf des Designs zurückkehren"
+
+#: ui/themes/tools/gifSection.js:220
+msgid "Find More Stickers"
+msgstr "Weitere Sticker finden"
+
+#: ui/themes/tools/gifSection.js:221
+msgid "Browse animated stickers on GIPHY"
+msgstr "Durchstöbere animierte Sticker auf GIPHY"
+
+#
+#: ui/themes/tools/previewSection.js:109
+#, javascript-format
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "Design \"%s\" konnte nicht gezeichnet werden: %s"
+
+#: ui/themes/tools/themeSection.js:39
+msgid "Built-in"
+msgstr "Integriert"
+
+#: ui/themes/tools/themeSection.js:43
+msgid "User theme"
+msgstr "Theme exportieren"
+
+#: ui/themes/tools/themeSection.js:127
+msgid "Theme files (*.theme.js)"
+msgstr "Theme-Datei erstellt"
+
+#: ui/themes/tools/themeSection.js:134
+msgid "Choose a .theme.js file"
+msgstr "Wählen Sie einen Theme-Ordner aus"
+
+#: ui/themes/tools/themeSection.js:167
+msgid "Themes"
+msgstr "Themen"
+
+#: ui/themes/tools/themeSection.js:168
+msgid "Choose a built-in theme or install a custom one"
+msgstr ""
+"Wählen Sie ein integriertes Design oder installieren Sie ein "
+"benutzerdefiniertes"
+
+#: ui/themes/tools/themeSection.js:234
+msgid "Export theme"
+msgstr "Theme exportieren"
+
+#: ui/themes/tools/themeSection.js:235
+msgid "Save theme folder…"
+msgstr "Wählen Sie einen Theme-Ordner aus"
+
+#: ui/themes/tools/themeSection.js:241
+msgid "Remove theme"
+msgstr "Design entfernen"
+
+#: ui/themes/tools/themeSection.js:248
+msgid "Theme info"
+msgstr "Theme-Informationen"
+
+#: ui/themes/tools/themeSection.js:278
+#, javascript-format
+msgid "Remove “%s”?"
+msgstr "%s umbenennen"
+
+#: ui/themes/tools/themeSection.js:279
+msgid "This will permanently delete the theme files."
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:282
+msgid "Delete"
+msgstr ""
+
+#: ui/themes/tools/themeSection.js:305
+msgid "Install Themes"
+msgstr "Themes installieren"
+
+#: ui/themes/tools/themeSection.js:310
+msgid "Install Theme Folder"
+msgstr "Theme-Ordner installieren"
+
+#: ui/themes/tools/themeSection.js:311
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr "Ordner mit einer .theme.js-Datei (und optional einer metadata.json)"
+
+#: ui/themes/tools/themeSection.js:314
+msgid "Choose a theme folder"
+msgstr "Wählen Sie einen Theme-Ordner aus"
+
+#: ui/themes/tools/themeSection.js:318
+msgid "Install failed"
+msgstr "Installation fehlgeschlagen"
+
+#: ui/themes/tools/themeSection.js:320
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "Der Ordner muss eine .theme.js-Datei und eine metadata.json enthalten."
+
+#: ui/themes/tools/themeSection.js:322 ui/themes/tools/themeSection.js:551
+#: ui/themes/tools/themeSection.js:565
+msgid "OK"
+msgstr "OK"
+
+#: ui/themes/tools/themeSection.js:334
+msgid "Install .theme.js File"
+msgstr ".theme.js-Datei installieren"
+
+#: ui/themes/tools/themeSection.js:335
+msgid "Single-file theme without metadata"
+msgstr "Theme aus einer einzigen Datei ohne Metadaten"
+
+#: ui/themes/tools/themeSection.js:348
+msgid "Install from URL"
+msgstr "Von URL installieren"
+
+#: ui/themes/tools/themeSection.js:350
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr ""
+"GitHub, Codeberg, GitLab — Repository, Unterordner oder rohe .theme.js-Datei"
+
+#: ui/themes/tools/themeSection.js:359
+msgid "Listing files…"
+msgstr "Dateien werden aufgelistet…"
+
+#: ui/themes/tools/themeSection.js:360
+msgid "Downloading…"
+msgstr "Wird heruntergeladen…"
+
+#: ui/themes/tools/themeSection.js:361
+msgid "Extracting…"
+msgstr "Wird entpackt…"
+
+#: ui/themes/tools/themeSection.js:362
+msgid "Installing…"
+msgstr "Wird installiert…"
+
+#: ui/themes/tools/themeSection.js:363
+msgid "Done"
+msgstr "Fertig"
+
+#: ui/themes/tools/themeSection.js:367
+msgid "The server returned an empty response. Check the URL."
+msgstr ""
+"Der Server hat eine leere Antwort zurückgegeben. Überprüfen Sie die URL."
+
+#: ui/themes/tools/themeSection.js:370
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr ""
+"Das Archiv konnte nicht entpackt werden. Stellen Sie sicher, dass „unzip“ "
+"oder „tar“ installiert ist."
+
+#: ui/themes/tools/themeSection.js:373
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr ""
+"Kein Design gefunden. Der Ordner muss eine Datei namens .theme.js enthalten."
+
+#: ui/themes/tools/themeSection.js:379
+msgid ""
+"Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr ""
+"Fügen Sie die URL eines GitHub-, Codeberg- oder GitLab-Repositorys, eines "
+"Unterordners oder einer direkten .theme.js-Datei ein."
+
+#: ui/themes/tools/themeSection.js:385
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+#: ui/themes/tools/themeSection.js:416
+msgid "Install"
+msgstr "Installieren"
+
+#: ui/themes/tools/themeSection.js:431
+msgid "Install Theme from URL"
+msgstr "Von URL installieren"
+
+#: ui/themes/tools/themeSection.js:465
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr ""
+"Nicht erkannte URL. Füge einen Link zu GitHub, Codeberg oder GitLab ein."
+
+#: ui/themes/tools/themeSection.js:474
+msgid "Starting…"
+msgstr "Wird gestartet…"
+
+#
+#: ui/themes/tools/themeSection.js:502
+#, javascript-format
+msgid "Download failed: %s"
+msgstr "Download fehlgeschlagen: %s"
+
+#: ui/themes/tools/themeSection.js:528
+msgid "Authoring"
+msgstr "Leitfaden zur Theme-Erstellung"
+
+#: ui/themes/tools/themeSection.js:533
+msgid "Create New Theme"
+msgstr "Neues Design erstellen"
+
+#: ui/themes/tools/themeSection.js:534
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "Speichere eine .theme.js-Startervorlage im Themes-Ordner"
+
+#: ui/themes/tools/themeSection.js:549
+msgid "Could not create the theme"
+msgstr "Das Theme konnte nicht erstellt werden"
+
+#: ui/themes/tools/themeSection.js:559
+msgid "Theme file created"
+msgstr "Theme-Datei erstellt"
+
+#
+#: ui/themes/tools/themeSection.js:560
+#, javascript-format
+msgid ""
+"Edit the file to create your custom theme:\n"
+"%s"
+msgstr ""
+"Bearbeiten Sie die Datei, um Ihr eigenes Design zu erstellen:\n"
+"%s"
+
+#: ui/themes/tools/themeSection.js:564
+msgid "Open Folder"
+msgstr "Ordner öffnen"
+
+#: ui/themes/tools/themeSection.js:580
+msgid "Open Themes Folder"
+msgstr "Ordner „Themes“ öffnen"
+
+#: ui/themes/tools/themeSection.js:591
+msgid "Theme Authoring Guide"
+msgstr "Leitfaden zur Theme-Erstellung"
+
+#: ui/themes/tools/themeSection.js:592
+msgid "How to create and share custom themes"
+msgstr "So erstellen und teilen Sie benutzerdefinierte Designs"
+
+#: ui/themes/tools/themeSection.js:601
+msgid "Theme Installation & Sharing Guide"
+msgstr "Anleitung zur Installation und Weitergabe von Themes"
+
+#: ui/themes/tools/themeSection.js:602
+msgid "Learn how to install and share themes"
+msgstr "So erstellen und teilen Sie benutzerdefinierte Designs"
+
+#: ui/immersiveAppsPage.js:52
+msgid "Per-App Immersive Cover"
+msgstr "Immersive Cover pro App"
+
+#: ui/immersiveAppsPage.js:54
+msgid ""
+"Force the immersive cover on or off for a single app. Apps left on Default "
+"follow the global switch in Popup Player. Changes made by clicking the album "
+"art in the popup show up here too."
+msgstr ""
+"Erzwingen Sie das immersive Cover-Design für eine einzelne App (ein- oder "
+"ausschalten). Apps, die auf „Standard“ belassen werden, richten sich nach "
+"der globalen Einstellung im Popup-Player. Änderungen, die durch Klicken auf "
+"das Albumcover im Popup vorgenommen werden, wirken sich ebenfalls hier aus."
+
+#: ui/immersiveAppsPage.js:127
+msgid "Default"
+msgstr "Standard"
+
+#: ui/immersiveAppsPage.js:127
+msgid "On"
+msgstr "An"
+
+#: ui/immersiveAppsPage.js:176 prefs.js:634
+msgid "No matching apps found"
+msgstr "Keine passenden Apps gefunden"
+
+#: utils/indicator.js:19
+msgid "Media Controls"
+msgstr "Mediensteuerung"
+
+#
+#: utils/ui/MediaControls.js:424
+#, javascript-format
+msgid "Cover backdrop failed: %s"
+msgstr "Cover-Hintergrund fehlgeschlagen: %s"
+
+#
+#: utils/ui/ProgressSlider.js:283
+#, javascript-format
+msgid "Progress theme failed to draw: %s"
+msgstr "Fortschrittsdesign konnte nicht gezeichnet werden: %s"
+
+#
+#: utils/core/ThemeEngine.js:372
+#, javascript-format
+msgid "Could not install theme file: %s"
+msgstr "Designdatei konnte nicht installiert werden: %s"
+
+#
+#: utils/core/ThemeEngine.js:420
+#, javascript-format
+msgid "Could not export theme: %s"
+msgstr "Design konnte nicht exportiert werden: %s"
+
+#: utils/core/ThemeEngine.js:486
+msgid "No theme found"
+msgstr "Kein Design gefunden"
+
+#: utils/core/themeUtils.js:17
+msgid "Unrecognised URL"
+msgstr ""
+
+#: utils/core/themeUtils.js:160
+msgid "Could not extract the archive"
+msgstr "Das Archiv konnte nicht entpackt werden"
+
+#
+#: utils/core/themeUtils.js:264
+#, javascript-format
+msgid "Failed to load theme %s: %s"
+msgstr "Design %s konnte nicht geladen werden: %s"
+
+#: utils/DefaultThemeInstaller.js:44
+msgid "No theme folder found in archive"
+msgstr "Kein Designordner im Archiv gefunden"
+
+#
+#: utils/DefaultThemeInstaller.js:64
+#, javascript-format
+msgid "Default theme install failed: %s"
+msgstr "Installation des Standarddesigns fehlgeschlagen: %s"
+
+#: prefs.js:127
+msgid "Vinyl Apps"
+msgstr "Vinyl-Apps"
+
+#: prefs.js:155
+msgid "Immersive"
+msgstr "Immersiv"
+
+#: prefs.js:162
+msgid "Player Filter"
+msgstr "Spieler-Filter"
+
+#: prefs.js:169
+msgid "Lyrics"
+msgstr "Liedtexte"
+
+#: prefs.js:176
+msgid "Progress Bar"
+msgstr "Fortschrittsbalken"
+
+#: prefs.js:195
 msgid "No instances saved yet"
 msgstr "Noch keine Instanzen gespeichert"
 
+#: prefs.js:197
 msgid ""
 "Double-click the album art in the popup while music is playing to save an "
 "instance here."
@@ -598,21 +1987,39 @@ msgstr ""
 "Doppelklicken Sie auf das Albumcover im Popup, waehrend Musik abgespielt "
 "wird, um eine Instanz hier zu speichern."
 
+#
+#: prefs.js:261
+#, javascript-format
 msgid "%s via %s"
 msgstr "%s ueber %s"
 
+#: prefs.js:270 prefs.js:572
 msgid "renamed from"
 msgstr "umbenannt von"
 
-msgid "Rename \xe2\x80\x9c%s\xe2\x80\x9d"
+#
+#: prefs.js:281
+#, javascript-format
+msgid "Rename “%s”"
 msgstr "%s umbenennen"
 
+#
+#: prefs.js:305
+#, javascript-format
 msgid "Remove %s from saved instances"
 msgstr "%s aus gespeicherten Instanzen entfernen"
 
+#: prefs.js:321
+msgid "Display name"
+msgstr "Anzeigename"
+
+#: prefs.js:344
 msgid "Rename Instance"
 msgstr "Instanz umbenennen"
 
+#
+#: prefs.js:346
+#, javascript-format
 msgid ""
 "Enter a custom display name for \"%s\".\n"
 "Leave blank to reset to the default."
@@ -620,433 +2027,68 @@ msgstr ""
 "Geben Sie einen benutzerdefinierten Anzeigenamen fuer %s ein.\n"
 "Leer lassen, um auf den Standard zurueckzusetzen."
 
-msgid "Cancel"
-msgstr "Abbrechen"
-
+#: prefs.js:351
 msgid "Rename"
 msgstr "Umbenennen"
 
-msgid "Display name"
-msgstr "Anzeigename"
-
+#: prefs.js:551
 msgid "Saved Instances"
 msgstr "Gespeicherte Instanzen"
 
-msgid "Browser: %s \xc2\xb7 Source: %s"
-msgstr "Browser: %s \xc2\xb7 Quelle: %s"
+#
+#: prefs.js:563
+#, javascript-format
+msgid "Browser: %s · Source: %s"
+msgstr "Browser: %s · Quelle: %s"
 
+#: prefs.js:599
 msgid "Other Apps"
 msgstr "Andere Apps"
 
-msgid "No matching apps found"
-msgstr "Keine passenden Apps gefunden"
+#
+#~ msgid "Cover cache entry not removed: %s"
+#~ msgstr "Cover-Cache-Eintrag nicht entfernt: %s"
 
-msgid "About"
-msgstr "Ueber"
+#~ msgid "Could not connect to the session bus"
+#~ msgstr "Verbindung zum Sitzungs-Bus fehlgeschlagen"
 
-msgid "Beautiful and modern media controls with multi-instance support"
-msgstr "Schoene und moderne Mediensteuerung mit Multi-Instanz-Unterstuetzung"
+#~ msgid "Triple-click the album art to show lyrics"
+#~ msgstr "Album-Artwork dreifach klicken um Liedtexte anzuzeigen"
 
-msgid "Version 6.5"
-msgstr "Version 6.5"
+#~ msgid "Triple-click again to re-open"
+#~ msgstr "Dreifach klicken um erneut zu oeffnen"
 
-msgid "Modern media controls with native GNOME design"
-msgstr "Moderne Mediensteuerung mit nativem GNOME-Design"
+#~ msgid "Double click"
+#~ msgstr "Doppelklick"
 
-msgid "Extension Links"
-msgstr "Erweiterungs-Links"
+#~ msgid "Triple click"
+#~ msgstr "Dreifachklick"
 
-msgid "Source code, issues, and contributions"
-msgstr "Quellcode, Probleme und Beitraege"
+#~ msgid "Sponsor via codeberg — one-time or monthly"
+#~ msgstr "Ueber codeberg sponsern — einmalig oder monatlich"
 
-msgid "View on codeberg"
-msgstr "Auf codeberg ansehen"
+#~ msgid "Copy to Clipboard"
+#~ msgstr "In die Zwischenablage kopieren"
 
-msgid "\xe2\x98\x95 Buy Me a Coffee"
-msgstr "\xe2\x98\x95 Kauf mir einen Kaffee"
+#~ msgid ""
+#~ "Unable to copy automatically. Select the address below and press Ctrl+C:"
+#~ msgstr ""
+#~ "Automatisches Kopieren nicht moeglich. Adresse unten auswaehlen und "
+#~ "Strg+C druecken:"
 
-msgid "Support development with a small donation"
-msgstr "Entwicklung mit einer kleinen Spende unterstuetzen"
+#~ msgid "Report a Bug"
+#~ msgstr "Einen Fehler melden"
 
-msgid "\xe2\x98\x95 Support by buying me a coffee \xe2\x80\x93 just scan the QR code!"
-msgstr "\xe2\x98\x95 Unterstuetze mich mit einem Kaffee \xe2\x80\x93 scanne einfach den QR-Code!"
+#~ msgid "Request a Feature"
+#~ msgstr "Funktion anfragen"
 
-msgid "Scan QR code to open Buy Me a Coffee"
-msgstr "QR-Code scannen um Kauf mir einen Kaffee zu oeffnen"
+#~ msgid "Star on codeberg"
+#~ msgstr "Auf codeberg markieren"
 
-
-
-msgid "Sponsor via codeberg \xe2\x80\x94 one-time or monthly"
-msgstr "Ueber codeberg sponsern \xe2\x80\x94 einmalig oder monatlich"
-
-msgid "\xe2\x9d\xa4 Support via codeberg Sponsors \xe2\x80\x93 just scan the QR code!"
-msgstr "\xe2\x9d\xa4 Ueber codeberg Sponsors unterstuetzen \xe2\x80\x93 QR-Code scannen!"
-
-msgid "Scan QR code to open codeberg Sponsors"
-msgstr "QR-Code scannen um codeberg Sponsors zu oeffnen"
-
-msgid "Donation Platform"
-msgstr "Spendenplattform"
-
-msgid "Switch to see the QR code for each platform"
-msgstr "Wechseln um den QR-Code fuer jede Plattform zu sehen"
-
-msgid "Donation Address"
-msgstr "Spendenadresse"
-
-msgid "Donation address"
-msgstr "Spendenadresse"
-
-msgid "Support Development"
-msgstr "Entwicklung unterstuetzen"
-
-msgid "Choose your preferred donation platform"
-msgstr "Bevorzugte Spendenplattform auswaehlen"
-
-msgid "License & Credits"
-msgstr "Lizenz & Danksagungen"
-
-msgid "Open source software information"
-msgstr "Open-Source-Software-Informationen"
-
-msgid "Open Source License"
-msgstr "Open-Source-Lizenz"
-
-msgid "GPL-3.0 License - Free and open source software"
-msgstr "GPL-3.0-Lizenz - Freie Open-Source-Software"
-
-msgid "Media Data Sources"
-msgstr "Mediendatenquellen"
-
-msgid "MPRIS D-Bus interface - Standard media player remote interfacing"
-msgstr "MPRIS D-Bus-Schnittstelle - Standard-Fernsteuerungsschnittstelle fuer Mediaplayer"
-
-msgid "Key Features"
-msgstr "Hauptfunktionen"
-
-msgid ""
-"• Multi-instance browser support\n"
-"• Per-app rotating vinyl record album art\n"
-"• Animated tonearm\n"
-"• Smooth animations\n"
-"• Double-click to toggle vinyl per app\n"
-"• Triple-click album art to show synced lyrics\n"
-"• Single-click lyrics panel to return to album art\n"
-"• Lyrics synced to playback via lrclib.net\n"
-"• Per-player lyrics toggle (each tab independent)\n"
-"• All seen apps remembered \xe2\x80\x94 re-enable any time"
-msgstr ""
-"\xe2\x80\xa2 Unterstuetzung fuer mehrere Browser-Instanzen\n"
-"\xe2\x80\xa2 Rotierende Vinyl-Schallplatten-Albumcover pro App\n"
-"\xe2\x80\xa2 Animierter Tonarm\n"
-"\xe2\x80\xa2 Sanfte Animationen\n"
-"\xe2\x80\xa2 Doppelklick zum Umschalten von Vinyl pro App\n"
-"\xe2\x80\xa2 Dreifachklick auf das Albumcover zum Anzeigen synchronisierter Liedtexte\n"
-"\xe2\x80\xa2 Einfachklick auf das Liedtext-Panel, um zum Albumcover zurueckzukehren\n"
-"\xe2\x80\xa2 Liedtexte werden ueber lrclib.net mit der Wiedergabe synchronisiert\n"
-"\xe2\x80\xa2 Liedtext-Umschaltung pro Player (jede Registerkarte unabhaengig)\n"
-"\xe2\x80\xa2 Alle erkannten Apps werden gespeichert \xe2\x80\x94 jederzeit wieder aktivierbar"
-
-msgid "Copy to Clipboard"
-msgstr "In die Zwischenablage kopieren"
-
-msgid ""
-"Unable to copy automatically. Select the address below and press Ctrl+C:"
-msgstr ""
-"Automatisches Kopieren nicht moeglich. Adresse unten auswaehlen und "
-"Strg+C druecken:"
-
-msgid "Close"
-msgstr "Schliessen"
-
-msgid "Media Controls"
-msgstr "Mediensteuerung"
-
-msgid "Panel Label Width"
-msgstr "Breite der Panel-Beschriftung"
-
-msgid "Visible pixel width of the track label in the top bar (60 \xe2\x80\x93 400 px)"
-msgstr "Sichtbare Pixelbreite der Titelbeschriftung in der oberen Leiste (60 \xe2\x80\x93 400 px)"
-
-msgid "Popup Size"
-msgstr "Popup-Groesse"
-
-msgid "Width of the popup media player panel (height scales with album art)"
-msgstr "Breite des Popup-Mediaplayer-Panels (Hoehe skaliert mit Album-Artwork)"
-
-msgid "Popup Width"
-msgstr "Popup-Breite"
-
-msgid "Width in pixels \xe2\x80\x94 album art, labels and lyrics panel all scale with this value (280 \xe2\x80\x93 600 px)"
-msgstr ""
-"Breite in Pixeln \xe2\x80\x94 Album-Artwork, Beschriftungen und Liedtext-Panel "
-"skalieren mit diesem Wert (280 \xe2\x80\x93 600 px)"
-
-msgid "Tonearm Angles"
-msgstr "Tonarm-Winkel"
-
-msgid "Control how far the animated tonearm swings when playing or at rest"
-msgstr "Steuert wie weit der animierte Tonarm beim Abspielen oder in Ruhe schwingt"
-
-msgid "Parked (resting) angle"
-msgstr "Ruhender (geparkter) Winkel"
-
-msgid "Degrees from vertical when music is paused or stopped. Higher moves the arm further from the disc (10 \xe2\x80\x93 60\xc2\xb0)"
-msgstr ""
-"Grad von der Vertikalen wenn Musik pausiert oder gestoppt. Hoeher bewegt "
-"den Arm weiter von der Platte weg (10 \xe2\x80\x93 60\xc2\xb0)"
-
-msgid "Playing angle"
-msgstr "Spielwinkel"
-
-msgid "Degrees from vertical when the stylus rests on the groove. Lower brings the arm closer to the disc centre (0 \xe2\x80\x93 30\xc2\xb0)"
-msgstr ""
-"Grad von der Vertikalen wenn die Nadel auf der Rille ruht. Niedriger "
-"bringt den Arm naeher zur Plattenmitte (0 \xe2\x80\x93 30\xc2\xb0)"
-
-msgid "Tip: parked angle must be greater than playing angle"
-msgstr "Tipp: Ruhender Winkel muss groesser sein als Spielwinkel"
-
-msgid "E.g. parked = 25\xc2\xb0, playing = 8\xc2\xb0. If they are equal or reversed the arm will animate incorrectly."
-msgstr ""
-"Z.B. ruhend = 25\xc2\xb0, spielend = 8\xc2\xb0. Bei Gleichheit oder Umkehrung animiert "
-"der Arm falsch."
-
-msgid "Report a Bug"
-msgstr "Einen Fehler melden"
-
-msgid "Request a Feature"
-msgstr "Funktion anfragen"
-
-msgid "Star on codeberg"
-msgstr "Auf codeberg markieren"
-
-msgid "%d clicks"
-msgstr "%d Klicks"
-
-msgid "%d times"
-msgstr "%d Mal"
-
-msgid "1 click"
-msgstr "1 Klick"
-
-msgid "once"
-msgstr "einmal"
-
-msgid "twice"
-msgstr "zweimal"
-
-msgid "%s \xe2\x80\x94 toggle lyrics"
-msgstr "%s \xe2\x80\x94 Liedtexte ein/ausblenden"
-
-msgid "%s \xe2\x80\x94 toggle vinyl effect"
-msgstr "%s \xe2\x80\x94 Vinyl-Effekt umschalten"
-
-msgid "Click the album art %s to show lyrics"
-msgstr "Album-Artwork %s klicken um Liedtexte anzuzeigen"
-
-msgid "Click again to re-open"
-msgstr "Erneut klicken um wieder zu oeffnen"
-
-msgid "Album Art Click Thresholds"
-msgstr "Klick-Schwellenwerte fuer Album-Artwork"
-
-msgid "Set how many rapid clicks trigger each album art action"
-msgstr "Legt fest wie viele schnelle Klicks jede Album-Artwork-Aktion ausloesen"
-
-msgid "Clicks to toggle vinyl effect"
-msgstr "Klicks zum Umschalten des Vinyl-Effekts"
-
-msgid "Clicks to toggle lyrics view"
-msgstr "Klicks zum Umschalten der Liedtextansicht"
-
-msgid "Note: thresholds must be different"
-msgstr "Hinweis: Schwellenwerte muessen unterschiedlich sein"
-
-msgid "Rapidly click the album art this many times to enable or disable the vinyl record style for the current app"
-msgstr ""
-"Album-Artwork so oft schnell klicken um den Vinyl-Stil fuer die aktuelle "
-"App zu aktivieren oder deaktivieren"
-
-msgid "Rapidly click the album art this many times to open or close the synced lyrics panel"
-msgstr ""
-"Album-Artwork so oft schnell klicken um das synchronisierte Liedtext-Panel "
-"zu oeffnen oder schliessen"
-
-msgid "If both thresholds are set to the same number the lyrics action takes priority. Use distinct values (e.g. 2 for vinyl, 3 for lyrics) to trigger both independently."
-msgstr ""
-"Wenn beide Schwellenwerte gleich sind, hat die Liedtext-Aktion Vorrang. "
-"Unterschiedliche Werte verwenden (z.B. 2 fuer Vinyl, 3 fuer Liedtexte) um "
-"beide unabhaengig auszuloesen."
-
-msgid "Panel Element Order"
-msgstr "Reihenfolge der Panel-Elemente"
-
-msgid "Drag and drop the rows to reorder the icon, label, and controls shown in the top bar. Changes take effect immediately."
-msgstr ""
-"Ziehen Sie die Zeilen per Drag-and-drop, um die Reihenfolge von Symbol, "
-"Beschriftung und Steuerungen in der oberen Leiste zu aendern. Aenderungen "
-"werden sofort uebernommen."
-
-msgid "App Icon"
-msgstr "App-Symbol"
-
-msgid "Track Label"
-msgstr "Titelleiste"
-
-msgid "Playback Controls"
-msgstr "Wiedergabesteuerung"
-
-msgid "Popup Player Layout"
-msgstr "Layout des Popup-Players"
-
-msgid "How the track title and artist are aligned in the popup"
-msgstr "Wie Titel und Kuenstler im Popup ausgerichtet werden"
-
-msgid "Centre-align Track Info"
-msgstr "Titelinformationen zentrieren"
-
-msgid "When on, the track title and artist name are centred under the album art. When off, they are left-aligned. Takes effect immediately."
-msgstr ""
-"Wenn aktiviert, werden Titel und Kuenstlername unter dem Albumcover zentriert "
-"angezeigt. Wenn deaktiviert, werden sie linksbuendig ausgerichtet. Aenderungen "
-"werden sofort uebernommen."
-
-msgid "When true the track title and artist are centred under the album art. When false they are left-aligned. Changes apply immediately."
-msgstr ""
-"Wenn aktiviert, werden Titel und Kuenstlername unter dem Albumcover zentriert "
-"angezeigt. Wenn deaktiviert, werden sie linksbuendig ausgerichtet. Aenderungen "
-"werden sofort angewendet."
-
-msgid "Control Button Order"
-msgstr "Reihenfolge der Steuerungsschaltflaechen"
-
-msgid "Drag and drop the rows to reorder the playback control buttons shown in the popup player. Changes take effect immediately."
-msgstr ""
-"Ziehen Sie die Zeilen per Drag-and-drop, um die Reihenfolge der "
-"Wiedergabesteuerungen im Popup-Player zu aendern. Aenderungen werden sofort "
-"uebernommen."
-
-msgid "Shuffle"
-msgstr "Zufallswiedergabe"
-
-msgid "Previous"
-msgstr "Zurueck"
-
-msgid "Play / Pause"
-msgstr "Wiedergabe / Pause"
-
-msgid "Next"
-msgstr "Weiter"
-
-msgid "Repeat"
-msgstr "Wiederholen"
-
-msgid "Appearance"
-msgstr "Darstellung"
-
-msgid "Panel Label \xe2\x80\x93 Font Family"
-msgstr "Panel-Beschriftung \xe2\x80\x93 Schriftfamilie"
-
-msgid "Font used for the track / artist text shown in the top panel bar. Changes apply immediately."
-msgstr ""
-"Schriftart fuer den Titel-/Kuenstlertext in der oberen Panelleiste. "
-"Aenderungen werden sofort uebernommen."
-
-msgid "Font Family"
-msgstr "Schriftfamilie"
-
-msgid "Default uses the Shell / GTK theme font"
-msgstr "Standardmaessig wird die Schriftart des Shell-/GTK-Themas verwendet"
-
-msgid "Panel App Icon"
-msgstr "Panel-App-Symbol"
-
-msgid "Icon Size (px)"
-msgstr "Symbolgroesse (px)"
-
-msgid "Player-Tab Icons"
-msgstr "Player-Tab-Symbole"
-
-msgid "Size of the application icon displayed in the top panel."
-msgstr "Groesse des Anwendungssymbols im oberen Panel."
-
-msgid "12\xe2\x80\x9332 px. Takes effect immediately."
-msgstr "12\xe2\x80\x9332 px. Aenderungen werden sofort uebernommen."
-
-msgid "Popup \xe2\x80\x93 Track Title Font Family"
-msgstr "Popup \xe2\x80\x93 Schriftfamilie des Titels"
-
-msgid "Font for the large track-title label inside the popup player."
-msgstr "Schriftart fuer die grosse Titelanzeige im Popup-Player."
-
-msgid "Popup \xe2\x80\x93 Artist Name Font Family"
-msgstr "Popup \xe2\x80\x93 Schriftfamilie des Kuenstlernamens"
-
-msgid "Icon sizes and style used in the player-switcher tabs at the top of the popup. Set sizes to 0 to follow the system / Shell-theme default. Changes apply immediately."
-msgstr ""
-"Symbolgroessen und Stil der Player-Wechsel-Tabs oben im Popup. Setzen Sie "
-"die Groesse auf 0, um die System-/Shell-Standardeinstellungen zu verwenden. "
-"Aenderungen werden sofort uebernommen."
-
-msgid "Monochrome Icons"
-msgstr "Monochrome Symbole"
-
-msgid "Show app icons in monochrome (symbolic style) instead of colour. Symbolic icons match the panel text colour and adapt to light / dark themes. Apps without a symbolic variant are desaturated automatically."
-msgstr ""
-"Anwendungssymbole monochrom (symbolischer Stil) statt farbig anzeigen. "
-"Symbolische Symbole passen sich der Textfarbe des Panels sowie hellen/dunklen "
-"Themen an. Apps ohne symbolische Variante werden automatisch entsaettigt."
-
-msgid "System default sizes"
-msgstr "Systemstandardgroessen"
-
-msgid "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. Setting 0 restores the system default for that slot."
-msgstr ""
-"Mehrfach-Tab-Symbole verwenden standardmaessig 18 px; das einzelne grosse "
-"Symbol verwendet 28 px. Mit 0 wird die jeweilige Systemstandardgroesse "
-"wiederhergestellt."
-
-msgid "Multi-player Tab Icon Size (px)"
-msgstr "Symbolgroesse fuer Multi-Player-Tabs (px)"
-
-msgid "0 = system default (18 px), range 12\xe2\x80\x9332 px"
-msgstr "0 = Systemstandard (18 px), Bereich 12\xe2\x80\x9332 px"
-
-msgid "Single-player Icon Size (px)"
-msgstr "Symbolgroesse fuer Einzel-Player (px)"
-
-msgid "0 = system default (28 px), range 16\xe2\x80\x9348 px"
-msgstr "0 = Systemstandard (28 px), Bereich 16\xe2\x80\x9348 px"
-
-msgid "Reset Appearance"
-msgstr "Darstellung zuruecksetzen"
-
-msgid "To restore all appearance defaults, use the Reset All Settings button on the About page."
-msgstr ""
-"Um alle Darstellungseinstellungen zurueckzusetzen, verwenden Sie die "
-"Schaltflaeche Alle Einstellungen zuruecksetzen auf der Info-Seite."
-
-msgid "Reset appearance defaults"
-msgstr "Darstellung auf Standard zuruecksetzen"
-
-msgid "Clears all font, colour and icon-size overrides"
-msgstr "Entfernt alle Schrift-, Farb- und Symbolgroessen-Anpassungen"
-
-msgid "Text Colour"
-msgstr "Textfarbe"
-
-msgid "Inherit"
-msgstr "Vererben"
-
-msgid "\"Inherit\" uses the Shell theme colour"
-msgstr "Vererben verwendet die Farbe des Shell-Themas"
-
-msgid "Bold"
-msgstr "Fett"
-
-msgid "Use bold font weight"
-msgstr "Fette Schriftstaerke verwenden"
-
-msgid "Font for the artist-name label inside the popup player."
-msgstr "Schriftart für die Künstlernamen-Beschriftung im Popup-Player"
+#~ msgid ""
+#~ "When true the track title and artist are centred under the album art. "
+#~ "When false they are left-aligned. Changes apply immediately."
+#~ msgstr ""
+#~ "Wenn aktiviert, werden Titel und Kuenstlername unter dem Albumcover "
+#~ "zentriert angezeigt. Wenn deaktiviert, werden sie linksbuendig "
+#~ "ausgerichtet. Aenderungen werden sofort angewendet."

@@ -1,6 +1,6 @@
 msgid ""
 msgstr ""
-"Project-Id-Version: advanced-media-controller 5.3\n"
+"Project-Id-Version: advanced-media-controller 6.6\n"
 "Report-Msgid-Bugs-To: https://codeberg.org/sanjai-shaarugesh/Advance-media-controller/issues\n"
 "POT-Creation-Date: 2026-03-19 18:00+0530\n"
 "PO-Revision-Date: 2026-03-19 18:00+0530\n"
@@ -577,8 +577,8 @@ msgstr "О программе"
 msgid "Beautiful and modern media controls with multi-instance support"
 msgstr "Красивое современное управление медиа с поддержкой нескольких экземпляров"
 
-msgid "Version 6.5"
-msgstr "Версия 6.5"
+msgid "Version 6.6"
+msgstr "Версия 6.6"
 
 msgid "Modern media controls with native GNOME design"
 msgstr "Современное управление медиа в стиле GNOME"
@@ -930,3 +930,314 @@ msgstr "Использовать жирное начертание шрифта"
 
 msgid "Font for the artist-name label inside the popup player."
 msgstr "Шрифт для метки имени исполнителя во всплывающем проигрывателе"
+
+
+
+msgid "Clear Album Art Cache"
+msgstr "Очистить кэш обложек альбомов"
+
+msgid "Delete downloaded covers and generated backdrops, then fetch the current cover again"
+msgstr "Удалить загруженные обложки и созданные фоны, затем заново получить текущую обложку"
+
+msgid "Immersive Cover"
+msgstr "Иммерсивная обложка"
+
+msgid "Use the album art as the popup background with every control drawn on top. Replaces the square and vinyl covers."
+msgstr "Использовать обложку альбома как фон всплывающего окна, с элементами управления поверх неё. Заменяет квадратную и виниловую обложки."
+
+msgid "Clicks to toggle immersive mode"
+msgstr "Количество кликов для переключения иммерсивного режима"
+
+msgid "Rapidly click the album art this many times to switch the immersive cover on or off for the current app"
+msgstr "Быстро щёлкните по обложке альбома указанное число раз, чтобы включить или выключить иммерсивную обложку для текущего приложения"
+
+msgid "Lyrics – Font Family"
+msgstr "Тексты песен – Семейство шрифтов"
+
+msgid "Font used for the synced lyrics. Default uses the system interface font."
+msgstr "Шрифт для синхронизированных текстов песен. По умолчанию используется системный шрифт интерфейса."
+
+msgid "Immersive"
+msgstr "Иммерсивный"
+
+msgid "Per-App Immersive Cover"
+msgstr "Иммерсивная обложка для приложений"
+
+msgid "Force the immersive cover on or off for a single app. Apps left on Default follow the global switch in Popup Player. Changes made by clicking the album art in the popup show up here too."
+msgstr "Принудительно включить или выключить иммерсивную обложку для отдельного приложения. Приложения со значением «По умолчанию» следуют глобальному переключателю во всплывающем плеере. Изменения, сделанные щелчком по обложке во всплывающем окне, тоже отображаются здесь."
+
+msgid "Default"
+msgstr "По умолчанию"
+
+msgid "On"
+msgstr "Вкл."
+
+msgid "Preview"
+msgstr "Предпросмотр"
+
+msgid "Drag the slider to preview any playback position"
+msgstr "Перетащите ползунок, чтобы просмотреть любую позицию воспроизведения"
+
+msgid "Slider Style"
+msgstr "Стиль ползунка"
+
+msgid "Switch between the themed Cairo renderer and the native GTK slider"
+msgstr "Переключение между Cairo-отрисовкой с темами и стандартным ползунком GTK"
+
+msgid "Use Native GTK Slider"
+msgstr "Использовать стандартный ползунок GTK"
+
+msgid "Follows your system theme colour automatically; disables custom themes"
+msgstr "Автоматически следует цвету системной темы; отключает пользовательские темы"
+
+msgid "Themes"
+msgstr "Темы"
+
+msgid "Choose a built-in theme or install a custom one"
+msgstr "Выберите встроенную тему или установите свою"
+
+
+msgid "Built-in"
+msgstr "Встроенный"
+
+msgid "Export theme"
+msgstr "Экспортировать тему"
+
+msgid "Could not export theme: %s"
+msgstr "Не удалось экспортировать тему: %s"
+
+msgid "Cover cache entry not removed: %s"
+msgstr "Запись кэша обложек не удалена: %s"
+
+msgid "Theme \"%s\" failed to draw thumb: %s"
+msgstr "Тема «%s» не смогла отрисовать бегунок: %s"
+
+msgid "Theme \"%s\" failed to draw: %s"
+msgstr "Тема «%s» не смогла отрисоваться: %s"
+
+msgid "The server returned an empty response. Check the URL."
+msgstr "Сервер вернул пустой ответ. Проверьте URL."
+
+msgid "Could not extract the archive. Ensure ‘unzip’ or ‘tar’ is installed."
+msgstr "Не удалось распаковать архив. Убедитесь, что установлен «unzip» или «tar»."
+
+msgid "No theme found. The folder must contain a .theme.js file."
+msgstr "Тема не найдена. Папка должна содержать файл .theme.js."
+
+msgid "No theme folder found in archive"
+msgstr "В архиве не найдена папка темы"
+
+msgid "Default theme install failed: %s"
+msgstr "Не удалось установить тему по умолчанию: %s"
+
+msgid "Could not install theme file: %s"
+msgstr "Не удалось установить файл темы: %s"
+
+msgid "No theme found"
+msgstr "Тема не найдена"
+
+msgid "Could not extract the archive"
+msgstr "Не удалось распаковать архив"
+
+msgid "Failed to load theme %s: %s"
+msgstr "Не удалось загрузить тему %s: %s"
+
+msgid "Cover backdrop failed: %s"
+msgstr "Ошибка фона обложки: %s"
+
+msgid "Progress theme failed to draw: %s"
+msgstr "Тема индикатора выполнения не смогла отрисоваться: %s"
+
+msgid "Remove theme"
+msgstr "Удалить тему"
+
+msgid "Theme info"
+msgstr "Сведения о теме"
+
+msgid "Install Themes"
+msgstr "Установка тем"
+
+msgid "Install Theme Folder"
+msgstr "Установить папку темы"
+
+msgid "Folder with a .theme.js file (and optional metadata.json)"
+msgstr "Папка с файлом .theme.js (и необязательным metadata.json)"
+
+msgid "Choose a theme folder"
+msgstr "Выберите папку темы"
+
+msgid "Install failed"
+msgstr "Ошибка установки"
+
+msgid "The folder must contain a .theme.js file and a metadata.json."
+msgstr "Папка должна содержать файл .theme.js и файл metadata.json."
+
+msgid "Install .theme.js File"
+msgstr "Установить файл .theme.js"
+
+msgid "Single-file theme without metadata"
+msgstr "Тема из одного файла без метаданных"
+
+msgid "Install from URL"
+msgstr "Установить по URL"
+
+msgid "GitHub, Codeberg, GitLab — repo, subfolder, or raw .theme.js"
+msgstr "GitHub, Codeberg, GitLab — репозиторий, подпапка или необработанный .theme.js"
+
+msgid "Listing files…"
+msgstr "Получение списка файлов…"
+
+msgid "Downloading…"
+msgstr "Загрузка…"
+
+msgid "Extracting…"
+msgstr "Распаковка…"
+
+msgid "Installing…"
+msgstr "Установка…"
+
+msgid "Done"
+msgstr "Готово"
+
+msgid "Paste a GitHub, Codeberg, or GitLab repo, subfolder, or direct .theme.js URL."
+msgstr "Вставьте URL репозитория, подпапки или прямую ссылку на файл .theme.js на GitHub, Codeberg или GitLab."
+
+msgid "https://codeberg.org/user/repo"
+msgstr "https://codeberg.org/user/repo"
+
+msgid "Install"
+msgstr "Установить"
+
+msgid "Unrecognised URL. Paste a GitHub, Codeberg, or GitLab link."
+msgstr "URL не распознан. Вставьте ссылку на GitHub, Codeberg или GitLab."
+
+msgid "Starting…"
+msgstr "Запуск…"
+
+msgid "Download failed: %s"
+msgstr "Ошибка загрузки: %s"
+
+msgid "Create New Theme"
+msgstr "Создать новую тему"
+
+msgid "Save a starter .theme.js template to the themes folder"
+msgstr "Сохранить стартовый шаблон .theme.js в папку тем"
+
+msgid "Could not create the theme"
+msgstr "Не удалось создать тему"
+
+msgid "Theme file created"
+msgstr "Файл темы создан"
+
+msgid "Edit the file to create your custom theme:\n%s"
+msgstr "Отредактируйте файл, чтобы создать свою тему:\n%s"
+
+msgid "Open Folder"
+msgstr "Открыть папку"
+
+msgid "OK"
+msgstr "ОК"
+
+msgid "Open Themes Folder"
+msgstr "Открыть папку тем"
+
+msgid "Theme Authoring Guide"
+msgstr "Руководство по созданию тем"
+
+msgid "How to create and share custom themes"
+msgstr "Как создавать и публиковать собственные темы"
+
+msgid "Theme Installation & Sharing Guide"
+msgstr "Руководство по установке и распространению тем"
+
+msgid "Custom Animation"
+msgstr "Пользовательская анимация"
+
+msgid "Upload GIF / WebP"
+msgstr "Загрузить GIF / WebP"
+
+msgid "None selected"
+msgstr "Не выбрано"
+
+msgid "Clear Animated Thumb"
+msgstr "Сбросить анимированный бегунок"
+
+msgid "Revert to the theme’s default thumb ball"
+msgstr "Вернуться к бегунку темы по умолчанию"
+
+msgid "Find More Stickers"
+msgstr "Найти больше стикеров"
+
+msgid "Browse animated stickers on GIPHY"
+msgstr "Просмотр анимированных стикеров на GIPHY"
+
+msgid "Bar Colour"
+msgstr "Цвет полосы"
+
+msgid "Applied by themes that respect the bar colour setting"
+msgstr "Применяется темами, учитывающими настройку цвета полосы"
+
+msgid "Custom Bar Colour"
+msgstr "Пользовательский цвет полосы"
+
+msgid "Click the swatch to open the colour picker"
+msgstr "Щёлкните по образцу, чтобы открыть выбор цвета"
+
+msgid "Use System Accent Colour"
+msgstr "Использовать системный акцентный цвет"
+
+msgid "Follow the GNOME accent colour from Settings → Appearance"
+msgstr "Следовать акцентному цвету GNOME из «Параметры» → «Внешний вид»"
+
+msgid "Reset"
+msgstr "Сброс"
+
+msgid "Reset to Defaults"
+msgstr "Сбросить к значениям по умолчанию"
+
+msgid "Revert to Default theme, disable animated thumb, restore GNOME Blue or you're system accent color"
+msgstr "Возвращает тему по умолчанию, отключает анимированный бегунок, восстанавливает синий цвет GNOME или системный акцентный цвет"
+
+#: ui/themes/progressBarPage.js:200
+msgid "Demons Slayer Themes"
+msgstr "Темы «Истребитель демонов»"
+
+#: ui/themes/progressBarPage.js:201
+msgid "You can get Demons Slayer themes from here"
+msgstr "Здесь можно скачать темы «Истребитель демонов»"
+
+msgid "Colour Presets"
+msgstr "Цветовые пресеты"
+
+msgid "Danger Zone"
+msgstr "Опасная зона"
+
+msgid "Reset extension settings to their default values"
+msgstr "Сбросить настройки расширения к значениям по умолчанию"
+
+msgid "Reset All Settings"
+msgstr "Сбросить все настройки"
+
+msgid "This action cannot be undone"
+msgstr "Это действие нельзя отменить"
+
+msgid "Enable for all apps"
+msgstr "Включить для всех приложений"
+
+msgid "Per-app choices in the Immersive tab take priority over this switch"
+msgstr "Настройки для отдельных приложений на вкладке «Иммерсивный» имеют приоритет над этим переключателем"
+
+msgid "Font Size (px)"
+msgstr "Размер шрифта (px)"
+
+msgid "Progress Bar"
+msgstr "Индикатор выполнения"
+
+msgid "Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."
+msgstr "Замените шарик ползунка анимацией GIF или WebP. Применяется автоматически при выборе темы со встроенным шариком."
+
+msgid "Live Thumb Preview"
+msgstr "Предпросмотр ползунка в реальном времени"
+
+msgid "Built-in preset"
+msgstr "Встроенный пресет"

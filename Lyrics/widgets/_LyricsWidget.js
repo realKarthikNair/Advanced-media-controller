@@ -734,7 +734,7 @@ export const LyricsWidget = GObject.registerClass(
       cr.setSourceRGBA(color.r, color.g, color.b, 0.3 * color.a);
       cr.stroke();
 
-      // ── "No lyrics found" text + shimmer ─────────────────────────────────
+      //"No lyrics found" text + shimmer
       const layout = PangoCairo.create_layout(cr);
       layout.set_font_description(this._font(fontSize, true));
       layout.set_width((width - paddingX * 2) * Pango.SCALE);

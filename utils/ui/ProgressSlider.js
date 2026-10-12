@@ -62,6 +62,7 @@ export const ProgressSlider = GObject.registerClass(
       this._playerName = null;
       this._trackId = null;
       this._canSeek = true;
+      this._hasLength = true;
       this._playerCache = new Map();
 
       this._animOffset = 0;
@@ -220,6 +221,7 @@ export const ProgressSlider = GObject.registerClass(
 
       this._syncSliderVisibility();
       this._applyBarStyle();
+      this._syncSeekVisibility();
     }
 
     setCenterChild(actor) {
@@ -227,6 +229,15 @@ export const ProgressSlider = GObject.registerClass(
       this._timeCenter.set_child(null);
       actor?.get_parent()?.remove_child(actor);
       this._timeCenter.set_child(actor);
+      this._syncSeekVisibility();
+    }
+
+    _syncSeekVisibility() {
+      const timed = this._hasLength;
+      this._sliderWrapper.visible = timed;
+      this._currentTimeLabel.visible = timed;
+      this._totalTimeLabel.visible = timed;
+      this.visible = timed || this._timeCenter.get_child() !== null;
     }
 
     get _usesCanvas() {
@@ -531,20 +542,39 @@ export const ProgressSlider = GObject.registerClass(
       this._isPlaying = isPlaying;
 
       if (metadata) {
-        this._trackLength = metadata["mpris:length"] || 0;
-        this._trackId = metadata["mpris:trackid"] || null;
+        const length = Number(metadata["mpris:length"]) || 0;
+        const trackId = metadata["mpris:trackid"]
+          ? String(metadata["mpris:trackid"])
+          : null;
+
+        if (length !== this._trackLength || trackId !== this._trackId) {
+          this._currentPosition = 0;
+          this._setSliderValue(0);
+          this._currentTimeLabel.text = "0:00";
+        }
+
+        this._trackLength = length;
+        this._trackId = trackId;
         this._totalTimeLabel.text = this._formatTime(
           this._trackLength / 1_000_000,
         );
 
-        this._canSeek = Boolean(this._trackId && this._trackLength);
+        this._hasLength = this._trackLength > 0;
+        this._canSeek = this._hasLength && Boolean(this._trackId);
         this._positionSlider.reactive = this._canSeek;
-        this.visible = this._canSeek;
-        if (!this._canSeek) return;
+        this._syncSeekVisibility();
+        if (!this._hasLength) {
+          this.stopPositionUpdate();
+          return;
+        }
       }
 
-      if (isPlaying) this.startPositionUpdate();
-      else this.stopPositionUpdate();
+      if (isPlaying) {
+        this.startPositionUpdate();
+      } else {
+        this.stopPositionUpdate();
+        this._updateSliderPosition();
+      }
     }
 
     startPositionUpdate() {
@@ -557,7 +587,7 @@ export const ProgressSlider = GObject.registerClass(
         POSITION_POLL_MS,
         () => {
           if (!this._sliderDragging && this._isPlaying)
-            this._updateSliderPosition();
+            this._updateSliderPosition(true);
           return GLib.SOURCE_CONTINUE;
         },
       );
@@ -577,7 +607,7 @@ export const ProgressSlider = GObject.registerClass(
       }
     }
 
-    _updateSliderPosition() {
+    _updateSliderPosition(tick = false) {
       if (
         this._isDestroyed ||
         this._sliderDragging ||
@@ -587,7 +617,8 @@ export const ProgressSlider = GObject.registerClass(
         return;
 
       const position = this._readPlayerPosition(this._playerName);
-      if (position) this._currentPosition = position;
+      if (position !== null) this._currentPosition = position;
+      else if (tick) this._currentPosition += POSITION_POLL_MS * 1000;
 
       this._applyPosition(this._currentPosition);
       this._saveCacheForCurrentPlayer();
@@ -620,7 +651,8 @@ export const ProgressSlider = GObject.registerClass(
           50,
           null,
         );
-        return reply.recursiveUnpack()[0];
+        const value = Number(reply.recursiveUnpack()[0]);
+        return Number.isFinite(value) ? value : null;
       } catch {
         return null;
       }
@@ -646,6 +678,7 @@ export const ProgressSlider = GObject.registerClass(
       this._playerCache.set(this._playerName, {
         position: this._currentPosition,
         length: this._trackLength,
+        trackId: this._trackId,
         sliderValue: this._positionSlider.value,
         currentTimeText: this._currentTimeLabel.text,
         totalTimeText: this._totalTimeLabel.text,
@@ -661,6 +694,7 @@ export const ProgressSlider = GObject.registerClass(
 
       this._currentPosition = cached.position;
       this._trackLength = cached.length;
+      this._trackId = cached.trackId;
       this._setSliderValue(cached.sliderValue);
       this._currentTimeLabel.text = cached.currentTimeText;
       this._totalTimeLabel.text = cached.totalTimeText;

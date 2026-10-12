@@ -188,13 +188,7 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
     for (const row of instanceRows.values()) instancesGroup.remove(row);
     instanceRows.clear();
 
-<<<<<<< HEAD
-    const rawInstances = settings.get_strv("vinyl-app-instances") ?? [];
-
-    const enabledIds = settings.get_strv("vinyl-app-ids");
-=======
     const rawInstances = settings.get_strv("vinyl-app-instances");
->>>>>>> beta
 
     if (rawInstances.length === 0) {
       const placeholder = new Adw.ActionRow({
@@ -367,54 +361,12 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
     entryRow.connect("entry-activated", () => dialog.response("rename"));
     entryRow.connect("apply", () => dialog.response("rename"));
 
-<<<<<<< HEAD
-    entryRow.connect("entry-activated", () => {
-      dialog.response("rename");
-    });
-    entryRow.connect("apply", () => {
-      dialog.response("rename");
-    });
-
-    dialog.connect("response", (_dlg, responseId) => {
-      if (responseId !== "rename") return;
-      const newName = entryRow.text.trim();
-      this._renameInstance(settings, normId, newName, resolvedName);
-    });
-
-    let parent = this._vinylHelpers.instancesGroup.get_root();
-    if (!(parent instanceof Gtk.Window)) parent = null;
-    dialog.present(parent);
-
-=======
->>>>>>> beta
     const mapId = entryRow.connect("map", () => {
       entryRow.grab_focus();
       entryRow.disconnect(mapId);
     });
   }
 
-<<<<<<< HEAD
-  _renameInstance(settings, normId, newName, resolvedName) {
-    const existing = settings.get_strv("vinyl-app-instances") ?? [];
-    const isComposite = normId.includes("--");
-    const updated = existing.map((raw) => {
-      try {
-        const obj = JSON.parse(raw);
-        const lower = (obj.id ?? "").toLowerCase();
-        const isMatch = isComposite
-          ? lower === normId
-          : lower === normId || lower.split(".").pop() === normId;
-        if (isMatch) {
-          if (!newName) {
-            const copy = Object.assign({}, obj);
-            delete copy.customName;
-            return JSON.stringify(copy);
-          }
-          return JSON.stringify({ ...obj, customName: newName });
-        }
-      } catch (_) {}
-      return raw;
-=======
   // rewrites every stored instance matching normId, edit() returns the new object or null to drop it
   _editInstances(settings, normId, edit) {
     const composite = normId.includes("--");
@@ -431,44 +383,10 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
 
       const next = edit(obj);
       return next ? [JSON.stringify(next)] : [];
->>>>>>> beta
     });
     settings.set_strv("vinyl-app-instances", updated);
   }
 
-<<<<<<< HEAD
-  _updateInstanceEnabledField(settings, normId, enabledValue) {
-    const existing = settings.get_strv("vinyl-app-instances") ?? [];
-    const isComposite = normId.includes("--");
-    const updated = existing.map((raw) => {
-      try {
-        const obj = JSON.parse(raw);
-        const lower = (obj.id ?? "").toLowerCase();
-        const isMatch = isComposite
-          ? lower === normId
-          : lower === normId || lower.split(".").pop() === normId;
-        if (isMatch) return JSON.stringify({ ...obj, enabled: enabledValue });
-      } catch (_) {}
-      return raw;
-    });
-    settings.set_strv("vinyl-app-instances", updated);
-  }
-
-  _deleteInstance(settings, id, normId) {
-    const existing = settings.get_strv("vinyl-app-instances") ?? [];
-    const isComposite = normId.includes("--");
-    const filtered = existing.filter((raw) => {
-      try {
-        const obj = JSON.parse(raw);
-        const lower = (obj.id ?? "").toLowerCase();
-        if (isComposite) return lower !== normId;
-        return lower !== normId && lower.split(".").pop() !== normId;
-      } catch (_) {
-        return true;
-      }
-    });
-    settings.set_strv("vinyl-app-instances", filtered);
-=======
   _renameInstance(settings, normId, newName) {
     this._editInstances(settings, normId, ({ customName, ...rest }) =>
       newName ? { ...rest, customName: newName } : rest,
@@ -481,7 +399,6 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
 
   _deleteInstance(settings, id, normId) {
     this._editInstances(settings, normId, () => null);
->>>>>>> beta
     this._setAppVinylState(settings, id, normId, false);
   }
 
@@ -578,13 +495,9 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
     const shown = new Set();
     const instances = [];
 
-<<<<<<< HEAD
-    const rawInstances = settings.get_strv("vinyl-app-instances") ?? [];
-=======
     for (const raw of settings.get_strv("vinyl-app-instances")) {
       const obj = parseInstance(raw);
       if (!obj?.id) continue;
->>>>>>> beta
 
       const id = obj.id;
       const normId = id.toLowerCase();
@@ -689,65 +602,12 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
       const appId = this._normalizeAppId(app.get_id());
       if (!appId) continue;
 
-<<<<<<< HEAD
-        const normId = appId.toLowerCase();
-        const isEnabled = this._isAppEnabled(normId, enabledIds);
-
-        const row = new Adw.ActionRow({
-          title: app.get_name(),
-          subtitle: appId,
-          activatable: false,
-        });
-
-        const icon = app.get_icon();
-        if (icon)
-          row.add_prefix(
-            new Gtk.Image({
-              gicon: icon,
-              pixel_size: 24,
-              valign: Gtk.Align.CENTER,
-            }),
-          );
-
-        const sw = new Gtk.Switch({
-          active: isEnabled,
-          valign: Gtk.Align.CENTER,
-        });
-        sw.connect("state-set", (_w, state) => {
-          if (state) {
-            const record = JSON.stringify({
-              id: appId,
-              name: app.get_name(),
-              desktopId: appId,
-              busName: "",
-              enabled: true,
-            });
-            const existing = settings.get_strv("vinyl-app-instances") ?? [];
-            const deduped = existing.filter((raw) => {
-              try {
-                return JSON.parse(raw).id?.toLowerCase() !== normId;
-              } catch (_) {
-                return true;
-              }
-            });
-            deduped.push(record);
-            settings.set_strv("vinyl-app-instances", deduped);
-          } else {
-            this._updateInstanceEnabledField(settings, normId, false);
-          }
-          this._setAppVinylState(settings, appId, normId, state);
-          return false;
-        });
-        row.add_suffix(sw);
-        appListBox.append(row);
-=======
       const normId = appId.toLowerCase();
       const row = new Adw.ActionRow({
         title: app.get_name(),
         subtitle: appId,
         activatable: false,
         use_markup: false,
->>>>>>> beta
       });
 
       const icon = app.get_icon();
@@ -821,41 +681,6 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
     const apps = Gio.AppInfo.get_all();
     const cleanId = (app) => stripDesktop((app.get_id() ?? "").toLowerCase());
 
-<<<<<<< HEAD
-    const allApps = Gio.AppInfo.get_all();
-
-    for (const app of allApps) {
-      const appId = (app.get_id() ?? "").toLowerCase();
-      if (tokens.has(appId)) return app;
-      const appIdClean = appId.endsWith(".desktop")
-        ? appId.slice(0, -8)
-        : appId;
-      if (tokens.has(appIdClean)) return app;
-    }
-
-    for (const app of allApps) {
-      const appId = (app.get_id() ?? "").toLowerCase();
-      const appIdClean = appId.endsWith(".desktop")
-        ? appId.slice(0, -8)
-        : appId;
-      for (const seg of appIdClean.split(".")) {
-        if (seg.length > 2 && tokens.has(seg)) return app;
-      }
-    }
-
-    for (const app of allApps) {
-      const name = (app.get_display_name() ?? "")
-        .toLowerCase()
-        .replace(/\s+/g, "");
-      if (tokens.has(name)) return app;
-      const firstWord = (app.get_display_name() ?? "")
-        .toLowerCase()
-        .split(/\s+/)[0];
-      if (firstWord.length > 2 && tokens.has(firstWord)) return app;
-    }
-
-    return null;
-=======
     const byId = apps.find((app) => tokens.has(cleanId(app)));
     if (byId) return byId;
 
@@ -876,7 +701,6 @@ export default class MediaControlsPreferences extends ExtensionPreferences {
         );
       }) ?? null
     );
->>>>>>> beta
   }
 
   _normalizeAppId(id) {

@@ -2,6 +2,8 @@ import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import Cairo from "gi://cairo";
 
+import Gettext from "gettext";
+
 import { BUILTIN_THEMES } from "./builtinThemes.js";
 import {
   fetchBytes,
@@ -13,6 +15,8 @@ import {
   parseMetadata,
   loadThemeJs,
 } from "./themeUtils.js";
+
+const _ = Gettext.domain("advanced-media-controller").gettext;
 
 export const THEME_API_VERSION = 1;
 
@@ -92,6 +96,7 @@ export class ThemeEngine {
     this._activeThemeId = "default";
     this._monitors = [];
     this._reloadTimer = 0;
+    this._reloadGen = 0;
     this._destroyed = false;
     this._userThemesDir = GLib.build_filenamev([
       GLib.get_user_data_dir(),
@@ -111,8 +116,7 @@ export class ThemeEngine {
     }
 
     GLib.mkdir_with_parents(this._userThemesDir, 0o755);
-    this._reloadUserThemes();
-    this._watchThemeDirs();
+    this.reload();
   }
 
   _findBuiltinThumb(themeId) {
@@ -130,8 +134,6 @@ export class ThemeEngine {
     return null;
   }
 
-  // The root folder and every theme folder are watched, because a monitor
-  // does not report changes made to files inside subfolders.
   _watchThemeDirs() {
     this._unwatchThemeDirs();
 
@@ -141,8 +143,8 @@ export class ThemeEngine {
         if (isDir)
           paths.push(GLib.build_filenamev([this._userThemesDir, name]));
       }
-    } catch (e) {
-      console.warn(`Could not list themes folder: ${e.message}`);
+    } catch {
+      return;
     }
 
     for (const path of paths) {
@@ -153,8 +155,8 @@ export class ThemeEngine {
         );
         monitor.connect("changed", () => this._queueReload());
         this._monitors.push(monitor);
-      } catch (e) {
-        console.warn(`Could not watch ${path}: ${e.message}`);
+      } catch {
+        continue;
       }
     }
   }
@@ -164,8 +166,9 @@ export class ThemeEngine {
     this._monitors = [];
   }
 
-  reload() {
-    this._reloadUserThemes();
+  async reload() {
+    await this._reloadUserThemes();
+    if (this._destroyed) return;
     this._watchThemeDirs();
   }
 
@@ -178,43 +181,50 @@ export class ThemeEngine {
       RELOAD_DELAY_MS,
       () => {
         this._reloadTimer = 0;
-        if (this._destroyed) return GLib.SOURCE_REMOVE;
-        this._reloadUserThemes();
-        this._watchThemeDirs();
+        if (!this._destroyed) this.reload();
         return GLib.SOURCE_REMOVE;
       },
     );
   }
 
-  _reloadUserThemes() {
-    for (const id of [...this._themes.keys()]) {
-      if (!BUILTIN_IDS.has(id)) this._themes.delete(id);
-    }
+  async _reloadUserThemes() {
+    const gen = ++this._reloadGen;
+    const found = new Map();
 
-    let entries;
+    let entries = [];
     try {
       entries = listDir(this._userThemesDir);
     } catch (e) {
       console.warn(`Could not read themes folder: ${e.message}`);
-      return;
     }
 
-    for (const { name } of entries.filter((e) => e.isDir))
-      this._loadThemeFolder(
+    for (const { name } of entries.filter((e) => e.isDir)) {
+      const entry = await this._loadThemeFolder(
         GLib.build_filenamev([this._userThemesDir, name]),
         name,
       );
+      if (entry) found.set(entry.theme.id, entry);
+    }
 
     for (const { name } of entries.filter(
       (e) => !e.isDir && e.name.endsWith(".theme.js"),
-    ))
-      this._loadSingleFileTheme(
+    )) {
+      const entry = await this._loadSingleFileTheme(
         GLib.build_filenamev([this._userThemesDir, name]),
       );
+      if (entry && !found.has(entry.theme.id)) found.set(entry.theme.id, entry);
+    }
+
+    if (this._destroyed || gen !== this._reloadGen) return;
+
+    for (const id of [...this._themes.keys()]) {
+      if (!BUILTIN_IDS.has(id)) this._themes.delete(id);
+    }
+    for (const [id, entry] of found) this._themes.set(id, entry);
   }
 
-  _loadThemeFolder(folderPath, folderName) {
-    const meta = parseMetadata(
+  async _loadThemeFolder(folderPath, folderName) {
+    const meta = await parseMetadata(
       GLib.build_filenamev([folderPath, "metadata.json"]),
     );
 
@@ -224,10 +234,10 @@ export class ThemeEngine {
         .map((e) => e.name)
         .filter((n) => n.endsWith(".theme.js"))
         .map((n) => GLib.build_filenamev([folderPath, n]))[0];
-    if (!scriptPath) return;
+    if (!scriptPath) return null;
 
-    const theme = loadThemeJs(scriptPath, Cairo, THEME_API_VERSION);
-    if (!theme || BUILTIN_IDS.has(theme.id)) return;
+    const theme = await loadThemeJs(scriptPath, Cairo, THEME_API_VERSION);
+    if (!theme || BUILTIN_IDS.has(theme.id)) return null;
 
     if (meta) {
       theme.label = meta.name || theme.label || theme.id;
@@ -241,40 +251,33 @@ export class ThemeEngine {
       ? GLib.build_filenamev([folderPath, meta.thumb])
       : findFile(folderPath, THUMB_NAMES);
 
-    this._themes.set(theme.id, {
+    return {
       theme,
       meta,
       builtin: false,
       folderPath,
       thumbFile,
-    });
+    };
   }
 
-  _loadSingleFileTheme(jsPath) {
-    const theme = loadThemeJs(jsPath, Cairo, THEME_API_VERSION);
-    if (!theme || BUILTIN_IDS.has(theme.id) || this._themes.has(theme.id))
-      return;
+  async _loadSingleFileTheme(jsPath) {
+    const theme = await loadThemeJs(jsPath, Cairo, THEME_API_VERSION);
+    if (!theme || BUILTIN_IDS.has(theme.id)) return null;
 
-    this._themes.set(theme.id, {
+    return {
       theme,
       meta: null,
       builtin: false,
       folderPath: null,
       thumbFile: null,
-    });
+    };
   }
 
-  // User themes are re-read on every switch, so a theme that was just
-  // installed (or replaced) is picked up without restarting the extension.
   setActiveTheme(id) {
     const themeId = id || "default";
-
-    if (!BUILTIN_IDS.has(themeId)) {
-      this._reloadUserThemes();
-      this._watchThemeDirs();
-    }
-
     this._activeThemeId = themeId;
+
+    if (!BUILTIN_IDS.has(themeId)) this.reload();
   }
 
   getActiveTheme() {
@@ -331,7 +334,7 @@ export class ThemeEngine {
     return (exact ?? standalone[0])?.[0] ?? null;
   }
 
-  installThemeFolder(srcFolderPath) {
+  async installThemeFolder(srcFolderPath) {
     const hasScript = listDir(srcFolderPath).some((e) =>
       e.name.endsWith(".theme.js"),
     );
@@ -351,11 +354,11 @@ export class ThemeEngine {
       console.error(`Could not install theme folder: ${e.message}`);
       return null;
     }
-    this.reload();
+    await this.reload();
     return dest;
   }
 
-  installThemeFile(srcPath) {
+  async installThemeFile(srcPath) {
     const dest = GLib.build_filenamev([
       this._userThemesDir,
       GLib.path_get_basename(srcPath),
@@ -368,12 +371,10 @@ export class ThemeEngine {
         null,
       );
     } catch (e) {
-      console.error(
-          _('Could not install theme file: %s').format(e.message)
-      );
+      console.error(_("Could not install theme file: %s").format(e.message));
       return null;
     }
-    this.reload();
+    await this.reload();
     return dest;
   }
 
@@ -416,9 +417,7 @@ export class ThemeEngine {
       );
       return dst;
     } catch (e) {
-      console.error(
-          _('Could not export theme: %s').format(e.message)
-      );
+      console.error(_("Could not export theme: %s").format(e.message));
       return null;
     }
   }
@@ -436,9 +435,6 @@ export class ThemeEngine {
         if (result) return result;
       } catch (e) {
         if (cancellable?.is_cancelled()) throw e;
-        console.warn(
-          `API install failed, falling back to the archive: ${e.message}`,
-        );
       }
     }
 
@@ -453,7 +449,7 @@ export class ThemeEngine {
         GLib.path_get_basename(target.url),
       ]);
       GLib.file_set_contents(dest, bytes);
-      this.reload();
+      await this.reload();
       onProgress?.("done", 1.0, null);
       return this._installResult(
         "file",
@@ -490,7 +486,7 @@ export class ThemeEngine {
         GLib.path_get_basename(themeFolder),
       ]);
       copyDirRecursive(themeFolder, dest);
-      this.reload();
+      await this.reload();
       onProgress?.("done", 1.0, null);
       return this._installResult(
         "folder",
@@ -598,7 +594,7 @@ export class ThemeEngine {
       return null;
     }
 
-    this.reload();
+    await this.reload();
     onProgress?.("done", 1.0, null);
     return this._installResult(
       "folder",

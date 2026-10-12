@@ -6,8 +6,6 @@ import GLib from "gi://GLib";
 import GObject from "gi://GObject";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 
-<<<<<<< HEAD
-=======
 function clearCoverCache() {
   const wipe = (dir) => {
     let children;
@@ -39,7 +37,6 @@ function clearCoverCache() {
   );
 }
 
->>>>>>> beta
 /**
  * Builds and returns the Popup Player preferences page
  *

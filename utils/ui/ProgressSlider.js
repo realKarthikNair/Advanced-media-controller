@@ -4,7 +4,7 @@ import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import Clutter from "gi://Clutter";
 import GdkPixbuf from "gi://GdkPixbuf";
-import Gdk from "gi://Gdk";
+import { gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
 import * as Slider from "resource:///org/gnome/shell/ui/slider.js";
 
 import {
@@ -12,6 +12,7 @@ import {
   ThemeContext,
   ThumbContext,
 } from "../core/ThemeEngine.js";
+import { setSourcePixbuf } from "../core/pixbufSurface.js";
 
 const THUMB_SIZE = 32;
 const THUMB_R = THUMB_SIZE / 2;
@@ -73,8 +74,7 @@ export const ProgressSlider = GObject.registerClass(
       this._settingsIds = [];
 
       this._themeEngine = new ThemeEngine(extensionDir);
-      // external themes pick Gdk up from here
-      globalThis._themeGdk = { Gdk };
+      globalThis._themeGdk = { Gdk: { cairo_set_source_pixbuf: setSourcePixbuf } };
 
       this._readSettings();
       this._connectSettings();

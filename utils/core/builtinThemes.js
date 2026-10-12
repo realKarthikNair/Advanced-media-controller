@@ -1,5 +1,5 @@
 import Cairo from "gi://cairo";
-import Gdk from "gi://Gdk";
+import { setSourcePixbuf } from "./pixbufSurface.js";
 
 const _sin = Math.sin;
 const _cos = Math.cos;
@@ -22,7 +22,7 @@ function drawPixbufThumb(cr, cx, cy, r, pixbuf) {
   cr.save();
   cr.arc(cx, cy, r, 0, _TAU);
   cr.clip();
-  Gdk.cairo_set_source_pixbuf(cr, pixbuf, 0, 0);
+  setSourcePixbuf(cr, pixbuf, 0, 0);
   cr.paint();
   cr.restore();
 }

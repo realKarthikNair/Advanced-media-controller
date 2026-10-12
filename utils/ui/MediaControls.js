@@ -4,9 +4,11 @@ import Clutter from "gi://Clutter";
 import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import GdkPixbuf from "gi://GdkPixbuf";
-import Gdk from "gi://Gdk";
 import Pango from "gi://Pango";
 import Cairo from "cairo";
+
+import { gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
+import { setSourcePixbuf } from "../core/pixbufSurface.js";
 
 import { ControlButtons } from "./ControlButtons.js";
 import { AlbumArt } from "./AlbumArt.js";
@@ -403,7 +405,7 @@ export const MediaControls = GObject.registerClass(
         cr.rectangle(0, artHeight, width, height - artHeight);
         cr.fill();
 
-        Gdk.cairo_set_source_pixbuf(cr, art, 0, 0);
+        setSourcePixbuf(cr, art, 0, 0);
         cr.rectangle(0, 0, width, artHeight);
         cr.fill();
 
@@ -564,47 +566,8 @@ export const MediaControls = GObject.registerClass(
       this._wireControlButtons();
       this._content.add_child(this._controlButtons);
 
-<<<<<<< HEAD
-    /** Disconnect old control-button signals and connect fresh ones. */
-    _wireControlButtons() {
-      const ppId = this._controlButtons.connect("play-pause", () =>
-        this.emit("play-pause"),
-      );
-      const nxId = this._controlButtons.connect("next", () =>
-        this.emit("next"),
-      );
-      const pvId = this._controlButtons.connect("previous", () =>
-        this.emit("previous"),
-      );
-      const shId = this._controlButtons.connect("shuffle", () =>
-        this.emit("shuffle"),
-      );
-      const rpId = this._controlButtons.connect("repeat", () =>
-        this.emit("repeat"),
-      );
-      this._signalIds.push(
-        { source: this._controlButtons, id: ppId },
-        { source: this._controlButtons, id: nxId },
-        { source: this._controlButtons, id: pvId },
-        { source: this._controlButtons, id: shId },
-        { source: this._controlButtons, id: rpId },
-      );
-    }
-
-    /** Rebuild ControlButtons widget live when order setting changes. */
-    _rebuildControlButtons() {
-      if (!this._controlButtons) return;
-
-      this._signalIds = this._signalIds.filter(({ source, id }) => {
-        if (source === this._controlButtons) {
-          source.disconnect(id);
-          return false;
-        }
-        return true;
-=======
       this._connect(this, "notify::mapped", () => {
         if (this._immersive && this.mapped) this._applyRootStyle();
->>>>>>> beta
       });
 
       this._immersive = this._albumArt.immersive;

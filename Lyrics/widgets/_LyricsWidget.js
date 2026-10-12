@@ -131,11 +131,8 @@ export const LyricsWidget = GObject.registerClass(
         this._interfaceSettings.connectObject(
           `changed::${COLOR_SCHEME_KEY}`,
           () => this._onThemeChanged(),
-<<<<<<< HEAD
-=======
           "changed::font-name",
           () => this._onFontChanged(),
->>>>>>> beta
           this,
         );
       }

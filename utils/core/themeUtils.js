@@ -2,12 +2,21 @@ import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import Soup from "gi://Soup";
 
+import Gettext from "gettext";
+
+const _ = Gettext.domain("advanced-media-controller").gettext;
+
 Gio._promisify(
   Soup.Session.prototype,
   "send_and_read_async",
   "send_and_read_finish",
 );
 Gio._promisify(Gio.Subprocess.prototype, "wait_async", "wait_finish");
+Gio._promisify(
+  Gio.File.prototype,
+  "load_contents_async",
+  "load_contents_finish",
+);
 
 const noQuery = (url) => url.split("?")[0];
 const archiveSlug = (repo) => repo.replace("/", "-");
@@ -119,7 +128,7 @@ export function normaliseThemeUrl(raw) {
   if (/\.(zip|tar\.gz|tgz)(\?.*)?$/.test(s))
     return { ok: true, url: noQuery(s), single: false };
 
-  return { ok: false,  };
+  return { ok: false, error: _("Unrecognised URL") };
 }
 
 export async function fetchBytes(url, cancellable, onProgress) {
@@ -235,19 +244,22 @@ export function copyDirRecursive(src, dst) {
   }
 }
 
-export function parseMetadata(metaPath) {
+async function readText(path) {
+  const [bytes] = await Gio.File.new_for_path(path).load_contents_async(null);
+  return new TextDecoder().decode(bytes);
+}
+
+export async function parseMetadata(metaPath) {
   try {
-    const [, bytes] = GLib.file_get_contents(metaPath);
-    return JSON.parse(new TextDecoder().decode(bytes));
+    return JSON.parse(await readText(metaPath));
   } catch {
     return null;
   }
 }
 
-export function loadThemeJs(jsPath, Cairo, THEME_API_VERSION) {
+export async function loadThemeJs(jsPath, Cairo, THEME_API_VERSION) {
   try {
-    const [, bytes] = GLib.file_get_contents(jsPath);
-    const src = new TextDecoder().decode(bytes);
+    const src = await readText(jsPath);
     const factory = new Function(
       "Cairo",
       "GLib",
@@ -260,9 +272,7 @@ export function loadThemeJs(jsPath, Cairo, THEME_API_VERSION) {
       return null;
     return theme;
   } catch (e) {
-    console.error(
-        _('Failed to load theme %s: %s').format(jsPath, e.message)
-    );
+    console.error(_("Failed to load theme %s: %s").format(jsPath, e.message));
     return null;
   }
 }

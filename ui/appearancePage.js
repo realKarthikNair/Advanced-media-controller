@@ -16,20 +16,6 @@ function _getSystemFontFamilies() {
 }
 
 function _getDefaultFontFamily() {
-<<<<<<< HEAD
-    try {
-        const gtkSettings = Gtk.Settings.get_default();
-        if (gtkSettings) {
-            const fontName = gtkSettings.gtk_font_name;
-            if (fontName) {
-                const desc = Pango.FontDescription.from_string(fontName);
-                const family = desc.get_family();
-                if (family) return family;
-            }
-        }
-    } catch (_e) {}
-    return "Sans";
-=======
   try {
     const gtkSettings = Gtk.Settings.get_default();
     if (gtkSettings) {
@@ -42,7 +28,6 @@ function _getDefaultFontFamily() {
     }
   } catch (_e) {}
   return "Sans";
->>>>>>> beta
 }
 
 function _makeColorRow(opts) {
@@ -329,28 +314,6 @@ function _buildFontGroup(cfg) {
   const group = new Adw.PreferencesGroup();
   page.add(group);
 
-<<<<<<< HEAD
-    const sizeRow = new Adw.SpinRow({
-        title: _("Font Size (px)"),
-        subtitle: `${sizeLower}–${sizeUpper} px`,
-        adjustment: new Gtk.Adjustment({
-            lower: sizeLower,
-            upper: sizeUpper,
-            step_increment: 1,
-            page_increment: 2,
-            value: settings.get_int(sizeKey),
-        }),
-    });
-    settings.bind(sizeKey, sizeRow, "value", Gio.SettingsBindFlags.DEFAULT);
-    group.add(sizeRow);
-
-    const boldRow = new Adw.SwitchRow({
-        title: _("Bold"),
-        subtitle: _("Use bold font weight"),
-    });
-    settings.bind(boldKey, boldRow, "active", Gio.SettingsBindFlags.DEFAULT);
-    group.add(boldRow);
-=======
   const sizeRow = new Adw.SpinRow({
     title: _("Font Size (px)"),
     subtitle: `${sizeLower}–${sizeUpper} px`,
@@ -371,7 +334,6 @@ function _buildFontGroup(cfg) {
   });
   settings.bind(boldKey, boldRow, "active", Gio.SettingsBindFlags.DEFAULT);
   group.add(boldRow);
->>>>>>> beta
 
   const colorRow = _makeColorRow({
     title: _("Text Colour"),
@@ -618,164 +580,5 @@ export function buildAppearancePage(settings) {
   resetRow.add_suffix(resetBtn);
   resetGroup.add(resetRow);
 
-<<<<<<< HEAD
-    const panelIconRow = new Adw.SpinRow({
-        title: _("Icon Size (px)"),
-        subtitle: _("12–32 px. Takes effect immediately."),
-        adjustment: new Gtk.Adjustment({
-            lower: 12, upper: 32,
-            step_increment: 1, page_increment: 4,
-            value: settings.get_int("panel-icon-size"),
-        }),
-    });
-    settings.bind("panel-icon-size", panelIconRow, "value", Gio.SettingsBindFlags.DEFAULT);
-    panelIconGroup.add(panelIconRow);
-
-    _buildFontGroup({
-        page, settings,
-        groupTitle: _("Popup – Track Title Font Family"),
-        groupDescription: _(
-            "Font for the large track-title label inside the popup player.",
-        ),
-        familyKey: "popup-title-font-family",
-        sizeKey:   "popup-title-font-size",
-        sizeLower: 8, sizeUpper: 32,
-        boldKey:   "popup-title-font-bold",
-        colorKey:  "popup-title-font-color",
-        colorHint: "rgba(255,255,255,1.0)",
-    });
-
-    _buildFontGroup({
-        page, settings,
-        groupTitle: _("Popup – Artist Name Font Family"),
-        groupDescription: _(
-            "Font for the artist-name label inside the popup player.",
-        ),
-        familyKey: "popup-artist-font-family",
-        sizeKey:   "popup-artist-font-size",
-        sizeLower: 8, sizeUpper: 28,
-        boldKey:   "popup-artist-font-bold",
-        colorKey:  "popup-artist-font-color",
-        colorHint: "rgba(200,200,200,1.0)",
-    });
-
-    const tabIconGroup = new Adw.PreferencesGroup({
-        title: _("Player-Tab Icons"),
-        description: _(
-            "Icon sizes and style used in the player-switcher tabs at the top of the popup. " +
-            "Set sizes to 0 to follow the system / Shell-theme default. " +
-            "Changes apply immediately.",
-        ),
-    });
-    page.add(tabIconGroup);
-
-    const monoRow = new Adw.SwitchRow({
-        title: _("Monochrome Icons"),
-        subtitle: _(
-            "Show app icons in monochrome (symbolic style) instead of colour. " +
-            "Symbolic icons match the panel text colour and adapt to light / dark themes. " +
-            "Apps without a symbolic variant are desaturated automatically.",
-        ),
-    });
-    settings.bind("monochrome-icons", monoRow, "active", Gio.SettingsBindFlags.DEFAULT);
-    tabIconGroup.add(monoRow);
-
-    const tabIconNote = new Adw.ActionRow({
-        title: _("System default sizes"),
-        subtitle: _(
-            "Multi-tab icons default to 18 px; the single large icon defaults to 28 px. " +
-            "Setting 0 restores the system default for that slot.",
-        ),
-        activatable: false,
-    });
-    tabIconNote.add_prefix(new Gtk.Image({
-        icon_name: "dialog-information-symbolic",
-        pixel_size: 20,
-        valign: Gtk.Align.CENTER,
-    }));
-    tabIconGroup.add(tabIconNote);
-
-    const tabIconRow = new Adw.SpinRow({
-        title: _("Multi-player Tab Icon Size (px)"),
-        subtitle: _("0 = system default (18 px), range 12–32 px"),
-        adjustment: new Gtk.Adjustment({
-            lower: 0, upper: 32,
-            step_increment: 1, page_increment: 4,
-            value: settings.get_int("tab-icon-size"),
-        }),
-    });
-    settings.bind("tab-icon-size", tabIconRow, "value", Gio.SettingsBindFlags.DEFAULT);
-    tabIconGroup.add(tabIconRow);
-
-    const singleIconRow = new Adw.SpinRow({
-        title: _("Single-player Icon Size (px)"),
-        subtitle: _("0 = system default (28 px), range 16–48 px"),
-        adjustment: new Gtk.Adjustment({
-            lower: 0, upper: 48,
-            step_increment: 1, page_increment: 4,
-            value: settings.get_int("single-icon-size"),
-        }),
-    });
-    settings.bind("single-icon-size", singleIconRow, "value", Gio.SettingsBindFlags.DEFAULT);
-    tabIconGroup.add(singleIconRow);
-
-    const resetGroup = new Adw.PreferencesGroup({
-        title: _("Reset Appearance"),
-        description: _(
-            "To restore all appearance defaults, use the Reset All Settings button on the About page.",
-        ),
-    });
-    page.add(resetGroup);
-
-    const resetRow = new Adw.ActionRow({
-        title: _("Reset appearance defaults"),
-        subtitle: _("Clears all font, colour and icon-size overrides"),
-        activatable: false,
-    });
-
-    const resetBtn = new Gtk.Button({
-        label: _("Reset"),
-        valign: Gtk.Align.CENTER,
-        css_classes: ["destructive-action"],
-    });
-
-    resetBtn.connect("clicked", () => {
-        const APPEARANCE_KEYS = [
-            "panel-font-family", "panel-font-size", "panel-font-bold",
-            "panel-font-color", "panel-icon-size",
-            "popup-title-font-family", "popup-title-font-size", "popup-title-font-bold",
-            "popup-title-font-color",
-            "popup-artist-font-family", "popup-artist-font-size", "popup-artist-font-bold",
-            "popup-artist-font-color",
-            "tab-icon-size", "single-icon-size", "monochrome-icons",
-        ];
-
-        const dialog = new Adw.AlertDialog({
-            heading: _("Reset Appearance?"),
-            body: _("Restore font, colour and icon-size settings to their defaults?"),
-            default_response: "cancel",
-            close_response: "cancel",
-        });
-        dialog.add_response("cancel", _("Cancel"));
-        dialog.add_response("reset", _("Reset"));
-        dialog.set_response_appearance("reset", Adw.ResponseAppearance.DESTRUCTIVE);
-
-        dialog.connect("response", (_, responseId) => {
-            if (responseId === "reset")
-                APPEARANCE_KEYS.forEach((k) => settings.reset(k));
-        });
-
-        let parent = resetBtn.get_root();
-        if (!(parent instanceof Gtk.Window)) parent = null;
-        dialog.present(parent ?? null);
-    });
-
-    resetRow.add_suffix(resetBtn);
-    resetGroup.add(resetRow);
-
-    return page;
-}
-=======
   return page;
 }
->>>>>>> beta

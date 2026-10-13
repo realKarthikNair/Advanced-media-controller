@@ -66,6 +66,7 @@ function makeThumb(t, themeEngine, extensionDir) {
 
   if (typeof theme?.drawThumb === "function") {
     let offset = 0;
+    let reported = false;
     area.set_draw_func((_area, cr) => {
       try {
         theme.drawThumb({
@@ -80,11 +81,13 @@ function makeThumb(t, themeEngine, extensionDir) {
           r: size / 2 - 1,
         });
       } catch (e) {
-        _('Theme "%s" failed to draw thumb: %s').format(t.id, e.message)
+        if (!reported) {
+          reported = true;
+          console.error(`Theme "${t.id}" failed to draw thumb: ${e.message}`);
+        }
       }
     });
 
-    // the row is thrown away on rebuild, which unparents the widget and ends the timer
     GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
       if (!area.get_root()) return GLib.SOURCE_REMOVE;
       offset = (offset + 2) % 10000;
@@ -92,7 +95,9 @@ function makeThumb(t, themeEngine, extensionDir) {
       return GLib.SOURCE_CONTINUE;
     });
   } else if (pixbuf) {
-    area.set_draw_func((_area, cr) => drawCirclePixbuf(cr, pixbuf, size));
+    area.set_draw_func((_area, cr) =>
+      drawCirclePixbuf(cr, pixbuf, size / 2, size / 2, size / 2),
+    );
   } else {
     area.set_draw_func((_area, cr) => {
       const c = size / 2;
@@ -109,6 +114,43 @@ function makeThumb(t, themeEngine, extensionDir) {
   return area;
 }
 
+function findScrolled(widget) {
+  for (
+    let child = widget.get_first_child();
+    child;
+    child = child.get_next_sibling()
+  ) {
+    if (child instanceof Gtk.ScrolledWindow) return child;
+    const found = findScrolled(child);
+    if (found) return found;
+  }
+  return null;
+}
+
+function chainScroll(inner, page) {
+  const controller = new Gtk.EventControllerScroll({
+    flags: Gtk.EventControllerScrollFlags.VERTICAL,
+    propagation_phase: Gtk.PropagationPhase.CAPTURE,
+  });
+  controller.connect("scroll", (_ctrl, _dx, dy) => {
+    const outer = findScrolled(page)?.vadjustment;
+    if (!outer) return Gdk.EVENT_PROPAGATE;
+
+    const adj = inner.vadjustment;
+    const atTop = adj.value <= adj.lower + 0.5;
+    const atBottom = adj.value >= adj.upper - adj.page_size - 0.5;
+    if ((dy < 0 && !atTop) || (dy > 0 && !atBottom)) return Gdk.EVENT_PROPAGATE;
+
+    const next = outer.value + dy * Math.pow(outer.page_size, 2 / 3);
+    outer.value = Math.min(
+      outer.upper - outer.page_size,
+      Math.max(outer.lower, next),
+    );
+    return Gdk.EVENT_STOP;
+  });
+  inner.add_controller(controller);
+}
+
 function chooseFolder(page, title, callback) {
   const dialog = new Gtk.FileDialog({ title, modal: true });
   dialog.select_folder(page.get_root(), null, (_dlg, result) => {
@@ -116,7 +158,6 @@ function chooseFolder(page, title, callback) {
     try {
       folder = dialog.select_folder_finish(result);
     } catch {
-      // dismissed
       return;
     }
     callback(folder.get_path());
@@ -141,7 +182,6 @@ function chooseThemeFile(page, callback) {
     try {
       file = dialog.open_finish(result);
     } catch {
-      // dismissed
       return;
     }
     callback(file.get_path());
@@ -181,6 +221,7 @@ export function buildThemeGroup(
     margin_bottom: 2,
     child: listBox,
   });
+  chainScroll(scroll, page);
   const scrollRow = new Adw.ActionRow({ activatable: false });
   scrollRow.set_child(scroll);
   themeGroup.add(scrollRow);
@@ -190,8 +231,10 @@ export function buildThemeGroup(
 
     settings.set_string("progress-theme-id", id);
     themeEngine.setActiveTheme(id);
-    const entry = themeEngine.getThemeEntry(id);
-    if (entry?.thumbFile) applyThemeThumb(entry);
+    const thumbFile =
+      themeEngine.getThemeEntry(id)?.thumbFile ??
+      (PRESET_MEDIA[id] && resolveGifPath(extensionDir, PRESET_MEDIA[id]));
+    if (thumbFile) applyThemeThumb({ thumbFile });
     previewArea.queue_draw();
   };
 
@@ -294,6 +337,10 @@ export function buildThemeGroup(
   };
 
   rebuildRows();
+  themeEngine.onThemesChanged = rebuildRows;
+  cleanups.push(() => {
+    themeEngine.onThemesChanged = null;
+  });
 
   const themeChangedId = settings.connect("changed::progress-theme-id", () => {
     themeEngine.setActiveTheme(getCurrentThemeId());
@@ -311,8 +358,8 @@ export function buildThemeGroup(
       subtitle: _("Folder with a .theme.js file (and optional metadata.json)"),
       icon: "folder-open-symbolic",
       onActivate: () =>
-        chooseFolder(page, _("Choose a theme folder"), (path) => {
-          const dest = themeEngine.installThemeFolder(path);
+        chooseFolder(page, _("Choose a theme folder"), async (path) => {
+          const dest = await themeEngine.installThemeFolder(path);
           if (!dest) {
             presentDialog(page, {
               heading: _("Install failed"),
@@ -324,7 +371,6 @@ export function buildThemeGroup(
             return;
           }
           useTheme(themeEngine.getInstalledFolderThemeId(dest));
-          rebuildRows();
         }),
     }),
   );
@@ -335,10 +381,9 @@ export function buildThemeGroup(
       subtitle: _("Single-file theme without metadata"),
       icon: "document-open-symbolic",
       onActivate: () =>
-        chooseThemeFile(page, (path) => {
-          const dest = themeEngine.installThemeFile(path);
+        chooseThemeFile(page, async (path) => {
+          const dest = await themeEngine.installThemeFile(path);
           if (dest) useTheme(themeEngine.getInstalledFileThemeId(dest));
-          rebuildRows();
         }),
     }),
   );
@@ -491,7 +536,6 @@ export function buildThemeGroup(
           cancellable = null;
           win.close();
           useTheme(result.id);
-          rebuildRows();
         })
         .catch((error) => {
           if (current.is_cancelled()) return;
@@ -534,7 +578,7 @@ export function buildThemeGroup(
       subtitle: _("Save a starter .theme.js template to the themes folder"),
       icon: "document-new-symbolic",
       trailing: null,
-      onActivate: () => {
+      onActivate: async () => {
         const path = GLib.build_filenamev([
           USER_THEMES_DIR,
           "my-custom-theme.theme.js",
@@ -553,8 +597,7 @@ export function buildThemeGroup(
           return;
         }
 
-        themeEngine.reload();
-        rebuildRows();
+        await themeEngine.reload();
         presentDialog(page, {
           heading: _("Theme file created"),
           body: _("Edit the file to create your custom theme:\n%s").format(

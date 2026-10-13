@@ -2,8 +2,6 @@ import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import Cairo from "gi://cairo";
 
-import Gettext from "gettext";
-
 import { BUILTIN_THEMES } from "./builtinThemes.js";
 import {
   fetchBytes,
@@ -15,8 +13,6 @@ import {
   parseMetadata,
   loadThemeJs,
 } from "./themeUtils.js";
-
-const _ = Gettext.domain("advanced-media-controller").gettext;
 
 export const THEME_API_VERSION = 1;
 
@@ -97,6 +93,7 @@ export class ThemeEngine {
     this._monitors = [];
     this._reloadTimer = 0;
     this._reloadGen = 0;
+    this.onThemesChanged = null;
     this._destroyed = false;
     this._userThemesDir = GLib.build_filenamev([
       GLib.get_user_data_dir(),
@@ -221,6 +218,7 @@ export class ThemeEngine {
       if (!BUILTIN_IDS.has(id)) this._themes.delete(id);
     }
     for (const [id, entry] of found) this._themes.set(id, entry);
+    this.onThemesChanged?.();
   }
 
   async _loadThemeFolder(folderPath, folderName) {
@@ -371,7 +369,7 @@ export class ThemeEngine {
         null,
       );
     } catch (e) {
-      console.error(_("Could not install theme file: %s").format(e.message));
+      console.error(`Could not install theme file: ${e.message}`);
       return null;
     }
     await this.reload();
@@ -417,7 +415,7 @@ export class ThemeEngine {
       );
       return dst;
     } catch (e) {
-      console.error(_("Could not export theme: %s").format(e.message));
+      console.error(`Could not export theme: ${e.message}`);
       return null;
     }
   }
@@ -479,7 +477,7 @@ export class ThemeEngine {
 
       onProgress?.("installing", 0.88, null);
       const themeFolder = scanForThemeFolderRecursive(searchRoot, 4);
-      if (!themeFolder) throw new Error(_("No theme found"));
+      if (!themeFolder) throw new Error("no_theme_found");
 
       const dest = GLib.build_filenamev([
         this._userThemesDir,
@@ -605,6 +603,7 @@ export class ThemeEngine {
 
   destroy() {
     this._destroyed = true;
+    this.onThemesChanged = null;
     if (this._reloadTimer) {
       GLib.Source.remove(this._reloadTimer);
       this._reloadTimer = 0;

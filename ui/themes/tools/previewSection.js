@@ -1,7 +1,11 @@
 import Gdk from "gi://Gdk";
 import GLib from "gi://GLib";
 
-import { buildPreviewArea, roundedRectCr } from "../helpers/previewHelpers.js";
+import {
+  buildPreviewArea,
+  roundedRectCr,
+  GifPlayer,
+} from "../helpers/previewHelpers.js";
 import {
   PREVIEW_W,
   PREVIEW_H,
@@ -21,7 +25,8 @@ export function buildPreview(
 ) {
   let ratio = 0.48;
   let offset = 0;
-  let gifPixbuf = null;
+  let gif = null;
+  let failedThemeId = null;
 
   const area = buildPreviewArea(PREVIEW_W, PREVIEW_H);
 
@@ -72,7 +77,6 @@ export function buildPreview(
     const trackY = H / 2;
     const fillEnd = PREVIEW_MARGIN + ratio * trackW;
 
-    // themes are user supplied scripts, a broken one must not kill the page
     try {
       theme.drawTrack({
         cr,
@@ -101,12 +105,15 @@ export function buildPreview(
           cx: size / 2,
           cy: size / 2,
           r: size / 2 - 1,
-          pixbuf: gifPixbuf,
+          pixbuf: gif?.pixbuf ?? null,
         });
         cr.restore();
       }
     } catch (e) {
-      _('Theme "%s" failed to draw: %s').format(theme.id, e.message)
+      if (failedThemeId !== theme.id) {
+        failedThemeId = theme.id;
+        console.error(`Theme "${theme.id}" failed to draw: ${e.message}`);
+      }
     }
   };
 
@@ -129,9 +136,9 @@ export function buildPreview(
     setPreviewRatio: (v) => {
       ratio = Math.min(1, Math.max(0, v));
     },
-    setPreviewGifPixbuf: (pixbuf) => {
-      gifPixbuf = pixbuf;
+    setPreviewGif: (path) => {
+      gif = path ? new GifPlayer(path, THUMB_SIZE) : null;
     },
-    getPreviewGifPixbuf: () => gifPixbuf,
+    getPreviewGifPixbuf: () => gif?.pixbuf ?? null,
   };
 }

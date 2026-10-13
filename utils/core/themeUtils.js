@@ -2,10 +2,6 @@ import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import Soup from "gi://Soup";
 
-import Gettext from "gettext";
-
-const _ = Gettext.domain("advanced-media-controller").gettext;
-
 Gio._promisify(
   Soup.Session.prototype,
   "send_and_read_async",
@@ -23,7 +19,7 @@ const archiveSlug = (repo) => repo.replace("/", "-");
 
 export function normaliseThemeUrl(raw) {
   const s = raw.trim().replace(/\/+$/, "");
-  if (!s) return { ok: false, error: _("Unrecognised URL") };
+  if (!s) return { ok: false };
 
   let m;
 
@@ -128,7 +124,7 @@ export function normaliseThemeUrl(raw) {
   if (/\.(zip|tar\.gz|tgz)(\?.*)?$/.test(s))
     return { ok: true, url: noQuery(s), single: false };
 
-  return { ok: false, error: _("Unrecognised URL") };
+  return { ok: false };
 }
 
 export async function fetchBytes(url, cancellable, onProgress) {
@@ -166,7 +162,7 @@ export async function extractArchive(archivePath, destDir, isTarGz) {
   const proc = Gio.Subprocess.new(argv, Gio.SubprocessFlags.NONE);
 
   if ((await subprocessWaitAsync(proc)) !== 0)
-    throw new Error(_("Could not extract the archive"));
+    throw new Error("extract_failed");
 }
 
 export function listDir(path) {
@@ -272,7 +268,7 @@ export async function loadThemeJs(jsPath, Cairo, THEME_API_VERSION) {
       return null;
     return theme;
   } catch (e) {
-    console.error(_("Failed to load theme %s: %s").format(jsPath, e.message));
+    console.error(`Failed to load theme ${jsPath}: ${e.message}`);
     return null;
   }
 }

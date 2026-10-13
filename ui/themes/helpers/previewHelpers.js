@@ -35,6 +35,42 @@ export function loadFirstFrame(path, size) {
   }
 }
 
+export class GifPlayer {
+  constructor(path, size) {
+    this._size = size;
+    this._iter = null;
+    this._frame = null;
+
+    try {
+      const anim = GdkPixbuf.PixbufAnimation.new_from_file(path);
+      if (anim.is_static_image()) {
+        this._frame = this._scale(anim.get_static_image());
+      } else {
+        this._iter = anim.get_iter(null);
+        this._frame = this._scale(this._iter.get_pixbuf());
+      }
+    } catch {
+      this._frame = null;
+    }
+  }
+
+  get pixbuf() {
+    if (this._iter?.advance(null))
+      this._frame = this._scale(this._iter.get_pixbuf()) ?? this._frame;
+    return this._frame;
+  }
+
+  _scale(pixbuf) {
+    return (
+      pixbuf?.scale_simple(
+        this._size,
+        this._size,
+        GdkPixbuf.InterpType.BILINEAR,
+      ) ?? null
+    );
+  }
+}
+
 export function buildPreviewArea(width, height) {
   return new Gtk.DrawingArea({
     content_width: width,

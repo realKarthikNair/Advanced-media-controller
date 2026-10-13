@@ -6,9 +6,8 @@ import Gtk from "gi://Gtk";
 import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensions/prefs.js";
 
 import { ThemeEngine } from "../../utils/core/ThemeEngine.js";
-import { loadFirstFrame } from "./helpers/previewHelpers.js";
 import { makeSettingsHelpers } from "./helpers/settingsHelpers.js";
-import { USER_THEMES_DIR, THUMB_SIZE } from "./constants.js";
+import { USER_THEMES_DIR } from "./constants.js";
 import { buildPreview } from "./tools/previewSection.js";
 import { buildThemeGroup } from "./tools/themeSection.js";
 import { buildGifGroup } from "./tools/gifSection.js";
@@ -44,19 +43,15 @@ export function buildProgressBarPage(page, settings, extensionDir) {
   const themeEngine = new ThemeEngine(extensionDir);
   themeEngine.setActiveTheme(getCurrentThemeId());
 
-  const {
-    previewArea,
-    setPreviewRatio,
-    setPreviewGifPixbuf,
-    getPreviewGifPixbuf,
-  } = buildPreview(
-    themeEngine,
-    getUseNativeSlider,
-    getCurrentColor,
-    getUseSystemColor,
-    cleanups,
-  );
-  setPreviewGifPixbuf(loadFirstFrame(getCurrentGifPath(), THUMB_SIZE));
+  const { previewArea, setPreviewRatio, setPreviewGif, getPreviewGifPixbuf } =
+    buildPreview(
+      themeEngine,
+      getUseNativeSlider,
+      getCurrentColor,
+      getUseSystemColor,
+      cleanups,
+    );
+  setPreviewGif(getCurrentGifPath());
 
   const previewGroup = new Adw.PreferencesGroup({
     title: _("Preview"),
@@ -142,7 +137,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     themeEngine,
     previewArea,
     getPreviewGifPixbuf,
-    setPreviewGifPixbuf,
+    setPreviewGif,
     getCurrentGifPath,
     extensionDir,
     cleanups,

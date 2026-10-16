@@ -87,7 +87,7 @@ export const MediaControls = GObject.registerClass(
       const w = popupWidth(settings);
 
       super._init({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         style_class: "media-controls-modern",
         style: `min-width: ${w}px; max-width: ${w}px;`,
       });
@@ -461,7 +461,7 @@ export const MediaControls = GObject.registerClass(
       const align = infoAlign(settings);
 
       this._content = new St.BoxLayout({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         x_expand: true,
         y_expand: true,
       });
@@ -516,7 +516,7 @@ export const MediaControls = GObject.registerClass(
       this._content.add_child(this._artSlot);
 
       this._infoBox = new St.BoxLayout({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         style: "spacing: 4px; margin-top: 16px; margin-bottom: 16px;",
         x_align: align,
         x_expand: true,

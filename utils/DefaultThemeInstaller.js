@@ -35,6 +35,7 @@ async function installMatrixTheme(cancellable) {
   const archivePath = `${tmpBase}.zip`;
   const extractDir = `${tmpBase}-extracted`;
   const session = new Soup.Session({ timeout: 30 });
+  const cancelId = cancellable.connect(() => session.abort());
 
   try {
     GLib.file_set_contents(
@@ -52,6 +53,7 @@ async function installMatrixTheme(cancellable) {
     );
     GLib.file_set_contents(SENTINEL, "1");
   } finally {
+    cancellable.disconnect(cancelId);
     session.abort();
     rimraf(archivePath);
     rimraf(extractDir);

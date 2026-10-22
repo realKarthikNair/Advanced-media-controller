@@ -8,6 +8,11 @@ Gio._promisify(
   "load_contents_async",
   "load_contents_finish",
 );
+Gio._promisify(
+  Soup.Session.prototype,
+  "send_and_read_async",
+  "send_and_read_finish",
+);
 
 const noQuery = (url) => url.split("?")[0];
 const archiveSlug = (repo) => repo.replace("/", "-");
@@ -126,18 +131,11 @@ export async function fetchBytes(session, url, cancellable, onProgress) {
   const message = Soup.Message.new("GET", url);
   if (!message) throw new Error("bad_url");
 
-  const cancelledId = cancellable?.connect("cancelled", () => session.abort());
-  const result = await new Promise((resolve) => {
-    session.send_and_read_async(
-      message,
-      GLib.PRIORITY_DEFAULT,
-      cancellable,
-      (_session, res) => resolve(res),
-    );
-  });
-  if (cancelledId) cancellable.disconnect(cancelledId);
-
-  const bytes = session.send_and_read_finish(result);
+  const bytes = await session.send_and_read_async(
+    message,
+    GLib.PRIORITY_DEFAULT,
+    cancellable,
+  );
   if (message.get_status() !== Soup.Status.OK)
     throw new Error(`http_${message.get_status()}`);
   if (bytes.get_size() === 0) throw new Error("empty_response");

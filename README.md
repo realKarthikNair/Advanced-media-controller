@@ -60,14 +60,14 @@ I wanted a media widget on my panel that didn't look like a debug overlay. Most 
 <em>Same widget, two themes, zero compromise either direction.</em>
 </div>
 
-### The controls you'd expect, none of the ones you wouldn't
+### 🎛️ The controls you'd expect, none of the ones you wouldn't
 
-- Play / pause
-- Next / previous
-- Shuffle
-- Repeat (off, track, playlist — the usual three states)
-- A seek bar that actually drags smoothly instead of jumping in increments
-- Artist / title / album shown without truncating into nonsense
+- ▶️ Play / pause
+- ⏭️ Next / ⏮️ Previous
+- 🔀 Shuffle
+- 🔁 Repeat (off, track, playlist — the usual three states)
+- 🎚️ A seek bar that actually drags smoothly instead of jumping in increments
+- 🎵 Artist / title / album shown without truncating into nonsense
 
 <div align="center">
 
@@ -364,56 +364,123 @@ After installing from a zip or from source, GNOME Shell needs a reload to pick i
 
 ---
 
-## Themes
 
-The progress slider themes live in the **Progress Bar** page of the preferences. From there you can switch themes, use your own animated thumb, change the slider color, or go back to the native GTK slider.
+Want to install custom animated progress bar themes or create your own? I've documented the whole process here:
 
-On first run the extension downloads a default theme (Matrix) from Codeberg, so it needs a network connection once. If that download fails, the extension still works, you just won't have that theme until it succeeds.
+- **Install and browse themes:** [THEMES.md](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/main/THEMES.md)
+- **Theme system documentation:** [THEME_SYSTEM.md](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/main/THEME_SYSTEM.md)
 
-### Installing a theme
+You can install custom themes from supported Git repository URLs, specific theme folders, direct JavaScript file URLs, or theme archives. You can also create your own animated sliders using JavaScript and Cairo. If you enjoy tinkering with GNOME Shell, feel free to build your own animations and share them!
 
-Open the preferences, go to the theme section and hit **Install Theme from URL**. You can paste any of these:
+---
 
-- a GitHub, Codeberg or GitLab repo
-- a link to a subfolder inside a repo, when it holds several themes
-- a direct link to a `.theme.js` file
-- a `.zip` or `.tar.gz` archive
+## **🎨 Installing a Theme**
 
-Installed themes end up in `~/.local/share/gnome-shell/extensions/Advanced-media-controller-themes`. You can also drop a theme folder in there by hand.
+Open the Advanced Media Controller preferences, navigate to the **Themes** section, and click **Install Theme from URL**.
 
-There's a collection of Demon Slayer themes at [Demons-slayer-themes](https://codeberg.org/sanjai-shaarugesh/Demons-slayer-themes) if you want somewhere to start.
+![Install a custom animated progress bar theme from a URL](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/7d9c35d9-1d14-4008-8d7f-9e46ecf8a0f0)
 
-> Themes are JavaScript and they run with the extension's permissions, so only install ones from people you trust.
+Paste a supported URL into the installer.
 
-### Making your own
+### **🔗 Supported URL Formats**
 
-A theme is a folder with two files in it:
+**1. Git Repository Root URL**
 
+Paste the main URL of a Git repository containing themes, provided the installer supports discovering themes from the repository root.
+
+Example:
+
+`https://codeberg.org/username/my-themes`
+
+**2. Theme Folder URL**
+
+Paste a link to a specific theme directory inside a GitHub, Codeberg, or GitLab repository.
+
+For example, to install the **Sabito** theme, use:
+
+`https://codeberg.org/sanjai-shaarugesh/Demons-slayer-themes/src/branch/main/sabito`
+
+Browse the [Sabito theme folder](https://codeberg.org/sanjai-shaarugesh/Demons-slayer-themes/src/branch/main/sabito).
+
+**3. Direct JavaScript File URL**
+
+If supported by the installer, provide a direct URL to the theme's `.js` file instead of a repository's HTML file-view page.
+
+Example format:
+
+`https://example.com/my-theme.js`
+
+**4. Theme Archive URL**
+
+If supported by the installer, provide a direct link to a `.zip` or `.tar.gz` archive containing the theme files.
+
+Example formats:
+
+- `https://example.com/my-theme.zip`
+- `https://example.com/my-theme.tar.gz`
+
+> **Important:** Repository URLs, theme folder URLs, raw JavaScript file URLs, and archive URLs are different formats. Use only the formats supported by the current installer. Repository-root installation requires the installer to discover themes from the repository root.
+
+### **📂 Manual Installation**
+
+You can also manually place theme folders in the extension's themes directory:
+
+```text
+~/.local/share/gnome-shell/extensions/advanced-media-controller@sanjai.com/themes/
 ```
+
+For ready-made themes, visit the [Demons Slayer Themes repository](https://codeberg.org/sanjai-shaarugesh/Demons-slayer-themes).
+
+> **🔒 Security note:** Themes are JavaScript and run with the extension's permissions. Only install themes from sources you trust.
+
+---
+
+## **🛠️ Making Your Own Theme**
+
+A theme is a folder containing two files:
+
+```text
 my-theme/
 ├── metadata.json
-└── my-theme.theme.js
+└── my-theme.js
 ```
 
-The `.theme.js` file is loaded as a plain script with `Cairo`, `GLib` and `THEME_API_VERSION` already in scope. It has to define a `theme` object with at least:
+The theme's JavaScript file is loaded as a plain script, with `Cairo`, `GLib`, and `_API_VERSION` already in scope. It must define a `theme` object containing at least these properties:
 
-- `id` — a unique string
-- `drawTrack` — the function that draws the slider
+- **`id`** — A unique string identifying the theme.
+- **`drawTrack`** — The function responsible for drawing the progress slider.
 
-If either one is missing, the extension just skips the theme.
+If either property is missing, the extension skips the theme.
+
+### **💻 Minimal JavaScript Example**
 
 ```js
 const theme = {
-  id: "my-theme",
-  drawTrack() {
-    // draw with Cairo here
-  },
+    id: "my-theme",
+
+    drawTrack() {
+        // Draw your custom slider using Cairo.
+    },
 };
 ```
 
-The easiest way to see what `drawTrack` receives and what `metadata.json` should contain is to open the Matrix theme and copy from it. When it's ready, put the folder in the themes directory, or push it to a repo and install it with the URL option above.
+This is a minimal structural example. Refer to an existing theme for the actual drawing arguments and expected implementation.
+
+The easiest way to get started is to explore the existing themes in the [Demons Slayer Themes repository](https://codeberg.org/sanjai-shaarugesh/Demons-slayer-themes). Study the theme source code to understand how `drawTrack` works and what information belongs in `metadata.json`.
+
+Once your theme is ready, place its folder in the themes directory or publish it in a Git repository and install it through **Install Theme from URL**, using a URL format supported by the installer.
 
 ---
+
+## **📚 Documentation and Resources**
+
+- **[THEMES.md — Installation and theme collection](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/main/THEMES.md)**
+- **[THEME_SYSTEM.md — Theme system and development](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/src/branch/main/THEME_SYSTEM.md)**
+- **[Demons Slayer Themes — Browse custom themes](https://codeberg.org/sanjai-shaarugesh/Demons-slayer-themes)**
+
+Have fun experimenting with animated progress bars, creating your own visual styles, and sharing your themes with the GNOME community!
+
+--- 
 
 ## What changed recently
 

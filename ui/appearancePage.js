@@ -16,17 +16,11 @@ function _getSystemFontFamilies() {
 }
 
 function _getDefaultFontFamily() {
-  try {
-    const gtkSettings = Gtk.Settings.get_default();
-    if (gtkSettings) {
-      const fontName = gtkSettings.gtk_font_name;
-      if (fontName) {
-        const desc = Pango.FontDescription.from_string(fontName);
-        const family = desc.get_family();
-        if (family) return family;
-      }
-    }
-  } catch (_e) {}
+  const fontName = Gtk.Settings.get_default()?.gtk_font_name;
+  if (fontName) {
+    const family = Pango.FontDescription.from_string(fontName).get_family();
+    if (family) return family;
+  }
   return "Sans";
 }
 
@@ -272,9 +266,7 @@ function _makeFontFamilyGroup(cfg) {
       GLib.source_remove(_debounceId);
       _debounceId = 0;
     }
-    try {
-      settings.disconnect(sid);
-    } catch (_e) {}
+    settings.disconnect(sid);
     popover.unparent();
   });
 

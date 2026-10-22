@@ -134,27 +134,20 @@ export class ThemeEngine {
   _watchThemeDirs() {
     this._unwatchThemeDirs();
 
+    if (!GLib.file_test(this._userThemesDir, GLib.FileTest.IS_DIR)) return;
+
     const paths = [this._userThemesDir];
-    try {
-      for (const { name, isDir } of listDir(this._userThemesDir)) {
-        if (isDir)
-          paths.push(GLib.build_filenamev([this._userThemesDir, name]));
-      }
-    } catch {
-      return;
+    for (const { name, isDir } of listDir(this._userThemesDir)) {
+      if (isDir) paths.push(GLib.build_filenamev([this._userThemesDir, name]));
     }
 
     for (const path of paths) {
-      try {
-        const monitor = Gio.File.new_for_path(path).monitor_directory(
-          Gio.FileMonitorFlags.NONE,
-          null,
-        );
-        monitor.connect("changed", () => this._queueReload());
-        this._monitors.push(monitor);
-      } catch {
-        continue;
-      }
+      const monitor = Gio.File.new_for_path(path).monitor_directory(
+        Gio.FileMonitorFlags.NONE,
+        null,
+      );
+      monitor.connect("changed", () => this._queueReload());
+      this._monitors.push(monitor);
     }
   }
 
@@ -188,12 +181,9 @@ export class ThemeEngine {
     const gen = ++this._reloadGen;
     const found = new Map();
 
-    let entries = [];
-    try {
-      entries = listDir(this._userThemesDir);
-    } catch (e) {
-      console.warn(`Could not read themes folder: ${e.message}`);
-    }
+    const entries = GLib.file_test(this._userThemesDir, GLib.FileTest.IS_DIR)
+      ? listDir(this._userThemesDir)
+      : [];
 
     for (const { name } of entries.filter((e) => e.isDir)) {
       const entry = await this._loadThemeFolder(

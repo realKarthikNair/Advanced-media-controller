@@ -168,7 +168,8 @@ export const MediaControls = GObject.registerClass(
         a = a.get_parent()
       ) {
         chain.push(a);
-        if (a.has_style_class_name?.("popup-menu-content")) return chain;
+        if (a instanceof St.Widget && a.has_style_class_name("popup-menu-content"))
+          return chain;
       }
       return [];
     }
@@ -176,16 +177,28 @@ export const MediaControls = GObject.registerClass(
     _pointerActor(frame) {
       let a = frame[frame.length - 1]?.get_parent();
       for (let i = 0; a && i < 3; i++, a = a.get_parent()) {
-        if (a.has_style_class_name?.("popup-menu-boxpointer")) return a;
+        if (
+          a instanceof St.Widget &&
+          a.has_style_class_name("popup-menu-boxpointer")
+        )
+          return a;
       }
       return null;
     }
 
+    _saveFrameStyle(actor) {
+      if (this._frameStyles.has(actor)) return;
+
+      const destroyId = actor.connect("destroy", () =>
+        this._frameStyles.delete(actor),
+      );
+      this._frameStyles.set(actor, { style: actor.style ?? "", destroyId });
+    }
+
     _resetFrame() {
-      for (const [actor, style] of this._frameStyles) {
-        try {
-          actor.style = style;
-        } catch (_e) {}
+      for (const [actor, { style, destroyId }] of this._frameStyles) {
+        actor.disconnect(destroyId);
+        actor.style = style;
       }
       this._frameStyles.clear();
     }
@@ -244,7 +257,7 @@ export const MediaControls = GObject.registerClass(
           const bg = backdropCss(w + extra);
 
           frame.forEach((actor, i) => {
-            this._frameStyles.set(actor, actor.style ?? "");
+            this._saveFrameStyle(actor);
             actor.style =
               "padding: 0; margin: 0; border: none; box-shadow: none;" +
               (i === frame.length - 1
@@ -254,7 +267,7 @@ export const MediaControls = GObject.registerClass(
 
           const pointer = this._pointerActor(frame);
           if (pointer) {
-            this._frameStyles.set(pointer, pointer.style ?? "");
+            this._saveFrameStyle(pointer);
             pointer.style =
               "-arrow-background-color: transparent;" +
               " -arrow-border-color: transparent;" +

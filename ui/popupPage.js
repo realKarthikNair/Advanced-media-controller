@@ -8,16 +8,13 @@ import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensio
 
 function clearCoverCache() {
   const wipe = (dir) => {
-    let children;
-    try {
-      children = dir.enumerate_children(
-        "standard::name,standard::type",
-        Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
-        null,
-      );
-    } catch (_e) {
-      return;
-    }
+    if (!dir.query_exists(null)) return;
+
+    const children = dir.enumerate_children(
+      "standard::name,standard::type",
+      Gio.FileQueryInfoFlags.NOFOLLOW_SYMLINKS,
+      null,
+    );
 
     for (const info of children) {
       const child = dir.get_child(info.get_name());
@@ -470,16 +467,12 @@ export function buildPopupPage(settings) {
   ];
 
   const _readBtnOrder = () => {
-    try {
-      const raw = settings.get_string("popup-button-order");
-      if (!raw) throw new Error("empty");
-      return raw
-        .split(",")
-        .map((s) => s.trim())
-        .filter(Boolean);
-    } catch (_e) {
-      return ["shuffle", "previous", "play", "next", "repeat"];
-    }
+    const raw = settings.get_string("popup-button-order");
+    if (!raw) return ["shuffle", "previous", "play", "next", "repeat"];
+    return raw
+      .split(",")
+      .map((s) => s.trim())
+      .filter(Boolean);
   };
 
   const _writeBtnOrder = (arr) =>

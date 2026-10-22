@@ -1,5 +1,5 @@
 import Adw from "gi://Adw";
-import Gio from "gi://Gio";
+import Gdk from "gi://Gdk";
 import Gtk from "gi://Gtk";
 
 export function makeIcon(name, size = 20) {
@@ -11,11 +11,7 @@ export function makeIcon(name, size = 20) {
 }
 
 export function openUri(uri) {
-  try {
-    Gio.AppInfo.launch_default_for_uri(uri, null);
-  } catch (e) {
-    console.warn(`Could not open ${uri}: ${e.message}`);
-  }
+  Gtk.show_uri(null, uri, Gdk.CURRENT_TIME);
 }
 
 export function linkRow({

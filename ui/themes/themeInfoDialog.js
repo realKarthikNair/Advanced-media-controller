@@ -19,6 +19,7 @@ function buildThumbArea(theme, pixbuf) {
 
   if (typeof theme?.drawThumb === "function") {
     let offset = 0;
+    let reported = false;
     area.set_draw_func((_area, cr) => {
       try {
         theme.drawThumb({
@@ -33,11 +34,13 @@ function buildThumbArea(theme, pixbuf) {
           r: THUMB / 2 - 1,
         });
       } catch (e) {
-        _('Theme "%s" failed to draw thumb: %s').format(theme.id, e.message)
+        if (!reported) {
+          reported = true;
+          console.error(`Theme "${theme.id}" failed to draw thumb: ${e.message}`);
+        }
       }
     });
 
-    // ends on its own once the dialog is closed and the widget has no root
     GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
       if (!area.get_root()) return GLib.SOURCE_REMOVE;
       offset = (offset + 2) % 10000;
@@ -45,7 +48,7 @@ function buildThumbArea(theme, pixbuf) {
       return GLib.SOURCE_CONTINUE;
     });
   } else if (pixbuf) {
-    area.set_draw_func((_area, cr) => drawCirclePixbuf(cr, pixbuf, THUMB));
+    area.set_draw_func((_area, cr) => drawCirclePixbuf(cr, pixbuf, THUMB / 2, THUMB / 2, THUMB / 2));
   } else {
     area.set_draw_func((_area, cr) => {
       const c = THUMB / 2;

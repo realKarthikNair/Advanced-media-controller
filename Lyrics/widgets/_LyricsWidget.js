@@ -218,13 +218,7 @@ export const LyricsWidget = GObject.registerClass(
 
     _refreshThemeColors() {
       if (!this.mapped) return;
-      let fg;
-      try {
-        fg = this.get_theme_node().get_foreground_color();
-      } catch (_e) {
-        // theme node not ready yet — happens during early allocation
-        return;
-      }
+      const fg = this.get_theme_node().get_foreground_color();
       const r = fg.red / 255,
         g = fg.green / 255,
         b = fg.blue / 255;
@@ -243,15 +237,8 @@ export const LyricsWidget = GObject.registerClass(
         if (s === "prefer-dark") return true;
         if (s === "prefer-light") return false;
       }
-      try {
-        const fg = this.get_theme_node().get_foreground_color();
-        return (
-          (fg.red * 299 + fg.green * 587 + fg.blue * 114) / (255 * 1000) > 0.5
-        );
-      } catch (_e) {
-        // fallback if node isn't ready — assume dark so text stays visible
-        return true;
-      }
+      const fg = this.get_theme_node().get_foreground_color();
+      return (fg.red * 299 + fg.green * 587 + fg.blue * 114) / (255 * 1000) > 0.5;
     }
 
     _onThemeChanged() {

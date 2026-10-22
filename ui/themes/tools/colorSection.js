@@ -29,7 +29,7 @@ export function buildColorGroup(page, settings, previewArea, getCurrentColor, ge
         colorBtn.sensitive = !sysSwitch.active;
         previewArea.queue_draw();
     });
-    cleanups.push(() => { try { settings.disconnect(idSysColor); } catch (_) {} });
+    cleanups.push(() => settings.disconnect(idSysColor));
 
     sysColorRow.add_suffix(sysSwitch);
     colorGroup.add(sysColorRow);
@@ -44,26 +44,22 @@ export function buildColorGroup(page, settings, previewArea, getCurrentColor, ge
         use_alpha: false,
         sensitive: !getUseSystemColor(),
     });
-    try {
-        const rgba = new Gdk.RGBA();
-        rgba.parse(getCurrentColor());
-        colorBtn.rgba = rgba;
-    } catch (_) {}
+    const rgba = new Gdk.RGBA();
+    rgba.parse(getCurrentColor());
+    colorBtn.rgba = rgba;
 
     colorBtn.connect("color-set", () => {
-        try { settings.set_string("progress-bar-color", rgbaToHex(colorBtn.get_rgba())); } catch (_) {}
+        settings.set_string("progress-bar-color", rgbaToHex(colorBtn.get_rgba()));
     });
 
     const idBarColor = settings.connect("changed::progress-bar-color", () => {
         if (destroyedRef.value) return;
-        try {
-            const rgba = new Gdk.RGBA();
-            rgba.parse(getCurrentColor());
-            colorBtn.rgba = rgba;
-        } catch (_) {}
+        const next = new Gdk.RGBA();
+        next.parse(getCurrentColor());
+        colorBtn.rgba = next;
         previewArea.queue_draw();
     });
-    cleanups.push(() => { try { settings.disconnect(idBarColor); } catch (_) {} });
+    cleanups.push(() => settings.disconnect(idBarColor));
 
     colorRow.add_suffix(colorBtn);
     colorGroup.add(colorRow);

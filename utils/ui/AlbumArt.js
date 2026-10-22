@@ -17,13 +17,17 @@ import {
   labelForId,
 } from "./helper/vinylHelpers.js";
 
+const parseRecord = (raw) => {
+  try {
+    return JSON.parse(raw);
+  } catch {
+    return null;
+  }
+};
+
 /** @param {Gio.Settings} settings @returns {number} */
 function _artSize(settings) {
-  try {
-    return Math.max(280, settings.get_int("popup-width"));
-  } catch (_e) {
-    return 340;
-  }
+  return Math.max(280, settings.get_int("popup-width"));
 }
 
 export const AlbumArt = GObject.registerClass(
@@ -188,49 +192,47 @@ export const AlbumArt = GObject.registerClass(
      * @returns {Gio.AppInfo|null}
      */
     _resolveAppInfo() {
-      try {
-        const candidates = _buildCandidateTokens(
-          this._playerName,
-          this._manager,
-        );
+      const candidates = _buildCandidateTokens(
+        this._playerName,
+        this._manager,
+      );
 
-        const allApps = Gio.AppInfo.get_all();
+      const allApps = Gio.AppInfo.get_all();
 
-        for (const app of allApps) {
-          const rawId = app.get_id() ?? "";
-          const lower = rawId.toLowerCase();
-          const noSuffix = lower.endsWith(".desktop")
-            ? lower.slice(0, -8)
-            : lower;
-          if (candidates.exact.has(lower) || candidates.exact.has(noSuffix))
-            return app;
+      for (const app of allApps) {
+        const rawId = app.get_id() ?? "";
+        const lower = rawId.toLowerCase();
+        const noSuffix = lower.endsWith(".desktop")
+          ? lower.slice(0, -8)
+          : lower;
+        if (candidates.exact.has(lower) || candidates.exact.has(noSuffix))
+          return app;
+      }
+
+      //  segment match (handles reverse-DNS like org.videolan.vlc)
+      for (const app of allApps) {
+        const rawId = app.get_id() ?? "";
+        const lower = rawId.toLowerCase();
+        const noSuffix = lower.endsWith(".desktop")
+          ? lower.slice(0, -8)
+          : lower;
+        for (const seg of noSuffix.split(".")) {
+          if (seg.length > 2 && candidates.segments.has(seg)) return app;
         }
+      }
 
-        //  segment match (handles reverse-DNS like org.videolan.vlc)
-        for (const app of allApps) {
-          const rawId = app.get_id() ?? "";
-          const lower = rawId.toLowerCase();
-          const noSuffix = lower.endsWith(".desktop")
-            ? lower.slice(0, -8)
-            : lower;
-          for (const seg of noSuffix.split(".")) {
-            if (seg.length > 2 && candidates.segments.has(seg)) return app;
-          }
-        }
-
-        // display-name / first-word match
-        for (const app of allApps) {
-          const name = (app.get_display_name() ?? "")
-            .toLowerCase()
-            .replace(/\s+/g, "");
-          if (name && candidates.segments.has(name)) return app;
-          const first = (app.get_display_name() ?? "")
-            .toLowerCase()
-            .split(/\s+/)[0];
-          if (first && first.length > 2 && candidates.segments.has(first))
-            return app;
-        }
-      } catch (_e) {}
+      // display-name / first-word match
+      for (const app of allApps) {
+        const name = (app.get_display_name() ?? "")
+          .toLowerCase()
+          .replace(/\s+/g, "");
+        if (name && candidates.segments.has(name)) return app;
+        const first = (app.get_display_name() ?? "")
+          .toLowerCase()
+          .split(/\s+/)[0];
+        if (first && first.length > 2 && candidates.segments.has(first))
+          return app;
+      }
       return null;
     }
 
@@ -358,68 +360,62 @@ export const AlbumArt = GObject.registerClass(
         }),
       });
 
-      try {
-        const existing = this._settings.get_strv("vinyl-app-instances") ?? [];
+      const existing = this._settings.get_strv("vinyl-app-instances");
 
-        let preservedCustomName = null;
-        let preservedEnabled = true;
+      let preservedCustomName = null;
+      let preservedEnabled = true;
 
-        const deduped = existing.filter((raw) => {
-          try {
-            const obj = JSON.parse(raw);
-            const storedId = (obj.id ?? "").toLowerCase();
-            const storedDesktop = (obj.desktopId ?? "").toLowerCase();
+      const deduped = existing.filter((raw) => {
+        const obj = parseRecord(raw);
+        if (!obj) return true;
 
-            const isComposite = canonicalLower.includes("--");
-            let isMatch;
-            if (isComposite) {
-              isMatch = storedId === canonicalLower;
-            } else {
-              const storedTail = storedId.split(".").pop();
-              isMatch =
-                storedId === canonicalLower ||
-                storedDesktop === canonicalLower ||
-                storedTail === canonicalTail ||
-                storedId === canonicalTail;
-            }
+        const storedId = (obj.id ?? "").toLowerCase();
+        const storedDesktop = (obj.desktopId ?? "").toLowerCase();
 
-            if (isMatch) {
-              if (obj.customName) preservedCustomName = obj.customName;
-              if (typeof obj.enabled === "boolean")
-                preservedEnabled = obj.enabled;
-              return false;
-            }
-            return true;
-          } catch (_) {
-            return true;
-          }
-        });
+        const isComposite = canonicalLower.includes("--");
+        let isMatch;
+        if (isComposite) {
+          isMatch = storedId === canonicalLower;
+        } else {
+          const storedTail = storedId.split(".").pop();
+          isMatch =
+            storedId === canonicalLower ||
+            storedDesktop === canonicalLower ||
+            storedTail === canonicalTail ||
+            storedId === canonicalTail;
+        }
 
-        const finalRecord = JSON.parse(record);
-        if (preservedCustomName) finalRecord.customName = preservedCustomName;
-        finalRecord.enabled = preservedEnabled;
+        if (isMatch) {
+          if (obj.customName) preservedCustomName = obj.customName;
+          if (typeof obj.enabled === "boolean") preservedEnabled = obj.enabled;
+          return false;
+        }
+        return true;
+      });
 
-        deduped.push(JSON.stringify(finalRecord));
-        this._settings.set_strv("vinyl-app-instances", deduped);
-      } catch (_e) {}
+      const finalRecord = JSON.parse(record);
+      if (preservedCustomName) finalRecord.customName = preservedCustomName;
+      finalRecord.enabled = preservedEnabled;
+
+      deduped.push(JSON.stringify(finalRecord));
+      this._settings.set_strv("vinyl-app-instances", deduped);
     }
 
     _markInstanceEnabled(canonicalIds, enabledValue) {
-      try {
-        const existing = this._settings.get_strv("vinyl-app-instances") ?? [];
-        const updated = existing.map((raw) => {
-          try {
-            const obj = JSON.parse(raw);
-            const lower = (obj.id ?? "").toLowerCase();
-            const match =
-              canonicalIds.has(lower) ||
-              canonicalIds.has(lower.split(".").pop());
-            if (match) return JSON.stringify({ ...obj, enabled: enabledValue });
-          } catch (_) {}
-          return raw;
+      const updated = this._settings
+        .get_strv("vinyl-app-instances")
+        .map((raw) => {
+          const obj = parseRecord(raw);
+          if (!obj) return raw;
+
+          const lower = (obj.id ?? "").toLowerCase();
+          const match =
+            canonicalIds.has(lower) || canonicalIds.has(lower.split(".").pop());
+          return match
+            ? JSON.stringify({ ...obj, enabled: enabledValue })
+            : raw;
         });
-        this._settings.set_strv("vinyl-app-instances", updated);
-      } catch (_e) {}
+      this._settings.set_strv("vinyl-app-instances", updated);
     }
 
     _onVinylAppsSettingChanged() {
@@ -649,14 +645,9 @@ export const AlbumArt = GObject.registerClass(
       const now = GLib.get_monotonic_time();
       const elapsedMs = (now - this._lastClickTime) / 1000;
 
-      let vinylClicks = 2;
-      let lyricsClicks = 3;
-      let immersiveClicks = 4;
-      try {
-        vinylClicks = this._settings.get_int("vinyl-click-count");
-        lyricsClicks = this._settings.get_int("lyrics-click-count");
-        immersiveClicks = this._settings.get_int("immersive-click-count");
-      } catch (_e) {}
+      let vinylClicks = this._settings.get_int("vinyl-click-count");
+      let lyricsClicks = this._settings.get_int("lyrics-click-count");
+      let immersiveClicks = this._settings.get_int("immersive-click-count");
 
       vinylClicks = Math.max(1, Math.min(5, vinylClicks));
       lyricsClicks = Math.max(1, Math.min(5, lyricsClicks));

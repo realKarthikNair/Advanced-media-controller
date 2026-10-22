@@ -30,7 +30,7 @@ export function loadFirstFrame(path, size) {
     return pb
       ? pb.scale_simple(size, size, GdkPixbuf.InterpType.BILINEAR)
       : null;
-  } catch (_) {
+  } catch {
     return null;
   }
 }

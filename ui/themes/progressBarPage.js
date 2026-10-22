@@ -7,6 +7,7 @@ import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensio
 
 import { ThemeEngine } from "../../utils/core/ThemeEngine.js";
 import { makeSettingsHelpers } from "./helpers/settingsHelpers.js";
+import { openUri } from "./helpers/widgets.js";
 import { USER_THEMES_DIR } from "./constants.js";
 import { buildPreview } from "./tools/previewSection.js";
 import { buildThemeGroup } from "./tools/themeSection.js";
@@ -43,14 +44,18 @@ export function buildProgressBarPage(page, settings, extensionDir) {
   const themeEngine = new ThemeEngine(extensionDir);
   themeEngine.setActiveTheme(getCurrentThemeId());
 
-  const { previewArea, setPreviewRatio, setPreviewGif, getPreviewGifPixbuf } =
-    buildPreview(
-      themeEngine,
-      getUseNativeSlider,
-      getCurrentColor,
-      getUseSystemColor,
-      cleanups,
-    );
+  const {
+    previewArea,
+    setPreviewRatio,
+    setPreviewGif,
+    getPreviewGifPixbuf,
+  } = buildPreview(
+    themeEngine,
+    getUseNativeSlider,
+    getCurrentColor,
+    getUseSystemColor,
+    cleanups,
+  );
   setPreviewGif(getCurrentGifPath());
 
   const previewGroup = new Adw.PreferencesGroup({
@@ -183,13 +188,7 @@ export function buildProgressBarPage(page, settings, extensionDir) {
   });
   resetGroup.add(resetRow);
 
-  const openLink = () => {
-    try {
-      Gio.AppInfo.launch_default_for_uri(LINK_URL, null);
-    } catch (e) {
-      console.error(e);
-    }
-  };
+  const openLink = () => openUri(LINK_URL);
 
   const linkGroup = new Adw.PreferencesGroup({
     title: _("Demons Slayer Themes"),

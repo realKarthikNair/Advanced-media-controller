@@ -1,24 +1,25 @@
 export function makeSettingsHelpers(settings, cleanups) {
-    const _sc = (key, fn) => {
-        const id = settings.connect(key, fn);
-        cleanups.push(() => { try { settings.disconnect(id); } catch (_) {} });
-    };
+  const _sc = (key, fn) => {
+    const id = settings.connect(key, fn);
+    cleanups.push(() => settings.disconnect(id));
+  };
 
-    const getCurrentThemeId = () => {
-        try { return settings.get_string("progress-theme-id") || "default"; } catch (_) { return "default"; }
-    };
-    const getCurrentGifPath = () => {
-        try { return settings.get_string("progress-gif-path") || ""; } catch (_) { return ""; }
-    };
-    const getCurrentColor = () => {
-        try { return settings.get_string("progress-bar-color") || "#3584e4"; } catch (_) { return "#3584e4"; }
-    };
-    const getUseSystemColor = () => {
-        try { return settings.get_boolean("progress-bar-use-system-color"); } catch (_) { return false; }
-    };
-    const getUseNativeSlider = () => {
-        try { return settings.get_boolean("progress-use-native-slider"); } catch (_) { return false; }
-    };
+  const getCurrentThemeId = () =>
+    settings.get_string("progress-theme-id") || "default";
+  const getCurrentGifPath = () => settings.get_string("progress-gif-path");
+  const getCurrentColor = () =>
+    settings.get_string("progress-bar-color") || "#3584e4";
+  const getUseSystemColor = () =>
+    settings.get_boolean("progress-bar-use-system-color");
+  const getUseNativeSlider = () =>
+    settings.get_boolean("progress-use-native-slider");
 
-    return { _sc, getCurrentThemeId, getCurrentGifPath, getCurrentColor, getUseSystemColor, getUseNativeSlider };
+  return {
+    _sc,
+    getCurrentThemeId,
+    getCurrentGifPath,
+    getCurrentColor,
+    getUseSystemColor,
+    getUseNativeSlider,
+  };
 }

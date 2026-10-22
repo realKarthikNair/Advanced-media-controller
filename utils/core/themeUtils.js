@@ -122,33 +122,28 @@ export function normaliseThemeUrl(raw) {
   return { ok: false };
 }
 
-export function fetchBytes(session, url, cancellable, onProgress) {
-  return new Promise((resolve, reject) => {
-    const message = Soup.Message.new("GET", url);
-    if (!message) {
-      reject(new Error("bad_url"));
-      return;
-    }
+export async function fetchBytes(session, url, cancellable, onProgress) {
+  const message = Soup.Message.new("GET", url);
+  if (!message) throw new Error("bad_url");
 
+  const cancelledId = cancellable?.connect("cancelled", () => session.abort());
+  const result = await new Promise((resolve) => {
     session.send_and_read_async(
       message,
       GLib.PRIORITY_DEFAULT,
       cancellable,
-      (_session, result) => {
-        try {
-          const bytes = session.send_and_read_finish(result);
-          if (message.get_status() !== Soup.Status.OK)
-            throw new Error(`http_${message.get_status()}`);
-          if (bytes.get_size() === 0) throw new Error("empty_response");
-
-          onProgress?.(1.0);
-          resolve(bytes.get_data());
-        } catch (e) {
-          reject(e);
-        }
-      },
+      (_session, res) => resolve(res),
     );
   });
+  if (cancelledId) cancellable.disconnect(cancelledId);
+
+  const bytes = session.send_and_read_finish(result);
+  if (message.get_status() !== Soup.Status.OK)
+    throw new Error(`http_${message.get_status()}`);
+  if (bytes.get_size() === 0) throw new Error("empty_response");
+
+  onProgress?.(1.0);
+  return bytes.get_data();
 }
 
 export async function subprocessWaitAsync(proc) {

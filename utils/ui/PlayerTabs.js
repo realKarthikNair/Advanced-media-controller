@@ -82,7 +82,7 @@ export const PlayerTabs = GObject.registerClass(
   class PlayerTabs extends St.BoxLayout {
     _init() {
       super._init({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         style: "spacing: 0px;",
         reactive: true,
         x_expand: true,

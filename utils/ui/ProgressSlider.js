@@ -37,7 +37,7 @@ export const ProgressSlider = GObject.registerClass(
   class ProgressSlider extends St.BoxLayout {
     _init(settings, extensionDir = null) {
       super._init({
-        vertical: true,
+        orientation: Clutter.Orientation.VERTICAL,
         style: "spacing: 10px; margin-bottom: 20px;",
       });
 

@@ -5,7 +5,7 @@ import { gettext as _ } from "resource:///org/gnome/Shell/Extensions/js/extensio
 import { rgbaToHex } from "../helpers/previewHelpers.js";
 import { TAU, COLOR_PRESETS } from "../constants.js";
 
-export function buildColorGroup(page, settings, previewArea, getCurrentColor, getUseSystemColor, cleanups, destroyedRef) {
+export function buildColorGroup(page, settings, previewArea, getCurrentColor, getUseSystemColor, cleanups) {
     const colorGroup = new Adw.PreferencesGroup({
         title: _("Bar Colour"),
         description: _("Applied by themes that respect the bar colour setting"),
@@ -24,7 +24,6 @@ export function buildColorGroup(page, settings, previewArea, getCurrentColor, ge
     let colorBtn;
 
     const idSysColor = settings.connect("changed::progress-bar-use-system-color", () => {
-        if (destroyedRef.value) return;
         sysSwitch.active = getUseSystemColor();
         colorBtn.sensitive = !sysSwitch.active;
         previewArea.queue_draw();
@@ -53,7 +52,6 @@ export function buildColorGroup(page, settings, previewArea, getCurrentColor, ge
     });
 
     const idBarColor = settings.connect("changed::progress-bar-color", () => {
-        if (destroyedRef.value) return;
         const next = new Gdk.RGBA();
         next.parse(getCurrentColor());
         colorBtn.rgba = next;

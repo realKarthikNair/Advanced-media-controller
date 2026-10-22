@@ -9,6 +9,7 @@ import Cairo from "cairo";
 import { playerConstant } from "../../utils/ui/playerConstant.js";
 
 const SCROLL_EASING_MS = 240; // snappy but smooth
+const EDGE_FADE_PX = 64;
 const NEIGHBOR_RANGE = 1;
 const COLOR_SCHEME_KEY = "color-scheme";
 
@@ -525,10 +526,11 @@ export const LyricsWidget = GObject.registerClass(
         this._smoothScrollTo(target);
       }
 
-      // Draw lines
       layout.set_width(TEXT_WIDTH * Pango.SCALE);
       layout.set_wrap(Pango.WrapMode.WORD_CHAR);
       layout.set_alignment(Pango.Alignment.CENTER);
+
+      cr.pushGroup();
 
       for (const geo of this._lineGeometries) {
         const y = geo.y - this._scrollOffset;
@@ -546,6 +548,15 @@ export const LyricsWidget = GObject.registerClass(
         cr.moveTo(paddingX, y);
         PangoCairo.show_layout(cr, layout);
       }
+
+      const edge = Math.min(EDGE_FADE_PX, height / 3) / height;
+      const mask = new Cairo.LinearGradient(0, 0, 0, height);
+      mask.addColorStopRGBA(0, 0, 0, 0, 0);
+      mask.addColorStopRGBA(edge, 0, 0, 0, 1);
+      mask.addColorStopRGBA(1 - edge, 0, 0, 0, 1);
+      mask.addColorStopRGBA(1, 0, 0, 0, 0);
+      cr.popGroupToSource();
+      cr.mask(mask);
 
       if (this._fadeAlpha < 1.0) {
         cr.popGroupToSource();

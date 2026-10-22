@@ -59,7 +59,6 @@ export class IndicatorUIUpdater {
 
   updateVisibility() {
     if (
-      this._indicator._state._isDestroyed ||
       this._indicator._state._isInitializing ||
       this._indicator._state._sessionChanging ||
       !this._indicator._state._managerInitialized
@@ -158,11 +157,7 @@ export class IndicatorUIUpdater {
   }
 
   updateUI() {
-    if (
-      this._indicator._state._isDestroyed ||
-      this._indicator._state._sessionChanging
-    )
-      return;
+    if (this._indicator._state._sessionChanging) return;
 
     if (!this._indicator._state._currentPlayer) {
       this._indicator._panelUI.stopScrolling();
@@ -202,11 +197,7 @@ export class IndicatorUIUpdater {
   }
 
   updateLabel() {
-    if (
-      this._indicator._state._isDestroyed ||
-      this._indicator._state._sessionChanging
-    )
-      return;
+    if (this._indicator._state._sessionChanging) return;
 
     const showTrackName =
       this._indicator._settings.get_boolean("show-track-name");
@@ -272,7 +263,6 @@ export class IndicatorUIUpdater {
 
   updateTabs() {
     if (
-      this._indicator._state._isDestroyed ||
       !this._indicator._controls ||
       !this._indicator._manager ||
       this._indicator._state._sessionChanging

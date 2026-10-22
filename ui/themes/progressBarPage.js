@@ -21,10 +21,6 @@ export function buildProgressBarPage(page, settings, extensionDir) {
   GLib.mkdir_with_parents(USER_THEMES_DIR, 0o755);
 
   const cleanups = [];
-  const destroyedRef = { value: false };
-  cleanups.push(() => {
-    destroyedRef.value = true;
-  });
 
   // built-in themes look Gdk up here when drawing pixbufs
   globalThis._themeGdk = { Gdk };
@@ -146,7 +142,6 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     getCurrentGifPath,
     extensionDir,
     cleanups,
-    destroyedRef,
   );
 
   buildColorGroup(
@@ -156,7 +151,6 @@ export function buildProgressBarPage(page, settings, extensionDir) {
     getCurrentColor,
     getUseSystemColor,
     cleanups,
-    destroyedRef,
   );
 
   const resetGroup = new Adw.PreferencesGroup({ title: _("Reset") });

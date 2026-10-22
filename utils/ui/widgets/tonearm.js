@@ -41,7 +41,6 @@ export const Tonearm = GObject.registerClass(
       });
 
       this._settings = settings ?? null;
-      this._isDestroyed = false;
       this._isPlaying = false;
       this._angle = TONEARM_PARKED_ANGLE;
       this._animationId = null;
@@ -55,7 +54,6 @@ export const Tonearm = GObject.registerClass(
         this._sizeChangedId = this._settings.connect(
           "changed::popup-width",
           () => {
-            if (this._isDestroyed) return;
             const newSz = _canvasSize(this._settings);
             this.set_width(newSz);
             this.set_height(newSz);
@@ -106,11 +104,6 @@ export const Tonearm = GObject.registerClass(
         GLib.PRIORITY_DEFAULT,
         Math.round(1000 / FPS),
         () => {
-          if (this._isDestroyed) {
-            this._animationId = null;
-            return GLib.SOURCE_REMOVE;
-          }
-
           step++;
           const t = step / totalSteps;
           // Ease-in-out cubic
@@ -294,7 +287,6 @@ export const Tonearm = GObject.registerClass(
     }
 
     destroy() {
-      this._isDestroyed = true;
       this._cancelAnimation();
 
       if (this._repaintId) {

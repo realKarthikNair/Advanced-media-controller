@@ -8,7 +8,7 @@ import { loadFirstFrame, resolveGifPath } from "../helpers/previewHelpers.js";
 import { openUri } from "../helpers/widgets.js";
 import { USER_THEMES_DIR, THUMB_SIZE, TAU, PRESET_GIFS } from "../constants.js";
 
-export function buildGifGroup(page, settings, themeEngine, previewArea, getPreviewGifPixbuf, setPreviewGif, getCurrentGifPath, extensionDir, cleanups, destroyedRef) {
+export function buildGifGroup(page, settings, themeEngine, previewArea, getPreviewGifPixbuf, setPreviewGif, getCurrentGifPath, extensionDir, cleanups) {
     const gifGroup = new Adw.PreferencesGroup({
         title: _("Animated Thumb"),
         description: _("Replace the thumb ball with a GIF or WebP animation. Auto-applied when a theme with a bundled thumb is selected."),
@@ -41,7 +41,6 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
     });
 
     let thumbPreviewAnimId = GLib.timeout_add(GLib.PRIORITY_DEFAULT, 40, () => {
-        if (destroyedRef.value) return GLib.SOURCE_REMOVE;
         thumbPreviewOffset = (thumbPreviewOffset + 2) % 10000;
         thumbPreviewArea.queue_draw();
         return GLib.SOURCE_CONTINUE;
@@ -49,13 +48,11 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
     cleanups.push(() => { if (thumbPreviewAnimId) { GLib.source_remove(thumbPreviewAnimId); thumbPreviewAnimId = null; } });
 
     const idGifPath = settings.connect("changed::progress-gif-path", () => {
-        if (destroyedRef.value) return;
         thumbPreviewArea.queue_draw();
     });
     cleanups.push(() => settings.disconnect(idGifPath));
 
     const idThemeId = settings.connect("changed::progress-theme-id", () => {
-        if (destroyedRef.value) return;
         thumbPreviewArea.queue_draw();
     });
     cleanups.push(() => settings.disconnect(idThemeId));
@@ -147,7 +144,6 @@ export function buildGifGroup(page, settings, themeEngine, previewArea, getPrevi
     };
 
     const idGifPathUpload = settings.connect("changed::progress-gif-path", () => {
-        if (destroyedRef.value) return;
         _updateGifPathRow();
         setPreviewGif(getCurrentGifPath() || null);
         previewArea.queue_draw();

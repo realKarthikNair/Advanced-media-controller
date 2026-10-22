@@ -17,6 +17,31 @@ import {
   labelForId,
 } from "./helper/vinylHelpers.js";
 
+function coverCandidates(url) {
+  if (url.startsWith("file://") || url.startsWith("/")) return [url];
+
+  const best = url
+    .replace(/(i\.scdn\.co\/image\/ab67616d0000)(?:1e02|4851)/, "$1b273")
+    .replace(/(googleusercontent\.com\/.+)=w\d+-h\d+/, "$1=w1200-h1200")
+    .replace(
+      /(ytimg\.com\/vi\/[^/]+\/)(?:default|mqdefault|hqdefault|sddefault)\.jpg/,
+      "$1maxresdefault.jpg",
+    )
+    .replace(
+      /(mzstatic\.com\/.+\/)\d+x\d+bb\.(jpg|png)/,
+      (_m, dir, ext) => `${dir}1000x1000bb.${ext}`,
+    )
+    .replace(/(sndcdn\.com\/artworks-[^/]+)-(?:large|crop)\.(jpg|png)/, "$1-t500x500.$2");
+
+  return best === url ? [url] : [best, url];
+}
+
+function isCached(file) {
+  if (!file.query_exists(null)) return false;
+  const info = file.query_info("standard::size", Gio.FileQueryInfoFlags.NONE, null);
+  return info.get_size() > 0;
+}
+
 const parseRecord = (raw) => {
   try {
     return JSON.parse(raw);
@@ -48,7 +73,7 @@ export const AlbumArt = GObject.registerClass(
       this._settings = settings;
       this._manager = manager;
       this._playerName = playerName;
-      this._isDestroyed = false;
+      this._coverCancellable = null;
 
       this._coverCache = new Map();
       this._currentArtUrl = null;
@@ -71,9 +96,7 @@ export const AlbumArt = GObject.registerClass(
 
       this._settingsChangedId = this._settings.connect(
         "changed::vinyl-app-ids",
-        () => {
-          if (!this._isDestroyed) this._onVinylAppsSettingChanged();
-        },
+        () => this._onVinylAppsSettingChanged(),
       );
 
       this._settings.connectObject(
@@ -91,16 +114,14 @@ export const AlbumArt = GObject.registerClass(
       // Resize every UI element when the user changes popup-width
       this._sizeChangedId = this._settings.connect(
         "changed::popup-width",
-        () => {
-          if (!this._isDestroyed) this._applySize();
-        },
+        () => this._applySize(),
       );
     }
 
     setPlayer(manager, playerName) {
       this._manager = manager;
       this._playerName = playerName;
-      if (!this._isDestroyed) this._onVinylAppsSettingChanged();
+      this._onVinylAppsSettingChanged();
     }
 
     get immersive() {
@@ -845,6 +866,12 @@ export const AlbumArt = GObject.registerClass(
     }
 
     _downloadCover(url) {
+      this._coverCancellable?.cancel();
+      this._coverCancellable = new Gio.Cancellable();
+      this._fetchCover(coverCandidates(url), this._coverCancellable);
+    }
+
+    _fetchCover([url, ...fallbacks], cancellable) {
       const hash = GLib.compute_checksum_for_string(
         GLib.ChecksumType.MD5,
         url,
@@ -858,7 +885,7 @@ export const AlbumArt = GObject.registerClass(
       const cachePath = GLib.build_filenamev([cacheDir, hash]);
       const cacheFile = Gio.File.new_for_path(cachePath);
 
-      if (cacheFile.query_exists(null)) {
+      if (isCached(cacheFile)) {
         this._setCoverImage(`file://${cachePath}`);
         return;
       }
@@ -869,14 +896,17 @@ export const AlbumArt = GObject.registerClass(
         cacheFile,
         Gio.FileCopyFlags.OVERWRITE,
         GLib.PRIORITY_LOW,
-        null,
+        cancellable,
         null,
         (src, res) => {
-          if (this._isDestroyed) return;
           try {
             src.copy_finish(res);
-            this._setCoverImage(`file://${cachePath}`);
-          } catch (e) {}
+          } catch {
+            if (!cancellable.is_cancelled() && fallbacks.length)
+              this._fetchCover(fallbacks, cancellable);
+            return;
+          }
+          this._setCoverImage(`file://${cachePath}`);
         },
       );
     }
@@ -931,7 +961,7 @@ export const AlbumArt = GObject.registerClass(
         GLib.PRIORITY_LOW,
         interval,
         () => {
-          if (this._isDestroyed || !this._isRotating) return GLib.SOURCE_REMOVE;
+          if (!this._isRotating) return GLib.SOURCE_REMOVE;
           this._rotationAngle = (this._rotationAngle + degPerInterval) % 360;
           if (this._rotatingContainer)
             this._rotatingContainer.rotation_angle_z = this._rotationAngle;
@@ -967,8 +997,7 @@ export const AlbumArt = GObject.registerClass(
      * @param {number} ratio  0.0–1.0  currentPosition / trackLength
      */
     syncRotationToPosition(ratio) {
-      if (this._isDestroyed || !this._vinylMode || !this._rotatingContainer)
-        return;
+      if (!this._vinylMode || !this._rotatingContainer) return;
 
       // Only override the angle while the user is actively scrubbing
       if (this._isRotating) return;
@@ -979,7 +1008,8 @@ export const AlbumArt = GObject.registerClass(
     }
 
     destroy() {
-      this._isDestroyed = true;
+      this._coverCancellable?.cancel();
+      this._coverCancellable = null;
 
       this.stopRotation();
 

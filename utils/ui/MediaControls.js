@@ -98,7 +98,6 @@ export const MediaControls = GObject.registerClass(
       this._currentManager = null;
       this._playerSliderPositions = new Map();
       this._playerArtCache = new Map();
-      this._isDestroyed = false;
 
       this._titleScrollLabel = null;
       this._artistScrollLabel = null;
@@ -147,9 +146,7 @@ export const MediaControls = GObject.registerClass(
     }
 
     _connect(source, signal, callback) {
-      const id = source.connect(signal, (...args) => {
-        if (!this._isDestroyed) callback(...args);
-      });
+      const id = source.connect(signal, callback);
       this._signalIds.push({ source, id });
     }
 
@@ -456,7 +453,7 @@ export const MediaControls = GObject.registerClass(
         this._artSlot.style = "";
         this._repinId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
           this._repinId = 0;
-          if (!this._isDestroyed) this._showInArtSlot(this._lyricsView);
+          this._showInArtSlot(this._lyricsView);
           return GLib.SOURCE_REMOVE;
         });
       }
@@ -955,24 +952,25 @@ export const MediaControls = GObject.registerClass(
         return;
       }
 
-      this._lyricsClient ??= new LyricsClient();
+      const client = (this._lyricsClient ??= new LyricsClient());
 
       try {
-        const lines = await this._lyricsClient.getLyrics(
+        const lines = await client.getLyrics(
           info.title || "",
           (info.artists || []).join(", "),
           info.album || "",
           info.length > 0 ? info.length / 1_000_000 : 0,
         );
+        if (client !== this._lyricsClient) return;
         this._lyricsCache.set(key, lines ?? null);
 
-        if (this._isDestroyed || !stillShowing()) return;
+        if (!stillShowing()) return;
 
         this._lyricsView.setLyrics(lines);
         this._pushLyricsPosition();
       } catch (e) {
         console.warn(`Lyrics lookup failed: ${e.message}`);
-        if (!this._isDestroyed && stillShowing())
+        if (client === this._lyricsClient && stillShowing())
           this._lyricsView.setLyrics(null);
       }
     }
@@ -983,7 +981,6 @@ export const MediaControls = GObject.registerClass(
     }
 
     destroy() {
-      this._isDestroyed = true;
       this._resetFrame();
 
       this._signalIds.forEach(({ source, id }) => source.disconnect(id));

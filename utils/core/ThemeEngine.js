@@ -92,9 +92,8 @@ export class ThemeEngine {
     this._activeThemeId = "default";
     this._monitors = [];
     this._reloadTimer = 0;
-    this._reloadGen = 0;
+    this._reloadCancellable = null;
     this.onThemesChanged = null;
-    this._destroyed = false;
     this._userThemesDir = GLib.build_filenamev([
       GLib.get_user_data_dir(),
       "gnome-shell",
@@ -157,13 +156,16 @@ export class ThemeEngine {
   }
 
   async reload() {
-    await this._reloadUserThemes();
-    if (this._destroyed) return;
+    this._reloadCancellable?.cancel();
+    const cancellable = new Gio.Cancellable();
+    this._reloadCancellable = cancellable;
+
+    await this._reloadUserThemes(cancellable);
+    if (cancellable.is_cancelled()) return;
     this._watchThemeDirs();
   }
 
   _queueReload() {
-    if (this._destroyed) return;
     if (this._reloadTimer) GLib.Source.remove(this._reloadTimer);
 
     this._reloadTimer = GLib.timeout_add(
@@ -171,14 +173,13 @@ export class ThemeEngine {
       RELOAD_DELAY_MS,
       () => {
         this._reloadTimer = 0;
-        if (!this._destroyed) this.reload();
+        this.reload();
         return GLib.SOURCE_REMOVE;
       },
     );
   }
 
-  async _reloadUserThemes() {
-    const gen = ++this._reloadGen;
+  async _reloadUserThemes(cancellable) {
     const found = new Map();
 
     const entries = GLib.file_test(this._userThemesDir, GLib.FileTest.IS_DIR)
@@ -189,7 +190,9 @@ export class ThemeEngine {
       const entry = await this._loadThemeFolder(
         GLib.build_filenamev([this._userThemesDir, name]),
         name,
+        cancellable,
       );
+      if (cancellable.is_cancelled()) return;
       if (entry) found.set(entry.theme.id, entry);
     }
 
@@ -198,11 +201,11 @@ export class ThemeEngine {
     )) {
       const entry = await this._loadSingleFileTheme(
         GLib.build_filenamev([this._userThemesDir, name]),
+        cancellable,
       );
+      if (cancellable.is_cancelled()) return;
       if (entry && !found.has(entry.theme.id)) found.set(entry.theme.id, entry);
     }
-
-    if (this._destroyed || gen !== this._reloadGen) return;
 
     for (const id of [...this._themes.keys()]) {
       if (!BUILTIN_IDS.has(id)) this._themes.delete(id);
@@ -211,9 +214,10 @@ export class ThemeEngine {
     this.onThemesChanged?.();
   }
 
-  async _loadThemeFolder(folderPath, folderName) {
+  async _loadThemeFolder(folderPath, folderName, cancellable) {
     const meta = await parseMetadata(
       GLib.build_filenamev([folderPath, "metadata.json"]),
+      cancellable,
     );
 
     const scriptPath =
@@ -224,7 +228,12 @@ export class ThemeEngine {
         .map((n) => GLib.build_filenamev([folderPath, n]))[0];
     if (!scriptPath) return null;
 
-    const theme = await loadThemeJs(scriptPath, Cairo, THEME_API_VERSION);
+    const theme = await loadThemeJs(
+      scriptPath,
+      Cairo,
+      THEME_API_VERSION,
+      cancellable,
+    );
     if (!theme || BUILTIN_IDS.has(theme.id)) return null;
 
     if (meta) {
@@ -248,8 +257,13 @@ export class ThemeEngine {
     };
   }
 
-  async _loadSingleFileTheme(jsPath) {
-    const theme = await loadThemeJs(jsPath, Cairo, THEME_API_VERSION);
+  async _loadSingleFileTheme(jsPath, cancellable) {
+    const theme = await loadThemeJs(
+      jsPath,
+      Cairo,
+      THEME_API_VERSION,
+      cancellable,
+    );
     if (!theme || BUILTIN_IDS.has(theme.id)) return null;
 
     return {
@@ -592,7 +606,8 @@ export class ThemeEngine {
   }
 
   destroy() {
-    this._destroyed = true;
+    this._reloadCancellable?.cancel();
+    this._reloadCancellable = null;
     this.onThemesChanged = null;
     if (this._reloadTimer) {
       GLib.Source.remove(this._reloadTimer);

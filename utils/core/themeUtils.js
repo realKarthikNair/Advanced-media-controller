@@ -129,6 +129,7 @@ export function normaliseThemeUrl(raw) {
 
 export async function fetchBytes(url, cancellable, onProgress) {
   const session = new Soup.Session({ timeout: 30 });
+  const cancelledId = cancellable?.connect("cancelled", () => session.abort());
   try {
     const message = Soup.Message.new("GET", url);
     const bytes = await session.send_and_read_async(
@@ -144,6 +145,7 @@ export async function fetchBytes(url, cancellable, onProgress) {
     onProgress?.(1.0);
     return bytes.get_data();
   } finally {
+    if (cancelledId) cancellable.disconnect(cancelledId);
     session.abort();
   }
 }
@@ -240,22 +242,28 @@ export function copyDirRecursive(src, dst) {
   }
 }
 
-async function readText(path) {
-  const [bytes] = await Gio.File.new_for_path(path).load_contents_async(null);
+async function readText(path, cancellable) {
+  const [bytes] =
+    await Gio.File.new_for_path(path).load_contents_async(cancellable);
   return new TextDecoder().decode(bytes);
 }
 
-export async function parseMetadata(metaPath) {
+export async function parseMetadata(metaPath, cancellable = null) {
   try {
-    return JSON.parse(await readText(metaPath));
+    return JSON.parse(await readText(metaPath, cancellable));
   } catch {
     return null;
   }
 }
 
-export async function loadThemeJs(jsPath, Cairo, THEME_API_VERSION) {
+export async function loadThemeJs(
+  jsPath,
+  Cairo,
+  THEME_API_VERSION,
+  cancellable = null,
+) {
   try {
-    const src = await readText(jsPath);
+    const src = await readText(jsPath, cancellable);
     const factory = new Function(
       "Cairo",
       "GLib",
@@ -268,6 +276,7 @@ export async function loadThemeJs(jsPath, Cairo, THEME_API_VERSION) {
       return null;
     return theme;
   } catch (e) {
+    if (cancellable?.is_cancelled()) return null;
     console.error(`Failed to load theme ${jsPath}: ${e.message}`);
     return null;
   }

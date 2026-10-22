@@ -43,7 +43,6 @@ export const ProgressSlider = GObject.registerClass(
 
       this._settings = settings;
       this._extensionDir = extensionDir;
-      this._isDestroyed = false;
 
       this._updateInterval = null;
       this._resumeTimeout = null;
@@ -342,7 +341,7 @@ export const ProgressSlider = GObject.registerClass(
     }
 
     _onCanvasPress(event) {
-      if (!this._canSeek || this._isDestroyed) return Clutter.EVENT_PROPAGATE;
+      if (!this._canSeek) return Clutter.EVENT_PROPAGATE;
 
       const [x] = event.get_coords();
       const { left, trackW } = this._canvasGeometry();
@@ -368,8 +367,7 @@ export const ProgressSlider = GObject.registerClass(
     }
 
     _onCanvasMotion(event) {
-      if (!this._thumbDragging || this._isDestroyed)
-        return Clutter.EVENT_PROPAGATE;
+      if (!this._thumbDragging) return Clutter.EVENT_PROPAGATE;
 
       const [x] = event.get_coords();
       const { trackW } = this._canvasGeometry();
@@ -476,7 +474,7 @@ export const ProgressSlider = GObject.registerClass(
             stream.close(null);
           }
 
-          if (this._isDestroyed || cancellable.is_cancelled()) return;
+          if (cancellable.is_cancelled()) return;
 
           if (animation.is_static_image()) {
             this._currentThumbPixbuf = this._scaledFrame(
@@ -494,7 +492,7 @@ export const ProgressSlider = GObject.registerClass(
 
     _advanceGifFrame() {
       const iter = this._gifFrameIter;
-      if (this._isDestroyed || !iter) return;
+      if (!iter) return;
 
       this._currentThumbPixbuf =
         this._scaledFrame(iter.get_pixbuf()) ?? this._currentThumbPixbuf;
@@ -537,8 +535,6 @@ export const ProgressSlider = GObject.registerClass(
     }
 
     updatePlaybackState(isPlaying, metadata, _status) {
-      if (this._isDestroyed) return;
-
       this._isPlaying = isPlaying;
 
       if (metadata) {
@@ -578,8 +574,6 @@ export const ProgressSlider = GObject.registerClass(
     }
 
     startPositionUpdate() {
-      if (this._isDestroyed) return;
-
       this.stopPositionUpdate();
       this._updateSliderPosition();
       this._updateInterval = GLib.timeout_add(
@@ -598,8 +592,6 @@ export const ProgressSlider = GObject.registerClass(
     }
 
     onSeeked(position) {
-      if (this._isDestroyed) return;
-
       this._currentPosition = position;
       if (!this._sliderDragging) {
         this._applyPosition(position);
@@ -608,12 +600,7 @@ export const ProgressSlider = GObject.registerClass(
     }
 
     _updateSliderPosition(tick = false) {
-      if (
-        this._isDestroyed ||
-        this._sliderDragging ||
-        !this._playerName ||
-        !this._trackLength
-      )
+      if (this._sliderDragging || !this._playerName || !this._trackLength)
         return;
 
       const position = this._readPlayerPosition(this._playerName);
@@ -669,7 +656,7 @@ export const ProgressSlider = GObject.registerClass(
     }
 
     _emitRatio(ratio) {
-      if (!this._isDestroyed) this.emit("slider-ratio-changed", ratio);
+      this.emit("slider-ratio-changed", ratio);
     }
 
     _saveCacheForCurrentPlayer() {
@@ -738,8 +725,6 @@ export const ProgressSlider = GObject.registerClass(
     }
 
     destroy() {
-      this._isDestroyed = true;
-
       this._releaseGrab();
       for (const name of [
         "_updateInterval",

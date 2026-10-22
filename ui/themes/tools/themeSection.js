@@ -139,7 +139,8 @@ function chainScroll(inner, page) {
     const adj = inner.vadjustment;
     const atTop = adj.value <= adj.lower + 0.5;
     const atBottom = adj.value >= adj.upper - adj.page_size - 0.5;
-    if ((dy < 0 && !atTop) || (dy > 0 && !atBottom)) return Gdk.EVENT_PROPAGATE;
+    if ((dy < 0 && !atTop) || (dy > 0 && !atBottom))
+      return Gdk.EVENT_PROPAGATE;
 
     const next = outer.value + dy * Math.pow(outer.page_size, 2 / 3);
     outer.value = Math.min(
@@ -198,9 +199,9 @@ export function buildThemeGroup(
   cleanups,
   extensionDir,
 ) {
-  let alive = true;
+  let scrollResetId = 0;
   cleanups.push(() => {
-    alive = false;
+    if (scrollResetId) GLib.Source.remove(scrollResetId);
   });
 
   const themeGroup = new Adw.PreferencesGroup({
@@ -298,8 +299,6 @@ export function buildThemeGroup(
   };
 
   const rebuildRows = () => {
-    if (!alive) return;
-
     const currentId = getCurrentThemeId();
     const all = themeEngine.listThemes();
     const ordered = [
@@ -310,8 +309,10 @@ export function buildThemeGroup(
     listBox.remove_all();
     for (const t of ordered) listBox.append(buildRow(t, t.id === currentId));
 
-    GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
-      if (alive) scroll.vadjustment.set_value(0);
+    if (scrollResetId) GLib.Source.remove(scrollResetId);
+    scrollResetId = GLib.idle_add(GLib.PRIORITY_DEFAULT_IDLE, () => {
+      scrollResetId = 0;
+      scroll.vadjustment.set_value(0);
       return GLib.SOURCE_REMOVE;
     });
   };

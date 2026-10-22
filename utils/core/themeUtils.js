@@ -2,11 +2,6 @@ import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import Soup from "gi://Soup";
 
-Gio._promisify(
-  Soup.Session.prototype,
-  "send_and_read_async",
-  "send_and_read_finish",
-);
 Gio._promisify(Gio.Subprocess.prototype, "wait_async", "wait_finish");
 Gio._promisify(
   Gio.File.prototype,
@@ -127,27 +122,33 @@ export function normaliseThemeUrl(raw) {
   return { ok: false };
 }
 
-export async function fetchBytes(url, cancellable, onProgress) {
-  const session = new Soup.Session({ timeout: 30 });
-  const cancelledId = cancellable?.connect("cancelled", () => session.abort());
-  try {
+export function fetchBytes(session, url, cancellable, onProgress) {
+  return new Promise((resolve, reject) => {
     const message = Soup.Message.new("GET", url);
-    const bytes = await session.send_and_read_async(
+    if (!message) {
+      reject(new Error("bad_url"));
+      return;
+    }
+
+    session.send_and_read_async(
       message,
       GLib.PRIORITY_DEFAULT,
       cancellable,
+      (_session, result) => {
+        try {
+          const bytes = session.send_and_read_finish(result);
+          if (message.get_status() !== Soup.Status.OK)
+            throw new Error(`http_${message.get_status()}`);
+          if (bytes.get_size() === 0) throw new Error("empty_response");
+
+          onProgress?.(1.0);
+          resolve(bytes.get_data());
+        } catch (e) {
+          reject(e);
+        }
+      },
     );
-
-    if (message.get_status() !== Soup.Status.OK)
-      throw new Error(`http_${message.get_status()}`);
-    if (bytes.get_size() === 0) throw new Error("empty_response");
-
-    onProgress?.(1.0);
-    return bytes.get_data();
-  } finally {
-    if (cancelledId) cancellable.disconnect(cancelledId);
-    session.abort();
-  }
+  });
 }
 
 export async function subprocessWaitAsync(proc) {

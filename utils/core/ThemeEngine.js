@@ -1,6 +1,7 @@
 import GLib from "gi://GLib";
 import Gio from "gi://Gio";
 import Cairo from "gi://cairo";
+import Soup from "gi://Soup";
 
 import { BUILTIN_THEMES } from "./builtinThemes.js";
 import {
@@ -93,6 +94,7 @@ export class ThemeEngine {
     this._monitors = [];
     this._reloadTimer = 0;
     this._reloadCancellable = null;
+    this._session = new Soup.Session({ timeout: 30 });
     this.onThemesChanged = null;
     this._userThemesDir = GLib.build_filenamev([
       GLib.get_user_data_dir(),
@@ -365,17 +367,12 @@ export class ThemeEngine {
       this._userThemesDir,
       GLib.path_get_basename(srcPath),
     ]);
-    try {
-      Gio.File.new_for_path(srcPath).copy(
-        Gio.File.new_for_path(dest),
-        Gio.FileCopyFlags.OVERWRITE,
-        null,
-        null,
-      );
-    } catch (e) {
-      console.error(`Could not install theme file: ${e.message}`);
-      return null;
-    }
+    Gio.File.new_for_path(srcPath).copy(
+      Gio.File.new_for_path(dest),
+      Gio.FileCopyFlags.OVERWRITE,
+      null,
+      null,
+    );
     await this.reload();
     return dest;
   }
@@ -397,31 +394,26 @@ export class ThemeEngine {
     const entry = this._themes.get(themeId);
     if (!entry || entry.builtin) return null;
 
-    try {
-      if (entry.folderPath) {
-        const dst = GLib.build_filenamev([
-          destDir,
-          GLib.path_get_basename(entry.folderPath),
-        ]);
-        copyDirRecursive(entry.folderPath, dst);
-        return dst;
-      }
-
-      const name = `${themeId}.theme.js`;
-      const dst = GLib.build_filenamev([destDir, name]);
-      Gio.File.new_for_path(
-        GLib.build_filenamev([this._userThemesDir, name]),
-      ).copy(
-        Gio.File.new_for_path(dst),
-        Gio.FileCopyFlags.OVERWRITE,
-        null,
-        null,
-      );
+    if (entry.folderPath) {
+      const dst = GLib.build_filenamev([
+        destDir,
+        GLib.path_get_basename(entry.folderPath),
+      ]);
+      copyDirRecursive(entry.folderPath, dst);
       return dst;
-    } catch (e) {
-      console.error(`Could not export theme: ${e.message}`);
-      return null;
     }
+
+    const name = `${themeId}.theme.js`;
+    const dst = GLib.build_filenamev([destDir, name]);
+    Gio.File.new_for_path(
+      GLib.build_filenamev([this._userThemesDir, name]),
+    ).copy(
+      Gio.File.new_for_path(dst),
+      Gio.FileCopyFlags.OVERWRITE,
+      null,
+      null,
+    );
+    return dst;
   }
 
   async installThemeFromUrl(target, cancellable, onProgress) {
@@ -440,7 +432,7 @@ export class ThemeEngine {
       }
     }
 
-    const bytes = await fetchBytes(target.url, cancellable, (p) =>
+    const bytes = await fetchBytes(this._session, target.url, cancellable, (p) =>
       onProgress?.("downloading", p * 0.7, null),
     );
 
@@ -542,7 +534,7 @@ export class ThemeEngine {
     onProgress?.("listing", 0.05, null);
 
     const listing = new TextDecoder().decode(
-      await fetchBytes(info.apiUrl, cancellable),
+      await fetchBytes(this._session, info.apiUrl, cancellable),
     );
     let parsed;
     try {
@@ -573,7 +565,7 @@ export class ThemeEngine {
 
           GLib.file_set_contents(
             GLib.build_filenamev([destDir, name]),
-            await fetchBytes(url, cancellable),
+            await fetchBytes(this._session, url, cancellable),
           );
 
           done++;
@@ -608,6 +600,8 @@ export class ThemeEngine {
   destroy() {
     this._reloadCancellable?.cancel();
     this._reloadCancellable = null;
+    this._session?.abort();
+    this._session = null;
     this.onThemesChanged = null;
     if (this._reloadTimer) {
       GLib.Source.remove(this._reloadTimer);

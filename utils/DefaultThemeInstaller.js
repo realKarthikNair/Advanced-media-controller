@@ -1,5 +1,7 @@
 import GLib from "gi://GLib";
 import Gio from "gi://Gio";
+import Soup from "gi://Soup";
+import { gettext as _ } from "resource:///org/gnome/shell/extensions/extension.js";
 
 import {
   fetchBytes,
@@ -32,11 +34,12 @@ async function installMatrixTheme(cancellable) {
   ]);
   const archivePath = `${tmpBase}.zip`;
   const extractDir = `${tmpBase}-extracted`;
+  const session = new Soup.Session({ timeout: 30 });
 
   try {
     GLib.file_set_contents(
       archivePath,
-      await fetchBytes(MATRIX_ARCHIVE_URL, cancellable),
+      await fetchBytes(session, MATRIX_ARCHIVE_URL, cancellable),
     );
     await extractArchive(archivePath, extractDir, false);
 
@@ -49,6 +52,7 @@ async function installMatrixTheme(cancellable) {
     );
     GLib.file_set_contents(SENTINEL, "1");
   } finally {
+    session.abort();
     rimraf(archivePath);
     rimraf(extractDir);
   }
@@ -61,7 +65,7 @@ export function installDefaultThemesIfNeeded() {
   if (!GLib.file_test(SENTINEL, GLib.FileTest.EXISTS)) {
     installMatrixTheme(cancellable).catch((e) => {
       if (!e.matches?.(Gio.IOErrorEnum, Gio.IOErrorEnum.CANCELLED))
-        console.error( _('Default theme install failed: %s').format(e.message));
+        console.error(`Default theme install failed: ${e.message}`);
     });
   }
   return cancellable;

@@ -16,7 +16,7 @@ _MPRIS media controls that actually look like they belong in your panel, not bol
 [![Made with GJS](https://img.shields.io/badge/Made%20with-GJS-orange.svg)](https://gjs.guide/)
 [![JavaScript](https://img.shields.io/badge/Language-JavaScript-yellow.svg)](https://developer.mozilla.org/en-US/docs/Web/JavaScript)
 
-[Features](#features) • [Install](#install) • [Using it](#using-it) • [Screenshots](#-screenshots) • [Contributing](#contributing)
+[Features](#features) • [Install](#install) • [Using it](#using-it) • [Themes](#themes) • [Contributing](#contributing)
 
 </div>
 
@@ -94,6 +94,71 @@ I wanted a media widget on my panel that didn't look like a debug overlay. Most 
 <em>Top-panel controls — no popup needed for the basics.</em>
 </div>
 
+### Immersive theme
+
+New in this release: a theme that puts the album art front and center. It's meant for when you want the player to feel like a proper now-playing screen instead of a widget.
+
+<video src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/d2b49212-1fd1-4950-b21a-c230adcd7bfb" title="Immersive Theme" controls autoplay loop muted playsinline></video>
+
+### Animated progress slider and themes
+
+The progress slider is now drawn by a small theme engine, so it can be more than a line with a dot on it. You can pick from the installed themes, drop in your own animated thumb, or switch back to the plain GTK slider if you'd rather keep things boring.
+
+Themes are just a folder with a `.theme.js` file in it, which means you can make your own and install it straight from a URL. Details are in [Themes](#themes) below.
+
+## Screenshots
+
+<div align="center">
+
+<table>
+<thead>
+<tr>
+<th align="center">Preview 1</th>
+<th align="center">Preview 2</th>
+<th align="center">Preview 3</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td width="33%" align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/daf3e7db-17da-40ee-90ca-dadcd64bdb33" alt="Animated Progress Slider" width="100%"></td>
+<td width="33%" align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/b0773148-815c-4ee6-a19c-742bf975a065" alt="Custom Animated Theme Engine" width="100%"></td>
+<td width="33%" align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/ae4450fa-c30b-4411-a5e4-8b6e9f01b4ae" alt="Preview 3" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/57797a84-9c4c-4cc6-a422-a0e1e8b7f569" alt="Preview 4" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/d032fd09-6bd8-4c5c-87bd-462f10282c1a" alt="Preview 5" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/42f24431-ca81-4ea0-9c94-d0070413809e" alt="Preview 6" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/12beb675-313f-4acb-9076-50278dde06d1" alt="Preview 7" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/c45df727-62bf-4958-8536-f1d5b233cc04" alt="Preview 8" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/2839406e-d6b9-43d7-9074-324c5319cfd3" alt="Preview 9" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/a052aefc-0d42-4fb9-8dab-9d4ff034f476" alt="Preview 10" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/6d636e7f-496c-44ac-97ad-7496d5957706" alt="Preview 11" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/a3a88387-0af0-49a9-b50d-ca65d22a9742" alt="Preview 12" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/ad6c3f68-b28d-4856-a2c3-61da68302819" alt="Preview 13" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/1c856661-8c5f-4dea-9c19-8b01ba0ed51f" alt="Preview 14" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/bd4ea03b-ea9c-4132-9af7-3cdef17fc55e" alt="Preview 15" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/7042a9a1-91d2-4b88-8d8f-251c7ddd610b" alt="Preview 16" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/23a029fb-3456-4399-84a1-0ce7e17c5f0f" alt="Preview 17" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/13711622-8432-478c-9e7e-d66121586035" alt="Preview 18" width="100%"></td>
+</tr>
+<tr>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/9192a814-b8d5-48b5-89d8-33aae68ff6be" alt="Preview 19" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/15f3a532-f24a-4b1f-ac8a-e7b120e86b66" alt="Preview 20" width="100%"></td>
+<td align="center"><img src="https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/attachments/07632399-085a-41e1-957b-92dd8dd1fa09" alt="Preview 21" width="100%"></td>
+</tr>
+</tbody>
+</table>
+
+</div>
+
 ### Multiple players, no flickering, no confusion
 
 This is the part that actually took effort. If you've got Spotify running and three YouTube tabs open in Firefox, most MPRIS clients either pick one at random or just break. This one tracks every player independently and lets you flip between them.
@@ -133,35 +198,6 @@ This is the part that actually took effort. If you've got Spotify running and th
 Honestly this started as "what if the album art just spun like a record while something's playing" and I liked it enough to keep it. The artist name rotates with it. Completely optional, lives behind a double-click.
 
 <div align="center">
-
-<table>
-<tr>
-<td align="center" width="50%">
-<details open>
-<summary><b>🌙 Dark Theme</b></summary>
-<br>
-<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img10.png">
-</details>
-</td>
-<td align="center" width="50%">
-<details open>
-<summary><b>☀️ Light Theme</b></summary>
-<br>
-<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img-10-l.png">
-</details>
-</td>
-</tr>
-</table>
-
-<br>
-<em>It's a small thing. It's a fun thing.</em>
-</div>
-
-<br>
-<br>
-
-
-<div align="center">
   <br>
 <em>Double-click the album art to toggle the vinyl effect on or off</em>
   <br>
@@ -172,21 +208,21 @@ Honestly this started as "what if the album art just spun like a record while so
 <details open>
 <summary><b>🌙 Dark Theme</b></summary>
 <br>
-<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — dark theme" src="img/img9.gif">
+<img width="100%" alt="Vinyl effect — dark theme" src="img/img9.gif">
 </details>
 </td>
 <td align="center" width="50%">
 <details open>
 <summary><b>☀️ Light Theme</b></summary>
 <br>
-<img width="100%" alt="Beautiful media controls integrated seamlessly into GNOME Shell — light theme" src="img/img9-l.gif">
+<img width="100%" alt="Vinyl effect — light theme" src="img/img9-l.gif">
 </details>
 </td>
 </tr>
 </table>
 
 <br>
-<em>Double-click toggles it. That's the whole interaction.</em>
+<em>It's a small thing. It's a fun thing.</em>
 </div>
 
 ### Settings that don't make you edit a config file by hand
@@ -275,36 +311,38 @@ It's live on the official site. Click through, flip the toggle, done — no term
 
 </div>
 
-### Option 2 — clone it yourself
+### Option 2 — grab a release zip
+
+Download `advanced-media-controller@sanjai.com.zip` from the [releases page](https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/releases), then:
 
 ```bash
-# grab the repo
+gnome-extensions install --force advanced-media-controller@sanjai.com.zip
+gnome-extensions enable advanced-media-controller@sanjai.com
+```
+
+### Option 3 — build it with make
+
+```bash
 git clone https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller.git
 cd Advanced-media-controller
-
-# drop it into your extensions folder
-cp -r . ~/.local/share/gnome-shell/extensions/Advanced-media-controller/
-
-# reload GNOME Shell
-# X11: Alt+F2 → type 'r' → Enter
-# Wayland: log out, log back in (no way around this one, sorry)
-
-# enable it
+make install
+make enable
 gnome-extensions enable advanced-media-controller@sanjai.com
 ```
 
-### Option 3 — grab a release zip
+### Option 4 — copy the files yourself
 
 ```bash
-# pull the latest packaged release
-wget https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller/releases/latest/download/Advanced-media-controller.zip
-
-# install it
-gnome-extensions install Advanced-media-controller.zip
-
-# enable it
+git clone https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller.git
+cd Advanced-media-controller
+cp -r . ~/.local/share/gnome-shell/extensions/advanced-media-controller@sanjai.com/
 gnome-extensions enable advanced-media-controller@sanjai.com
 ```
+
+After installing from a zip or from source, GNOME Shell needs a reload to pick it up:
+
+- **X11:** Alt+F2, type `r`, Enter
+- **Wayland:** log out and back in (no way around this one, sorry)
 
 ---
 
@@ -326,6 +364,78 @@ gnome-extensions enable advanced-media-controller@sanjai.com
 
 ---
 
+## Themes
+
+The progress slider themes live in the **Progress Bar** page of the preferences. From there you can switch themes, use your own animated thumb, change the slider color, or go back to the native GTK slider.
+
+On first run the extension downloads a default theme (Matrix) from Codeberg, so it needs a network connection once. If that download fails, the extension still works, you just won't have that theme until it succeeds.
+
+### Installing a theme
+
+Open the preferences, go to the theme section and hit **Install Theme from URL**. You can paste any of these:
+
+- a GitHub, Codeberg or GitLab repo
+- a link to a subfolder inside a repo, when it holds several themes
+- a direct link to a `.theme.js` file
+- a `.zip` or `.tar.gz` archive
+
+Installed themes end up in `~/.local/share/gnome-shell/extensions/Advanced-media-controller-themes`. You can also drop a theme folder in there by hand.
+
+There's a collection of Demon Slayer themes at [Demons-slayer-themes](https://codeberg.org/sanjai-shaarugesh/Demons-slayer-themes) if you want somewhere to start.
+
+> Themes are JavaScript and they run with the extension's permissions, so only install ones from people you trust.
+
+### Making your own
+
+A theme is a folder with two files in it:
+
+```
+my-theme/
+├── metadata.json
+└── my-theme.theme.js
+```
+
+The `.theme.js` file is loaded as a plain script with `Cairo`, `GLib` and `THEME_API_VERSION` already in scope. It has to define a `theme` object with at least:
+
+- `id` — a unique string
+- `drawTrack` — the function that draws the slider
+
+If either one is missing, the extension just skips the theme.
+
+```js
+const theme = {
+  id: "my-theme",
+  drawTrack() {
+    // draw with Cairo here
+  },
+};
+```
+
+The easiest way to see what `drawTrack` receives and what `metadata.json` should contain is to open the Matrix theme and copy from it. When it's ready, put the folder in the themes directory, or push it to a repo and install it with the URL option above.
+
+---
+
+## What changed recently
+
+### Immersive mode
+
+- Player tabs stay visible even when the track has no known duration
+- Timestamps show whenever `mpris:length` is available, no track ID needed
+- If a player doesn't report its position, the extension falls back to a local clock
+- The track ID is cached per player, so switching tabs no longer resets the progress bar to `0:00`
+- Paused players are read once, so the position where you stopped is kept
+
+### Album art
+
+- Higher-resolution art for Spotify, YouTube Music, Google Images, YouTube, Apple Music and SoundCloud
+- High-res cover URLs are tried first, with the original URL as a fallback if the download fails
+- Cache filenames come from the high-res URL, so old low-res thumbnails aren't reused
+- Missing and zero-byte cached files are ignored and downloaded again
+- Cover downloads can be cancelled, and pending ones are cancelled when you change track or the widget is destroyed
+- Stale fallback requests can no longer load art after the track has changed
+- Local `file://` covers and existing cached files work like before
+
+---
 
 ## Supported players
 
@@ -355,6 +465,12 @@ Anything that speaks MPRIS, which is most things at this point:
 - Double-check your player actually implements MPRIS — most do, but not all
 - Restart the player itself first, it's usually that
 - Peek at the extension settings for anything conflicting
+
+### A theme won't install from a URL
+
+- Make sure the link points at a repo, a folder, a `.theme.js` file or an archive
+- The theme folder needs both a `metadata.json` and a `.theme.js` file
+- Check the logs with `journalctl -f -o cat /usr/bin/gnome-shell` while you try it
 
 If none of that fixes it, open an issue with your GNOME Shell version and what player you're using — "it's broken" without details is hard to act on.
 
@@ -523,7 +639,7 @@ Roughly in the order I'll get to them, no promises on timing:
 - [ ] 🎛️ Some kind of EQ control, if I can make it not feel bolted-on
 - [ ] 🔊 Per-player volume, independent of system volume
 - [ ] 📊 Basic playback stats (mostly because I'm curious what I actually listen to)
-- [ ] 🎨 A couple of alternate visual themes
+- [ ] 🎨 More themes for the progress slider
 - [ ] ⌨️ Keyboard shortcuts for the common actions
 
 Got an idea that's not on here? Open an issue — that's literally what decides the order.

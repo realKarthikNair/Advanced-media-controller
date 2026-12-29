@@ -1,3 +1,5 @@
+> Fork of https://codeberg.org/sanjai-shaarugesh/Advanced-media-controller, which I forked on Dec 30 2026 to fix the log flooding after every screen lock.
+
 <div align="center">
 
 <picture>

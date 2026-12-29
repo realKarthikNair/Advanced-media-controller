@@ -80,6 +80,9 @@ export const ProgressSlider = GObject.registerClass(
       this._buildUI();
       this._loadGif();
       this._startAnim();
+
+      // A destroy() override wouldn't run when the parent is destroyed.
+      this.connect("destroy", () => this._onDestroy());
     }
 
     _readSettings() {
@@ -724,7 +727,7 @@ export const ProgressSlider = GObject.registerClass(
       return this._positionSlider.value;
     }
 
-    destroy() {
+    _onDestroy() {
       this._releaseGrab();
       for (const name of [
         "_updateInterval",
@@ -749,8 +752,6 @@ export const ProgressSlider = GObject.registerClass(
       this._playerCache.clear();
 
       delete globalThis._themeGdk;
-
-      super.destroy();
     }
   },
 );
